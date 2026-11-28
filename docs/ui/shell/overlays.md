@@ -90,8 +90,10 @@ Full-viewport busy overlay for multi-second operations (import/export, bulk save
 | `HideAll()` | Clears the stack (fault handlers) |
 | `IsVisible` / `CurrentMessage` / `Depth` | Observable state |
 | `Changed` | `event Action?` — host re-renders |
-| `RunAsync(message, operation)` | `Show` → **await paint flush** → try/finally `Hide` (preferred). Ensures the overlay paints before work/validation — **no** intentional delay token |
+| `RunAsync(message, operation)` | `Show` → **await paint flush** → try/finally `Hide` (preferred for same-page work). Ensures the overlay paints before work/validation — **no** intentional delay token |
 | `RunAsync<T>(...)` | Same with result |
+| `RunHandoffAsync` / `RunHandoffAsync<T>` | Same Show + paint flush; **leaves freeze visible on success** (Hide on exception). Use for persist→navigate so the user never regains interaction before the destination page |
+| `CompleteHandoffOrRunAsync` | If already frozen, run work then Hide (no nested Show); otherwise equivalent to `RunAsync`. Destination hydrate after a handoff — **not** for nested long-ops |
 
 Nesting is **reference-counted**: nested Import→Save keeps the overlay until `Depth` returns to zero.
 
@@ -132,7 +134,7 @@ See also [navigation.md § Branding ownership](navigation.md#branding-ownership-
 `IBoPageFreezeService` **MUST** be used when:
 
 - Database writes occur (create, update, delete)
-- **Process Save / Submit persistence** ([process-persistence.md](../patterns/process-persistence.md)) — freeze immediately, prevent duplicate actions, keep frozen for a **minimum of 1500ms**, then redirect to Process View
+- **Process Save / Submit persistence** ([process-persistence.md](../patterns/process-persistence.md)) — freeze immediately (`RunHandoffAsync`), prevent duplicate actions, keep frozen for a **minimum of 1500ms**, navigate **while still frozen**, Process View completes via `CompleteHandoffOrRunAsync`
 - Import or export operations occur
 - Bulk operations occur
 - Synchronization or other background processing is expected to take noticeable time
@@ -183,7 +185,27 @@ await PageFreeze.RunAsync(L["Import_Busy"], async () =>
 await Toasts.ShowAsync(BoToastVariant.Success, L["Import_Done"]);
 ```
 
-Prefer `RunAsync` so `Hide` always runs in `finally`. Nesting is reference-counted when one long op starts another.
+Prefer `RunAsync` so `Hide` always runs in `finally` for same-page work. Nesting is reference-counted when one long op starts another.
+
+**Persist → Process View handoff** (do not Hide before navigate):
+
+```csharp
+var processGuid = await PageFreeze.RunHandoffAsync(message: null, async () =>
+{
+    // validate (on soft fail: return; caller Hide + toast — no 1500ms floor)
+    // persist + await Task.WhenAll(persist, Task.Delay(BoPageFreezeMinimums.ProcessPersist))
+    return guid;
+});
+if (validationFailed)
+{
+    PageFreeze.Hide();
+    await Toasts.ShowAsync(...);
+    return;
+}
+ContextNavigation.NavigateTo(BoProcessViewRoute.BuildPath(ae, processGuid));
+// Destination:
+await PageFreeze.CompleteHandoffOrRunAsync(message: null, LoadAsync);
+```
 
 ### Anti-patterns
 
@@ -192,6 +214,7 @@ Prefer `RunAsync` so `Hide` always runs in `finally`. Nesting is reference-count
 - Do **not** mount a second freeze host in product layouts
 - Do **not** use freeze for sub-second work or the “when not to use” cases above
 - Do **not** invent page-local loading overlays — use this shared service only
+- Do **not** `Hide` between successful Process persist and `NavigateTo` — that flashes an interactive initiation page before Process View
 
 ### Gallery
 

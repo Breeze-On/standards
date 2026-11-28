@@ -42,10 +42,11 @@ Application repositories **must not** mint `ProcessGUID` values, **must not** `I
 
 On Save or Submit:
 
-- Freeze the page **immediately** (`IBoPageFreezeService.RunAsync`) with message **“Processing...”** (`PageFreeze_PleaseWait` / `message: null`) — [overlays.md](../shell/overlays.md).
-- `RunAsync` paints the overlay **before** mandatory/domain validation and persistence (no intentional delay). Validation may run under the freeze; on validation failure Hide immediately and show the Alert toast (do **not** enforce the 1500ms minimum on failed validation).
+- Freeze the page **immediately** (`IBoPageFreezeService.RunHandoffAsync`) with message **“Processing...”** (`PageFreeze_PleaseWait` / `message: null`) — [overlays.md](../shell/overlays.md).
+- `RunHandoffAsync` paints the overlay **before** mandatory/domain validation and persistence (no intentional delay). Validation may run under the freeze; on validation failure **Hide immediately** and show the Alert toast (do **not** enforce the 1500ms minimum on failed validation).
 - Prevent all interaction and duplicate actions.
-- On **successful** persistence, keep the page frozen for a **minimum of 1500ms**, then redirect (toast after Hide per overlays rules).
+- On **successful** persistence, keep the page frozen for a **minimum of 1500ms**, then **navigate while the freeze remains visible**. Do **not** Hide between persist completion and `NavigateTo` — that creates a brief interactive flash before Process View.
+- Process View completes the same freeze via `CompleteHandoffOrRunAsync` after hydrate (shell route-enter motion may run under the overlay). Outcome toasts only **after** Hide — [overlays.md](../shell/overlays.md).
 
 ## Post-persist
 

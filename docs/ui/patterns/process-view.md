@@ -108,4 +108,4 @@ Process View is **terminal**. Out of scope: Edit, Resume, Reopen, Withdraw, Dele
 
 ## Page Freeze
 
-Hydrate under `IBoPageFreezeService` (platform consistency). See [overlays.md](../shell/overlays.md).
+Hydrate under `IBoPageFreezeService` (platform consistency). Prefer `CompleteHandoffOrRunAsync` so an initiation Save/Submit handoff stays frozen continuously through route enter, while cold Process View opens still get a fresh `RunAsync`-equivalent freeze. See [overlays.md](../shell/overlays.md) · [process-persistence.md](process-persistence.md).

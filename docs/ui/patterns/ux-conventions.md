@@ -114,7 +114,7 @@ Full rules: [overlays.md](../shell/overlays.md) § Page freeze.
 | MUST | MUST NOT |
 | --- | --- |
 | Saves / deletes / imports / exports / sync / bulk ops | Grid filter / sort / page / search |
-| Process Save / Submit: freeze immediately (“Processing...”), paint before validation, **≥1500ms only on success**, then redirect to Process View | Leaving initiation editable after successful Save/Submit; holding 1500ms after validation failure |
+| Process Save / Submit: freeze immediately (“Processing...”), paint before validation, **≥1500ms only on success**, navigate **while still frozen** (`RunHandoffAsync` → `CompleteHandoffOrRunAsync`) | Leaving initiation editable after successful Save/Submit; Hide between persist and NavigateTo; holding 1500ms after validation failure |
 | Workspace or configuration hydration with perceptible backend work (including panel/tab **activation that reloads data**) | Chrome-only tab / accordion / dialog open without backend work |
 | Perceptible lookup loads before edit dialogs | Validation-only / local UI / sub-second work |
 | | Ordinary route navigation that paints chrome before optional secondary fetches |
