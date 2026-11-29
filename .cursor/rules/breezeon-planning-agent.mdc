@@ -16,3 +16,4 @@ Read and follow that document. Key constraints:
 - Never render plan content in chat
 - After create/update, reply with **only** the path and `[Build Locally]`
 - **Delta updates only** — no full regenerations, V2, or duplicate plans
+- UI-structure plans: UI Business Definition peer gate; semantic hierarchy Codes; labels + display behavior + validation messages; same-change-set Completion Gating — [docs/business-definitions.md](../../docs/business-definitions.md)

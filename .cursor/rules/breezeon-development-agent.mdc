@@ -15,3 +15,4 @@ Read and follow that document. Key constraints:
 - Update permanent docs as part of Done; transfer lasting knowledge out of the plan
 - When complete: prefer delete after knowledge transfer; retain under `docs/plans/implemented/` only when justified
 - Failed/blocked/partial: keep under `docs/plans/in-progress/`; delta status updates only
+- Business panel UI: update `docs/business-definitions/` in the same change set (hierarchy, labels, display behavior, validation messages); not Done until UI BD updates are complete — [docs/business-definitions.md](../../docs/business-definitions.md)

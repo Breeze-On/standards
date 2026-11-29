@@ -434,10 +434,26 @@ Related:
 - [ui/controls/forms.md](ui/controls/forms.md)
 - [ui/layout/layout.md](ui/layout/layout.md)
 
+## Business Definitions
+
+Umbrella documentation category for authoritative business artifacts. **Version 1** is UI Business Definitions; future families (workflow, DB mapping, reporting) may be added later under the same umbrella.
+
+Related:
+- [business-definitions.md](business-definitions.md)
+
+## UI Business Definition
+
+Permanent JSON artifact defining panel → tab → section → sub-section → row → field hierarchy with semantic stable Codes. Governed content includes **labels**, **display behavior**, **validation rules**, and **user-facing validation messages**. Authoritative SSOT for business-panel UI structure and those concerns. File naming: `{ApplicationCode}.panel-{PanelCode}.ui-business-definition.json`. Changes require **same-change-set** UI BD updates (**Completion Gating** / **Definition of Done**).
+
+Related:
+- [business-definitions.md](business-definitions.md)
+- [business-definitions/ui-business-definition.schema.json](business-definitions/ui-business-definition.schema.json)
+
 ## Workflow
 
-Term used informally for application procedures and listed for future domain-modeling coverage. **No organization-wide workflow modeling standard exists yet.**
+Term used informally for application procedures and listed for future domain-modeling coverage. **No organization-wide workflow modeling standard exists yet.** Distinct from future Workflow Business Definitions (not implemented in V1).
 
 Related:
 - [architecture/landscape.md](../architecture/landscape.md)
 - [domain-modeling.md](domain-modeling.md)
+- [business-definitions.md](business-definitions.md)

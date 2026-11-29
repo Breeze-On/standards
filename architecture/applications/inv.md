@@ -24,6 +24,10 @@ BreezeOn product host for invoice approval. Consumes `BreezeOn.UI` (AuthN, AuthZ
 | App context | `AddBreezeOnApplicationAccess` with required AttributeCodes `ADMIN`/`INITIATE`/`REPORT` + `BoApplicationContextGate` |
 | Local DB | `scripts/dev-reset.ps1` invokes sibling EAC reset (applies `Global` before consumer), then applies INV `sql/current_model/` (`[Process]` + `[InvoiceDetails]`), then launches INV; day-to-day relaunch is `scripts/dev-run.ps1` — [`docs/local-database.md`](../../docs/local-database.md) · product [`docs/db-model.md`](https://github.com/Breeze-On/breezeon-corp-fin-inv/blob/main/docs/db-model.md) |
 
+## UI Business Definitions
+
+Panel structure / display / UI validation SSOT for New Request (`PanelInitiation`): product [`docs/business-definitions/INV.panel-PanelInitiation.ui-business-definition.json`](https://github.com/Breeze-On/breezeon-corp-fin-inv/blob/main/docs/business-definitions/INV.panel-PanelInitiation.ui-business-definition.json). Org standard: [`docs/business-definitions.md`](../../docs/business-definitions.md).
+
 ## Related
 
 - Process runtime: [`../process-runtime/README.md`](../process-runtime/README.md) · [ADR-024](../../decisions/ADR-024-platform-process-root.md) · [ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md)

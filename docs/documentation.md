@@ -165,7 +165,7 @@ Domains: Security, Platform, UI, Engineering, Operations, Org
 Security: Authentication, Authorization, DependencyGovernance, SqlAccessSecrets
 Platform: Hosting, Environments, Applications, AppConfiguration, Database, DataPortability, DataEntities, ProcessFramework, ProcessRuntime, ProcessHistory, ProcessEngine, ProcessMetadata, ProcessSequence, Variables
 UI: ShellNavigation, ShellBranding, Foundations, Layout, Controls, Patterns, PageDevelopment, PublicComponentApi, Gallery, ProcessHistory, ProcessPersistence, ProcessView, NavigationMotion
-Engineering: ApplicationModel, Naming, Stack, DocStandards, Deviations, ReviewGovernance, AdrProcess, Glossary, AgentGovernance, PlanningDevelopmentAgents, AiOnboarding
+Engineering: ApplicationModel, Naming, Stack, DocStandards, Deviations, ReviewGovernance, AdrProcess, Glossary, AgentGovernance, PlanningDevelopmentAgents, AiOnboarding, BusinessDefinitions
 Operations: CustomerOnboarding, ConfigPromote
 Org: OrgProfile
 <!-- AI-CATALOG-TAXONOMY-END -->
@@ -363,8 +363,13 @@ Use this as a lightweight reminder (not a review program). Map the change to the
 | New dependency / vulnerability policy | [`security-governance.md`](security-governance.md) (+ Dependabot template under `templates/` if needed) |
 | New / moved / deleted catalog-eligible doc | Banner Domain+Capability + regenerate [`ai/ai-catalog.json`](ai/ai-catalog.json) |
 | New Capability token | Seed list in this file (under Domain) + first banner use + catalog regenerate |
+| Business panel hierarchy / structure / labels / display behavior / validation rules / user-facing validation messages | Owning app UI Business Definition under `docs/business-definitions/` (`*.ui-business-definition.json`) + [business-definitions.md](business-definitions.md) — semantic Codes required; **same change set** / Completion Gating |
 
 Do **not** invent mandatory review cycles, ownership matrices, or committees to enforce this. Agent Development DoD + same-change-set habit + catalog CI validator are the enforcement model.
+
+### UI Business Definitions DoD (platform)
+
+**Completion Gating:** any change affecting **hierarchy** (panels, tabs, sections, sub-sections, rows, fields), **structure**, **labels**, **display behavior** (visibility, hidden/displayed, editable/read-only, mandatory, conditional visibility/editability, business display rules), **validation rules**, or **user-facing validation messages** is incomplete until the corresponding **UI Business Definition** artifact is created or updated in the **same change set** ([business-definitions.md](business-definitions.md)). **Definition of Done:** implementation is **not Done** when required UI Business Definitions are missing or outdated. Hierarchy Codes must be semantic (`TAB-*` / `SEC-*` / `FIELD-*`, …) — never label-derived.
 
 ### Application-development change classifier
 

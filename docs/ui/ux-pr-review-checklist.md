@@ -8,7 +8,17 @@ Short human / agent checklist for UI-bearing PRs. Normative detail: [ux-conventi
 ## Before review
 
 - [ ] Plan included a **UX Standards Compliance Review** (or this PR is pure non-UI)
+- [ ] Plan included a **UI Business Definition Review** when business panel structure/display/UI validation changes (or N/A)
 - [ ] Gallery / Shared UI / documented pattern was checked before any custom UX
+
+## UI Business Definitions
+
+SSOT: [business-definitions.md](../business-definitions.md). **Completion Gating / Definition of Done:** not Done until UI BD updates are complete in the **same change set**.
+
+- [ ] Corresponding `docs/business-definitions/*.ui-business-definition.json` updated in the same change set (when applicable)
+- [ ] Hierarchy Codes are semantic — not label-derived; Labels map to Codes
+- [ ] Label, display-behavior, and validation-message changes updated in the UI BD when those change
+- [ ] Implementation matches UI BD (`displayRules` / `validationRules` / `userFacingMessages`)
 
 ## Reuse and chrome
 

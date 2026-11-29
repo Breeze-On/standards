@@ -274,14 +274,14 @@ foreach ($r in $repos) {
           $migrateCount++
         }
       } catch {
-        $errors.Add("$($r.Gh):$rel — $($_.Exception.Message)")
+        $errors.Add("$($r.Gh):$rel  -  $($_.Exception.Message)")
         continue
       }
     }
 
     $banner = Parse-Banner $text
     if (-not $banner) {
-      $errors.Add("$($r.Gh):$rel — missing classification banner")
+      $errors.Add("$($r.Gh):$rel  -  missing classification banner")
       continue
     }
 
@@ -289,16 +289,16 @@ foreach ($r in $repos) {
     $capability = if ($banner.Capability) { $banner.Capability } else { $dc.Capability }
 
     if ($taxonomy.Domains -notcontains $domain) {
-      $errors.Add("$($r.Gh):$rel — invalid Domain '$domain'")
+      $errors.Add("$($r.Gh):$rel  -  invalid Domain '$domain'")
     } elseif ($taxonomy.Capabilities[$domain] -notcontains $capability) {
-      $errors.Add("$($r.Gh):$rel — Capability '$capability' not in Domain '$domain' seed list")
+      $errors.Add("$($r.Gh):$rel  -  Capability '$capability' not in Domain '$domain' seed list")
     }
 
     $epKey = "$($r.Gh)|$rel"
     $isEp = $entryPoints.ContainsKey($epKey)
     $epPri = if ($isEp) { [int]$entryPoints[$epKey].Priority } else { $null }
 
-    # related: same domain+capability siblings filled after first pass — stub empty for now, fill below
+    # related: same domain+capability siblings filled after first pass  -  stub empty for now, fill below
     $documents.Add([ordered]@{
       id                 = "$($r.Gh):$rel"
       repository         = $r.Gh

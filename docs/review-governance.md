@@ -65,6 +65,26 @@ Evidence-only tables without Recommended Action / Scope / Owner Decision / Revie
 
 ---
 
+## UI Business Definition verification
+
+When a review covers business panel UI (structure, display, or UI validation), verify:
+
+| Check | Finding if failed |
+| --- | --- |
+| UI implementation matches the UI Business Definition | Drift finding |
+| UI Business Definition reflects current implemented behavior | Outdated BD finding |
+| Required UI BD artifact exists | Missing BD finding |
+| Hierarchy Codes are semantic (`TAB-*` / `SEC-*` / `SUBSEC-*` / `ROW-*` / `FIELD-*`) — not label-derived | Label-derived Code finding |
+| Codes were not renamed solely because a label changed | Identity churn finding |
+| Implemented labels match BD `label` maps | Label drift finding |
+| Display behavior matches BD `displayRules` (visibility, editability, mandatory/conditional rules) | Display behavior drift finding |
+| User-facing validation messages match BD `userFacingMessages` | Validation message drift finding |
+| `displayRules` and `validationRules` are separated (not conflated) | Schema conflation finding |
+
+SSOT: [business-definitions.md](business-definitions.md). Discrepancies between plans/implementation and the UI BD are **findings** and must be resolved. **Completion Gating:** implementation is **not Done** until UI BD updates for hierarchy, labels, display behavior, validation rules, and validation messages are complete in the **same change set**.
+
+---
+
 ## Executive Summary (required)
 
 Every review report must end with:

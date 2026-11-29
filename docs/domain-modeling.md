@@ -3,23 +3,26 @@
 
 Owner: Documentation
 
-**Status:** Not yet formally defined.
+**Status:** Broader domain modeling is not yet formally defined.
 
-Breeze On does not currently maintain organization-wide standards for business or domain modeling.
+## UI structure and UI validation
 
-## Scope of future standards
+**UI Business Definitions** (Business Definitions V1) are the organizational standard for panel hierarchy, field definitions, display behavior, and UI validation. SSOT: [business-definitions.md](business-definitions.md) · schema [`business-definitions/ui-business-definition.schema.json`](business-definitions/ui-business-definition.schema.json).
+
+Do not invent parallel panel/field identity schemes outside that standard.
+
+## Scope of future domain-modeling standards
 
 When conventions are established, this document is expected to cover areas such as:
 
-- Business entities and naming
-- Process models
-- Workflow representations
+- Business entities and naming (beyond UI BD)
+- Process / workflow models (distinct from future Workflow Business Definitions)
 - DTO conventions
 - Domain boundaries
 
 ## Current practice
 
-Until organization-wide standards exist, repositories may document and apply their own modeling conventions. Do not treat local patterns in one repo as org standards unless they are written here.
+Until organization-wide domain-modeling standards exist beyond UI Business Definitions, repositories may document other modeling conventions locally. Do not treat local patterns in one repo as org standards unless they are written here or under [business-definitions.md](business-definitions.md).
 
 ## For contributors
 

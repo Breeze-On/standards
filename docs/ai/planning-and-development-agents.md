@@ -205,6 +205,28 @@ SSOT: [configuration-session-cache.md](../../architecture/app-configuration/conf
 
 Development Agents must refuse undocumented deviations from an approved Configuration Session Review when implementing configuration-heavy work.
 
+### UI Business Definition Review (mandatory peer gate)
+
+For every plan that introduces or changes **business panel** hierarchy, structure, display behavior, labels, validation rules, or user-facing validation messages (panels, tabs, sections, sub-sections, rows, fields), Planning Agents **must** complete a **UI Business Definition Review** before development — peer to UX Standards Compliance.
+
+**Document in the plan (required):**
+
+- UI Business Definition path(s) to create or update under `docs/business-definitions/`
+- Semantic hierarchy Codes (`TAB-*` / `SEC-*` / `SUBSEC-*` / `ROW-*` / `FIELD-*`) — **never** label-derived
+- Label maps (Code + current Label) for every new/changed node
+- Display behavior impacts (`displayRules`: visibility, editability, mandatory/conditional rules)
+- Separated `displayRules` and `validationRules` (including `userFacingMessages`)
+- Explicit confirmation that excluded concerns (workflow, persistence, DB mappings, stamps, approvals, notifications, automation) are **not** placed in the UI BD
+
+SSOT: [business-definitions.md](../business-definitions.md) · [ui-business-definition.schema.json](../business-definitions/ui-business-definition.schema.json).
+
+**Planning Agent duties (UI BD):**
+
+- Create UI Business Definitions when a new business panel is introduced.
+- Update UI Business Definitions when hierarchy, structure, display behavior, labels, validation rules, or validation messages change.
+- Identify UI Business Definition impacts in plans.
+- Include UI Business Definition work in implementation plans.
+
 ---
 
 ## Development Agent
@@ -234,7 +256,8 @@ When **Build Locally** is executed:
 4. Implement directly from the markdown plan.
 5. Preserve architecture decisions documented in the plan.
 6. For UI work: require the plan’s **UX Standards Compliance** subsection; follow [page-development.md](../ui/page-development.md) and [ux-conventions.md](../ui/patterns/ux-conventions.md).
-7. Update the plan status throughout implementation if appropriate (delta updates only).
+7. For business-panel UI work: require the plan’s **UI Business Definition Review**; update `docs/business-definitions/*.ui-business-definition.json` in the **same change set**; follow [business-definitions.md](../business-definitions.md). **Definition of Done / Completion Gating:** implementation is **not Done** when required UI BDs are missing/outdated or hierarchy/labels/display behavior/validation rules/validation messages drift from the BD.
+8. Update the plan status throughout implementation if appropriate (delta updates only).
 
 ### Before custom UX (reuse first)
 
@@ -260,6 +283,7 @@ Examples:
 - standards documentation
 - implementation guidance
 - developer documentation
+- UI Business Definitions (`docs/business-definitions/`) when hierarchy/structure, labels, display behavior, validation rules, or user-facing validation messages change
 
 Documentation updates are part of feature completion.
 
@@ -290,6 +314,7 @@ A plan is only considered completed when **ALL** of the following are true:
 - Documentation updated
 - Standards updated where required
 - Knowledge transfer completed
+- Required UI Business Definitions present and aligned (when the change affects hierarchy, structure, labels, display behavior, validation rules, or user-facing validation messages) — **not Done** until UI BD updates are complete
 
 Implementation alone is **not** sufficient.
 

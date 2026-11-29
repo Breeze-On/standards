@@ -9,6 +9,8 @@ This document does **not** replace detailed standards. It is the authoritative *
 
 **Authority:** Design from **STANDARDS first**, then implement with SHARED-UI `Bo*` components and services. Gallery demos accelerate composition only after SSOT confirmation; Gallery never overrides STANDARDS ([example-governance.md](example-governance.md)).
 
+**Business panel SSOT:** [business-definitions.md](../business-definitions.md) — UI Business Definitions own hierarchy (semantic Codes), **labels**, **display behavior**, **validation rules**, and **user-facing validation messages**. Host `.resx` is the runtime localization transport and must match the UI BD in the **same change set**. **Completion Gating:** implementation is **not Done** until UI BD updates are complete.
+
 **New application bootstrap** (mandatory app-level gate, distinct from this page checklist): [application-bootstrap-checklist.md](../application-bootstrap-checklist.md).
 
 **Entry / inventory:** [overview.md](overview.md). **Library:** [breezeon-system-shared-ui](https://github.com/Breeze-On/breezeon-system-shared-ui) (`BreezeOn.UI`). **Decision:** [ADR-004](../../decisions/ADR-004-breezeon-ui-abstraction-layer.md).

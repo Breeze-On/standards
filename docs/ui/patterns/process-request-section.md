@@ -3,9 +3,11 @@
 
 Owner: UI
 
-Mandatory baseline section for every BreezeOn product application that creates or edits a process instance. Related: [page-development.md](../page-development.md), [page-archetypes.md](page-archetypes.md), [ux-conventions.md](ux-conventions.md), [forms.md](../controls/forms.md), [initiation-experience.md](initiation-experience.md), [page-footer-actions.md](page-footer-actions.md), [process-persistence.md](process-persistence.md), [process-view.md](process-view.md), [actions-area.md](actions-area.md), [database.md](../../database.md) § Process table convention, **[application-bootstrap-checklist.md](../../application-bootstrap-checklist.md)** (New Application Checklist).
+Mandatory baseline section for every BreezeOn product application that creates or edits a process instance. Related: [page-development.md](../page-development.md), [page-archetypes.md](page-archetypes.md), [ux-conventions.md](ux-conventions.md), [forms.md](../controls/forms.md), [initiation-experience.md](initiation-experience.md), [page-footer-actions.md](page-footer-actions.md), [process-persistence.md](process-persistence.md), [process-view.md](process-view.md), [actions-area.md](actions-area.md), [database.md](../../database.md) § Process table convention, **[application-bootstrap-checklist.md](../../application-bootstrap-checklist.md)** (New Application Checklist), **[business-definitions.md](../../business-definitions.md)** (UI BD hierarchy Codes).
 
 Current reality: contract + naming + layout + field definitions. **Implementation is application-owned** — do **not** ship a SHARED-UI reusable Process Request package/component. Each app owns its Razor, typed model, and persistence so future apps may extend fields, visibility, or editability without breaking other applications.
+
+**Hierarchy identity (hard):** SectionCode `SEC-001` (`BoProcessRequestDefaults.SectionKey`); tab Codes `TAB-001` General Information / `TAB-002` Process History. Labels are presentation only — do **not** use label-shaped keys as identity.
 
 ## Mandatory placement (Tier 2 — STANDARD)
 

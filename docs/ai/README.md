@@ -47,6 +47,7 @@ Schema: [`ai-catalog.schema.json`](ai-catalog.schema.json). Taxonomy + banner ru
 | --- | --- |
 | Agent push / PR / deploy / cloud limits | [`ai-agent-governance.md`](ai-agent-governance.md) |
 | Planning Agent / Development Agent / `docs/plans/in-progress/` | [`planning-and-development-agents.md`](planning-and-development-agents.md) |
+| UI Business Definitions (hierarchy, labels, display behavior, validation messages; Completion Gating) | [`business-definitions.md`](../business-definitions.md) (Compliance and navigation) · [`ui-business-definition.schema.json`](../business-definitions/ui-business-definition.schema.json) |
 | New product application (Step 1 inputs → schema first; Steps 1–6; New Application Checklist; Platform bootstrap completion before business features) | [`application-definition.schema.json`](application-definition.schema.json) · [`application-development-process.md`](application-development-process.md) · [`application-bootstrap-checklist.md`](../application-bootstrap-checklist.md) |
 | How we work (full) | [STANDARDS `README_AI.md`](../../README_AI.md) |
 | What exists | [`architecture/landscape.md`](../../architecture/landscape.md) |

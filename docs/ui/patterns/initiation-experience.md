@@ -15,7 +15,7 @@ These are **platform defaults**. Applications may override only when a plan **ex
 | Header | Title + subtitle + **`BoAppHeader.TabsContent`** (`BoTabs`) |
 | First tab | **General Information** |
 | Tab icon | Fluent **Form**, `BoIconVariant.Regular` (outlined), Size 16 |
-| First section | **Process Request** (Request Number left, Initiator, Requested Date) — [process-request-section.md](process-request-section.md) |
+| First section | **Process Request** (Request Number left, Initiator, Requested Date) — SectionCode `SEC-001`; tab `TAB-001` — [process-request-section.md](process-request-section.md) · [business-definitions.md](../../business-definitions.md) |
 | Shell footer | **On** for initiation pages (`BoAppShell.ShowFooter`) |
 | Footer commands | **`BoPageFooterActions`**: Save (`BoButtonVariant.Save`, icon Filled) then Submit (Primary) — [page-footer-actions.md](page-footer-actions.md). **Save renders only when** Process Framework step `00` includes option `va1`. Submit requires step `00` + option `va`. |
 | After Save / Submit | Persist per [process-persistence.md](process-persistence.md) (includes Process History row; resolve SequenceTemplate/Display on Save; `GenerateProcessSequence` at app-chosen timing, typically after Submit), then navigate to **Process View** (terminal in v1; App Title = `[Request Number] - [Application Name]`) — [process-view.md](process-view.md) · [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md) |

@@ -123,6 +123,16 @@ Authority: [database.md](database.md) § Process table convention (two-tier) · 
 - [ ] UI designed from **STANDARDS first**, then SHARED-UI; Gallery treated as illustrative only ([example-governance.md](ui/example-governance.md))
 - [ ] Must-consume platform capabilities satisfied — [application-model.md](application-model.md)
 
+## UI Business Definitions
+
+SSOT: [business-definitions.md](business-definitions.md) · schema [ui-business-definition.schema.json](business-definitions/ui-business-definition.schema.json). **Completion Gating:** not Done until UI BD updates are complete in the **same change set**.
+
+- [ ] UI Business Definition JSON exists under `docs/business-definitions/` for each business panel (at minimum `PanelInitiation` / New Request)
+- [ ] File naming: `{ApplicationCode}.panel-{PanelCode}.ui-business-definition.json`
+- [ ] Semantic hierarchy Codes (`TAB-*` / `SEC-*` / `ROW-*` / `FIELD-*`) — not label-derived
+- [ ] Every node has Code + Label; `displayRules` and `validationRules` separated; `schemaVersion` present
+- [ ] Labels, display behavior, and user-facing validation messages are documented in the UI BD
+
 ## Documentation
 
 - [ ] `docs/db-model.md` updated (Process table current reality)
