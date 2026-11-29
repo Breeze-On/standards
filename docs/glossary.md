@@ -280,7 +280,7 @@ Platform **runtime** process root table in schema `Global` (**Process Engine–o
 
 ## Global.ProcessHistory
 
-Platform **runtime** append-only ledger of business decisions and workflow actions for a `ProcessGUID` (**Process Engine–owned**). Not a field-level audit trail. Created via Process Engine `RecordProcessHistoryAsync` → `Global.P_POST_ProcessHistory`; display-ready read via PE-owned `Global.P_GET_ProcessHistoryByProcessGUID` (projects Role, Name, Response Status; consumes PF + Identity). SHARED-UI renders thin History grid + display models only. Comments for an action live on the history row. SSOT: [ADR-025](../decisions/ADR-025-process-history.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [process-history.md](ui/patterns/process-history.md).
+Platform **runtime** append-only ledger of business decisions and workflow actions for a `ProcessGUID` (**Process Engine–owned**). Not a field-level audit trail. Created via Process Engine `RecordProcessHistoryAsync` → `Global.P_POST_ProcessHistory`; display-ready read via PE-owned `Global.P_GET_ProcessHistoryByProcessGUID` (projects Role, Name, Response Status, UserGUID; newest-first; consumes PF + Identity). SHARED-UI renders thin History presentation (Table + Feed) + display models only. Comments for an action live on the history row. SSOT: [ADR-025](../decisions/ADR-025-process-history.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [process-history.md](ui/patterns/process-history.md).
 
 ## ProcessGUID (platform)
 

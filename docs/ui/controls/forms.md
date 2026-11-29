@@ -149,7 +149,7 @@ Flat **display-only** companion for read views. Always shows **already-formatted
 | Concern | Standard |
 | --- | --- |
 | Label font | **Same as Text Field** — 10px bold uppercase; `--bo-color-text-field-label` |
-| Label-to-value gap | Same as editable fields (`--bo-field-label-gap`, default **4px**) |
+| Label-to-value gap | Same BoRow label convention as sibling fields (`margin-bottom: 0` in row). Read-only value chrome does **not** reserve Fluent input height (no empty 32px band under the label) — denser than editable controls without changing editable spacing |
 | Value text | **Calibri** 14px; body text color (`--bo-color-text`); no input border, fill, or focus ring; `white-space: pre-wrap` preserves newlines |
 | Linkify | Opt-in via `LinkifyUrls`; scheme allowlist `http`/`https` only; `target="_blank"` + `rel="noopener noreferrer"` |
 | Validation | None — not required, no asterisk, no deferred validation |
@@ -178,7 +178,7 @@ Apps bind values with `@bind-Value` to a **typed DTO / working-model property**.
 | `ShowCharacterCount` | When true **and not `Disabled`**, shows `current/max` inside the input. **Never shown when `Disabled`**. **Default false** |
 | `ShowClearButton` | When true, shows an inline Clear × while the field has a value (same family as Drop-Down / Date clear). **Hidden when `Disabled` or `ReadOnly`**. Clear commits **immediately** (cancels pending debounce). **Default false**. Grid Family filter fields set this true |
 | `Value` / `ValueChanged` | Two-way bind to the working model |
-| `DebounceMilliseconds` | When &gt; 0, defers `ValueChanged` until the user stops typing for that many ms, presses Enter, or leaves the field (whichever first). Default **0** (immediate). Query-driven Filters sections typically use **750**; Grid Family column filters use **300** — see [Filter execution](#filter-execution-query-driven) / [grids.md § Filtering](grids.md#filtering-lightweight--locked) |
+| `DebounceMilliseconds` | When &gt; 0, defers `ValueChanged` until the user stops typing for that many ms, presses Enter, or leaves the field (whichever first). Default **0** (immediate). Query-driven Filters sections typically use **750**; Grid Family column filters and Process History Keyword (client-side) use **300** — see [Filter execution](#filter-execution-query-driven) / [grids.md § Filtering](grids.md#filtering-lightweight--locked) / [process-history.md](../patterns/process-history.md) |
 | `Placeholder` | Optional override. When null/whitespace, uses resource **`Field_Placeholder_Default`** ("Enter text..."). **Do not** echo the field label or column header — [ux-conventions.md](../patterns/ux-conventions.md) § Placeholders. **Omitted when `Disabled`** unless Value is empty **and** an **explicit** `Placeholder` was supplied (pending computed fields such as Request Number — [process-request-section.md](../patterns/process-request-section.md)). Always omitted when `ReadOnly` |
 | `ValidationGroup` | Optional group for scoped Submit validation |
 | `Disabled` | Standard disabled chrome |
@@ -397,7 +397,7 @@ Platform-standard **user** selector for BreezeOn applications (group membership,
 
 When Text Fields and Drop-Down Lists act as **filters** for a queryable dataset (typically a Filters section above a grid). Retrieval standard: [query-driven-retrieval.md](query-driven-retrieval.md) · [ADR-008](../../../decisions/ADR-008-query-driven-data-retrieval.md).
 
-**Grid Family column filters** (filter row under headers via `ShowFiltersButton` / `FilterText`) also use `BoTextField` with **no Apply button**, but debounce is **300** ms and the placeholder is **`Grid_Filter_Placeholder`** (`Search...`) — see [grids.md § Filtering](grids.md#filtering-lightweight--locked). Do not echo the column title as the placeholder.
+**Grid Family column filters** (filter row under headers via `ShowFiltersButton` / `FilterText`) also use `BoTextField` with **no Apply button**, but debounce is **300** ms and the placeholder is **`Grid_Filter_Placeholder`** (`Search...`) — see [grids.md § Filtering](grids.md#filtering-lightweight--locked). Do not echo the column title as the placeholder. **Process History Keyword** (SHARED-UI `BoProcessHistory`, client-side over the already-loaded list) also uses **300** ms — [process-history.md](../patterns/process-history.md).
 
 | Control | Execution |
 | --- | --- |

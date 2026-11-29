@@ -86,7 +86,7 @@ Legacy words map onto tiers: "locked" / "hard standard" / **MUST** → Tier 1; "
 | [patterns/page-footer-actions.md](patterns/page-footer-actions.md) | Shell footer **`BoPageFooterActions`** (Save Filled icon + Submit Primary) |
 | [patterns/process-persistence.md](patterns/process-persistence.md) | Save/Submit → PE `CreateProcessAsync` + extension + Process History; freeze ≥1500ms; redirect to Process View |
 | [patterns/process-view.md](patterns/process-view.md) | Terminal read-only Process View (`AE` + `PGUID`); Application Error on hydrate failure |
-| [patterns/process-history.md](patterns/process-history.md) | Process History grid + Comments; EAC display-ready GET; initiation `00`/`va`/`va1` |
+| [patterns/process-history.md](patterns/process-history.md) | Process History Table + Feed + Comments; PE display-ready GET; initiation `00`/`va`/`va1` |
 | [controls/grids.md](controls/grids.md) | Grid Family Standards + `BoGrid` — Read-Only / Row Edit / Inline Edit / Nested View; Server `QueryMode`; Add New top + focus |
 | [controls/shuffle-card-grid.md](controls/shuffle-card-grid.md) | Shuffle Card Grid (`BoShuffleCardGrid`) — Grid-family card + DnD; premium reorder motion ([motion.md](foundations/motion.md)); `InsertNewAtTopAsync`; inherits Family Standards |
 | [controls/query-driven-retrieval.md](controls/query-driven-retrieval.md) | Query-driven retrieval — one primary contract per dataset; Filter → Sort → Page; debounce, cancellation, Top-N, exceptions ([ADR-008](../../decisions/ADR-008-query-driven-data-retrieval.md)) |

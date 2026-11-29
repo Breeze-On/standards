@@ -20,14 +20,14 @@ Process Framework ([ADR-019](ADR-019-process-framework-metadata.md)) remains def
 | `Global.ProcessHistory` | breezeon-system-process-engine |
 | `Global.P_POST_ProcessHistory` | breezeon-system-process-engine (authoritative create; apps must not INSERT or call SP directly) |
 | `Global.P_GET_ProcessHistoryByProcessGUID` | breezeon-system-process-engine (**display-ready projection**; consumes PF + Identity) |
-| Thin History grid + display models (`BoProcessHistoryDisplayRow`) | breezeon-system-shared-ui |
+| Thin History presentation (`BoProcessHistory` / Table + Feed) + display models (`BoProcessHistoryDisplayRow`) | breezeon-system-shared-ui |
 | Action triggers + page composition | Product applications |
 
 Rows are append-only business decision events keyed by `ProcessGUID`. **Not** field-level audit. Comments for an action persist on the history row only — not on `{UniqueCode}.Process`.
 
 ### Projection ownership
 
-**Process Engine owns Process History persistence, query APIs, and the display-ready projection SP.** `P_GET_ProcessHistoryByProcessGUID` returns display-ready columns (`Role`, `Name`, `ResponseStatus`, `CompletedDate`, `Comments`) by joining the ledger to Process Framework metadata (EAC-owned) and `Identity.Users`. SHARED-UI owns thin History grid rendering and display models only (`BoProcessHistoryDisplayRow`); it must **not** own create/list SQL clients or re-implement Role / Name / Response Status projection ([ADR-028](ADR-028-process-runtime-ownership-process-engine.md)).
+**Process Engine owns Process History persistence, query APIs, and the display-ready projection SP.** `P_GET_ProcessHistoryByProcessGUID` returns display-ready columns (`Role`, `Name`, `ResponseStatus`, `CompletedDate`, `Comments`, `UserGUID`) by joining the ledger to Process Framework metadata (EAC-owned) and `Identity.Users` (DisplayName → Name; `UserGUID` projected as opaque identity key for SHARED-UI avatar resolution — **not** photo bytes). Sort: `CompletedDate DESC`, `ProcessHistoryGUID DESC` (newest-first). SHARED-UI owns thin History presentation (Table + Feed) and display models only (`BoProcessHistoryDisplayRow`); it must **not** own create/list SQL clients or re-implement Role / Name / Response Status projection ([ADR-028](ADR-028-process-runtime-ownership-process-engine.md)).
 
 ### Process Framework conventions (normative for Process History)
 
@@ -53,7 +53,7 @@ Initiation Save/Submit (and future workflow option completion) write history in 
 
 - STANDARDS process-runtime, process-view, process-persistence, initiation, and PF authoring docs document these conventions as current reality.
 - Process Engine ships table + SPs (including projection); EAC retains PF validation for required `response-status` and deploys PE SQL on local reset.
-- SHARED-UI ships thin History grid + display models, initiation rules (`va1` Save only on `00`), Comments default fragment — **not** runtime persistence clients.
+- SHARED-UI ships thin History presentation (Table + Feed) + display models, initiation rules (`va1` Save only on `00`), Comments default fragment — **not** runtime persistence clients.
 - Product apps remap seeds (e.g. step-`00` `va1` = Save) and wire Save/Submit + Process View host via Process Engine services.
 - **Amended by [ADR-028](ADR-028-process-runtime-ownership-process-engine.md):** PE owns Process History; SHARED-UI is presentation-only for history display.
 

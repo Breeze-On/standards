@@ -109,7 +109,7 @@ Authority: [database.md](database.md) § Process table convention (two-tier) · 
 - [ ] Flat fields mapped to extension Process table (baseline: `InitiatorUserGUID`, `RequestedDate`) — **no** Comments column on extension
 - [ ] Mandatory audit columns present
 - [ ] Consumer `dev-reset.ps1` applies app `sql/current_model/` **after** EAC subprocess (Global schema + PE full runtime pack before consumer Process FK)
-- [ ] Process View History tab: Process Request (three fields) + Process History grid consuming PE-projected columns (SHARED-UI display models only)
+- [ ] Process View History tab: Process Request (three fields) + SHARED-UI `BoProcessHistory` (Keyword + Feed|Table) consuming PE-projected columns including `UserGUID` (SHARED-UI display models only; newest-first)
 
 ## Architecture
 

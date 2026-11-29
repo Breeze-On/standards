@@ -25,7 +25,7 @@ SSOT for the **two-tier** runtime Process model. Decision records: [ADR-024](../
 | `Global.ProcessSequenceCounter` + allocate SP | Process Engine | EAC local reset deploys PE pack |
 | `Global.P_GET_ProcessTable` | EAC | EAC |
 | Runtime services (`CreateProcessAsync`, `RecordProcessHistoryAsync`, `GenerateProcessSequenceAsync`) | Process Engine | — |
-| History grid + display models (`BoProcessHistoryDisplayRow`) | SHARED-UI | — |
+| History presentation (Table + Feed) + display models (`BoProcessHistoryDisplayRow`) | SHARED-UI | — |
 | `{UniqueCode}.Process` extension | Product application | Product |
 
 **Hard rule:** no repository owns a SQL object whose authoritative source lives in another repository. EAC may **deploy** PE SQL; PE remains the sole authoritative owner ([ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md)).
@@ -40,8 +40,8 @@ SSOT for the **two-tier** runtime Process model. Decision records: [ADR-024](../
 ### Process History
 
 - Create: Process Engine `RecordProcessHistoryAsync` → `Global.P_POST_ProcessHistory` (apps must not INSERT or call the SP directly).
-- Read: `Global.P_GET_ProcessHistoryByProcessGUID` — **PE-owned display-ready projection** (consumes PF + Identity; Role, Name, Response Status, CompletedDate, Comments).
-- SHARED-UI renders thin History grid + display models only; it does not own create/list SQL clients or project Role / Name / Response Status.
+- Read: `Global.P_GET_ProcessHistoryByProcessGUID` — **PE-owned display-ready projection** (consumes PF + Identity; Role, Name, Response Status, CompletedDate, Comments, UserGUID). Order: `CompletedDate DESC`, `ProcessHistoryGUID DESC` (newest-first). Photo bytes are **not** part of this projection — SHARED-UI resolves avatars via Identity photo APIs.
+- SHARED-UI renders thin History presentation (Table + Feed) + display models only; it does not own create/list SQL clients or project Role / Name / Response Status.
 - UI contract: [process-history.md](../../docs/ui/patterns/process-history.md).
 
 ## Create path
@@ -68,7 +68,7 @@ UI → Application Service → Persistence Orchestration → Process Engine serv
 
 - [process-persistence.md](../../docs/ui/patterns/process-persistence.md) — Save/Submit orchestration, Page Freeze ≥1500ms, history row in TX
 - [process-view.md](../../docs/ui/patterns/process-view.md) — terminal read-only Process View
-- [process-history.md](../../docs/ui/patterns/process-history.md) — History tab grid + Comments
+- [process-history.md](../../docs/ui/patterns/process-history.md) — History tab Table + Feed + Comments
 - [process-request-section.md](../../docs/ui/patterns/process-request-section.md) — initiation Process Request fields
 
 ## Distinct from Process Framework

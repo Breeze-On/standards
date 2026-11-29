@@ -1,9 +1,9 @@
 <!-- Classification: AA; Scope: platform; Domain: UI; Capability: ProcessHistory -->
 # Process History
 
-Owner: breezeon-system-process-engine (ledger + display-ready projection) · breezeon-system-shared-ui (thin History grid + `BoProcessHistoryDisplayRow`) · product apps (host composition)
+Owner: breezeon-system-process-engine (ledger + display-ready projection) · breezeon-system-shared-ui (thin History presentation — `BoProcessHistory`, Table/Feed, `BoProcessHistoryDisplayRow`) · product apps (host composition)
 
-Related: [ADR-025](../../../decisions/ADR-025-process-history.md) · [ADR-028](../../../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [process-view.md](process-view.md) · [process-persistence.md](process-persistence.md) · [initiation-experience.md](initiation-experience.md) · [process-runtime](../../../architecture/process-runtime/README.md) · [grids.md](../controls/grids.md)
+Related: [ADR-025](../../../decisions/ADR-025-process-history.md) · [ADR-028](../../../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [process-view.md](process-view.md) · [process-persistence.md](process-persistence.md) · [initiation-experience.md](initiation-experience.md) · [process-runtime](../../../architecture/process-runtime/README.md) · [grids.md](../controls/grids.md) · [toggle.md](../controls/toggle.md)
 
 ## Purpose
 
@@ -33,19 +33,42 @@ Authoritative create: Process Engine `RecordProcessHistoryAsync` → `Global.P_P
 ```text
 Process History tab
   └─ Process Request (Request Number + Initiator + Requested Date) — first section
-  └─ Section-level BoGrid Title "Process History"
-        Role | Name | Response Status | Date | Comments
+  └─ BoProcessHistory (SHARED-UI) — section Title "Process History"
+        Row: Keyword (BoTextField, left) | Display mode BoToggle Feed|Table (end-aligned)
+        Body: Table → BoProcessHistoryGrid  OR  Feed → BoProcessHistoryFeed
 ```
 
 **Do not** place Process Request under General Information on Process View. Initiation keeps Process Request on General Information; Process View keeps it on Process History — [process-request-section.md](process-request-section.md) · [process-view.md](process-view.md).
 
+### Display modes (locked)
+
+| Mode | Component | Notes |
+| --- | --- | --- |
+| **Feed** (default) | `BoProcessHistoryFeed` | Continuous timeline with inline day labels (MMM-dd); Time tag \| vertical track \| avatar \| card; same dataset and filter as Table |
+| **Table** | `BoProcessHistoryGrid` | Existing columns/UX unchanged: Role \| Name \| Response Status \| Date \| Comments |
+
+- Mode switch is presentation-only (`BoToggle`); default **Feed** on each page load; no cross-session persistence. Feed toggle icon: outlined **Timeline**.
+- Keyword, mode toggle, and section chrome keys are **SHARED-UI internal component concerns** — not Business Definitions / reserved business Codes.
+
+### Keyword filter (locked)
+
+- Client-side over the PE-projected list already loaded by the host.
+- Match case-insensitive Contains on **Role**, **Name**, and **Response Status** only — **never** Comments.
+- Debounce **300ms** (client-side; small datasets). Same filtered set drives Table and Feed.
+- Filter **preserves relative order** of matching rows (no re-sort).
+
 ## Retrieval
 
-- `Global.P_GET_ProcessHistoryByProcessGUID` returns **display-ready** rows (Process Engine projects Role, Name, Response Status; consumes PF + Identity).
-- SHARED-UI maps to `BoProcessHistoryDisplayRow` and renders `BoGrid` (ReadOnly, Flex columns; **Comments** `FlexWeight=2`, other columns default 1).
-- Date: PE returns UTC `CompletedDate`; UI formats with `BoDateDisplay.FormatUtc`.
-- Comments: **2-line clamp** via shared `BoClampedPlainText` (same control family as Text Area read-only; **placement differs** — History keeps end-of-line overlay). **Read more** overlays the end of line 2 (no extra row). **Show less** follows the full value after expand. Expanding grows the row height (not BoGrid overlay expand). Short comments omit the toggle.
-- Empty: standard grid empty copy.
+- `Global.P_GET_ProcessHistoryByProcessGUID` returns **display-ready** rows (Process Engine projects Role, Name, Response Status, **UserGUID**; consumes PF + Identity).
+- Projection columns: `ProcessHistoryGUID`, `Role`, `Name`, `ResponseStatus`, `CompletedDate`, `Comments`, `UserGUID`.
+- **Sort (locked):** `ORDER BY CompletedDate DESC, ProcessHistoryGUID DESC` (**newest-first**). Table and Feed must present the same effective sequence. SHARED-UI must not re-sort.
+- SHARED-UI maps to `BoProcessHistoryDisplayRow`. Preferred host: `BoProcessHistory` (Keyword + mode + Table|Feed). `BoProcessHistoryGrid` remains authoritative for Table columns.
+- Date: PE returns UTC `CompletedDate`; UI formats with `BoDateDisplay.FormatUtc` (Table) / locale time `HH:mm` as a compact primary-fill / white-bold tag left of the Feed timeline. Feed inserts **inline day labels** (`MMM-dd` uppercase, e.g. `NOV-29`; white bold landmark, left-aligned with Keyword) when the local calendar day changes (`IBoLocaleService` timezone) — not `BoSectionSub` day containers. One continuous vertical rail (soft mask fade at feed top/bottom) with per-event nodes. Newest day first; within a day, latest time first (PE order). Feed row layout: Time tag \| rail + node \| avatar \| fixed status card \| comments (same row, vertically centered).
+- Table pagination: **10** rows per page via `BoGrid` client pagination (`IsPagination`, `PaginationSize=10`). Feed is not paginated.
+- Comments (Table): **2-line clamp** via shared `BoClampedPlainText` (History keeps end-of-line overlay). **Read more** overlays the end of line 2. **Show less** follows the full value after expand. Expanding grows the row height (not BoGrid overlay expand). Short comments omit the toggle. Table columns: Flex; **Comments** `FlexWeight=2`, other columns default 1.
+- Comments (Feed): **same horizontal row** as the event, **outside** the status card (`Role–Name` + Response Status only). Card∶Comments ≈ **1∶3** of remaining width (identical card track every row). `BoClampedPlainText` **1-line** clamp with OverlayLastLine Read more / Show less — Comments use full column width before truncating. When Comments empty/whitespace: **omit** Comments (no label/placeholder); status card track width unchanged.
+- Empty: standard empty copy for the active mode.
+- Avatar (Feed only): hybrid — PE returns `UserGUID`; SHARED-UI `BoAvatar` resolves photo via `IBoUserProfilePhotoService` (scoped cache + in-flight coalescing; warm distinct UserGUIDs). Initials fallback from `Name`. Do **not** put photo bytes in the History projection. People Picker remains no-photos V1; History Feed is the documented avatar surface for process actors.
 
 ## Initiation conventions
 

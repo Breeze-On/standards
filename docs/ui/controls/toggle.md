@@ -67,6 +67,10 @@ Clicking the already-selected item is a no-op (no event).
 
 Hosts that render `BoToggle` (or `BoTabs`) must load `_content/BreezeOn.UI/js/bo-sliding-selection.js` (see [page-development.md](../page-development.md) § Host-script inventory). Without it, selected segments fall back to a static primary fill (no slide). Do **not** load a separate `bo-toggle.js`.
 
+## Comfortable sizing
+
+Optional root class **`bo-toggle--comfortable`**: increases per-option horizontal padding and minimum segment width so short labels (e.g. Feed / Table) are not compressed. Hosts apply via `Class="bo-toggle--comfortable"`. Default `BoToggle` sizing is unchanged.
+
 ## Intended use
 
 - Workspace mode switches (e.g. Values / Settings)

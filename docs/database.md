@@ -262,7 +262,7 @@ Runtime process identity is a **two-tier** model ([ADR-024](../decisions/ADR-024
 - `ProcessGUID` is SQL-generated (`DEFAULT NEWSEQUENTIALID()`). **Application repositories must not mint `ProcessGUID` values.**
 - Consumers use `ProcessGUID` only; `ProcessId` is internal.
 - No workflow, lifecycle, or status columns on `Global.Process`.
-- **Process History:** Process Engine owns `Global.ProcessHistory` + `Global.P_POST_ProcessHistory` (create via `RecordProcessHistoryAsync`) + `Global.P_GET_ProcessHistoryByProcessGUID` (**display-ready projection** — PE consumes PF + Identity for Role / Name / Response Status). Products must not `INSERT` into `Global.ProcessHistory` or call runtime SPs directly.
+- **Process History:** Process Engine owns `Global.ProcessHistory` + `Global.P_POST_ProcessHistory` (create via `RecordProcessHistoryAsync`) + `Global.P_GET_ProcessHistoryByProcessGUID` (**display-ready projection** — PE consumes PF + Identity for Role / Name / Response Status / UserGUID; newest-first). Products must not `INSERT` into `Global.ProcessHistory` or call runtime SPs directly.
 - **AE delete fail-closed:** Application Enabled deletion **must fail** when dependent `Global.Process` rows exist. Never silent cascade of runtime process records ([ADR-006](../decisions/ADR-006-application-context-ownership.md)).
 
 ### Application `{UniqueCode}.Process`
