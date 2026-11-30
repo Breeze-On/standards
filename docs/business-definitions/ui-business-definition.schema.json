@@ -14,7 +14,7 @@
     "schemaVersion": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
-      "description": "Mandatory semver string. Current: 1.0"
+      "description": "Mandatory semver string. Current: 1.1"
     },
     "applicationCode": {
       "type": "string",
@@ -42,10 +42,26 @@
         "disabled": { "type": "boolean", "default": false },
         "displayFormat": {
           "type": ["string", "null"],
-          "enum": [null, "description", "code-description", "code"]
+          "enum": [null, "description", "code-description", "code"],
+          "description": "Lookup display format only. For percent/number fields use isPercent / numberOfDecimals / isInteger."
         },
         "displayOrder": { "type": "integer", "minimum": 0 },
-        "hideControlLabel": { "type": "boolean", "default": false }
+        "hideControlLabel": { "type": "boolean", "default": false },
+        "isPercent": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, field is a percent. BD figures and defaultValue use UI percent (20 = 20%); implementation binds/persists fraction (0.20). See percentage-standard.md Business Definition Rule."
+        },
+        "numberOfDecimals": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "UI decimal places for number / number-percent / number-currency fields."
+        },
+        "isInteger": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, UI blocks decimals (NumberOfDecimals effectively 0)."
+        }
       }
     },
     "validationRules": {
@@ -130,11 +146,12 @@
         "label": { "$ref": "#/definitions/label" },
         "controlIntent": {
           "type": "string",
-          "enum": ["text", "textarea", "dropdown", "number", "number-currency", "date", "people", "checkbox", "grid-column", "readonly-text"]
+          "enum": ["text", "textarea", "dropdown", "number", "number-currency", "number-percent", "date", "people", "checkbox", "grid-column", "readonly-text"],
+          "description": "number-percent: BoNumberField IsPercent. BD/defaultValue use UI percent (20 = 20%); never fractional (0.20). Implementation binds defaultValue/100."
         },
         "lookup": { "$ref": "#/definitions/lookup" },
         "defaultValue": {
-          "description": "Static UI default only (not stamp/autoPopulation)."
+          "description": "Static UI default only (not stamp/autoPopulation). For number-percent (or displayRules.isPercent): business/UI percent number — 20 means 20%, 100 means 100%. Forbidden: fractional forms 0.20 / 1.00 / 0.05. Implementation converts to fractional bind/persistence."
         },
         "displayRules": { "$ref": "#/definitions/displayRules" },
         "validationRules": { "$ref": "#/definitions/validationRules" },

@@ -199,6 +199,30 @@ Related:
 - [ui/controls/forms.md](ui/controls/forms.md)
 - [domain-modeling.md](domain-modeling.md)
 
+## Default value (UI vs bound)
+
+For percent fields, BD / plans / requirements and BD `defaultValue` use **UI percent** (`20` means 20%). The value bound to `BoNumberField` `IsPercent` and persisted is the **fraction** (`0.20`). Never write fractional percents in BD or requirements. SSOT: [percentage-standard.md](ui/controls/percentage-standard.md).
+
+Related:
+- [ui/controls/percentage-standard.md](ui/controls/percentage-standard.md)
+- [business-definitions.md](business-definitions.md)
+
+## Fractional value
+
+Internal / persistence representation of a percent for `BoNumberField` `IsPercent` and Bo*-backed SQL: `0.20` means 20% UI. Not used in Business Definitions, plans, or `defaultValue`. Convert with `BoNumberDisplay.ToFraction` / `ToUiPercent`.
+
+Related:
+- [ui/controls/percentage-standard.md](ui/controls/percentage-standard.md)
+- [ui/controls/forms.md](ui/controls/forms.md)
+
+## Percent (UI)
+
+Business/UI language for percentages: `20` means 20%, `100` means 100%. Required in BD, planning docs, requirements, and `defaultValue` (**Business Definition Rule**). Display/entry shows 0–100 with a culture `%` affix; bind/persist uses the [fractional value](#fractional-value).
+
+Related:
+- [ui/controls/percentage-standard.md](ui/controls/percentage-standard.md)
+- [business-definitions.md](business-definitions.md)
+
 ## Environment Label
 
 Lifecycle stage vocabulary used across seed rules, governance, and Azure resource tokens: **`DEV`**, **`UAT`**, **`PRD`** (plus **Local** for the workstation sandbox). An Environment Label is **not** one global Azure estate — many [Customer-Environments](#customer-environment) may share the same label. SSOT: [environments.md](environments.md).
@@ -250,11 +274,12 @@ Related:
 
 ## Local Environment
 
-Developer / agent sandbox on the workstation (not an Environment Label for hosted Azure). For apps with SQL: SQL Server in Docker (`{Logical}Local`, e.g. `BreezeOnLocal`); apply `sql/current_model/` then `sql/seed/`. Default path for routine local runs — not Azure SQL.
+Developer / agent sandbox on the workstation (not an Environment Label for hosted Azure). All products on the machine share **one** SQL Server Docker catalog (`{Logical}Local`, e.g. `BreezeOnLocal`) — not a separate physical DB per app. **Dual-Host Runtime (mandatory):** EAC and each product run concurrently on distinct localhost URLs against that shared catalog ([local-development-scripts.md](local-development-scripts.md) § Dual-Host Runtime). Default path for routine local runs — not Azure SQL.
 
 Related:
 - [environments.md](environments.md)
 - [local-database.md](local-database.md)
+- [local-development-scripts.md](local-development-scripts.md)
 
 ## Main Section
 

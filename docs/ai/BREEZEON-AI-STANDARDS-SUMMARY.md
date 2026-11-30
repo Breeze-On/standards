@@ -35,6 +35,7 @@ Before new patterns: read relevant ADRs ([adr.md](../adr.md), [decisions/README.
 | Database | Schema scripts + product `docs/db-model.md`; seed with schema changes | [database.md](../database.md) |
 | Local SQL | Do not default Development to Azure SQL | [local-database.md](../local-database.md) |
 | Local scripts | Every runnable host: `scripts/dev-reset.ps1` (fresh/destructive) + `scripts/dev-run.ps1` (day-to-day); script config via `.env`, OIDC via User Secrets; keep scripts + README aligned when local needs change | [local-development-scripts.md](../local-development-scripts.md), [application-model.md](../application-model.md) |
+| Dual-Host Runtime | **Mandatory:** concurrent EAC + product on distinct registered localhost URLs against shared `BreezeOnLocal`; permanent port registry; no mutual exclusion / separate local DBs | [local-development-scripts.md](../local-development-scripts.md) § Dual-Host Runtime, [local-database.md](../local-database.md) |
 | Dependencies / vulns | NuGet audit, Dependabot, severity policy, remediation order — Phase 1 gates | [security-governance.md](../security-governance.md) |
 | Placeholders | testing / observability / versioning / domain-modeling — **not formally defined**; do not invent | Placeholder files under `docs/` |
 | Review findings | Owner-oriented finding shape; severity; Closed reports → `docs/plans/implemented/` (H) | [review-governance.md](../review-governance.md) |
@@ -55,6 +56,7 @@ Before new patterns: read relevant ADRs ([adr.md](../adr.md), [decisions/README.
 | Planning Agent | Plans only in `docs/plans/in-progress/`; **in-place delta updates only** (no V2/duplicates); never render plan bodies in chat; reply with path + Build Locally only; UI BD peer gate for panel structure | [planning-and-development-agents.md](planning-and-development-agents.md) |
 | Development Agent | Build Locally from `docs/plans/in-progress/`; update permanent docs; knowledge transfer; move completed plans to `docs/plans/implemented/`; same-change-set UI Business Definitions | Same |
 | UI Business Definitions | SSOT for hierarchy, labels, display behavior, validation rules, validation messages; Completion Gating same-change-set; matrix in AA | [business-definitions.md](../business-definitions.md) · [schema](../business-definitions/ui-business-definition.schema.json) |
+| Percentage fields | BD/plans/`defaultValue` = UI percent (`20`); bind/persist = fraction (`0.20`); never bind UI percent to `IsPercent` | [percentage-standard.md](../ui/controls/percentage-standard.md) |
 | Precedence | Org planning/output rules supersede repo-specific plan chat behavior unless current prompt overrides | Same |
 
 ---

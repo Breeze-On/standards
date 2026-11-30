@@ -107,6 +107,7 @@ Local seed JSON is a **technical fixture**, not modelling guidance — prefer [w
 - Column Codes: lowercase kebab-case, author-chosen (see above).
 - Types: `TEXT`, `DECIMAL`, `BOOLEAN`, `DATE`, `DATETIME` — immutable after create.
 - DECIMAL `Decimals` 0–10 (default **2**). UI label “Number” = DECIMAL.
+- **Percent-like DECIMAL:** There is no PERCENT type. Author/BD language uses **UI percent**. If the column will bind to `BoNumberField` `IsPercent`, store the **fraction** and convert at boundaries; Excel percent-formatted cells already import as 0–1 — do not re-scale blindly. SSOT: [percentage-standard.md](../../docs/ui/controls/percentage-standard.md).
 
 ### Platform rules
 

@@ -5,7 +5,7 @@ Owner: Documentation
 
 **Umbrella category** for authoritative business artifacts that define product structure and rules independent of temporary plans. **Version 1** of this initiative is **UI Business Definitions** only.
 
-Related: [documentation.md](documentation.md) · [planning-and-development-agents.md](ai/planning-and-development-agents.md) · [review-governance.md](review-governance.md) · [domain-modeling.md](domain-modeling.md) · schema [`business-definitions/ui-business-definition.schema.json`](business-definitions/ui-business-definition.schema.json)
+Related: [documentation.md](documentation.md) · [planning-and-development-agents.md](ai/planning-and-development-agents.md) · [review-governance.md](review-governance.md) · [domain-modeling.md](domain-modeling.md) · [percentage-standard.md](ui/controls/percentage-standard.md) · schema [`business-definitions/ui-business-definition.schema.json`](business-definitions/ui-business-definition.schema.json)
 
 ---
 
@@ -198,9 +198,10 @@ Represent **separately**. Do not conflate.
 - `visible` / hidden via `visible: false`
 - `readOnly`
 - `disabled`
-- `displayFormat` (e.g. `description`, `code-description`)
+- `displayFormat` (e.g. `description`, `code-description`) — lookup formats only
 - `displayOrder`
 - `hideControlLabel` (when the section/subsection title carries the label)
+- `isPercent` / `numberOfDecimals` / `isInteger` — number / percent / currency display metadata (see [Percentage fields](#percentage-fields-hard-standard))
 
 ### `validationRules`
 
@@ -208,8 +209,22 @@ Represent **separately**. Do not conflate.
 - `maxLength` / `minLength`
 - `allowedValues`
 - `completeRow` (grid)
-- `crossFieldValidation` (describe UI/business validity requirements only — not stamp/persist/workflow ownership)
+- `crossFieldValidation` (describe UI/business validity requirements only — not stamp/persist/workflow ownership). For percent totals, word as **UI percents sum to 100** (never “sum to 1.0” in BD text)
 - `userFacingMessages` (stable message keys and/or default text)
+
+### Percentage fields (hard standard)
+
+**Business Definition Rule:** Business Definitions, planning documents, business requirements, and `defaultValue` definitions **must always** express percentages using **business/UI language**.
+
+| Correct in BD / plans / requirements / `defaultValue` | Meaning |
+| --- | --- |
+| `20` | 20% |
+| `100` | 100% |
+| `5` | 5% |
+
+**Forbidden** in those layers: `0.20`, `1.00`, `0.05` (implementation/persistence only).
+
+Use `controlIntent: "number-percent"` (and/or `displayRules.isPercent: true`). Persistence remains **out of** BD JSON; the **bind contract** is mandatory for implementation: convert UI percent → fraction before `BoNumberField` `IsPercent` / SQL (`20` → `0.20`). SSOT: [percentage-standard.md](ui/controls/percentage-standard.md).
 
 ### Validation Message Governance (hard standard)
 
@@ -242,8 +257,10 @@ Artifacts in this area are **Business Definitions**. UI BD instances use:
 
 ```json
 "kind": "breezeon.ui-business-definition",
-"schemaVersion": "1.0"
+"schemaVersion": "1.1"
 ```
+
+Instances authored against schema **1.0** remain valid for additive 1.1 properties when they omit the new optional fields. Prefer **`1.1`** for new or percent-bearing panels.
 
 ---
 
@@ -257,13 +274,13 @@ Artifacts in this area are **Business Definitions**. UI BD instances use:
 | Additive optional properties | **minor** |
 | Clarifications / descriptions only | **patch** |
 
-Current schema version: **`1.0`**.
+Current schema version: **`1.1`** (adds `number-percent` `controlIntent`, percent-oriented `defaultValue` documentation, and `displayRules.isPercent` / `numberOfDecimals` / `isInteger`).
 
 ---
 
 ## JSON shape (normative)
 
-See [`business-definitions/ui-business-definition.schema.json`](business-definitions/ui-business-definition.schema.json). Every node: Code + `label`. Fields carry `controlIntent`, optional `lookup`, `defaultValue`, `displayRules`, `validationRules`, optional `businessNotes`. Optional `binding.fieldKey` records the Bo component `FieldKey` when it must match a typed model property name for validation wiring — that binding key is **not** hierarchy identity; hierarchy identity is always `fieldCode`.
+See [`business-definitions/ui-business-definition.schema.json`](business-definitions/ui-business-definition.schema.json). Every node: Code + `label`. Fields carry `controlIntent` (including **`number-percent`**), optional `lookup`, `defaultValue` (**UI percent** for percent fields — never fractional), `displayRules`, `validationRules`, optional `businessNotes`. Optional `binding.fieldKey` records the Bo component `FieldKey` when it must match a typed model property name for validation wiring — that binding key is **not** hierarchy identity; hierarchy identity is always `fieldCode`.
 
 ---
 

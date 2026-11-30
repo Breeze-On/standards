@@ -67,6 +67,7 @@ Product pages consume **`Bo*`** only. Fluent is an implementation detail of Shar
 8f. **Configuration Session Review (configuration-heavy work)** — Normative in [planning-and-development-agents.md](planning-and-development-agents.md); SSOT [configuration-session-cache.md](../../architecture/app-configuration/configuration-session-cache.md) · [ADR-020](../../decisions/ADR-020-configuration-session-cache.md).
 8g. **Validation Summary Adoption Matrix (Save/Commit validation UX)** — Before inventing validation messaging, evaluate Required / Optional / Not Recommended. Field chrome + toast are always required on editable Save/Commit failure; `BoValidationSummary` is **opt-in** (`BoGrid` `ShowValidationSummary` default false) except Adoption Matrix **Required** admin/EAC catalogs. Not host `<ul>` lists; not Import Summary. SSOT: [validation-summary.md](../ui/patterns/validation-summary.md) · [ADR-021](../../decisions/ADR-021-validation-summary-experience.md).
 8h. **Dev Agent — reuse before custom UX** — Normative in [planning-and-development-agents.md](planning-and-development-agents.md) § Before custom UX.
+8i. **Percentage fields (hard)** — BD / plans / requirements / `defaultValue` use **UI percent only** (`20` = 20%; never `0.20`). `BoNumberField` `IsPercent` binds/persists **fraction**. Convert defaults before bind; no ad-hoc `%` / double `×100`. SSOT: [percentage-standard.md](../ui/controls/percentage-standard.md) · [business-definitions.md](../business-definitions.md) § Percentage fields.
 9. **Hosted Azure SQL MI (data-owning apps) — required packages** — If the app uses App Service → Azure SQL with `Authentication=Active Directory Managed Identity`, you **MUST** add NuGet **`Microsoft.Data.SqlClient.Extensions.Azure`** (same major/minor as `Microsoft.Data.SqlClient`) **and** register `ActiveDirectoryAuthenticationProvider` before any SQL open (including EF `Database.Migrate()`). Connection string + MI grant alone are **not** enough on SqlClient 7+. SSOT: [hosted-deployment.md](../hosted-deployment.md) § Hosted database connection, [architecture/security.md](../../architecture/security.md).
 
 Also: do not invent standards for placeholder areas (testing, versioning, domain modeling, observability) that are not yet defined. Dependency vulnerability policy is defined: [security-governance.md](../security-governance.md).
@@ -163,8 +164,9 @@ When creating or modifying a BreezeOn application:
 3. Keep README instructions aligned with both scripts.  
 4. Keep both scripts updated as development requirements evolve.  
 5. Prefer `.\scripts\dev-run.ps1` for routine relaunch; use `.\scripts\dev-reset.ps1` only for destructive recreate.  
+6. Dual-Host Runtime (mandatory): claim ports in the STANDARDS registry; EAC + product concurrent on distinct localhost URLs against shared `BreezeOnLocal` — [local-development-scripts.md](../local-development-scripts.md) § Dual-Host Runtime.  
 
-Autonomous local verification: prefer `.\scripts\dev-run.ps1` when the environment already exists; use `.\scripts\dev-reset.ps1` for a fresh environment (requires `.env` from `.env.example`).
+Autonomous local verification: prefer Dual-Host `dev-run` (EAC + product) when the environment already exists; use product `.\scripts\dev-reset.ps1` for a fresh environment (requires `.env` from `.env.example`).
 
 ## Things AI Agents Must Never Do
 
@@ -195,6 +197,7 @@ Full matrix: [ai-agent-governance.md](ai-agent-governance.md).
 - Point routine Development at Azure SQL when local Docker SQL is the org pattern
 - Ship a data-owning App Service with MI SQL auth **without** `Microsoft.Data.SqlClient.Extensions.Azure` + `ActiveDirectoryAuthenticationProvider` registration (SqlClient 7+); that crash-loops startup and burns Free F1 into **QuotaExceeded**
 - Skip the org local script standard (`scripts/dev-reset.ps1` + `scripts/dev-run.ps1`) or invent alternate startup scripts (`dev-up` / `dev-down` / one-off `start.ps1` / `run-local.ps1`)
+- Violate Dual-Host Runtime (stop EAC to run product, reuse another app’s localhost ports, or invent a separate local database)
 - Hardcode secrets; use `.env` for script config and User Secrets for OIDC credentials ([application-model.md](../application-model.md))
 - Add EAC business features into Shared UI (or UI library concerns into EAC)
 

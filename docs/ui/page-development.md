@@ -216,6 +216,7 @@ When the page is a large multi-section **workspace** (not short header-tab page 
 
 When the page includes a data grid:
 
+- [ ] **Anti-pattern (refuse):** do **not** implement editable multi-row tabular collections as `@for` + `BoRow` (+ Add/Remove-last / host total strips). That is not Grid Family — use `BoGrid` InlineEdit or RowEdit ([grids.md § Product adoption](controls/grids.md#product-adoption-locked)).
 - [ ] Uses **`BoGrid`** / **`BoGridColumn`** / **`BoGridCache`** — [grids.md](controls/grids.md).
 - [ ] Lightweight column filters (optional): set `ShowFiltersButton` when needed; supply `FilterText` with the **displayed** string for textual columns; Client pipeline Filter → Sort → Page; Server hosts bind `ColumnFilters` → `BoQueryFilter` Contains — [grids.md § Filtering](controls/grids.md#filtering-lightweight--locked).
 - [ ] Treats the grid as a **section-level** surface (not a `BoRow` child; not Section → Row → Field for the grid body).
@@ -284,7 +285,7 @@ Cross-control SSOT: [ux-conventions.md](patterns/ux-conventions.md). UI plans re
 - [ ] **`BoPeoplePicker`** for BreezeOn **user** selection (Value = `UserGUID` / `;`-joined; active users only; Top-N 100) — [forms.md](controls/forms.md#people-picker-bopeoplepicker).
 - [ ] **`BoCheckbox`** for boolean values (`Required` / `ReadOnly` Yes-No) — [forms.md](controls/forms.md#checkbox-bocheckbox).
 - [ ] **`BoDateField`** for date / date-time — bind **`DateTime?` only** (never `DateOnly`); `Mode` Date or DateTime is UI-only; Date mode still persists midnight — [forms.md](controls/forms.md#date-field-bodatefield).
-- [ ] **`BoNumberField`** for numbers — bind **`decimal?` only**; integer/decimals; `IsCurrency` / `IsPercent` mutually exclusive; percent UI 0–100 → bind ÷100; alignment default Right; Process View / read surfaces use **`ReadOnly=true` with the same formatting parameters** (not ad-hoc `ToString`) — [forms.md](controls/forms.md#number-field-bonumberfield) · [read-only formatting parity](controls/forms.md#read-only-formatting-parity-locked).
+- [ ] **`BoNumberField`** for numbers — bind **`decimal?` only**; integer/decimals; `IsCurrency` / `IsPercent` mutually exclusive; percent UI 0–100 → bind **fraction** (÷100); BD/plans/`defaultValue` use **UI percent only** (`20` not `0.20`); defaults/pre-pop convert before bind; alignment default Right; Process View / read surfaces use **`ReadOnly=true` with the same formatting parameters** (not ad-hoc `ToString` / literal `%`) — [percentage-standard.md](controls/percentage-standard.md) · [forms.md](controls/forms.md#number-field-bonumberfield) · [read-only formatting parity](controls/forms.md#read-only-formatting-parity-locked).
 - [ ] **`BoFieldReadOnly`** for display-only scalars (host formats `Value`); numbers/dates prefer typed `ReadOnly` controls — [forms.md](controls/forms.md#read-only-field-bofieldreadonly).
 - [ ] Browser autocomplete stays **off** by default on editable `Bo*` fields (`AutoComplete` opt-in only when needed) — [forms.md § Browser autocomplete](controls/forms.md#browser-autocomplete-locked).
 - [ ] **`Weight`** when a field should be wider/narrower than neighbors (default 1) — [layout.md](layout/layout.md).

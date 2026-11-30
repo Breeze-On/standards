@@ -16,7 +16,7 @@ Current conventions for portable payloads used to import and export application 
 | `breezeon.eac.security-group-members` (+ Excel) | Membership-only Add Missing / Overwrite | Groups omitted from file = untouched; Overwrite + `members: []` clears that group (JSON) | EAC SG Bulk Actions | Yes |
 | Data Entity Values Excel | Add/Update or Overwrite by row Code | Overwrite deletes rows absent from sheet for included entities | EAC Data Entities Excel Tool | Yes |
 | Translations Excel | Catalog dual-path with JSON language maps | See path-by-kind matrix below / Translations section | EAC Translations | Yes |
-| `breezeon.eac.data-entity-values` (local seed JSON) | Synchronize-by-Code at **local Docker seed** only | N/A as product import/export | EAC local reset importing consumer `seed/eac/` | **Never hosted** |
+| `breezeon.eac.data-entity-values` (local seed JSON) | Synchronize-by-Code at **local Docker seed** only | N/A as product import/export | Product-owned `seed/eac` apply (`seed-product-owned.ps1`) | **Never hosted** |
 
 **`schemaVersion` typing (do not unify without a breaking bump):** Applications / BE Types / BE / SG members use string **`"1.0"`**. Application Configuration uses integer **`3`** (import also accepts `1` legacy flat PF and `2` nested PF / legacy BE-keyed securityGroups). AI authors must emit the type shown for that kind.
 
@@ -51,14 +51,20 @@ Authoring JSON locally is allowed. Executing hosted Import/Sync requires current
 
 Portable EAC configuration used to make an EAC-consuming application runnable on a developer machine is **owned by that application's repository**, in a top-level **`seed/eac/`** folder (no per-app `seed/eac/README.md`; the product README / `README_AI.md` document it).
 
+### Per-repo seed ownership (hard AA)
+
+Each repository owns and executes its own seed process. Applications may write to shared EAC tables through **idempotent** operations, but must **not** discover, inspect, merge, aggregate, compose, or depend on seed files from other repositories. No repository needs awareness of any sibling repository's seed payloads.
+
+**Forbidden:** sibling seed discovery, repository scanning for seed payloads, cross-application seed composition, and aggregate artifacts such as `Applications.merged.json`, `BusinessEntities.merged.json`, `BusinessEntityTypes.merged.json` (or any similar `*.merged.json`).
+
 | Concern | Rule |
 | --- | --- |
-| Ownership split | **EAC** owns the platform baseline (platform registry/hierarchy rows) and the importer. **The app repo** owns its `seed/eac/` payloads: Applications, Business Entity delta, Application Configuration, Data Entity Values, Translations. |
-| Owner | The consuming application repo (e.g. `breezeon-corp-fin-inv/seed/eac/`). **Not** `breezeon-system-admin-eac/sql/seed/`. |
-| Importer | **EAC** (`breezeon-system-admin-eac` `scripts/dev-reset.ps1`) — consumer apps invoke it as a subprocess ([local-development-scripts.md](local-development-scripts.md) § Consumer apps and EAC reset) and never import EAC configuration themselves. |
-| Discovery | EAC discovers **sibling** repositories under the same parent folder and imports each one's `seed/eac/` when present. A sibling without `seed/eac/` is skipped. |
-| Contents | Portable payloads only (JSON envelopes / `.xlsx`), using the existing kinds: `breezeon.eac.applications` (the app's registry entry and enablement), `breezeon.eac.application-configuration` (Data Entity definitions, Process Framework, Variables, Security Group definitions, languages), `breezeon.eac.data-entity-values` (local Values JSON) or Data Entity Values Excel, `breezeon.eac.security-group-members`, and Translations Excel as needed. Business Entity Types / Business Entities JSON only when the app needs hierarchy rows that the EAC baseline does not provide. |
-| Order | Import follows the [Promote sequence](#promote-sequence-operators--ai): registry → hierarchy → enablement → Application Configuration → Values → translations → **directory bootstrap (Graph UPN upsert)** → **Security Group Members**. Local Docker applies members **after** Identity users exist so UPNs resolve; hosted promote still uses the operator Promote sequence (members before translations) when the directory is already synced. |
+| Ownership split | **EAC** owns platform baseline seed under `sql/seed/` (BE types/tree, empty Applications envelope, bootstrap) and the reusable seed **tools**. **Each product repo** owns and **executes** its own `seed/eac/` (Applications, optional BE delta, Application Configuration, Values, Translations, SG members). |
+| Owner | The consuming application repo (e.g. `breezeon-corp-fin-inv/seed/eac/`, `breezeon-busops-const-qcr/seed/eac/`). **Not** `breezeon-system-admin-eac/sql/seed/`. |
+| Execution | Product `scripts/dev-reset.ps1` invokes EAC platform reset (`-SkipLaunch`), then applies **this** product's `seed/eac` via EAC `scripts/seed-product-owned.ps1 -ProductSeedEacDirectory <explicit path>` ([local-development-scripts.md](local-development-scripts.md)). EAC reset does **not** import product `seed/eac`. |
+| Discovery | **None.** Callers pass their own seed directory explicitly. No sibling scan; no multi-root `EAC_LOCAL_SEED_DIRECTORIES`. |
+| Contents | Portable payloads only (JSON envelopes / `.xlsx`), using the existing kinds: `breezeon.eac.applications` (the app's registry entry and enablement — **non-empty** for product seed), `breezeon.eac.application-configuration`, `breezeon.eac.data-entity-values`, `breezeon.eac.security-group-members`, and Translations Excel as needed. Business Entity Types / Business Entities JSON only when the app needs hierarchy rows that the EAC baseline does not provide. |
+| Order | Product seed follows: registry → hierarchy (if any) → enablement → Application Configuration → Values → translations → **Security Group Members** (Identity users already exist from EAC platform bootstrap). Hosted promote still uses the operator [Promote sequence](#promote-sequence-operators--ai). |
 | Hosted | **Never** applied to DEV / UAT / PRD. Hosted promote uses the normal import surfaces. |
 
 Product apps must **not** carry `System.EAC*` SQL configuration or current-state seeds (e.g. `INSERT` into EAC tables, `P_POST_EAC*` calls) in their own `sql/seed/`; EAC configuration is expressed only as portable payloads under `seed/eac/` ([database.md](database.md) § `seed/eac/`).
@@ -76,7 +82,7 @@ Human-readable, versionable envelope supporting **multiple applications** in one
 | `schemaVersion` | Yes | String **`"1.0"`** (not an integer — see Kind catalog) |
 | `kind` | Yes | `"breezeon.eac.applications"` |
 | `exportedAt` | No | ISO-8601 UTC on export; import ignores |
-| `applications` | Yes | Non-empty array |
+| `applications` | Yes | Array of applications. **Product** `seed/eac` must be non-empty. **EAC** `sql/seed` may be empty (products seed their own registry rows). |
 
 ### Application item fields
 
@@ -333,7 +339,7 @@ Application-scoped definitions; values per Application Enabled context (resolved
 | `code` | Yes | Lowercase kebab-case; unique within Application |
 | `description` | Yes | Plain English string only (administrative metadata; language maps are rejected) |
 | `dataType` | Yes | `TEXT` \| `NUMBER` \| `BOOLEAN` \| `DATE` \| `DATETIME` (immutable on update) |
-| `decimals` | Conditional | Integer **0–10**. NUMBER only (omit → default **0**). Must be omitted for other types. |
+| `decimals` | Conditional | Integer **0–10**. NUMBER only (omit → default **0**). Must be omitted for other types. Percent-like NUMBER that binds to `BoNumberField` `IsPercent` must carry the **fraction** in JSON (`0.20` for 20% UI); author/BD language remains UI percent — [percentage-standard.md](ui/controls/percentage-standard.md). |
 | `metadata` | No | Freeform organizational text ≤250. Export always emits (`null` when unset). |
 | `sortOrder` | Yes | Positive integer; unique within `definitions` |
 
@@ -490,7 +496,7 @@ Root keys `processMetadataColumns`, `roles`, `steps`, `options` (present/omit se
 - Authorization: Global System Administrator or Application administrator group (`APP_*`) for the selected Application.
 - Max size: EAC `ApplicationConfigurationImport:MaxFileSizeMb` (default **5**); in-memory only.
 - Filename on export: `{applicationUniqueCode}.application-configuration.json`.
-- Local Docker may seed the same envelope after Applications/BE SQL: EAC's reset (`breezeon-system-admin-eac` `scripts/dev-reset.ps1` + `tools/BreezeOn.Eac.LocalAppConfigurationSeed`) discovers and imports each consuming application's file from that application's own `seed/eac/` folder ([§ Per-application `seed/eac`](#per-application-seedeac-local-docker)); never hosted environments.
+- Local Docker may seed the same envelope after Applications/BE SQL: the product's reset applies its own `seed/eac/` via EAC `scripts/seed-product-owned.ps1` + `tools/BreezeOn.Eac.LocalAppConfigurationSeed` ([§ Per-application `seed/eac`](#per-application-seedeac-local-docker)); never hosted environments.
 
 ### Related
 
@@ -639,7 +645,9 @@ Flow: upload → parse (JSON or Excel) → shared document → validate → bulk
 
 ### Local Docker seed
 
-Consuming apps may ship `SecurityGroupMembersSeeds.json` + `*.security-group-members.json` under `seed/eac/`. EAC `tools/BreezeOn.Eac.LocalSecurityGroupMembersSeed` imports them **after** LocalDirectoryBootstrap (UPNs must already exist in `Identity.Users`). Default catalog mode is **Add Missing** (idempotent). Unresolved UPNs or missing AttributeCodes fail the seed. Never applied to hosted DEV / UAT / PRD.
+Consuming apps ship `SecurityGroupMembersSeeds.json` + `*.security-group-members.json` under `seed/eac/`. Product `dev-reset` applies them via EAC `seed-product-owned.ps1` → `LocalSecurityGroupMembersSeed` **after** LocalDirectoryBootstrap (UPNs must already exist in `Identity.Users`). Default catalog mode is **Add Missing** (idempotent). Unresolved UPNs or missing AttributeCodes fail the seed. Never applied to hosted DEV / UAT / PRD.
+
+**Mandatory default local ADMIN membership (all new product apps):** AttributeCode `ADMIN` for each enabled Business Entity context **must** include UPN `david.brisson@davidbrisson1997outlook.onmicrosoft.com`. This is platform default onboarding — not optional tribal knowledge. Scaffold from [`templates/seed-eac/`](../templates/seed-eac/) (rename UniqueCode / BE placeholders). Additional UPNs may be added; this UPN must not be omitted.
 
 ---
 

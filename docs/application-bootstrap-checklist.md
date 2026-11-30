@@ -46,9 +46,14 @@ Also update [application-development-process.md](ai/application-development-proc
 - [ ] Navigation entry configured (page catalog + left nav / Home cards)
 - [ ] Security groups configured (app AttributeCodes / membership seeds as required)
 - [ ] Seed data configured (`seed/eac/` for EAC config; `sql/seed/` for app business data when needed)
-- [ ] Admin access configured (local/admin membership path documented and seeded)
-- [ ] Local scripts present: `dev-reset.ps1` (orchestrates sibling EAC reset) + `dev-run.ps1` — [local-development-scripts.md](local-development-scripts.md)
+- [ ] **Local ADMIN seed (mandatory):** `seed/eac/SecurityGroupMembersSeeds.json` + `*.security-group-members.json` grants AttributeCode `ADMIN` to `david.brisson@davidbrisson1997outlook.onmicrosoft.com` for each enabled BE (Add Missing) — [data-portability.md](data-portability.md) § Local Docker seed · [`templates/seed-eac/`](../templates/seed-eac/)
+- [ ] Local scripts present: `dev-reset.ps1` (orchestrates sibling EAC reset with `-SkipLaunch`, product schema, product `seed/eac`, Dual-Host launch) + `dev-run.ps1` — [local-development-scripts.md](local-development-scripts.md)
+- [ ] **`.env` / AUTH contract (mandatory):** gitignored `.env` from [`.env.example`](../templates/local-sql/.env.example) includes `MSSQL_SA_PASSWORD` + `AUTHENTICATION__AUTHORITY` / `CLIENTID` / `CLIENTSECRET`; `dev-reset` and `dev-run` **sync AUTH from this repo’s `.env` into User Secrets** before launch; product does **not** rely on EAC’s `.env` or EAC User Secrets for OIDC — [local-development-standard.md](../architecture/identity-and-authentication/local-development-standard.md)
 - [ ] Sibling `breezeon-system-admin-eac` + `breezeon-system-shared-ui` (+ `breezeon-system-process-engine` when Request Number / sequences are in scope) prerequisites documented in product README / README_AI — standard names per [naming.md](naming.md); local folders may still use GitHub legacy names until rename
+- [ ] **Dual-Host Runtime (mandatory):** unique localhost ports claimed in the STANDARDS [port registry](local-development-scripts.md#localhost-port-registry-permanent); `launchSettings.json` matches; README + README_AI document concurrent EAC + product URLs and shared `BreezeOnLocal`
+- [ ] BreezeOn-LOCAL redirect URIs documented for **EAC and this product** HTTPS ports ([local-development-standard.md](../architecture/identity-and-authentication/local-development-standard.md))
+- [ ] Concurrent EAC + product execution demonstrated using only documented `dev-reset` / `dev-run` (no ad-hoc scripts); ports assertable via `standards/scripts/assert-localhost-ports.ps1`
+- [ ] Forbidden designs absent: stop-EAC-to-run-product, stop-product-to-run-EAC, separate local DBs, manual config switching between apps, AUTH only in EAC while product `.env` omits `AUTHENTICATION__*`
 
 ## Pages
 
@@ -119,6 +124,7 @@ Authority: [database.md](database.md) § Process table convention (two-tier) · 
 - [ ] Save/Submit persistence per [process-persistence.md](ui/patterns/process-persistence.md); Process View is **terminal** ([process-view.md](ui/patterns/process-view.md))
 - [ ] No application forks of shared UI controls / chrome (use `Bo*` + tokens)
 - [ ] Shared UI standards followed ([ui/overview.md](ui/overview.md) · Product Host Contract)
+- [ ] Editable multi-row tabular collections use **`BoGrid` Grid Family** (`InlineEdit` / `RowEdit` + `BoGridCache`) — not custom `@for` + `BoRow` hosts ([grids.md § Product adoption](ui/controls/grids.md#product-adoption-locked))
 - [ ] [page-development.md](ui/page-development.md) reviewed for the pages shipped
 - [ ] UI designed from **STANDARDS first**, then SHARED-UI; Gallery treated as illustrative only ([example-governance.md](ui/example-governance.md))
 - [ ] Must-consume platform capabilities satisfied — [application-model.md](application-model.md)
@@ -132,6 +138,7 @@ SSOT: [business-definitions.md](business-definitions.md) · schema [ui-business-
 - [ ] Semantic hierarchy Codes (`TAB-*` / `SEC-*` / `ROW-*` / `FIELD-*`) — not label-derived
 - [ ] Every node has Code + Label; `displayRules` and `validationRules` separated; `schemaVersion` present
 - [ ] Labels, display behavior, and user-facing validation messages are documented in the UI BD
+- [ ] Percent / weight fields: `controlIntent` `number-percent` (or `displayRules.isPercent`); BD/`defaultValue` use **UI percent** (`20` not `0.20`); implementation binds **fraction** to `BoNumberField` `IsPercent` — [percentage-standard.md](ui/controls/percentage-standard.md)
 
 ## Documentation
 

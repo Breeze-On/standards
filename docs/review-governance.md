@@ -80,8 +80,10 @@ When a review covers business panel UI (structure, display, or UI validation), v
 | Display behavior matches BD `displayRules` (visibility, editability, mandatory/conditional rules) | Display behavior drift finding |
 | User-facing validation messages match BD `userFacingMessages` | Validation message drift finding |
 | `displayRules` and `validationRules` are separated (not conflated) | Schema conflation finding |
+| Percent BD/plan/`defaultValue` figures use **UI percent** only (`20` not `0.20`) | Percent Business Definition Rule finding |
+| Percent `BoNumberField` / aggregate binds use **fraction**; no UI-percent raw bind or `* 100` into `IsPercent`; no ad-hoc `%` formatting | Percent bind / formatting finding |
 
-SSOT: [business-definitions.md](business-definitions.md). Discrepancies between plans/implementation and the UI BD are **findings** and must be resolved. **Completion Gating:** implementation is **not Done** until UI BD updates for hierarchy, labels, display behavior, validation rules, and validation messages are complete in the **same change set**.
+SSOT: [business-definitions.md](business-definitions.md) · [percentage-standard.md](ui/controls/percentage-standard.md). Discrepancies between plans/implementation and the UI BD are **findings** and must be resolved. **Completion Gating:** implementation is **not Done** until UI BD updates for hierarchy, labels, display behavior, validation rules, and validation messages are complete in the **same change set**.
 
 ---
 

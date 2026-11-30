@@ -179,6 +179,7 @@ For every **UI-bearing** plan, Planning Agents **must** complete a **UX Standard
 - Truncation strategy
 - Disabled / read-only behavior
 - Intentional deviations with justification
+- For any editable multi-row table: a **Selected Shared UI surface** table (`Component`, `Mode`, `Gallery path`, `SSOT`, `Deviations`). Plans that say “grid” without naming `BoGrid` + mode are **incomplete** ([grids.md § Product adoption](../ui/controls/grids.md#product-adoption-locked)).
 
 SSOT detail: [ux-conventions.md](../ui/patterns/ux-conventions.md) · [page-development.md](../ui/page-development.md) · [example-governance.md](../ui/example-governance.md).
 
@@ -217,6 +218,7 @@ For every plan that introduces or changes **business panel** hierarchy, structur
 - Display behavior impacts (`displayRules`: visibility, editability, mandatory/conditional rules)
 - Separated `displayRules` and `validationRules` (including `userFacingMessages`)
 - Explicit confirmation that excluded concerns (workflow, persistence, DB mappings, stamps, approvals, notifications, automation) are **not** placed in the UI BD
+- When percent / weight / allocation / rate fields are in scope: **Business Definition Rule** — BD, plan, requirements, and `defaultValue` use **UI percent** (`20` = 20%; never `0.20` / `1.00`); note that implementation binds/persists **fraction** via `BoNumberField` `IsPercent` — [percentage-standard.md](../ui/controls/percentage-standard.md) · [business-definitions.md](../business-definitions.md) § Percentage fields
 
 SSOT: [business-definitions.md](../business-definitions.md) · [ui-business-definition.schema.json](../business-definitions/ui-business-definition.schema.json).
 
@@ -257,7 +259,8 @@ When **Build Locally** is executed:
 5. Preserve architecture decisions documented in the plan.
 6. For UI work: require the plan’s **UX Standards Compliance** subsection; follow [page-development.md](../ui/page-development.md) and [ux-conventions.md](../ui/patterns/ux-conventions.md).
 7. For business-panel UI work: require the plan’s **UI Business Definition Review**; update `docs/business-definitions/*.ui-business-definition.json` in the **same change set**; follow [business-definitions.md](../business-definitions.md). **Definition of Done / Completion Gating:** implementation is **not Done** when required UI BDs are missing/outdated or hierarchy/labels/display behavior/validation rules/validation messages drift from the BD.
-8. Update the plan status throughout implementation if appropriate (delta updates only).
+8. For percent fields: follow [percentage-standard.md](../ui/controls/percentage-standard.md) — convert UI-percent defaults to fraction before bind; never `@bind-Value` a 0–100 property with `IsPercent`; no ad-hoc `%` formatting.
+9. Update the plan status throughout implementation if appropriate (delta updates only).
 
 ### Before custom UX (reuse first)
 
@@ -267,6 +270,7 @@ Before inventing placeholders, overlays, alignment CSS, Fluent usage, or other c
 2. Prefer Gallery as the **copy source for library patterns only after** confirming the composition matches STANDARDS ([example-governance.md](../ui/example-governance.md)).
 3. If Gallery and STANDARDS disagree, **STANDARDS win** — correct Gallery; do not ship the drifted composition.
 4. Refuse undocumented deviations (placeholders, overlays, alignment forks, direct Fluent on product pages).
+5. **Editable multi-row tables:** refuse Build Locally on unnamed or custom hosts (`@for` + `BoRow`, Add/Remove-last, host total strips) when `BoGrid` InlineEdit/RowEdit satisfies the requirement. Soft plan wording (“grid”) without a Selected Shared UI surface naming `BoGrid` + mode is incomplete — send back to Planning.
 
 Follow Page Freeze MUST / MUST NOT in [overlays.md](../ui/shell/overlays.md).
 

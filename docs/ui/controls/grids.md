@@ -32,6 +32,12 @@ When an approved SHARED-UI / Grid-family pattern already exists:
 
 Planning Agents: choose an existing Grid-family surface + host pattern first. Dev Agents: call shipped helpers (`Cache.Add(..., insertAtTop: true)`, `InsertNewAtTopAsync`, `bo-grid.js`) — do not recreate focus/sort/placement locally.
 
+### Product adoption (locked)
+
+Multi-row **tabular editable** collections on product pages **must** use `BoGrid` with `Mode=InlineEdit` or `Mode=RowEdit` (plus `BoGridCache` / `BoGridColumn` / `Bo*` cell editors). Stacked `@for` + `BoRow` loops, custom Add/Remove-last chrome, and host-composed total strips are **not** an approved substitute for a “grid,” even when the requirement or BD says `layoutIntent: grid`. Soft nouns (“grid”, “list editor”, “multi-row form”) do **not** authorize a parallel editing paradigm — name `BoGrid` + mode in the plan’s **Selected Shared UI surface** table ([ux-conventions.md](../patterns/ux-conventions.md)).
+
+**Principle:** When an existing BreezeOn component, pattern, workflow, or UX standard can satisfy a requirement, it must be used by default. New grid frameworks, editing experiences, or shared abstractions require explicit justification and STANDARDS registration.
+
 ### Add New / uncommitted rows
 
 | Rule | Standard |
@@ -187,7 +193,7 @@ The library **never** talks to SQL or application repositories.
 | `MultilineDisplay` | Default **false**. When **true**, display cells wrap and grow with content (`bo-grid__cell--display-multiline` / `bo-grid__td--multiline`) instead of single-line ellipsis. Pair with `AllowDisplayExpand=false` for in-row expand patterns. |
 | `Aggregate` | Optional footer aggregate (`BoGridAggregateKind`: `None` default, `Sum`). When set, `BoGrid` renders a final **tbody** aggregate-row cell for the column (same column sequence as header/body, including action columns). Nested View ignores aggregates. |
 | `AggregateValue` | `Func<TItem, decimal?>` — per-row contribution for `Aggregate` (stored field or calculated UI value). Nulls skipped. |
-| `AggregateIsCurrency` / `AggregateCurrencyIsoCode` / `AggregateNumberOfDecimals` / `AggregateIsInteger` | Footer number formatting (same catalog rules as `BoNumberField` / `BoNumberDisplay`) |
+| `AggregateIsCurrency` / `AggregateCurrencyIsoCode` / `AggregateNumberOfDecimals` / `AggregateIsInteger` / `AggregateIsPercent` | Footer number formatting (same catalog rules as `BoNumberField` / `BoNumberDisplay`). When `AggregateIsPercent` is true, `AggregateValue` must supply the **fractional** stored value (0–1), same as `BoNumberField.IsPercent`. Cell editors that use `IsPercent` also bind **fractions** — convert with `BoNumberDisplay.ToFraction` / `ToUiPercent` if the row DTO holds UI percent. SSOT: [percentage-standard.md](percentage-standard.md). Do **not** confuse with layout-only `WidthPercent`. |
 
 **Aggregate footer (locked):**
 

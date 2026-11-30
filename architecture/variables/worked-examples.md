@@ -57,6 +57,8 @@ Value: `"support@example.com"` or `{ "en-CA": "support@example.com" }` — plain
 
 If `decimals` were `0` and value `7.5`, import/save **warns** and stores `8`. Set Decimals correctly at create.
 
+**Percent scale (hard):** Variables have **no** percent type. Author-facing / BD language for “Tax Percentage” remains **UI percent** (`7.5` means 7.5% — Business Definition Rule). If this Variable will bind to `BoNumberField` `IsPercent`, **store the fraction** (`0.075`) and convert with `BoNumberDisplay.ToFraction` / `ToUiPercent` at boundaries. Do **not** bind a whole UI percent (`7.5`) with `IsPercent` (would display as 750%). If the Variable is only consumed as a plain NUMBER (never `IsPercent`), document that scale explicitly and do not call it a Bo* percent field. SSOT: [percentage-standard.md](../../docs/ui/controls/percentage-standard.md).
+
 ---
 
 ## Counter-examples

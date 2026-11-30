@@ -102,6 +102,7 @@ Aligns with Process Framework and Data Entities.
 | Description | Required; English plain string on definition |
 | Decimals | 0–10; default **0** for NUMBER |
 | NUMBER rounding | Values may round to Decimals; Import Summary / Values Save **warn** (do not reject) |
+| Percent-like NUMBER | No percent type. BD/UI language = UI percent. Store **fraction** when binding to `BoNumberField` `IsPercent`; never bind whole UI percent with `IsPercent` — [percentage-standard.md](../../docs/ui/controls/percentage-standard.md) |
 | TEXT language | Authoritative **`en-CA`**; plain-string JSON import **normalizes** to en-CA |
 | Sparse values | Absence = Unset |
 | Portability | When `variables` present: both `definitions` and `values` required; `values: []` removes all values; omitted section = skip |

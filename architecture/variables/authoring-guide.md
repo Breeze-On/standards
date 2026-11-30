@@ -29,7 +29,7 @@ UI toggle order: **Variables** (values) | **Settings** (definitions).
 | Type | Use for | Notes |
 | --- | --- | --- |
 | TEXT | Names, addresses, short labels | en-CA authoritative |
-| NUMBER | Limits, days, percentages | Set Decimals at create; over-scale values **warn** then round |
+| NUMBER | Limits, days, percentages | Set Decimals at create; over-scale values **warn** then round. Percent-like values: BD/UI language = UI percent; store **fraction** if binding to `BoNumberField` `IsPercent` — [percentage-standard.md](../../docs/ui/controls/percentage-standard.md) |
 | BOOLEAN | Feature flags | True / False / **Unset** (clearable) |
 | DATE | Calendar dates | Year included |
 | DATETIME | Moments | UTC storage |

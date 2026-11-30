@@ -19,6 +19,7 @@ SSOT: [business-definitions.md](../business-definitions.md). **Completion Gating
 - [ ] Hierarchy Codes are semantic — not label-derived; Labels map to Codes
 - [ ] Label, display-behavior, and validation-message changes updated in the UI BD when those change
 - [ ] Implementation matches UI BD (`displayRules` / `validationRules` / `userFacingMessages`)
+- [ ] Percent fields: BD/plan/`defaultValue` use **UI percent** (`20` not `0.20`); `IsPercent` / aggregates bind **fractions**; no ad-hoc `%` / double-conversion — [percentage-standard.md](controls/percentage-standard.md)
 
 ## Reuse and chrome
 

@@ -3,7 +3,7 @@
 
 Owner: UI
 
-Form control standards. Related: [layout.md](../layout/layout.md) (Row + page composition JSON), [sections.md](../layout/sections.md), [typography.md](../foundations/typography.md), [tokens.md](../foundations/tokens.md), [overview.md](../overview.md), [shell.md](../shell/shell.md) (toasts / Submit), [ux-conventions.md](../patterns/ux-conventions.md) (placeholders, disabled, truncation).
+Form control standards. Related: [layout.md](../layout/layout.md) (Row + page composition JSON), [sections.md](../layout/sections.md), [typography.md](../foundations/typography.md), [tokens.md](../foundations/tokens.md), [overview.md](../overview.md), [shell.md](../shell/shell.md) (toasts / Submit), [ux-conventions.md](../patterns/ux-conventions.md) (placeholders, disabled, truncation). **Percentages:** [percentage-standard.md](percentage-standard.md) (SSOT).
 
 **Parameters:** complete parameter lists for every form control live in SHARED-UI [`public-component-api.md` § Form fields](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md#form-fields); parameter mentions below explain behavior and may be incomplete ([parameter-reference.md](parameter-reference.md)). Buttons: [button.md](button.md). Choosing Drop-Down vs Tabs / Toggle / Panel Navigation: [selection-and-navigation.md](selection-and-navigation.md).
 
@@ -41,6 +41,12 @@ Multi-row live editors always keep deferred field chrome + Alert toasts after a 
 | Host `ErrorText` | A non-empty `ErrorText` on a field sets `IsInvalid` (fails `BoValidationContext` validation / fail badges) **and** shows the red invalid chrome + error text, independent of `Required`. Required-empty after attempt still shows the universal required message instead |
 | Live clear | After attempt, field value changes call `NotifyFieldChanged()` — one O(n) pass over registered fields; fail badges clear when that ancestor no longer has required-empty fields |
 | Fail path (gallery) | Toast **Alert** — Main `Validation_MandatoryFieldsToast`; Body `Validation_MandatoryFieldsToastBody` (“Required information is missing. Review and complete all required fields.”) |
+
+### Value-source parity (locked)
+
+Defaults, imports, calculations, stamps, and pre-populated values for a field **must** produce values that would pass the same validation as a successful manual entry. A value that is invalid for typed entry must not silently appear through another path.
+
+For **percent** fields: BD/requirements express **UI percent**; the value applied to `BoNumberField` / persistence is the **fraction**. Do not leave a UI-scale `20` in a fractional bind. SSOT: [percentage-standard.md](percentage-standard.md).
 
 ### Failure ancestry (structured)
 
@@ -532,7 +538,7 @@ Numeric entry with Text Field chrome. Public API is `Bo*` only; input uses Fluen
 | `IsInteger` | When true, blocks decimal point; scale is 0 |
 | `NumberOfDecimals` | `int?` — meaningful when `!IsInteger`; default **0** when unset |
 | `IsCurrency` / `CurrencyIsoCode` | Currency mode; approved ISO codes **CAD** / **USD** / **GBP** (internal catalog). `IsCurrency` and `IsPercent` are **mutually exclusive** |
-| `IsPercent` | UI shows **0–100**; bound value is **entered ÷ 100** (e.g. 90 → `0.90m`) |
+| `IsPercent` | UI shows **0–100**; bound value is **entered ÷ 100** (e.g. 90 → `0.90m`). SSOT: [percentage-standard.md](percentage-standard.md) |
 | `Alignment` | `BoNumberFieldAlignment`: `Left` / `Center` / `Right`; **default Right** (also apply to read-only companions). **Approved product exception:** INV Request Details **Budget Amount** uses `Alignment=Left` (intentionally not right-aligned) |
 | `Required` / `Disabled` / `IsHidden` | Same deferred mandatory rules as Text Field (Disabled / hidden skip participation) |
 | `Placeholder` | Optional; default resource **`Field_Number_Placeholder_Default`** ("Enter value"); **hidden when Disabled or ReadOnly** |
@@ -545,12 +551,16 @@ Numeric entry with Text Field chrome. Public API is `Bo*` only; input uses Fluen
 | --- | --- |
 | Bound type | Always **`decimal?`** on the typed DTO / entity / working model |
 | Forbidden | Binding to `int` / `double` / string as the model type |
-| Database | Prefer `decimal(36, N)` where **N = max(2, NumberOfDecimals)** — host owns SQL; library does not |
-| Percent storage | Persist the **fractional** value (UI 90 → `0.90`) |
-| Read-only display | Prefer **`BoNumberField` `ReadOnly=true`** with the **same** formatting parameters as the editable field. If using `BoFieldReadOnly`, host **must** format via `BoNumberDisplay.Format` with identical metadata — never ad-hoc `ToString` / invariant `"0"` |
+| Database (non-percent) | Prefer `decimal(36, N)` where **N = max(2, NumberOfDecimals)** — host owns SQL; library does not |
+| Database (percent) | Prefer `decimal(36, N)` where **N = max(2, NumberOfDecimals + 2)** (÷100 needs two extra scale digits) — host owns SQL |
+| Percent storage | Persist the **fractional** value (UI 90 → `0.90`). Never bind a UI percent (`90`) to `IsPercent` |
+| Percent defaults / pre-pop | BD/requirements use **UI percent** (`20`); applied bind/persist value is **fraction** (`0.20`). Use `BoNumberDisplay.ToFraction` / `ToUiPercent` at any UI-scale boundary |
+| Read-only display | Prefer **`BoNumberField` `ReadOnly=true`** with the **same** formatting parameters as the editable field. If using `BoFieldReadOnly`, host **must** format via `BoNumberDisplay.Format` with identical metadata — never ad-hoc `ToString` / invariant `"0"` / literal `%` |
 | Backend Value (gallery) | Shows persisted `decimal?` (percent as fractional) |
 
-Planning JSON: `control: "NumberField"`; optional `isInteger`, `numberOfDecimals`, `isCurrency`, `currencyIsoCode`, `isPercent`, `alignment`, `hidden`.
+**Percent SSOT:** [percentage-standard.md](percentage-standard.md) (Business Definition Rule, value-source parity, anti-patterns).
+
+Planning JSON: `control: "NumberField"`; optional `isInteger`, `numberOfDecimals`, `isCurrency`, `currencyIsoCode`, `isPercent`, `alignment`, `hidden`. Planning docs and BD use **UI percent** only (`20` not `0.20`).
 
 ### Focus, blur, and validation
 

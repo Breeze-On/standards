@@ -37,7 +37,7 @@ Current reality only. Update this table in the same change set as any Gallery de
 | People Picker | [forms.md](controls/forms.md) | Components → People Picker |
 | Checkbox | [forms.md](controls/forms.md) | Components → Checkbox |
 | Date Field | [forms.md](controls/forms.md) | Components → Date Field |
-| Number Field | [forms.md](controls/forms.md) | Components → Number Field |
+| Number Field | [forms.md](controls/forms.md) · [percentage-standard.md](controls/percentage-standard.md) | Components → Number Field |
 | Deferred validation, Submit, fail badges | [forms.md](controls/forms.md) | Components → footer Submit (all field tabs) |
 | Design tokens, Light / Dark palettes | [tokens.md](foundations/tokens.md) | Theme |
 | Home hub (`BoNavHub`, `BoNavCardStyleHyperlink`) | [shell.md](shell/shell.md) | Home |

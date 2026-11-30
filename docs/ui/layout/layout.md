@@ -218,7 +218,7 @@ Planning agents **must not** invent additional `control` values. For List and Wo
 | `numberOfDecimals` | number | No | Number Field only: scale when not integer (default 0) |
 | `isCurrency` | boolean | No | Number Field only; mutually exclusive with `isPercent` |
 | `currencyIsoCode` | string | No | Number Field only: `CAD` / `USD` / `GBP` when `isCurrency` |
-| `isPercent` | boolean | No | Number Field only; UI 0–100, bind ÷100; mutually exclusive with `isCurrency` |
+| `isPercent` | boolean | No | Number Field only; UI 0–100, bind ÷100 (fraction); planning/BD figures use UI percent (`20` not `0.20`); mutually exclusive with `isCurrency` — [percentage-standard.md](../controls/percentage-standard.md) |
 | `alignment` | string | No | Number Field only: `"Left"` \| `"Center"` \| `"Right"` (default `"Right"`) |
 | `allowMultiple` | boolean | No | Drop-Down List / People Picker only: multi-select; bound value is `;`-joined Codes / UserGUIDs (default false) |
 
@@ -236,7 +236,7 @@ Planning agents **must not** invent additional `control` values. For List and Wo
 | `control: "ReadOnlyField"` | `BoFieldReadOnly` with `Label`, `FieldKey`, pre-formatted `Value` (host formats; no Required/validation) |
 | `control: "EmptyField"` | `BoEmptyField` (alignment slot only) |
 | `control: "DateField"` | `BoDateField` with `Label`, `FieldKey`, `Required`, optional `Mode` (`Date` / `DateTime`) + `@bind-Value` (**`DateTime?` only** — never `DateOnly`; Date mode → midnight) |
-| `control: "NumberField"` | `BoNumberField` with `Label`, `FieldKey`, `Required`, optional `isInteger` / `numberOfDecimals` / `isCurrency` / `currencyIsoCode` / `isPercent` / `alignment` + `@bind-Value` (**`decimal?` only**; percent UI 0–100 → bind ÷100) |
+| `control: "NumberField"` | `BoNumberField` with `Label`, `FieldKey`, `Required`, optional `isInteger` / `numberOfDecimals` / `isCurrency` / `currencyIsoCode` / `isPercent` / `alignment` + `@bind-Value` (**`decimal?` only**; percent UI 0–100 → bind fraction ÷100) — [percentage-standard.md](../controls/percentage-standard.md) |
 | `control: "PeoplePicker"` | `BoPeoplePicker` with `Label`, `FieldKey`, `Required`, optional `AllowMultiple` + `@bind-Value` (**UserGUID** `string?` / `;`-joined) |
 | `control: "DropDownList"` | `BoDropDownList` with `Label`, `FieldKey`, `Required`, optional `AllowMultiple` + `@bind-Value` (**Code** `string?` / `;`-joined). Items (`Items` or `ItemsProvider`) are **host-supplied** — not expressible in the JSON |
 | `control: "Checkbox"` | `BoCheckbox` with `Label`, `FieldKey`, `Required` + `@bind-Value` (`bool`) |
