@@ -32,6 +32,8 @@ Current reality only.
 
 **Design order:** new applications and features are designed from **STANDARDS first**, then implemented by consuming SHARED-UI components and services. Gallery may accelerate composition **after** the normative SSOT is confirmed.
 
+**Soft nouns do not authorize new paradigms:** words like “grid”, “list editor”, or “multi-row form” in a requirement or plan do **not** permit inventing a parallel editing experience when Grid Family (`BoGrid`) already satisfies the need. Plans must name the Selected Shared UI surface (`BoGrid` + mode) — [grids.md § Product adoption](controls/grids.md#product-adoption-locked) · [ux-conventions.md](patterns/ux-conventions.md).
+
 ## Definition of Done (UI / query standards)
 
 A Breeze On UI or query-driven standard is **not fully implemented** until all three exist **and agree**:

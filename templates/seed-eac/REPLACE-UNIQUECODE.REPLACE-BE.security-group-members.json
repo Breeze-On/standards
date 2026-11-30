@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "breezeon.eac.security-group-members",
+  "groups": [
+    {
+      "attributeCode": "ADMIN",
+      "members": [
+        "david.brisson@davidbrisson1997outlook.onmicrosoft.com"
+      ]
+    }
+  ]
+}

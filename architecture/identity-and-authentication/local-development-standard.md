@@ -11,33 +11,39 @@ Owner: Architecture
 
 ## Required local configuration
 
-| Variable | Local value |
-| --- | --- |
-| `AUTHENTICATION__AUTHORITY` | `https://login.microsoftonline.com/organizations/v2.0` |
-| `AUTHENTICATION__CLIENTID` | BreezeOn-LOCAL application (client) ID |
-| `AUTHENTICATION__CLIENTSECRET` | BreezeOn-LOCAL client secret |
+| Variable | Local value | Where authored |
+| --- | --- | --- |
+| `AUTHENTICATION__AUTHORITY` | `https://login.microsoftonline.com/organizations/v2.0` | **Each** app’s gitignored `.env` |
+| `AUTHENTICATION__CLIENTID` | BreezeOn-LOCAL application (client) ID | **Each** app’s gitignored `.env` |
+| `AUTHENTICATION__CLIENTSECRET` | BreezeOn-LOCAL client secret | **Each** app’s gitignored `.env` |
+
+**Failure mode to prevent:** putting AUTH only in EAC `.env` / EAC User Secrets while the product host has none. Product `dotnet run` then fails with `AUTHENTICATION__AUTHORITY, CLIENTID, and CLIENTSECRET are required` and Dual-Host appears as “only EAC launched.” App #N must follow [`.env.example`](../../templates/local-sql/.env.example) + sync-on-reset — not tribal copy of secrets into User Secrets by hand.
 
 ## Secrets storage
 
-- **Primary:** .NET **User Secrets** on the product host project for ClientId and ClientSecret.
-- Authority may be User Secrets or non-secret local config; it must still be present and not hard-coded.
-- Do not commit ClientId/Secret to `appsettings*.json`, `.env`, or seed.
+- **Authoring (local):** each repo’s gitignored **`.env`** holds `AUTHENTICATION__AUTHORITY` / `CLIENTID` / `CLIENTSECRET` (see that repo’s `.env.example`). EAC and each product use **their own** `.env` — no cross-repo `.env` discovery.
+- **Runtime:** `dev-reset` / `dev-run` sync those keys into .NET **User Secrets** on that repo’s host project (values never echoed). The ASP.NET host continues to bind `AUTHENTICATION` from User Secrets + environment.
+- Optional EAC-only `.env` `IDENTITY__SEEDTENANTIDS` stays in **EAC** `.env` only (not product repos).
+- Do not commit ClientId/Secret to `appsettings*.json`, committed seed, or source control. Gitignored `.env` is the approved local authoring file.
 
 ## Redirect URIs
 
-On **BreezeOn-LOCAL**, register HTTPS localhost callbacks for **each** product app port (from `launchSettings.json`) on the **same** App Registration — the same multi-URI pattern as hosted customer-environment registrations. For example EAC:
+On **BreezeOn-LOCAL**, register HTTPS localhost callbacks for **each** concurrent local host (from the STANDARDS [localhost port registry](../../docs/local-development-scripts.md#localhost-port-registry-permanent) / `launchSettings.json`) on the **same** App Registration — required for **Dual-Host Runtime** (EAC + product simultaneously). Same multi-URI pattern as hosted customer-environment registrations.
 
-- `https://localhost:7261/signin-oidc`
-- `https://localhost:7261/signout-callback-oidc`
+| Owner | Example redirect pair |
+| --- | --- |
+| EAC | `https://localhost:7261/signin-oidc` · `https://localhost:7261/signout-callback-oidc` |
+| INV | `https://localhost:7271/signin-oidc` · `https://localhost:7271/signout-callback-oidc` |
+| QCR | `https://localhost:7272/signin-oidc` · `https://localhost:7272/signout-callback-oidc` |
 
-Add the corresponding pair for every other local product host (Gallery, future VMR, etc.). Trust the ASP.NET Core HTTPS development certificate (`dotnet dev-certs https --trust`).
+Claim new product ports in the registry and register matching redirects in the **same change set** as application creation. Trust the ASP.NET Core HTTPS development certificate (`dotnet dev-certs https --trust`). Cookies are **not** shared across localhost hosts (aligns with hosted separate App Services).
 
 ## Verification workflow
 
 1. Apply local SQL (`dev-reset.ps1`) including platform Identity **schema** from breezeon-system-shared-ui and optional tenant seed (`IDENTITY__SEEDTENANTIDS` → `Identity.Tenants` only; **no** `Identity.Users` seed).
-2. Set the three `AUTHENTICATION__*` values (User Secrets).
-3. Confirm BreezeOn-LOCAL redirect URIs match the app HTTPS URL.
-4. Run the product app (`dev-run.ps1` for day-to-day, or after reset when validating first-time startup); browse a protected route → Entra challenge → callback.
+2. Set the three `AUTHENTICATION__*` values in **each** repo’s `.env` (EAC and the product); `dev-reset` / `dev-run` sync them to User Secrets.
+3. Confirm BreezeOn-LOCAL redirect URIs match **both** EAC and product HTTPS URLs (Dual-Host).
+4. Run Dual-Host: EAC `dev-run.ps1` + product `dev-run.ps1` (or after product `dev-reset` Dual-Host end state); browse a protected route on the product → Entra challenge → callback.
 5. Confirm `Identity.Users` upsert, `Identity.Tenants` discovery (without auto-enabling sync unless seeded), `LastLoginUtc`, and `Identity.UsersLogins` success row in local SQL.
 6. Sign out via profile menu → cookie cleared + Entra end-session → re-challenge on next request.
 

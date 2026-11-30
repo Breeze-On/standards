@@ -33,7 +33,7 @@ Do **not** set `IDENTITY__SEEDTENANTIDS` on hosted App Services. It is not a log
 
 ## Hosted storage (approved)
 
-**Azure App Service application settings** store `AUTHENTICATION__*` for hosted environments.
+**Local authoring:** gitignored repo `.env` (synced to User Secrets by `dev-reset` / `dev-run`). **Hosted:** Azure App Service application settings store `AUTHENTICATION__*` — never commit ClientId/Secret.
 
 This remains the approved approach until a future ADR supersedes it (for example Key Vault references).
 

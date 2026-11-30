@@ -105,19 +105,22 @@ Every application repository must:
 
 **Script standard (all runnable hosts):** every application and the Shared UI gallery must expose [`scripts/dev-reset.ps1`](local-development-scripts.md) (destructive fresh environment) and [`scripts/dev-run.ps1`](local-development-scripts.md) (non-destructive day-to-day launch). No `dev-up` / `dev-down` or invent-your-own start scripts.
 
-**Secrets split:**
+**Dual-Host Runtime (mandatory AA):** every product must support concurrent EAC + product on distinct localhost URLs against shared `BreezeOnLocal` — claim permanent ports in the [localhost port registry](local-development-scripts.md#localhost-port-registry-permanent); document Dual-Host in README/README_AI; no stop-EAC-to-run-product, no separate local DBs ([local-development-scripts.md](local-development-scripts.md) § Dual-Host Runtime).
 
-| Kind | Store |
-| --- | --- |
-| Script-oriented config (e.g. `MSSQL_SA_PASSWORD`) | Gitignored **`.env`** |
-| OIDC credentials (`AUTHENTICATION__CLIENTID` / `AUTHENTICATION__CLIENTSECRET`) | .NET **User Secrets** (local) — not `.env` ([local-development-standard.md](../architecture/identity-and-authentication/local-development-standard.md)) |
+**Secrets split (local):**
 
-Details: [local-development-scripts.md](local-development-scripts.md).
+| Kind | Authoring | Runtime |
+| --- | --- | --- |
+| `MSSQL_SA_PASSWORD` | This repo’s gitignored **`.env`** | Sync to `LocalSql:SaPassword` User Secrets on `dev-reset` |
+| `AUTHENTICATION__AUTHORITY` / `CLIENTID` / `CLIENTSECRET` | This repo’s gitignored **`.env`** (same BreezeOn-LOCAL values as EAC) | Sync to User Secrets on `dev-reset` / `dev-run` — ASP.NET binds User Secrets |
+| `IDENTITY__SEEDTENANTIDS` | **EAC `.env` only** | EAC seed / LocalDirectoryBootstrap |
+
+Each application reads **its own** `.env`. EAC does not discover product `.env` files; products do not inherit AUTH from EAC User Secrets. Template: [`templates/local-sql/.env.example`](../templates/local-sql/.env.example). Detail: [local-development-standard.md](../architecture/identity-and-authentication/local-development-standard.md) · [local-development-scripts.md](local-development-scripts.md).
 
 For applications with a database (EAC pattern):
 
-- Default local engine: SQL Server Docker sandbox ([local-database.md](local-database.md)).
-- Repo typically includes `docker-compose.yml`, `.env.example`, init/seed scripts, and README steps.
+- Default local engine: shared SQL Server Docker sandbox `BreezeOnLocal` ([local-database.md](local-database.md)) — EAC owns the container.
+- Repo typically includes `.env.example`, init/seed scripts, and README Dual-Host steps; product `docker-compose.yml` is not day-to-day for SQL.
 - Do not default Development to Azure SQL.
 - Agents prefer `.\scripts\dev-run.ps1` for routine local verification; use `.\scripts\dev-reset.ps1` only when a destructive recreate is intended.
 

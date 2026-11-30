@@ -11,11 +11,11 @@ Hosted environments (DEV / UAT / PRD) remain **Azure SQL** with Managed Identity
 
 - Same engine dialect as production: **SQL Server / T-SQL** (see [database.md](database.md)).
 - No Azure SQL DTU/vCore use and no Entra token use for routine local runs.
-- Each application applies its own `sql/current_model/` scripts against a local database.
+- Each application applies its own `sql/current_model/` scripts against the **shared** local catalog (`BreezeOnLocal`) — not a separate per-app physical database.
 
 ## Shared local SQL instance and EAC dependency
 
-All Breeze On applications on a developer machine share **one** local SQL Server container and **one** physical database:
+All Breeze On applications on a developer machine share **one** local SQL Server container and **one** physical database (mirrors hosted: N App Services + one customer-environment database):
 
 | Resource | Value |
 | --- | --- |
@@ -23,12 +23,16 @@ All Breeze On applications on a developer machine share **one** local SQL Server
 | Host port | `1433` |
 | Physical database | `BreezeOnLocal` |
 
-Because the instance and database are shared, **`breezeon-system-admin-eac` (EAC) owns the destructive reset** of `BreezeOnLocal`: drop/recreate, EAC `current_model`, platform Identity/Security (SHARED-UI) schema, global system administrator bootstrap, and import of per-app EAC configuration (see [data-portability.md](data-portability.md) § Per-application `seed/eac`).
+**Forbidden:** separate local databases per product application; any design that requires switching catalogs to move between EAC and a product.
 
-- **EAC-consuming applications require a local EAC checkout** (sibling clone at `..\breezeon-system-admin-eac` relative to the app repo, same parent folder). An app that reads EAC registry/configuration (Applications, Business Entities, Application Configuration, Data Entities, Security Groups) cannot run local without it.
-- **Consumer apps orchestrate; they do not own the reset.** A consumer `.\scripts\dev-reset.ps1` invokes EAC `scripts\dev-reset.ps1` as a **subprocess** (EAC drops/recreates the database, applies schema including **`Global`** container + `Global.P_GET_ProcessTable`, discovers and **deploys** sibling **Process Engine** full Process Runtime SQL pack (`Global.Process` / `ProcessHistory` / sequence counter + SPs from `breezeon-system-process-engine` — PE owns, EAC deploys), bootstraps, and imports sibling `seed/eac` content), then the consumer applies its own business schema/seed (if any — e.g. `{UniqueCode}.Process` extension **after** Global exists for FK order) and launches itself. Contract: [local-development-scripts.md](local-development-scripts.md) § Consumer apps and EAC reset · Process two-tier: [database.md](database.md) § Process table convention · [ADR-024](../decisions/ADR-024-platform-process-root.md) · [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md).
-- **Day-to-day launch** uses the consumer `.\scripts\dev-run.ps1` (non-destructive application-only). It must **not** invoke EAC reset, recreate databases, or re-import configuration.
-- Consumer apps must **not** reimplement EAC database drop, EAC/platform schema apply, bootstrap, or EAC configuration import, and must **not** carry EAC SQL configuration or current-state seeds ([database.md](database.md) § `seed/eac/`).
+Because the instance and database are shared, **`breezeon-system-admin-eac` (EAC) owns the destructive reset** of `BreezeOnLocal`: drop/recreate, EAC `current_model`, platform Identity/Security (SHARED-UI) schema, EAC-owned `sql/seed` (platform residual only), and global system administrator bootstrap. **Each product** then applies its own `seed/eac/` (see [data-portability.md](data-portability.md) § Per-application `seed/eac` — per-repo seed ownership).
+
+- **Dual-Host Runtime (mandatory):** concurrent EAC + product web hosts on distinct localhost URLs against this same catalog — [local-development-scripts.md](local-development-scripts.md) § Dual-Host Runtime.
+- **EAC-consuming applications require a local EAC checkout** (sibling clone at `..\breezeon-system-admin-eac` relative to the app repo, same parent folder). An app that reads EAC registry/configuration (Applications, Business Entities, Application Configuration, Data Entities, Security Groups) cannot run local without it. Onboarding stays application-centric: product `dev-reset` is the morning entry point.
+- **Consumer apps orchestrate; they do not own the platform reset.** A consumer `.\scripts\dev-reset.ps1` invokes EAC `scripts\dev-reset.ps1 -SkipLaunch` as a **subprocess** (EAC drops/recreates the database, applies schema including **`Global`** container + `Global.P_GET_ProcessTable`, discovers and **deploys** sibling **Process Engine** full Process Runtime SQL pack (`Global.Process` / `ProcessHistory` / sequence counter + SPs from `breezeon-system-process-engine` — PE owns, EAC deploys), seeds **EAC-owned** `sql/seed` only, and bootstraps), then the consumer applies its own business schema (if any — e.g. `{UniqueCode}.Process` extension **after** Global exists for FK order), applies **this** repo's `seed/eac/` via EAC `seed-product-owned.ps1` (explicit path; **no** sibling seed discovery/merge), and launches **EAC + itself** (Dual-Host). Contract: [local-development-scripts.md](local-development-scripts.md) § Consumer apps and EAC reset · Process two-tier: [database.md](database.md) § Process table convention · [ADR-024](../decisions/ADR-024-platform-process-root.md) · [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md).
+- **Day-to-day launch** uses the consumer `.\scripts\dev-run.ps1` (non-destructive application-only) plus EAC `dev-run` when Dual-Host. It must **not** invoke EAC reset, recreate databases, or re-apply seed.
+- Consumer apps must **not** reimplement EAC database drop, EAC/platform schema apply, or GSA bootstrap. They **do** execute their own `seed/eac/` after platform ready (via EAC `seed-product-owned.ps1` with an explicit path). They must **not** carry EAC SQL configuration or current-state seeds in `sql/seed/` ([database.md](database.md) § `seed/eac/`).
+- Product `docker-compose.yml` is **not** day-to-day for `breezeon-sql-local` — EAC owns the container.
 
 ## Prerequisites (developer machine)
 
@@ -98,16 +102,16 @@ Apps that own business schema **must** maintain `sql/seed/` and update it in the
 
 ### Agents
 
-Product apps with SQL must use the org script standard ([local-development-scripts.md](local-development-scripts.md)): `.\scripts\dev-reset.ps1` for destructive recreate (ensure Docker SQL → drop/recreate → init → seed/bootstrap → launch) and `.\scripts\dev-run.ps1` for non-destructive day-to-day launch. EAC-consuming apps satisfy the drop/recreate/init/bootstrap/EAC-import steps by invoking EAC `scripts\dev-reset.ps1` as a subprocess from **reset only**. Never commit or print `.env` passwords.
+Product apps with SQL must use the org script standard ([local-development-scripts.md](local-development-scripts.md)): `.\scripts\dev-reset.ps1` for destructive recreate (ensure Docker SQL → drop/recreate → init → EAC-owned seed/bootstrap → product schema → product `seed/eac` → Dual-Host launch) and `.\scripts\dev-run.ps1` for non-destructive day-to-day launch. EAC-consuming apps satisfy platform drop/recreate/init/bootstrap by invoking EAC `scripts\dev-reset.ps1 -SkipLaunch` as a subprocess from **reset only**, then apply **this** repo's `seed/eac`. Never commit or print `.env` passwords.
 
 ## What belongs where
 
 | Location | Owns |
 | --- | --- |
 | **`standards`** `docs/local-database.md` + `templates/local-sql/` | Org pattern and copy-paste starter |
-| **`breezeon-system-admin-eac`** | Local database drop/recreate, EAC + platform schema, GSA bootstrap, and import of sibling `seed/eac` content (`scripts/dev-reset.ps1`) |
-| **Each app repo** | `scripts/dev-reset.ps1` + `scripts/dev-run.ps1`, `docker-compose.yml` when applicable, `.env.example`, gitignored `.env`, init/seed scripts, Development connection wiring, README / README_AI local run steps. EAC consumers invoke sibling EAC `scripts/dev-reset.ps1` from **reset** instead of resetting the database themselves; **run** launches the app only |
-| **Each EAC-consuming app** `seed/eac/` | Portable EAC configuration for that app (JSON / xlsx); imported by EAC reset — [data-portability.md](data-portability.md) |
+| **`breezeon-system-admin-eac`** | Local database drop/recreate, EAC + platform schema, EAC-owned `sql/seed`, GSA bootstrap (`scripts/dev-reset.ps1`); reusable product seed entry `scripts/seed-product-owned.ps1` |
+| **Each app repo** | `scripts/dev-reset.ps1` + `scripts/dev-run.ps1`, `docker-compose.yml` when applicable, `.env.example`, gitignored `.env`, init/seed scripts, Development connection wiring, README / README_AI local run steps. EAC consumers invoke sibling EAC `scripts/dev-reset.ps1 -SkipLaunch` from **reset**, then apply **this** repo's `seed/eac`; **run** launches the app only |
+| **Each EAC-consuming app** `seed/eac/` | Portable EAC configuration for that app (JSON / xlsx); applied by that app's reset (explicit path; no sibling discovery) — [data-portability.md](data-portability.md) |
 | **Each app** `sql/current_model/` | Individual business schema source files (SSOT); aggregated into `generated/current-model.sql` for deploy |
 | **Each app** `sql/seed/` | Required local-only sample data sources (keep in sync with schema); aggregated into `generated/seed.sql` for deploy |
 | **Each app** `generated/` | Temporary consolidated SQL (gitignored); regenerated by local init/seed/`dev-reset` |

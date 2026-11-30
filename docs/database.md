@@ -450,7 +450,7 @@ After EAC framework DDL lands, consumer apps must run **`dev-reset`** (not `dev-
 | **Bootstrap data** | Operator/onboarding scripts required to stand up platform admin (e.g. Workflow G GSA grant) | **SSOT:** STANDARDS [`templates/onboarding/bootstrap-global-system-administrators.sql`](../templates/onboarding/bootstrap-global-system-administrators.sql). Product copies under `sql/seed/` are apply convenience only and must stay byte-aligned with the SSOT. |
 | **Required reference data** | Rows every environment needs (e.g. SHARED-UI Security seed `GLOBAL-SYSTEM-ADMINISTRATORS` group **without** memberships) | SHARED-UI `sql/security/seed/`; may also be created by bootstrap if missing |
 | **Sample / local seed data** | Fake/demo rows for Docker local testing | Product `sql/seed/` (app business / non-EAC data) — **local only**; do **not** apply to hosted DEV / UAT / PRD by default |
-| **EAC configuration (local)** | Portable EAC registry / Application Configuration / Values / members for one app | That app's `seed/eac/` (JSON / xlsx) — imported by EAC local reset; see [`seed/eac/`](#seedeac-eac-consuming-apps) |
+| **EAC configuration (local)** | Portable EAC registry / Application Configuration / Values / members for one app | That app's `seed/eac/` (JSON / xlsx) — applied by **that** app's reset via EAC `seed-product-owned.ps1`; see [`seed/eac/`](#seedeac-eac-consuming-apps) |
 
 ### `sql/seed/` (required for apps with owned business schema)
 
@@ -472,8 +472,12 @@ Every application that owns business tables must keep a **local-ready** sample s
 
 Every application that consumes EAC keeps its own local EAC configuration in a top-level **`seed/eac/`** folder (portable JSON / xlsx per [data-portability.md](data-portability.md) § Per-application `seed/eac`). It is **not** SQL, is distinct from `sql/seed/`, and has no per-app `README.md`.
 
-- EAC owns the importer: EAC `scripts/dev-reset.ps1` discovers sibling `seed/eac/` folders and imports them; the app's own `dev-reset.ps1` invokes EAC and does not import this content itself ([local-development-scripts.md](local-development-scripts.md)).
-- **Forbidden:** app-owned EAC SQL configuration or current-state seeds anywhere in a product repo (including `sql/seed/`), and EAC-owned copies of another app's configuration under `breezeon-system-admin-eac/sql/seed/`.
+**Per-repo seed ownership (hard AA):** each repository owns and executes its own seed. No sibling discovery, no cross-repo merge, no `*.merged.json` aggregates.
+
+- **EAC** `scripts/dev-reset.ps1` seeds **only** EAC `sql/seed/` (platform residual; empty Applications allowed).
+- **Product** `scripts/dev-reset.ps1` invokes EAC platform reset, then applies **this** repo's `seed/eac/` via EAC `scripts/seed-product-owned.ps1 -ProductSeedEacDirectory <explicit path>` ([local-development-scripts.md](local-development-scripts.md)).
+- **Mandatory:** product `seed/eac` Security Group Members seed grants AttributeCode `ADMIN` to `david.brisson@davidbrisson1997outlook.onmicrosoft.com` ([data-portability.md](data-portability.md) § Local Docker seed · [`templates/seed-eac/`](../templates/seed-eac/)).
+- **Forbidden:** sibling seed discovery / repository scanning; aggregate merge artifacts; app-owned EAC SQL configuration or current-state seeds in product `sql/seed/`; EAC-owned copies of another app's configuration under `breezeon-system-admin-eac/sql/seed/`.
 - Local only; never applied to hosted DEV / UAT / PRD.
 
 ### `sql/migration_scripts/`

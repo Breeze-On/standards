@@ -148,9 +148,9 @@ After Step 3 succeeds, the next expected command is **Build Locally**.
 The implementation agent, working **in the application repository**, implements the product host so a developer can:
 
 1. Clone the repository (sibling `breezeon-system-shared-ui` for interim `ProjectReference`; legacy folder `breezeon-system-shared-ui` until rename)
-2. Run `.\scripts\dev-reset.ps1` (fresh environment / first-time startup)
-3. Configure User Secrets for the **Local App Registration** (`AUTHENTICATION__*`)
-4. Run `.\scripts\dev-run.ps1` for day-to-day relaunch (non-destructive application-only)
+2. Copy `.env.example` → `.env` in **this** repo and in EAC; set shared `MSSQL_SA_PASSWORD` and **this** repo’s `AUTHENTICATION__AUTHORITY` / `CLIENTID` / `CLIENTSECRET` (BreezeOn-LOCAL — same values as EAC `.env`, but authored per repo)
+3. Run `.\scripts\dev-reset.ps1` (fresh environment): syncs `.env` AUTH → User Secrets, applies product `seed/eac` (including mandatory ADMIN membership), Dual-Host launch
+4. Dual-Host day-to-day: EAC `.\scripts\dev-run.ps1` + product `.\scripts\dev-run.ps1` (both stay up; distinct localhost URLs; shared `BreezeOnLocal`)
 5. Sign in
 6. Navigate the defined pages
 
@@ -167,12 +167,15 @@ Do not fork Identity/Security schemas.
 **New App Development checklist (EAC-consuming apps)** — all items required:
 
 - [ ] Sibling **`breezeon-system-admin-eac`** checkout is required locally (same parent folder; legacy folder `breezeon-system-admin-eac` until rename); `scripts/dev-reset.ps1` fails fast with a clear error when it is missing.
-- [ ] `scripts/dev-reset.ps1` **invokes EAC `scripts\dev-reset.ps1` as a subprocess** (EAC owns database drop/recreate, **allowlisted** System + platform schema, required-object smoke, bootstrap, and EAC configuration import), then applies the app's own business schema/seed if any, then launches the app. It does **not** reimplement EAC reset/bootstrap/import ([local-development-scripts.md](../local-development-scripts.md) § Consumer apps and EAC reset). Platform objects come only from EAC reset after allowlisted deploy — not from app `sql/seed/` or `seed/eac/` ([database.md](../database.md) § EAC Framework Synchronization).
-- [ ] `scripts/dev-run.ps1` is present: non-destructive application-only launch; verifies required User Secrets / local SQL configuration as appropriate; does **not** invoke EAC reset, recreate databases, reset Docker, or re-import configuration ([local-development-scripts.md](../local-development-scripts.md)).
-- [ ] The app repo has a top-level **`seed/eac/`** folder (scaffold creates the folder only — **no** `seed/eac/README.md`) holding the app's portable EAC configuration (JSON / xlsx) that EAC discovers and imports ([data-portability.md](../data-portability.md) § Per-application `seed/eac`).
+- [ ] `scripts/dev-reset.ps1` **invokes EAC `scripts\dev-reset.ps1 -SkipLaunch` as a subprocess** (EAC owns database drop/recreate, **allowlisted** System + platform schema, required-object smoke, EAC-owned `sql/seed`, GSA bootstrap), then applies the app's own business schema if any, then applies **this** repo's `seed/eac/` via EAC `seed-product-owned.ps1` (explicit path), then launches **EAC + the app** (Dual-Host). It does **not** reimplement EAC platform reset/bootstrap ([local-development-scripts.md](../local-development-scripts.md) § Consumer apps and EAC reset). Platform objects come only from EAC reset after allowlisted deploy — not from app `sql/seed/` or `seed/eac/` ([database.md](../database.md) § EAC Framework Synchronization).
+- [ ] `scripts/dev-run.ps1` is present: non-destructive application-only launch; syncs AUTH from **this** repo `.env` → User Secrets; verifies User Secrets / local SQL; does **not** invoke EAC reset, recreate databases, reset Docker, re-apply seed, or stop EAC ([local-development-scripts.md](../local-development-scripts.md)).
+- [ ] `.env.example` documents `MSSQL_SA_PASSWORD` + `AUTHENTICATION__AUTHORITY` / `CLIENTID` / `CLIENTSECRET`; `dev-reset` / `dev-run` sync AUTH from this repo’s `.env` into User Secrets before launch ([local-development-standard.md](../architecture/identity-and-authentication/local-development-standard.md) · [`templates/local-sql/.env.example`](../../templates/local-sql/.env.example)).
+- [ ] The app repo has a top-level **`seed/eac/`** folder (scaffold creates the folder only — **no** `seed/eac/README.md`) holding the app's portable EAC configuration (JSON / xlsx) that **this** app's reset applies ([data-portability.md](../data-portability.md) § Per-application `seed/eac` — per-repo seed ownership; no sibling discovery/merge).
+- [ ] `seed/eac` includes Security Group Members seed granting AttributeCode `ADMIN` to `david.brisson@davidbrisson1997outlook.onmicrosoft.com` ([data-portability.md](../data-portability.md) · [`templates/seed-eac/`](../../templates/seed-eac/)).
 - [ ] No `System.EAC*` SQL configuration or current-state seeds in the app repo (`sql/seed/` is app business / non-EAC data only — [database.md](../database.md) § `seed/eac/`); no EAC registry seed for the app under EAC `sql/seed/`.
 - [ ] Shared local SQL instance (`breezeon-sql-local` / `BreezeOnLocal`) is used — [local-database.md](../local-database.md).
-- [ ] Product `README.md` / `README_AI.md` document the sibling EAC prerequisite, `seed/eac/`, and both local scripts (morning `dev-reset.ps1` / day-to-day `dev-run.ps1`).
+- [ ] **Dual-Host Runtime (mandatory):** unique ports claimed in the STANDARDS [port registry](../local-development-scripts.md#localhost-port-registry-permanent); concurrent EAC + product documented and demonstrable; no separate local DB / mutual exclusion.
+- [ ] Product `README.md` / `README_AI.md` document the sibling EAC prerequisite, per-repo `.env` AUTH, `seed/eac/` (product-owned apply + default ADMIN UPN), both local scripts, Dual-Host URLs, and shared `BreezeOnLocal`.
 
 ### Step 5 — Local validation
 
@@ -184,7 +187,7 @@ Verify locally:
 - Navigation (Home cards + destination routes; card descriptions match page subtitles; Home has no subtitle)
 - Branding bindings (Application Logo independent; Customer Logo source generates nav + favicon; expanded nav shows Customer Name; browser title format)
 - Local bootstrap (including `GLOBAL-SYSTEM-ADMINISTRATORS` when seed tids / bootstrap UPNs are configured)
-- Seeding / reset for the product local database path documented in the product README (EAC consumers: EAC reset invoked via sibling checkout, `seed/eac/` imported)
+- Seeding / reset for the product local database path documented in the product README (EAC consumers: EAC platform reset via sibling checkout, then this repo's `seed/eac/` applied explicitly)
 
 Agents stop at the Entra interactive boundary; humans complete authenticated smoke ([ai-agent-governance.md](ai-agent-governance.md)).
 
@@ -201,7 +204,7 @@ Platform foundation is complete only when **all** of the following are true (det
 | 0 | **New Application Checklist** — all applicable rows complete | [application-bootstrap-checklist.md](../application-bootstrap-checklist.md) |
 | 1 | **Product Host Contract** satisfied | [page-development.md](../ui/page-development.md) § Product Host Contract |
 | 2 | **Platform consumption** — every row in Must consume | [application-model.md](../application-model.md) § Must consume (SHARED-UI, auth, AuthZ, page catalog, Identity/Security schemas, Application Context Bootstrap, registry expectation) |
-| 3 | **Local host contract** — New App Development checklist complete | Step 4 checklist above ([local-development-scripts.md](../local-development-scripts.md), `seed/eac/`, shared local SQL, product README facts) |
+| 3 | **Local host contract** — New App Development checklist complete (per-repo `.env` AUTH sync, Dual-Host, `seed/eac` + mandatory ADMIN UPN) | Step 4 checklist above ([local-development-scripts.md](../local-development-scripts.md), [local-development-standard.md](../../architecture/identity-and-authentication/local-development-standard.md), `seed/eac/`, shared local SQL) |
 | 4 | **Local validation** — Step 5 smoke list passed | This step (agents stop at Entra interactive boundary) |
 | 5 | **Repo baselines** — thin `README` / `README_AI` / `AGENTS`, Dependabot from templates, deploy workflow metadata present | [BREEZEON-AI-APPLICATION-ADOPTION.md](BREEZEON-AI-APPLICATION-ADOPTION.md) Must; procedures stay in [hosted-deployment.md](../hosted-deployment.md) (Step 6 execution still separate) |
 | 6 | **IA shell** — Home + defined destination routes exist as standards-compliant shell pages | [application-branding.md](../ui/shell/application-branding.md) |
@@ -263,4 +266,4 @@ When a capability becomes **mandatory for new BreezeOn applications**, update **
 
 **Repository transition:** execution workspace is [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv). STANDARDS remains process SSOT; EAC remains the platform reference host.
 
-INV's EAC configuration lives in the INV repo under `seed/eac/` and is imported by EAC's local reset. Active roadmap: application repo `docs/plans/in-progress/`.
+INV's EAC configuration lives in the INV repo under `seed/eac/` and is applied by INV's local reset (per-repo seed ownership). Active roadmap: application repo `docs/plans/in-progress/`.

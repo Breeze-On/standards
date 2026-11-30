@@ -21,6 +21,37 @@ There is **no** `dev-up.ps1` and **no** `dev-down.ps1`. Do not invent one-off `s
 
 Related: [local-database.md](local-database.md) (SQL Docker pattern), [application-model.md](application-model.md), AI path [`docs/ai/`](ai/README.md).
 
+## Dual-Host Runtime (mandatory)
+
+**AA — not optional.** Every BreezeOn application must support concurrent execution of EAC and the product application using distinct localhost URLs while sharing the same database (`BreezeOnLocal`).
+
+| Required | Forbidden |
+| --- | --- |
+| EAC running locally on its registered ports | Stopping EAC to run the product |
+| Product application running locally on its registered ports | Stopping the product to run EAC |
+| Shared `BreezeOnLocal` (`breezeon-sql-local`) | Separate local databases per product |
+| Distinct localhost URLs | Manual configuration switching between applications |
+| Concurrent operation (both Kestrel hosts up) | Mutual exclusion / “only one app at a time” |
+
+**Day-to-day Dual-Host:** after a successful `dev-reset` (or when the environment already exists), run EAC `.\scripts\dev-run.ps1` and the product `.\scripts\dev-run.ps1`. Both stay up. Product runtime reads EAC catalog facts from **shared SQL** (`P_GET_EAC*`); the Dual-Host mandate still requires both web hosts for the standard local experience (configure in EAC while testing the product).
+
+**`dev-run` stop scope:** stop helpers must target **this application’s** ports and process name only — never EAC ports (`7261`/`5206`) and never sibling product ports.
+
+**“EAC already exist”** means: shared DB prepared by EAC reset (schema + seed). Dual-Host additionally requires both HTTPS hosts for the standard experience.
+
+## Localhost port registry (permanent)
+
+Port ownership is **permanent** unless explicitly retired through STANDARDS review. Claim ports in this table in the **same change set** as application creation / adoption, `launchSettings.json`, README, README_AI, onboarding docs, and Entra redirect URI documentation.
+
+| Owner | HTTPS | HTTP | Notes |
+| --- | --- | --- | --- |
+| EAC (`breezeon-system-admin-eac`) | `7261` | `5206` | Locked |
+| INV (`breezeon-corp-fin-inv`) | `7271` | `5216` | Locked |
+| QCR (`breezeon-busops-const-qcr`) | `7272` | `5217` | Locked |
+| Future product | next free `727x` / `521x` | | Claim here before first PR |
+
+Validation: ports in `Properties/launchSettings.json` must match this registry; collisions fail adoption / Platform bootstrap completion. Prefer automated checks ([§ Validation](#validation-and-enforcement)).
+
 ## Required layout
 
 ```text
@@ -69,41 +100,42 @@ Steps that do not apply to a host (e.g. no SQL for Shared UI Gallery) are skippe
 2. Verify dependencies available for launch (e.g. .NET SDK)  
 3. Verify required User Secrets exist (read-only), matching the keys the host validates on startup where appropriate  
 4. Verify a local SQL connection is configured when the host uses local SQL (read-only; do not rewrite secrets from `.env`)  
-5. Assume EAC and the local database already exist for EAC-consuming / SQL apps  
-6. Stop existing processes for **this** application if necessary  
-7. Launch **only** the application being developed (standard local launch: `dotnet run` / host start)  
-8. Display a short summary (URLs; reminder that EAC/DB were assumed already running)  
+5. Assume the local database already exists for EAC-consuming / SQL apps (prepared by EAC reset); Dual-Host day-to-day also expects the EAC host to be started via EAC `dev-run` (or left running from reset)  
+6. Stop existing processes for **this** application if necessary (this app’s ports/process only — Dual-Host)  
+7. Launch **only** the application being developed (standard local launch: `dotnet run` / host start) — does not stop EAC  
+8. Display a short summary (this app’s URLs + reminder of Dual-Host: EAC URL from the port registry; shared `BreezeOnLocal`)  
 
 `dev-run.ps1` must **never**:
 
 - Recreate databases  
 - Invoke EAC `scripts/dev-reset.ps1`  
 - Reset Docker / docker compose down-up as a reset  
-- Re-import EAC or other configuration  
+- Re-apply EAC or product seed configuration  
 - Perform other destructive environment operations  
+- Stop EAC or sibling product hosts  
 
 If prerequisites are missing, fail fast with a clear error that points the developer to `.\scripts\dev-reset.ps1` for a fresh environment.
 
 ## Consumer apps and EAC reset
 
-Applications that consume EAC (registry, Application Configuration, Security Groups, Data Entities) share the local SQL container and `BreezeOnLocal` database with **`breezeon-system-admin-eac`** ([local-database.md](local-database.md) § Shared local SQL instance and EAC dependency). For these apps:
+Applications that consume EAC (registry, Application Configuration, Security Groups, Data Entities) share the local SQL container and `BreezeOnLocal` database with **`breezeon-system-admin-eac`** ([local-database.md](local-database.md) § Shared local SQL instance and EAC dependency). Onboarding remains **application-centric**: the product repo’s `dev-reset.ps1` is the single morning entry point. For these apps:
 
-1. `dev-reset.ps1` locates the **sibling** EAC checkout (same parent folder as the app repo; folder name `breezeon-system-admin-eac`) and fails fast with a clear error when it is missing.
-2. `dev-reset.ps1` invokes EAC `scripts\dev-reset.ps1` as a **subprocess**. EAC owns the destructive work: database drop/recreate, EAC and platform schema (allowlisted `current_model` consolidation with local fail-fast + required-object smoke), discovery/apply of sibling **Process Engine** full Process Runtime SQL pack (`Global.Process` / `ProcessHistory` / sequence counter + SPs — PE **owns**; EAC **deploys**), bootstrap, and import of EAC configuration discovered in sibling `seed/eac/` folders ([data-portability.md](data-portability.md) § Per-application `seed/eac`; [database.md](database.md) § EAC Framework Synchronization · [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)).
-3. After EAC finishes, the consumer applies its own business schema/seed (`sql/current_model/`, `sql/seed/`) when it owns any, then launches itself. After pulling EAC framework DDL or PE Process Runtime SQL changes, use **`dev-reset`** — `dev-run` does not redeploy System / PE Global objects.
-4. The consumer script **must not** reimplement EAC database drop, EAC/platform schema apply, bootstrap, or EAC configuration import, and must not keep a private copy of EAC SQL configuration or current-state seeds.
-5. `dev-run.ps1` must **not** invoke EAC reset, recreate databases, or re-import configuration. It launches only the consumer application.
+1. `dev-reset.ps1` locates the **sibling** EAC checkout (same parent folder as the app repo; folder name `breezeon-system-admin-eac`) and fails fast with a clear error when it is missing (minimize mental model to “clone EAC next to the app”).
+2. `dev-reset.ps1` invokes EAC `scripts\dev-reset.ps1` as a **subprocess** with **`-SkipLaunch`** so platform reset is non-blocking. EAC owns the destructive work: database drop/recreate, EAC and platform schema (allowlisted `current_model` consolidation with local fail-fast + required-object smoke), discovery/apply of sibling **Process Engine** full Process Runtime SQL pack (`Global.Process` / `ProcessHistory` / sequence counter + SPs — PE **owns**; EAC **deploys**), **EAC-owned** `sql/seed` only (no product seed discovery/merge), and GSA bootstrap ([database.md](database.md) § EAC Framework Synchronization · [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)).
+3. After EAC subprocess finishes, the consumer applies its own business schema (`sql/current_model/`) when it owns any, then applies **this** repo's `seed/eac/` via EAC `scripts/seed-product-owned.ps1 -ProductSeedEacDirectory <explicit path>` (per-repo seed ownership — [data-portability.md](data-portability.md) § Per-application `seed/eac`), then **launches EAC and the product** (Dual-Host end state). After pulling EAC framework DDL or PE Process Runtime SQL changes, use **`dev-reset`** — `dev-run` does not redeploy System / PE Global objects.
+4. The consumer script **must not** reimplement EAC database drop, EAC/platform schema apply, or GSA bootstrap, and must not keep a private copy of EAC SQL configuration or current-state seeds in `sql/seed/`. It **must** execute its own `seed/eac` with an explicit path (no sibling seed scan; no `*.merged.json`).
+5. `dev-run.ps1` must **not** invoke EAC reset, recreate databases, or re-apply seed. It launches only the consumer application (EAC stays up if already running; start EAC with EAC `dev-run` when needed for Dual-Host).
+6. Product `docker-compose.yml` is **not** the day-to-day path for `breezeon-sql-local` — EAC owns the SQL container.
 
 ## Secrets
 
-- Script-oriented configuration (e.g. `MSSQL_SA_PASSWORD`) comes from a local **gitignored** `.env` at the repo root.  
-- OIDC credentials (`AUTHENTICATION__CLIENTID` / `AUTHENTICATION__CLIENTSECRET`) use .NET **User Secrets** locally — not `.env` ([local-development-standard.md](../architecture/identity-and-authentication/local-development-standard.md), [application-model.md](application-model.md)).  
-- Ship `.env.example` documenting required script variables (never real secrets).  
+- Script-oriented configuration comes from a local **gitignored** `.env` at **that** repo root (never cross-repo `.env` discovery).  
+- Required keys (documented in `.env.example`): `MSSQL_SA_PASSWORD`; `AUTHENTICATION__AUTHORITY` / `CLIENTID` / `CLIENTSECRET` (BreezeOn-LOCAL); EAC also may set `IDENTITY__SEEDTENANTIDS`.  
+- `dev-reset.ps1` / `dev-run.ps1` sync `AUTHENTICATION__*` (and `LocalSql:SaPassword` from `MSSQL_SA_PASSWORD` on reset) into .NET **User Secrets** for that repo’s host project — runtime still binds User Secrets ([local-development-standard.md](../architecture/identity-and-authentication/local-development-standard.md)).  
+- Ship `.env.example` documenting required variables (never real secrets).  
 - No passwords hardcoded in scripts or docs.  
 - No secrets committed.  
 - Missing required variables must produce clear errors.  
-- `dev-reset.ps1` may write local User Secrets derived from `.env` (e.g. `LocalSql:SaPassword`).  
-- `dev-run.ps1` verifies required secrets read-only; it must not rewrite them.  
 
 Apps with no script secrets today still keep `.env` / `.env.example` so the script model is uniform (example may state “no required variables”).
 
@@ -122,16 +154,29 @@ Same **script names and UX**; inapplicable steps are no-ops or clearly skipped.
 
 ## README requirements
 
-Each product `README.md` must include a **Local Development** section covering:
+Each product `README.md` (and thin `README_AI.md`) must include a **Local Development** section covering:
 
-- Prerequisites (.NET SDK, Docker Desktop when required, local `.env`)  
-- Morning / fresh: `.\scripts\dev-reset.ps1` (what it does; destructive when applicable)  
-- Day-to-day: `.\scripts\dev-run.ps1` (non-destructive application-only launch)  
+- Prerequisites (.NET SDK, Docker Desktop when required, local `.env`; sibling EAC checkout for consumers)  
+- Morning / fresh: `.\scripts\dev-reset.ps1` (what it does; destructive when applicable; Dual-Host end state)  
+- Day-to-day Dual-Host: EAC `.\scripts\dev-run.ps1` + product `.\scripts\dev-run.ps1` (both stay up)  
 - Required `.env` variables and User Secrets  
-- Expected outcome (URLs, DB name if any)  
+- Expected outcome: **this app’s HTTPS/HTTP URLs** (from the [port registry](#localhost-port-registry-permanent)), **EAC** `https://localhost:7261`, shared DB `BreezeOnLocal`  
+- BreezeOn-LOCAL redirect URIs for this app’s HTTPS port  
 - Common troubleshooting  
 
-Do **not** document invent-your-own startup scripts (`dev-up` / `dev-down` / one-off `start.ps1`). Document only the two standard entry points.
+Do **not** document invent-your-own startup scripts (`dev-up` / `dev-down` / one-off `start.ps1`). Document only the two standard entry points. Do **not** teach stop-EAC-to-run-product, mutual exclusion, or a second local database.
+
+## Validation and enforcement
+
+Every new application **must** before Platform bootstrap completion:
+
+1. Claim unique ports in the [port registry](#localhost-port-registry-permanent).  
+2. Document Dual-Host execution (README + README_AI).  
+3. Document shared-database execution (`BreezeOnLocal`).  
+4. Pass onboarding validation using **only** the documented `dev-reset` / `dev-run` process.  
+5. Demonstrate successful concurrent execution with EAC.  
+
+**Automated enforcement (prefer over docs-only):** STANDARDS ships [`scripts/assert-localhost-ports.ps1`](../scripts/assert-localhost-ports.ps1) — fails when a product `launchSettings.json` HTTPS/HTTP pair is missing from the registry, collides with another owner, or mismatches the registered ports. Run it in the same change set as port claims; product CI may invoke it against the product repo path.
 
 ## Maintenance standard
 
@@ -171,8 +216,9 @@ Product `README_AI.md` must tell agents which script to use for routine vs fresh
 
 Implemented for:
 
-- [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) — `scripts/dev-reset.ps1` + `scripts/dev-run.ps1` (EAC-consuming product; first host with both)  
-- [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) — `scripts/dev-reset.ps1` + `scripts/dev-run.ps1` (+ SQL helpers; platform reset owner)  
+- [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) — `scripts/dev-reset.ps1` + `scripts/dev-run.ps1` (EAC-consuming product; Dual-Host ports `7271`/`5216`)  
+- [`breezeon-busops-const-qcr`](https://github.com/Breeze-On/breezeon-busops-const-qcr) — Dual-Host ports `7272`/`5217`  
+- [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) — `scripts/dev-reset.ps1` (+ `-SkipLaunch`) + `scripts/dev-run.ps1` (platform reset owner; ports `7261`/`5206`)  
 - [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) — `scripts/dev-reset.ps1` (Gallery; no SQL); **`dev-run.ps1` pending adoption**  
 
-Future BreezeOn applications must ship **both** scripts when they add a runnable local host ([application-development-process.md](ai/application-development-process.md) New App Development checklist).
+Future BreezeOn applications must ship **both** scripts, claim ports in the registry, and meet Dual-Host Runtime ([application-development-process.md](ai/application-development-process.md) New App Development checklist).

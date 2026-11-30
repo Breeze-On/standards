@@ -55,10 +55,10 @@ These two concepts must stay **explicitly distinguished** in documentation even 
 | **Purpose** | Routine development and agent verification without Azure SQL (local SQL Server Docker). End-user sign-in still uses Entra OIDC via `BreezeOn-LOCAL` — **no authentication bypass** |
 | **Hosting model** | Developer machine; SQL Server 2022 container via Docker Compose in the application repo |
 | **Authentication model** | **Database:** SQL authentication (`sa`); password from gitignored `.env` (`MSSQL_SA_PASSWORD`) and/or User Secrets (`LocalSql:SaPassword`). **End-user / app:** same Entra OIDC + cookie model as hosted via `BreezeOn-LOCAL` ([local-development-standard.md](../architecture/identity-and-authentication/local-development-standard.md)) — not a separate bypass path |
-| **Database model** | Physical name `{Logical}Local` (EAC: `BreezeOnLocal` on `localhost,1433`); apply `sql/current_model/` then `sql/seed/` |
-| **Intended usage** | Default path for `dotnet run`, local Identity data, and local-ready testing |
+| **Database model** | One shared physical catalog `{Logical}Local` (EAC: `BreezeOnLocal` on `localhost,1433`) for **all** local product hosts — not per-app DBs |
+| **Intended usage** | Default path for Dual-Host (EAC + product concurrent localhost URLs), local Identity data, and local-ready testing |
 
-Org pattern: [local-database.md](local-database.md). Decision context: [ADR-003](../decisions/ADR-003-azure-sql-with-local-docker-sql.md).
+Org pattern: [local-database.md](local-database.md) · Dual-Host: [local-development-scripts.md](local-development-scripts.md) § Dual-Host Runtime. Decision context: [ADR-003](../decisions/ADR-003-azure-sql-with-local-docker-sql.md).
 
 ---
 

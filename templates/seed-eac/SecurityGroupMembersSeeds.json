@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "seeds": [
+    {
+      "file": "REPLACE-UNIQUECODE.REPLACE-BE.security-group-members.json",
+      "applicationUniqueCode": "REPLACE-UNIQUECODE",
+      "businessEntityCode": "REPLACE-BE",
+      "importMode": "add-missing"
+    }
+  ]
+}
