@@ -135,7 +135,7 @@ Shuffle-specific:
 
 - **Filters button is host-owned** in section `HeaderActions` (with Add New). Order: **Add New \| …other actions… \| Filters** (Filters rightmost). Use `@bind-FiltersVisible`, `ToggleFiltersAsync()`, and `FiltersButtonClass` / `HasActiveFilters` for chrome. Do **not** render Filters inside the Shuffle control body.
 - Filter UI is a **card** (same chrome as data rows) under the header separator — not a utility toolbar row. Leading action track is an empty spacer only (no drag handle, delete, or other icons).
-- Visual hierarchy: column headers → branded header separator → filter card → data cards.
+- Visual hierarchy: column headers → border-token header separator → filter card → data cards.
 - **Every data column** renders a filter `BoTextField`; columns without `FilterText` are **disabled**.
 - Filter fields use **4px** vertical margin for a compact card.
 - While **any** filter term is active, the drag/reorder handle is **disabled** and Sortable is not initialized. **No** tooltips, dialogs, or warning chrome. Clearing all filters (via × or emptying text) re-enables reorder automatically.

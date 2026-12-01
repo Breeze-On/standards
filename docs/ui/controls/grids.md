@@ -203,7 +203,7 @@ The library **never** talks to SQL or application repositories.
 - Aggregates are **UI-only** — the library never persists footer values; hosts must not map aggregates to SQL.
 - Recalculates when the cache changes (Add / Remove / NotifyChanged / filters).
 - Align footer cells with the column `Align` (number/currency typically Right).
-- **Separator:** the line above the aggregate row uses the **same** branded primary gradient as the column-header separator (`.bo-grid__header-row::after` tokens) — editable and read-only. The data-row hairline under the last body row is suppressed when an aggregate footer follows (no double line).
+- **Separator:** the line above the aggregate row uses the **same** soft-fade border-token gradient as the column-header separator (`.bo-grid__header-row::after` tokens / `--bo-color-card-container-border`) — editable and read-only. The data-row hairline under the last body row is suppressed when an aggregate footer follows (no double line).
 
 Changing a column's `Title`, `FieldKey`, `Required`, `Align`, `Width`, `WidthPercent`, or `FlexWeight` after first render re-renders the grid (`NotifyColumnsChanged`), so headers and layout stay in sync with dynamic column parameters.
 
@@ -220,7 +220,7 @@ Changing a column's `Title`, `FieldKey`, `Required`, `Align`, `Width`, `WidthPer
 - **Philosophy:** less table / more surface. Typography + whitespace + soft elevation over lines. Flush into the page (no outer card / container border). Eye path: **label → actions → headers → data**.
 - **Header labels:** `BoTextField` label chrome; always **left-aligned**. **Exception — action/icon columns:** no header text (`Title=""`).
 
-- **Header / aggregate separators:** **primary-tinted** gradient under headers and above the aggregate footer (soft edge fade, reduced opacity, 1px) — branded anchor, not a grey table border. Transparent header band (no fill). Same tokens for editable and read-only.
+- **Header / aggregate separators:** soft-fade 1px gradient under headers and above the aggregate footer using `--bo-color-card-container-border` (same token family as row hairlines; soft edge fade, reduced opacity). Transparent header band (no fill). Same tokens for editable and read-only.
 - **Section rule:** standard section header rule **remains** when a section hosts a grid.
 - **Column width:** `table-layout: fixed` + `<colgroup>`; Flex = `100%/n`; Compact ≈12%; action Hug = CSS `--bo-grid-action-col-width` (default `4.75rem`; never `1px` — that clips Edit/Delete). Flex `%` + rem action together fill the table; avoid `calc()` on `<col>`. Table **always 100%** of container.
 - **Header actions:** when the grid owns a section and toolbar is shown: `Title [Add New] [Save] [Filters]` on one line (no dash; Filters only when `ShowFiltersButton`); buttons ~**16px** height, **equal width** (widest label / locale-safe); Add New = **primary** fill; Save / Filters = **secondary**; Filters is **rightmost** (variant hierarchy and ordering: [button.md](button.md); these are section `HeaderActions`, not the [Actions area](../patterns/actions-area.md)). Soft elevation. Extra header/body air only when the section has `HeaderActions` (`bo-section--with-header-actions`) — **not** on ancestor sections that merely nest a grid.
@@ -235,7 +235,7 @@ Changing a column's `Title`, `FieldKey`, `Required`, `Align`, `Width`, `WidthPer
 
 ### Light / Dark
 
-- Separators and header rule use theme tokens / `color-mix` with primary (both modes).
+- Header / aggregate separators use `--bo-color-card-container-border` (both modes). Row hairlines use the same border token family via `color-mix`.
 - Row hover uses tertiary wash (works in both palettes).
 - Toolbar / pager / icon contrast follows `--bo-color-*` from the active theme mode.
 
