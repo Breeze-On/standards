@@ -26,6 +26,7 @@ SSOT: [business-definitions.md](../business-definitions.md). **Completion Gating
 - [ ] Product pages use `Bo*` only (no Fluent types)
 - [ ] No page-local loading overlays (use `IBoPageFreezeService`)
 - [ ] No product CSS forks of Shared UI header/track alignment or truncation
+- [ ] No product CSS forks of Drop-Down / People Picker popup height, option row height, or option truncation (Shared UI `--bo-ddl-*` tokens / `.bo-ddl__option-text` — [forms.md](controls/forms.md#popup-height-option-rows-and-truncation-locked--single-authority))
 - [ ] No product CSS `border-radius` overrides on `.bo-button` (hard standard: `--bo-button-radius` — [button.md](controls/button.md))
 - [ ] Actions use `BoButton` / `BoIconButton` (no raw `<button>`); destructive = `Danger`; one Primary per group
 - [ ] Selection / navigation control chosen per [selection-and-navigation.md](controls/selection-and-navigation.md); guards use the intent event, not change-then-revert
@@ -34,7 +35,7 @@ SSOT: [business-definitions.md](../business-definitions.md). **Completion Gating
 ## Conventions
 
 - [ ] Placeholders are platform defaults (no label/header echo; semantic exceptions documented)
-- [ ] Long closed values truncate; selected values do not resize controls
+- [ ] Long closed values and open Drop-Down / People Picker option rows truncate with ellipsis; `title` only when truncated; selected values do not resize controls
 - [ ] Disabled vs read-only vs N/A (`IsHidden`) used correctly
 - [ ] Admin-facing copy has no implementation identifiers
 - [ ] Navigation / workspace primary view reset documented when context changes

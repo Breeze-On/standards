@@ -335,7 +335,7 @@ Same field chrome as Text Field (label + **4px** label-to-control gap, mandatory
 | `Placeholder` | Optional override. When null/whitespace, uses resource **`Field_DropDown_Placeholder_Default`** ("Select a value"). **Do not** echo the field label or column header — [ux-conventions.md](../patterns/ux-conventions.md) § Placeholders. **Always omitted when `Disabled`** |
 | `ValidationGroup` | Optional group for scoped Submit validation |
 | `Disabled`, `ErrorText` | Standard field chrome; Disabled hides chevron/clear, no open, greyer fill, **muted text (same color as a disabled Text Field)**, and **omits Placeholder** |
-| Closed value overflow | Single-select closed value **truncates** with ellipsis; hover `title` when truncated. Selected values must not widen the control — [ux-conventions.md](../patterns/ux-conventions.md) § Control width and truncation |
+| Closed value overflow | Single-select closed value **truncates** with ellipsis; native `title` **only when truncated** (Shared UI `bo-popup.js`). Selected values must not widen the control — [ux-conventions.md](../patterns/ux-conventions.md) § Control width and truncation |
 
 ### Data Entity-backed lists (product Process forms)
 
@@ -344,19 +344,33 @@ DE-backed `BoDropDownList` on product `{UniqueCode}.Process` forms loads via SHA
 ### Search and list
 
 - Search lives in the **expanded panel** as a **fixed first row** (always available — including `DisplayCode` and `AllowMultiple`).
-- Expanded panel is a **fixed** popover via `boPopup` / `bo-popup.js` (same escape path as Date Field): overlays shell cards and dialogs with `overflow: auto` (e.g. Settings); width matches the closed control; options `max-height` grows into available viewport space under (or above) the control, then scrolls inside the options region only when the list is taller than that space.
+- Expanded panel is a **fixed** popover via `boPopup` / `bo-popup.js` (same escape path as Date Field): overlays shell cards and dialogs with `overflow: auto` (e.g. Settings); width matches the closed control.
 - Type filters where **Description contains** the query (case-insensitive). When **`DisplayCode`** is on (Code is shown in the list), also match **Code**.
 - Static `Items` only: show at most **100** client-filtered matches in the panel (display cap — narrow with search). Large catalogs use **`ItemsProvider`** retrieval Top-N instead (see Drop-Down data retrieval).
 - On open, focus moves to the search box (type without an extra click).
 - Clear: single-select control **×** clears Value; multi-select keeps per-chip × plus a control **×** that clears all Codes.
 - Selected rows: bold + soft elevated/shadow highlight; left accent bar **1.5px**, soft-rounded (not full corner wrap); no list checkboxes for multi.
-- Gallery seed (code-local): `DDL_0001`…`DDL_0150` / `Drop-Down List Value 001`…`150`.
+- Gallery seed (code-local): `DDL_0001`…`DDL_0150` / `Drop-Down List Value 001`…`150` (`DDL_0002` uses a long Description for ellipsis / conditional-title demo).
+
+### Popup height, option rows, and truncation (locked — single authority)
+
+Shared UI owns popup/option layout for every Drop-Down List and every control that reuses its panel (including People Picker). There is **no** public `MaxHeight` / `ItemHeight` / `VisibleItemCount` API. Product CSS/API forks are **unsupported** unless approved as a Shared UI / STANDARDS framework enhancement.
+
+| Concern | Standard |
+| --- | --- |
+| Option row height | Authoritative token **`--bo-ddl-option-row-height`** (`32px` pitch, including vertical margin contribution). All option rows share this height. |
+| Options max height | **`--bo-ddl-options-max-height`**: `calc(var(--bo-ddl-option-row-height) * 8)` → approximately **8** visible rows, then scroll inside `.bo-ddl__options`. Tokens: [tokens.md](../foundations/tokens.md). |
+| Viewport fit | `bo-popup.js` may **shrink** the options region further when space under/above the control is tight; it must **not** expand past the 8-row standard cap. |
+| Option text | **Single line only** — `white-space: nowrap`, `overflow: hidden`, `text-overflow: ellipsis` on `.bo-ddl__option-text`. No word wrap; no multi-line option values. |
+| Conditional tooltip | Native `title` on truncated option text **and** truncated closed value — set only when `scrollWidth > clientWidth` (`bo-popup.js` on hover/focus). Fully visible text has **no** tooltip. |
+| Accessibility | Keyboard focus receives the same conditional `title` as pointer hover. Filtering, selection, and keyboard navigation behavior are unchanged. |
+| Enforcement | Apps inherit via Shared UI package. Do **not** raise `.bo-ddl__options` max-height, re-enable wrap on option text, or add product-local popup forks. Future selectors must reuse `BoDropDownList` / `.bo-ddl__panel` + `boPopup`. |
 
 ### Label and chrome
 
 Same as Text Field for editable chrome and deferred mandatory validation (invalid = input border only): shared label gap, md corner radius on the closed control. Multi-height fields: `BoRow` uses **`align-items: start`** when any child is multi/tall; single-line controls stay optically centered in their slot. See [layout.md — Row](../layout/layout.md#row-borow).
 
-**Gallery reference:** Components Drop-Down List — Parameters: Mandatory / Disabled / DisplayCode / AllowMultiple / KeepOpen / ClearAfterSelect / Hide editable; Preview (editable + read-only + Backend Value); Settings dialog Language / Timezone rows. KeepOpen and ClearAfterSelect are disabled in Gallery when AllowMultiple is on.
+**Gallery reference:** Components Drop-Down List — Parameters: Mandatory / Disabled / DisplayCode / AllowMultiple / KeepOpen / ClearAfterSelect / Hide editable; Preview (editable + read-only + Backend Value); long-value option (`DDL_0002`) for ellipsis / conditional title; Settings dialog Language / Timezone rows. KeepOpen and ClearAfterSelect are disabled in Gallery when AllowMultiple is on.
 
 These Drop-Down List rules are **org standards** for every `BoDropDownList` usage.
 
@@ -365,7 +379,7 @@ These Drop-Down List rules are **org standards** for every `BoDropDownList` usag
 **Display name:** People Picker.  
 **Component:** `BoPeoplePicker` in [breezeon-system-shared-ui](https://github.com/Breeze-On/breezeon-system-shared-ui).
 
-Platform-standard **user** selector for BreezeOn applications (group membership, ownership, approvers, assignees). Visually and behaviorally a specialized Drop-Down List (same sizing, label gap, mandatory asterisk, validation chrome, disabled/read-only, chips, popup, debounce). Composes `BoDropDownList`; public API remains `Bo*` only.
+Platform-standard **user** selector for BreezeOn applications (group membership, ownership, approvers, assignees). Visually and behaviorally a specialized Drop-Down List (same sizing, label gap, mandatory asterisk, validation chrome, disabled/read-only, chips, popup, debounce). Composes `BoDropDownList`; public API remains `Bo*` only. **Inherits** Drop-Down List popup height, option row height, single-line ellipsis, and conditional truncation tooltips via that composition — no People Picker–local popup implementation.
 
 | Parameter | Role |
 | --- | --- |

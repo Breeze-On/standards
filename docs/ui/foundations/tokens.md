@@ -205,6 +205,15 @@ Emitted by `BoThemeProvider` (z-index / focus are fixed values; freeze scrim/blu
 | `--bo-z-page-freeze` | `12000` | Page freeze (above toast) — [overlays.md](../shell/overlays.md) |
 | `--bo-focus-ring` | `0 0 0 2px var(--bo-color-primary)` | Shared keyboard focus ring on interactive controls (buttons, tabs, nav — not the editable field full-border focus) |
 
+### Drop-Down List popup tokens (current)
+
+Emitted on `.bo-ddl__panel` in Shared UI `breezeon-ui.css` (single authority — not product-overridable). Behavior: [forms.md § Drop-Down List](../controls/forms.md#popup-height-option-rows-and-truncation-locked--single-authority).
+
+| CSS variable | Value | Used for |
+| --- | --- | --- |
+| `--bo-ddl-option-row-height` | `32px` | Authoritative option row pitch (includes vertical margin contribution) |
+| `--bo-ddl-options-max-height` | `calc(var(--bo-ddl-option-row-height) * 8)` | Options scroll region cap (~8 visible rows); `bo-popup.js` may shrink further for viewport fit, never expand past this standard |
+
 **Editable field editing chrome (Concept A):** Text / Number / Date (and DDL closed box) use `--bo-color-field-border-hover` / `--bo-color-field-border-focus` for a **full 1px border** focus model, plus `--bo-color-caret` and `--bo-color-selection-*` for native caret/selection styling. Do not introduce custom caret or selection engines. See [forms.md](../controls/forms.md#editing-visuals-and-native-interaction-locked).
 
 ## Theme options (`AddBreezeOnUI(configureTheme)`)
