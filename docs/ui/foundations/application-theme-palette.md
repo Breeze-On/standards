@@ -45,7 +45,7 @@ The **only** user-configurable theme inputs that may **ever** be persisted in ap
 - `secondaryColor`
 - `tertiaryColor`
 
-Derived values — including hover, pressed, selected, subtle surfaces, borders, foregrounds, **FocusIndicator**, **OnPrimary**, dark-mode counterparts, accessibility variants, and any other generated colors — are **implementation outputs only**. They must **never** become application-definition fields, onboarding inputs, customer-branding fields, or host-configurable triad peers. Future requests to customize generated colors must be handled by changing **palette-generation logic**, not by expanding the schema.
+Derived values — including hover, pressed, selected, subtle surfaces, borders, foregrounds, **FocusIndicator**, **OnPrimary**, **OnTertiary**, dark-mode counterparts, accessibility variants, and any other generated colors — are **implementation outputs only**. They must **never** become application-definition fields, onboarding inputs, customer-branding fields, or host-configurable triad peers. Future requests to customize generated colors must be handled by changing **palette-generation logic**, not by expanding the schema.
 
 **Agents must not** introduce a `FocusIndicator` (or any Generated Runtime Role) Step 1 / schema / `BoThemePaletteModeConfiguration` field to compensate for palette-generation gaps.
 
@@ -85,6 +85,7 @@ Secondary and Tertiary may use per-mode derivation for Dark (existing role-speci
 | `Subtle` | Subtle | Subtle brand wash | Tertiary / canvas mixes | Never | Yes | No | Soft washes |
 | `FocusIndicator` | Focus indicator | **Always derived from Primary**; mapped to `--bo-color-field-border-focus` / `--bo-focus-ring` | Exact Primary if ≥3:1 vs adjacent surface; else closest accessible variant | **Never** | Yes | No | Field focus borders, keyboard rings |
 | `OnPrimary` | On Primary | Accessible foreground on Primary fills | Best AA on-color (`#FFFFFF` / `#000000`) | Never | Yes | No | Primary buttons, Theme-Invariant Brand Surface glyphs |
+| `OnTertiary` | On Tertiary | Accessible foreground on Tertiary fills | BestOnColor(Tertiary) — **contrast vs tertiary background**, not theme mode alone | Never | Yes | No | Selected header tabs, panel-nav selected, tertiary hover text |
 | `BorderAccent` | Border accent | Brand-tinted borders when mapped | Primary mix toward card border | Never | Yes | No | Derived border accents |
 | `AccessibleVariants` | Accessible variants | Documented substitutions when exact role fails contrast | Generator `AccessibleVariants` list | Never | Yes | No | Review / inventory export |
 
@@ -144,6 +145,7 @@ From the three brand colors (or platform defaults), Shared UI (`BoThemePaletteGe
 | Secondary / Tertiary | A (Light exact); Dark may use role-specific derivation | |
 | FocusIndicator | B | From Primary; never configurable |
 | OnPrimary | B | AA on-color foreground |
+| OnTertiary | B | BestOnColor(Tertiary) — selected tab / panel-nav foreground |
 | Pressed / selected / subtle / borders | B | When mapped |
 | Success / Warning / Error / Info | C (defaults); optional host override outside Step 1 | Prefer platform defaults |
 
@@ -205,7 +207,7 @@ ThemePalette
     [optional] Success, Warning, Error, Info
 ```
 
-**Not host-configurable:** FocusIndicator, OnPrimary, hover/pressed/selected (except PrimaryHover as generator output already folded into accents), AccessibleVariants.
+**Not host-configurable:** FocusIndicator, OnPrimary, OnTertiary, hover/pressed/selected (except PrimaryHover as generator output already folded into accents), AccessibleVariants.
 
 Rules:
 

@@ -124,6 +124,8 @@ Does **not** render section content. Item DOM ids: `bo-panel-nav-{key}`.
 
 **Validation:** `Key` ≡ field `ValidationGroup`. After Submit (`Validate(null)`), failed groups show `BoValidationFailBadge` in the left icon slot (same contract as header tabs).
 
+**Selected chrome:** selected item fill is Tertiary; selected text/icon uses `--bo-color-on-tertiary` (BestOnColor of Tertiary — contrast vs fill, not theme mode alone). Same contract as header tabs ([shell.md](../shell/shell.md#header-tabs-optional-page-sections)).
+
 ## Keep-alive content — `BoKeepAlivePanels` / `BoKeepAlivePanel`
 
 Layout primitive (not a second Tabs framework; not owned by Navigation).

@@ -65,6 +65,7 @@ Baseline: [accessibility.md](../foundations/accessibility.md).
 | --- | --- |
 | Roles | `role="tablist"` (`aria-orientation="horizontal"`) → `role="tab"` → `role="tabpanel"` |
 | Name | Optional `AriaLabel` on `BoTabs` for the tablist; tabs expose their visible label |
+| Selected chrome | Fill = Tertiary (traveling indicator); text/icon = `--bo-color-on-tertiary` (BestOnColor of Tertiary — contrast vs fill, not theme mode alone) — [shell.md](../shell/shell.md#header-tabs-optional-page-sections) |
 | State | `aria-selected` on every tab |
 | Association | Tab `aria-controls` → panel id `bo-tab-panel-{TabKey}`; panel `aria-labelledby` → tab id `bo-tab-{TabKey}` (`RenderAriaControls` default true; set false only when no panels exist) |
 | Focus | Roving `tabindex`: only the selected tab (first tab if none) is in the Tab order |

@@ -70,10 +70,10 @@ Pages **may omit** tabs. When present, use `BoAppHeader.TabsContent` with `BoTab
 | --- | --- |
 | Width | Dynamic / content-hug; label nowrap; strip `overflow-x: auto` when tabs exceed the header |
 | Content | Icon (`BoIcon`, **16px**) + label (**13px**); vertically center-aligned |
-| Default colors | Black text/icon; transparent background |
+| Default colors | Unselected: `--bo-color-section-tab-label`; transparent background |
 | Corner radius | **`--bo-button-radius`** (aliases `--bo-radius-md` / **8px**) — aligned with button chrome; not `--bo-radius-full` |
-| Hover (unselected) | Tertiary fill + button-radius chrome + lift; selected has no hover; honor `prefers-reduced-motion` (no lift) |
-| Selected | Traveling tertiary **indicator** (`.bo-tabs__indicator`) via shared selection travel ([motion.md](../foundations/motion.md)); host-authoritative `SelectedTab`; enterprise / navigation-reinforcing motion character |
+| Hover (unselected) | Tertiary fill + **`--bo-color-on-tertiary`** foreground + button-radius chrome + lift; selected has no hover; honor `prefers-reduced-motion` (no lift) |
+| Selected | Traveling tertiary **indicator** (`.bo-tabs__indicator`) via shared selection travel ([motion.md](../foundations/motion.md)); selected text/icon = **`--bo-color-on-tertiary`** (BestOnColor of Tertiary — contrast vs selected fill, **not** theme mode alone). Identical tertiary fills across modes ⇒ identical selected foregrounds unless a11y requires otherwise. |
 | Host script | `_content/BreezeOn.UI/js/bo-sliding-selection.js` (same module as `BoToggle`; no tabs-specific script) |
 | Vertical separator | Border-token rule centered in the gap between tabs (16px gap) |
 | Horizontal divider under titles | **None** (tabs sit under the title row with no rule between) |

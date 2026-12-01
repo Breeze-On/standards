@@ -85,14 +85,15 @@ Shared UI owns structural surfaces as Class C Platform Standard Roles ([applicat
 | `color-process-context-purple-soft` | `--bo-color-process-context-purple-soft` | `#F0E8F8` | `#2E1A45` | Context Card soft fill for Purple |
 | `color-process-context-green` | `--bo-color-process-context-green` | `#0E700E` | `#4ADE80` | Context Card cool starter accent (Green) |
 | `color-process-context-green-soft` | `--bo-color-process-context-green-soft` | `#E0F5E0` | `#14351A` | Context Card soft fill for Green |
-| `color-process-context-gold` | `--bo-color-process-context-gold` | `#9A7B3C` | `#C9AE6E` | Context Card warm accent (Gold) — brand-aligned overrides (e.g. QCR Status) |
-| `color-process-context-gold-soft` | `--bo-color-process-context-gold-soft` | `#F5EEDF` | `#322A14` | Soft fill for Gold |
-| `color-process-context-bronze` | `--bo-color-process-context-bronze` | `#8B6B45` | `#C4A07A` | Context Card warm accent (Bronze / tan) |
-| `color-process-context-bronze-soft` | `--bo-color-process-context-bronze-soft` | `#F3E9DE` | `#2E2218` | Soft fill for Bronze |
-| `color-process-context-burgundy` | `--bo-color-process-context-burgundy` | `#7A2430` | `#C45C6A` | Context Card warm accent (Burgundy — distinct from Primary red) |
-| `color-process-context-burgundy-soft` | `--bo-color-process-context-burgundy-soft` | `#F6E8EA` | `#2A1216` | Soft fill for Burgundy |
-| `color-process-context-warmbrown` | `--bo-color-process-context-warmbrown` | `#6E5C3F` | `#B09A74` | Context Card warm accent (WarmBrown / olive-beige) |
-| `color-process-context-warmbrown-soft` | `--bo-color-process-context-warmbrown-soft` | `#F0EBE2` | `#241E14` | Soft fill for WarmBrown |
+| `color-process-context-gold` | `--bo-color-process-context-gold` | `#B07E08` | `#F0C94A` | Context Card warm accent (Gold) — vibrant; e.g. QCR Status |
+| `color-process-context-gold-soft` | `--bo-color-process-context-gold-soft` | `#FFF6D0` | `#3D3010` | Soft fill for Gold (≥3:1 with accent) |
+| `color-process-context-bronze` | `--bo-color-process-context-bronze` | `#C96E28` | `#F0A050` | Context Card warm accent (Bronze / tan) |
+| `color-process-context-bronze-soft` | `--bo-color-process-context-bronze-soft` | `#FFE6CC` | `#3A2010` | Soft fill for Bronze |
+| `color-process-context-burgundy` | `--bo-color-process-context-burgundy` | `#C41230` | `#FF6B82` | Context Card warm accent (Burgundy — distinct from Primary red) |
+| `color-process-context-burgundy-soft` | `--bo-color-process-context-burgundy-soft` | `#FFE5EA` | `#3A1018` | Soft fill for Burgundy |
+| `color-process-context-warmbrown` | `--bo-color-process-context-warmbrown` | `#A68620` | `#E0C050` | Context Card warm accent (WarmBrown / olive-gold) |
+| `color-process-context-warmbrown-soft` | `--bo-color-process-context-warmbrown-soft` | `#F7F0C8` | `#2E2810` | Soft fill for WarmBrown |
+| `color-on-tertiary` | `--bo-color-on-tertiary` | `#000000` | `#FFFFFF` | Generated BestOnColor on Tertiary — selected tab / panel-nav foreground (platform defaults shown) |
 | `color-overlay-scrim` | `--bo-color-overlay-scrim` | `rgba(0,0,0,0.35)` | `rgba(0,0,0,0.35)` | Modal / profile-menu scrim |
 | `page-freeze-scrim` | `--bo-page-freeze-scrim` | `rgba(0,0,0,0.28)` | `rgba(0,0,0,0.28)` | Page freeze backdrop tint (`BoThemeOptions.ColorPageFreezeScrim`) |
 | `color-nav-text` | `--bo-color-nav-text` | `#FFFFFF` | `#FFFFFF` | Unselected nav text/icon |
@@ -114,7 +115,8 @@ Process View standardizes **accent placement and usage** on `BoCardContext` (lef
 | --- | --- |
 | Mechanism | SHARED-UI owns how accents render and ships named accent families. Apps may set `BoCardContextAccent` (including explicit **Neutral**) or omit Accent so `BoContextCardAccentPlanner` auto-assigns cool starters. |
 | Cool starters | `--bo-color-process-context-{blue\|turquoise\|purple\|green}(-soft)` — planner default sequence. **INV** uses these explicitly as a product choice. |
-| Warm families | `--bo-color-process-context-{gold\|bronze\|burgundy\|warmbrown}(-soft)` — brand-aligned overrides (e.g. **QCR** Status→Gold, Start Date→Bronze, Auditor→Burgundy, Budget→WarmBrown). Enterprise warm metals / earth tones — not sports chrome. |
+| Warm families | `--bo-color-process-context-{gold\|bronze\|burgundy\|warmbrown}(-soft)` — brand-aligned overrides (e.g. **QCR** Status→Gold, Start Date→Bronze, Auditor→Burgundy, Budget→WarmBrown). **Vibrant** enterprise metals / earth tones for rapid scanning — not muted taupe and not sports chrome. Accent-on-soft ≥3:1. |
+| Vibrancy | Context Card accents must be visually distinctive and intentionally vibrant. Avoid excessively muted palettes unless required for accessibility. Apps may ship unique families via SHARED-UI, but must follow the same placement / soft-tile / contrast principles. |
 | Branding / themes | Align Context Card accents through SHARED-UI families (extend tokens/enum when new approved families are needed). Apps must **not** fork card CSS. |
 | Default vs Neutral | Auto-assigned accents for mandatory card sets must **not** silently default everything to Neutral. Neutral is **opt-in**. |
 | Reuse ban | Do **not** reuse `--bo-color-process-context-*` for unrelated badges, alerts, banners, pills, toasts, or buttons. |

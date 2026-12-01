@@ -117,7 +117,7 @@ Hardcoded Status **Value** (localized constant such as `"Processing"`) is allowe
 | App | Accent selection |
 | --- | --- |
 | **INV** | Explicit Blue / Turquoise / Purple / Green (cool starters) — INV product choice, not a platform mandate. |
-| **QCR** | Explicit Gold / Bronze / Burgundy / WarmBrown (warm SHARED-UI families) aligned to 49ers-inspired brand language without sports chrome. |
+| **QCR** | Explicit Gold / Bronze / Burgundy / WarmBrown — **vibrant** warm SHARED-UI families aligned to 49ers-inspired brand language without sports chrome or muted taupe. |
 
 Default for new apps: `BoContextCardAccentPlanner` cool starters unless the app sets explicit accents.
 

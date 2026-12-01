@@ -25,6 +25,12 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - [ ] Keyboard focus across representative forms, navigation, buttons, grids, and dialogs uses the generated focus token
 - [ ] FocusIndicator was **not** added as a Step 1 or `BoThemePaletteModeConfiguration` field
 
+## Interactive-state foregrounds
+
+- [ ] Selected header-tab / panel-nav foreground uses `--bo-color-on-tertiary` (BestOnColor of Tertiary), not theme-mode label color alone
+- [ ] Identical semantic selected backgrounds yield identical selected foregrounds unless accessibility requires otherwise
+- [ ] OnTertiary was **not** added as a Step 1 / host triad peer
+
 ## Consistency
 
 - [ ] No application-local palette CSS forks (`breezeon-ui.css` remains authoritative)
@@ -70,3 +76,5 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - Application-local surface CSS forks or component hardcoded surface colors
 - High-contrast Light field-on-card pairs that create a sticker / pasted-tile reading
 - Reintroducing brand-hue tint into Platform Standard Dark neutrals
+- Forcing selected-tab / panel-nav text white or black by theme mode when Tertiary contrast requires the opposite
+- Excessively muted Context Card accent families that defeat rapid scanning (unless required for a11y)
