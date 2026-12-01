@@ -51,8 +51,8 @@ This document does **not** replace detailed standards. It is the authoritative *
 
 | Script | Needed for |
 | --- | --- |
-| `bo-theme-mode.js` | Theme-mode cookie helpers; sets `document.documentElement.dataset.boThemeMode` |
-| `bo-branding.js` | Browser Favicon sync from generated Customer Logo favicon (`boBranding.setFavicon`) |
+| `bo-theme-mode.js` | Theme-mode cookie helpers; sets `document.documentElement.dataset.boThemeMode` (+ `color-scheme`) before first paint so `breezeon-ui.css` can paint the correct canvas |
+| `bo-branding.js` | Browser Favicon sync (`boBranding.setFavicon`); also applies `<meta name="bo-favicon">` immediately when present |
 | `bo-locale.js` | Locale cookie helpers for `bo-culture` / `bo-timezone` |
 | `bo-popup.js` | Fixed-position panels for `BoDropDownList`, `BoPeoplePicker`, and `BoDateField` |
 | `bo-number-field.js` | **Required for `BoNumberField`** (key filter, focus/blur bridge, display sync) |
@@ -100,12 +100,12 @@ Include **all eight** core `bo-*.js` scripts even if a page does not use every c
 | Theme Palette | Optional three brand colors → derived `Configure<BoThemePaletteConfiguration>(…)` Light/Dark accents (hover and other roles are derived, not Step 1 fields) | [application-theme-palette.md](foundations/application-theme-palette.md) |
 | Error Message options | `Configure<BoErrorMessageOptions>(o => o.ApplicationDisplayName = "…")` after `AddBreezeOnUI` (same Display Name as branding) | [error-messages.md](shell/error-messages.md) |
 | Browser title | Each page uses `<BoDocumentTitle PageTitle="…" />` → `<Page Title> - <Application Display Name>` | [application-branding.md](shell/application-branding.md) |
-| Browser Favicon script | Include `_content/BreezeOn.UI/js/bo-branding.js` in host `App.razor` | [application-branding.md](shell/application-branding.md) |
+| Browser Favicon | Static `<link rel="icon" … data-bo-favicon="true">` (and optional `<meta name="bo-favicon" content="…">`) in host `App.razor` must use the same URL as `BoBrandingOptions.BrowserFaviconSrc` — do **not** default to `_content/BreezeOn.UI/brand/favicon.svg` unless that is the app’s brand. Include `_content/BreezeOn.UI/js/bo-branding.js` | [application-branding.md](shell/application-branding.md) |
 | Access Denied footer | Whenever `BoAccessDenied` is shown (route deny or in-page), **`BoAppShell.ShowFooter = false`** — MUST means implemented on the product host | [error-messages.md](shell/error-messages.md) |
 | Localization | Supported cultures `en` / `fr` + `UseRequestLocalization()` | [i18n.md](foundations/i18n.md) |
 | App-owned resources | Product `.resx` + locale-aware localizer; never use Gallery `BoUi` as the product glossary | [i18n.md](foundations/i18n.md) |
 
-Platform consumption summary: [application-model.md](../application-model.md). Note: early scripts reduce theme/locale flash only partly; CSS variables are still emitted by `BoThemeProvider` after the circuit renders (see [tokens.md](foundations/tokens.md)).
+Platform consumption summary: [application-model.md](../application-model.md). Theme-mode early paint: `bo-theme-mode.js` + `breezeon-ui.css` html dataset backgrounds; HTTP cookie restore in `BoThemeModeService` (see [tokens.md](foundations/tokens.md)).
 
 ## New page development checklist
 

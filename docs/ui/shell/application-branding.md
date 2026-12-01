@@ -180,6 +180,7 @@ Only these user-configurable theme inputs may be persisted in application-defini
 | --- | --- |
 | Options | `Configure<BoBrandingOptions>(…)` after `AddBreezeOnUI` |
 | Bootstrap | `BoProviders` → `BoBrandingBootstrap` applies options and syncs favicon |
+| First paint | Host `App.razor` static `<link rel="icon" …>` (and optional `<meta name="bo-favicon">`) must already point at `BrowserFaviconSrc` so the correct favicon is present before circuit restore |
 | Customer Name | `customerName` → expanded-nav `BrandText` (default `BreezeOn`); hidden when minimized |
 | Application Logo | `app-logo.svg` via `BoNavHub ApplicationLogoSrc` |
 | Customer Logo | `customer-logo.svg` → generated `nav-logo.svg` / `favicon.svg` via `BoNavPane` + favicon bindings |
