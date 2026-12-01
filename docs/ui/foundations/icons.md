@@ -62,8 +62,9 @@ Context Cards use Fluent **Regular** glyphs via `BoIcon` at Size **24** (SHARED-
 
 | Typical fact | Suggested `Name` | Fallback |
 | --- | --- | --- |
-| Status | `Globe` | — |
-| Date / receive date | `CalendarClock` | `CalendarLtr` |
+| Status (**mandatory first card**) | `Globe` | — |
+| Date / receive date / start date | `CalendarClock` | `CalendarLtr` |
+| People / ownership / auditor | `Person` | `PersonAccounts` |
 | Budget / wallet amount | `Wallet` | — |
 | Invoice / total amount | `Money` | — |
 | Context Cards collapse | `ChevronUp` / `ChevronDown` | — |

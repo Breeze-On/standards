@@ -103,6 +103,8 @@ Secondary and Tertiary may use per-mode derivation for Dark (existing role-speci
 | `Semantic*` | Semantic status | Success / warning / error / info defaults | Platform palette | Host exception only | No | Yes | Toasts, validation |
 | `SaveDiscard` | Save / Discard | Soft action families | Platform palette | No | No | Yes | Footer persistence |
 
+**Surface ladder (locked):** Platform Standard Roles form a Canvas → Card → Field elevation system in both themes ([tokens.md](tokens.md) § Platform Standard surface ladder). Light steps are subtle (anti-sticker: fields must not read as pasted white tiles). Dark neutrals are **brand-neutral charcoal** (near-zero chroma) — not green-tinted and **not** generated from application brand triads. Brand triad continues to own navigation, primary actions, FocusIndicator, and Theme-Invariant Brand Surfaces only.
+
 Full structural inventory: [tokens.md](tokens.md). When a custom Primary is active, **field focus** leaves Platform Standard green and is re-derived as Generated Runtime `FocusIndicator` — rest field chrome remains platform-owned unless token architecture already derives it.
 
 ---

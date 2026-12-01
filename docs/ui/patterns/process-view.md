@@ -9,6 +9,21 @@ Related: [ADR-024](../../../decisions/ADR-024-platform-process-root.md) · [ADR-
 
 Standardized **read-only** viewing of a persisted process across applications.
 
+## Mandatory platform pattern
+
+Process View is a **mandatory BreezeOn platform pattern**. New applications include Process View by default unless requirements **explicitly exclude** it. Emerging Process View standards apply to all applications by default (inherit — do not opt in).
+
+Architecture / planning review **must** cover:
+
+1. Header (AppTitle / stacked layout)
+2. Subtitle
+3. Context Cards
+4. General Information
+5. Process History
+6. Any future mandatory Process View sections
+
+Silent omission of any mandatory capability is a **platform compliance failure**, not a stylistic choice.
+
 ## Route contract
 
 ```text
@@ -24,7 +39,9 @@ Standardized **read-only** viewing of a persisted process across applications.
 | --- | --- |
 | Platform capability, shared pattern, route contract, loading/error/read-only rules | breezeon-system-shared-ui |
 | Process-View **header** framework — rendering, layout, interactions, responsive behavior, collapse, accessibility, visual styling | breezeon-system-shared-ui |
-| Which Context Cards appear; card order; Icon / Label / Value; **Accent selection** (including Neutral, repeats, or branding-aligned SHARED-UI accents) | Product application |
+| Context Card **presence** (non-empty, Status-first) — **mandatory platform compliance** | Product application (must satisfy) |
+| Which **non-Status** Context Cards appear; Icon / Label / Value; optional Accent override | Product application |
+| Accent **generation / families / tokens** (palette-derived + starter fallback) | breezeon-system-shared-ui |
 | Tabs / sections / fields / body layout composition for the application | Product application |
 
 Applications provide **configuration and data only**. Applications must **not** customize Context Card visuals (fonts, colors, borders, shadows, radii, templates, or card CSS). Branding-aligned accents are delivered through SHARED-UI accent families / theme tokens — not app-level style forks.
@@ -36,9 +53,9 @@ Applications provide **configuration and data only**. Applications must **not** 
 | App Title | **`[Request Number] - [Application Name]`** — Request Number via Process Engine formatter ([ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md)); Application Name = Application Display Name. This is the **Process-View header standard** (exception to inline Home/other-page title patterns). |
 | Browser document title | **Request Number only** (not the composite App Title) so branding does not emit `RN - App - App` — [application-branding.md](../shell/application-branding.md) |
 | SubTitle | Contextual information line **stacked beneath** App Title (`BoAppHeader` `TitleLayout=Stacked`); **no** `  -  ` separator. Concise value summary without field labels (e.g. `PO323409 \| Supplier 001 \| Budget A_0001`). Truncate with ellipsis + native `title` when overflowing. |
-| Context Cards | SHARED-UI `BoContextCards` + `BoCardContext` under SubTitle, above header tabs. Apps configure Icon / Label / Value / optional Accent — [§ Process-View header](#process-view-header-locked). |
+| Context Cards | **Mandatory** SHARED-UI `BoContextCards` + `BoCardContext` under SubTitle, above header tabs. **Zero cards = invalid** (compliance failure). Card[0] = Status. Preferred: Status + 3 business-context cards — [§ Process-View header](#process-view-header-locked). |
 | Footer | **No** page footer / sticky action footer (`ShowFooter=false`) |
-| Fields | **Read-only display** — **not** `Disabled`. Prefer the **same typed control** as initiation with `ReadOnly=true` so formatting semantics match (Number → `BoNumberField` with same currency/%/decimals; Date → `BoDateField` with same `Mode`; multiline → `BoTextArea`). Request Number uses `BoFieldReadOnly` on Process View (initiation uses Disabled `BoTextField` — [process-request-section.md](process-request-section.md)). `BoFieldReadOnly` otherwise for already-formatted scalars / resolved lookup text. See [forms.md § Read-only formatting parity](../controls/forms.md#read-only-formatting-parity-locked) |
+| Fields | **Read-only display** — **not** `Disabled` and **not** editable-control chrome for people/lookups. Prefer **display-result parity** with initiation: Number → `BoNumberField` `ReadOnly=true` (same currency/%/decimals/alignment); Date → `BoDateField` `ReadOnly=true` (same `Mode`); multiline → `BoTextArea` `ReadOnly=true`. People and lookups → `BoFieldReadOnly` with host-resolved **display text** matching the editable closed value (`DisplayText` / BD `displayFormat`) — **not** `BoPeoplePicker` / `BoDropDownList` on Process View. Request Number uses `BoFieldReadOnly` ([process-request-section.md](process-request-section.md)). See [forms.md § Read-only formatting parity](../controls/forms.md#read-only-formatting-parity-locked). **Truncation:** Process View inherits default non-wrapping read-only scalars (`IsWrapping=false`) via `BoFieldReadOnly` / typed ReadOnly — single-line ellipsis + title only when truncated; no app-local truncation CSS. Set `IsWrapping=true` only when a field intentionally wraps |
 | General Information layout | Mirror initiation **business** sections (e.g. Request Details) when the app has them — **same rows/fields and formatting**. Do **not** place **Process Request** on this tab. Do **not** keep a separate Purpose-of-Service section if initiation places Purpose as Request Details Row 4 |
 | Tabs | At least **General Information** + **Process History** |
 | Tab icons | General Information: `Form` Regular 16. Process History: **`Flowchart` Regular (outlined) 16** — same in every app (`BoProcessViewRoute.ProcessHistoryIconName`). Do **not** use `History`. — [icons.md](../foundations/icons.md) |
@@ -70,22 +87,39 @@ Use `BoAppHeader` `TitleLayout=Stacked` and `ContextCardsContent`. Hosts push ti
 
 Context Cards are a **lightweight contextual layer** (process identification facts). They are **not** KPI cards and **not** a dashboard.
 
-**Framework standardizes (behavior / structure):** layout; hierarchy (label vs value); accent **placement** and **usage** (subtle left accent + icon tile soft fill — no large colored surfaces); responsive wrap; order stability; collapse; accessibility; SHARED-UI visual chrome.
+**Zero Context Cards is invalid** — a platform compliance failure, not a stylistic choice.
 
-**Framework does not standardize specific hues.** Accent is a **configurable mechanism**. Product apps choose accents (or Neutral). Blue / Turquoise / Purple / Green shipped by SHARED-UI are **starter families** and **INV’s product choice** — not required Process-View colors. Future apps (blue-, red-, orange-, or customer-branded themes) align accents with approved branding via SHARED-UI accent / theme tokens **without** forking Process-View framework code or app-local card CSS.
+**Framework standardizes (behavior / structure):** layout; hierarchy (label vs value); accent **placement** and **usage** (subtle left accent + icon tile soft fill — no large colored surfaces); responsive wrap; order stability; collapse; accessibility; SHARED-UI visual chrome; **palette-derived accent generation** with starter fallback — [tokens.md](../foundations/tokens.md#context-card-accent-mechanism).
 
 | Concern | Standard |
 | --- | --- |
+| Presence | **Mandatory.** `SetCards` / equivalent must push a **non-empty** card list. Empty `Cards` = fail bootstrap / architecture review. |
+| Status (first card) | Card **[0] is always Status**. Icon = Fluent `Globe` Regular 24. Value may be a **temporary hardcoded** localized string (e.g. `"Processing"`) until a real process-status source exists. |
+| Card count | **Preferred:** Status + **3** business-context cards (4 total). **Acceptable:** **3 total** when valid requirements only justify three (still Status-first). |
+| Silent requirements | Planning / scaffolding **must automatically propose** Status + at least 3 meaningful cards where possible: key dates, people/ownership, aggregates, monetary values, operational indicators. |
 | Visual ownership | **SHARED-UI exclusively.** Apps may set **Icon**, **Label**, **Value**, and optional **Accent** only. Forbidden: font sizes, colors, borders, shadows, radii, layout variations, custom templates, custom card CSS. |
 | Layout | Horizontal card: icon tile left; **LABEL** (all caps) + **Value** (bold, larger, primary focus) stacked right. Value uses standard theme text color. |
-| Accent | **Optional.** `BoCardContextAccent` selects a SHARED-UI accent family (including `Neutral`). Apps may omit differentiation (Neutral), repeat accents, or assign distinct accents. Unique accents per card are **not** required. Branding-aligned families are added/selected through SHARED-UI — [tokens.md](../foundations/tokens.md#context-card-accent-mechanism). |
+| Accent | SHARED-UI derives vibrant families from the application theme triad/palette and auto-assigns when Accent is omitted. Apps may **override**. **Neutral** is opt-in only — not the silent default for generated card sets. Starter Blue / Turquoise / Purple / Green remain fallback when brand colors are insufficient. Branding-aligned families are added through SHARED-UI — [tokens.md](../foundations/tokens.md#context-card-accent-mechanism). |
 | Order | **Configured order is stable.** Responsive wrap onto additional rows is allowed; **never** reorder cards by viewport, importance, or density. |
 | Collapse | SHARED-UI only. Chevron Up when expanded, Chevron Down when collapsed; control on the **tabs row** (far right, vertically centered with tabs). Expanded: titles + cards visible. Collapsed: titles visible, cards hidden. Do **not** collapse AppTitle or SubTitle. Keep children mounted (height/visibility only). Default expanded; bind survives in-page tab changes; resets on route remount (no session/cookie store in v1). |
 | Icons | Fluent Regular via `BoIcon` (typically Size **24**) — [icons.md](../foundations/icons.md) |
 
-### INV note (application decision)
+### Status card value — temporary boundary
 
-INV Process View Context Cards use Blue, Turquoise, Purple, and Green as **INV’s** accent selection. That palette is not a platform Process-View color standard.
+Hardcoded Status **Value** (localized constant such as `"Processing"`) is allowed **temporarily**.
+
+- Do **not** add a Status column to `Global.Process` ([ADR-024](../../../decisions/ADR-024-platform-process-root.md)).
+- History `ResponseStatus` ([ADR-025](../../../decisions/ADR-025-process-history.md)) is **not** the Process View Status card source.
+- When a product/platform status capability exists, replace the hardcoded string with hydrated text in `BoCardContextModel.Value` — still app/platform-owned Value, not a PE table-shape change under Process View remediation.
+
+### Application accent notes
+
+| App | Accent selection |
+| --- | --- |
+| **INV** | Explicit Blue / Turquoise / Purple / Green (cool starters) — INV product choice, not a platform mandate. |
+| **QCR** | Explicit Gold / Bronze / Burgundy / WarmBrown (warm SHARED-UI families) aligned to 49ers-inspired brand language without sports chrome. |
+
+Default for new apps: `BoContextCardAccentPlanner` cool starters unless the app sets explicit accents.
 
 ### Context Cards vs future Summary tab
 

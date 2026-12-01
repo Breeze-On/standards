@@ -48,7 +48,7 @@ Theme mode / dual palettes: [tokens.md](../foundations/tokens.md). Locale prefs:
 | `Subtitle` | Optional on most pages. On **Home**, subtitle is **omitted by default** (do not supply a Home subtitle) — [application-branding.md](application-branding.md). On **Process View**, subtitle is a **contextual** line stacked under AppTitle (no dash) — [process-view.md](../patterns/process-view.md) |
 | `TitleLayout` | `Inline` (default): single-line title + subtitle. `Stacked`: AppTitle above Subtitle with **no** separator — required on Process View |
 | Dash | **Inline layout only:** shown between a non-empty title and a non-empty subtitle. **Stacked layout:** never show the `  -  ` separator |
-| `ContextCardsContent` | Optional full-width region between the title/actions row and tabs. Process View hosts `BoContextCards` here; collapse chevron sits on the **tabs row** (`ShowContextCardsCollapse`). Context Card accents are app-selected (mechanism SHARED-UI; hues not Process-View-mandated) — [process-view.md](../patterns/process-view.md) |
+| `ContextCardsContent` | Optional full-width region between the title/actions row and tabs. **Process View requires** non-empty `BoContextCards` here (Status-first); collapse chevron sits on the **tabs row** (`ShowContextCardsCollapse`). Accents: SHARED-UI palette-derived generation with starter fallback; apps may override — [process-view.md](../patterns/process-view.md) |
 
 ## App shell footer (optional per page)
 

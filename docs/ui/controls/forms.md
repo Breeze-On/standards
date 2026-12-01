@@ -81,6 +81,7 @@ When shipping or changing a form `Bo*` control:
 - [ ] Invalid chrome = control edge only; universal `Validation_FieldRequired`; host `ErrorText` also sets invalid chrome (`BoFieldChromeRules.IsInvalidChrome`)
 - [ ] Root classes via `BoFieldChromeRules.RootClass` (invalid / disabled / hidden modifiers) — all editable controls, including Number Field
 - [ ] `ReadOnly` (Text / Text Area / Number / Date): not editable, skips required validation; `Disabled` / `IsHidden` unchanged
+- [ ] Read-only scalars (`BoFieldReadOnly` / Text / DDL / People ReadOnly): `IsWrapping` default false = single-line ellipsis + `title` only when truncated; `true` = wrap without truncation
 - [ ] `<label for>` points at the control id (`FieldKey` → `bo-field-{FieldKey}`, else an auto id)
 - [ ] Unmatched attributes (`AdditionalAttributes`, captured) are forwarded by the control (root field chrome only — do **not** use them for `autocomplete`; use `AutoComplete` on Text/Text Area/Number)
 - [ ] Browser autocomplete defaults to **off** on editable text surfaces (see [Browser autocomplete](#browser-autocomplete-locked))
@@ -126,10 +127,13 @@ Success bar: routine saved-value / history suggestions stay off for admin text/n
 | Number / currency / percent | **`BoNumberField` `ReadOnly=true`** with the **same** `IsCurrency` / `CurrencyIsoCode` / `IsPercent` / `IsInteger` / `NumberOfDecimals` / `Alignment` as initiation | `BoNumberDisplay.Format` (used by the control) |
 | Date / DateTime | **`BoDateField` `ReadOnly=true`** with the same `Mode` | `BoDateDisplay.Format` |
 | Multiline text | **`BoTextArea` `ReadOnly=true`** | Plain text + linkify |
-| Lookup Description / People display | `BoFieldReadOnly` with host-resolved Description / display name | Host hydrate (not a format mode of the picker) |
+| Lookup (DE / dropdown) | **`BoFieldReadOnly`** with host-resolved text using SHARED-UI `BoDropDownSelection.FormatDisplay` (or equivalent) for the field’s BD `displayRules.displayFormat` / initiation `DisplayCode` — **display-result parity**, not control parity | UI BD `displayFormat` + `BoDropDownSelection.FormatDisplay` |
+| People | **`BoFieldReadOnly`** with host batch `IBoPeoplePickerQueries.ResolveAsync` → **`DisplayText`** (or SHARED-UI unavailable label). **Forbidden:** `BoPeoplePicker` (including ReadOnly/Disabled) on Process View | Identity `DisplayText` |
 | Simple scalars (codes, PO number) | `BoFieldReadOnly` | Host string as stored/displayed |
 
-**Forbidden:** Ad-hoc `ToString("0")`, invariant raw decimals, or dropping currency/grouping when switching to Process View. If using `BoFieldReadOnly` for a number, the host **must** call `BoNumberDisplay.Format` with identical metadata — prefer the typed control instead.
+**Rule emphasis:** Process View is a **display surface**. Prefer **same displayed value** as initiation, not the same editable control. Do **not** introduce disabled-editor UX for people or lookups.
+
+**Forbidden:** Ad-hoc `ToString("0")`, invariant raw decimals, dropping currency/grouping, raw `UserGUID` as the primary people label, or Description-only hydrate when BD `displayFormat` is `code-description`. If using `BoFieldReadOnly` for a number, the host **must** call `BoNumberDisplay.Format` with identical metadata — prefer the typed control instead.
 
 ## Read-Only Field (`BoFieldReadOnly`)
 
@@ -143,11 +147,12 @@ Flat **display-only** companion for read views. Always shows **already-formatted
 | `Label` | Field label text — **same chrome as Text Field** (10px bold uppercase, field-label color) |
 | `Value` | Pre-formatted display string; null/whitespace → blank |
 | `FieldKey` | Stable typed DTO / entity property identifier (mapping metadata only) |
+| `IsWrapping` | When **false** (default): single-line ellipsis; native `title` **only when truncated** (Shared UI `bo-popup.js` / `.bo-field__value--truncate`). When **true**: `pre-wrap` wrap, no truncation, no overflow title |
 | `IsHidden` | Chrome hidden; layout collapses by default |
 | `PreserveLayoutWhenHidden` | Keep Weight share while hidden (default false) |
 | `Weight` | Proportional BoRow share (default 1) |
 | `Alignment` | `BoNumberFieldAlignment` Left (default) / Center / Right — use Right/Center for numeric companions (same `bo-field--align-*` modifiers as Number Field) |
-| `LinkifyUrls` | When true, detect `http`/`https` URLs in `Value` and render as safe external links. **Default false**. Plain-text security model — no HTML/Markdown/script execution |
+| `LinkifyUrls` | When true, detect `http`/`https` URLs in `Value` and render as safe external links. **Default false**. Plain-text security model — no HTML/Markdown/script execution. Prefer `IsWrapping=true` when hosts need fully interactive multi-line linkified text |
 | `Class` / `Style` | Optional (use `bo-field--section-flush` in section rows like other fields) |
 
 ### Label and chrome
@@ -156,7 +161,7 @@ Flat **display-only** companion for read views. Always shows **already-formatted
 | --- | --- |
 | Label font | **Same as Text Field** — 10px bold uppercase; `--bo-color-text-field-label` |
 | Label-to-value gap | Same BoRow label convention as sibling fields (`margin-bottom: 0` in row). Read-only value chrome does **not** reserve Fluent input height (no empty 32px band under the label) — denser than editable controls without changing editable spacing |
-| Value text | **Calibri** 14px; body text color (`--bo-color-text`); no input border, fill, or focus ring; `white-space: pre-wrap` preserves newlines |
+| Value text | **Calibri** 14px; body text color (`--bo-color-text`); no input border, fill, or focus ring. **Default** (`IsWrapping=false`): single-line ellipsis + conditional overflow `title`. **`IsWrapping=true`**: `pre-wrap` preserves newlines |
 | Linkify | Opt-in via `LinkifyUrls`; scheme allowlist `http`/`https` only; `target="_blank"` + `rel="noopener noreferrer"` |
 | Validation | None — not required, no asterisk, no deferred validation |
 | Placement | Direct child of `BoRow` inside a Section |
@@ -188,7 +193,8 @@ Apps bind values with `@bind-Value` to a **typed DTO / working-model property**.
 | `Placeholder` | Optional override. When null/whitespace, uses resource **`Field_Placeholder_Default`** ("Enter text..."). **Do not** echo the field label or column header — [ux-conventions.md](../patterns/ux-conventions.md) § Placeholders. **Omitted when `Disabled`** unless Value is empty **and** an **explicit** `Placeholder` was supplied (pending computed fields such as Request Number — [process-request-section.md](../patterns/process-request-section.md)). Always omitted when `ReadOnly` |
 | `ValidationGroup` | Optional group for scoped Submit validation |
 | `Disabled` | Standard disabled chrome |
-| `ReadOnly` | Value shown but not editable; no asterisk and no required validation |
+| `ReadOnly` | Flat `.bo-field__value` display (parity with Number Field ReadOnly / `BoFieldReadOnly`) — not Fluent input chrome; no asterisk and no required validation |
+| `IsWrapping` | ReadOnly path only (ignored when editable). **Default false** = single-line ellipsis + conditional overflow `title`; **true** = wrap without truncation/title |
 | `ErrorText` | Host-supplied error: invalid chrome + validation failure (see Deferred mandatory validation); required-empty uses the universal string after attempt |
 
 ### Label and chrome
@@ -220,7 +226,7 @@ Premium enterprise chrome (Concept A — Confident Outline): calm focus/hover/ca
 
 Visual polish enhances presentation only. Tokens: [tokens.md](../foundations/tokens.md).
 
-**Gallery reference:** Theme (`/theme`) Attributes rows (`BoFieldReadOnly` Light + Dark); Components Text Field — Parameters Sub padded to **6** slots (`BoEmptyField`); Preview (editable \| read-only \| Backend Value).
+**Gallery reference:** Theme (`/theme`) Attributes rows (`BoFieldReadOnly` Light + Dark); Components Text Field — Parameters (Mandatory / Disabled / Show count / Hide editable / Is wrapping); Preview (editable `BoTextField` \| `BoTextField` ReadOnly \| Backend `BoFieldReadOnly`).
 
 These Text Field rules are **org standards** for every `BoTextField` usage.
 
@@ -327,11 +333,12 @@ Same field chrome as Text Field (label + **4px** label-to-control gap, mandatory
 | `Required` | Mandatory asterisk when true **and not `Disabled`/`ReadOnly`**; no required validation when disabled/read-only |
 | `Items` | `IEnumerable<BoDropDownListItem>` — prefer **`Code` + `Description`** (`Value`/`Text` remain aliases) |
 | `Value` / `ValueChanged` | Two-way bind (`string?`) = **Code only** (single); when `AllowMultiple`, Codes joined by **`;`** (empty → null/`""`) |
-| `DisplayCode` | When true, list/selection shows `"{Code} - {Description}"`; default false = Description only. **Approved product exception (INV Currency):** disabled Currency shows **`{iso-code} - {Description}`** (currencies metadata `iso-code`, not row Code) by composing that text into `BoDropDownListItem.Description` with `DisplayCode=false`; bound `Value` remains the currencies row **Code** |
+| `DisplayCode` | When true, list/selection shows `"{Code} - {Description}"`; default false = Description only. Maps from UI BD `displayRules.displayFormat` (`code-description` ↔ true; `description` ↔ false). **Approved product exception (INV Currency):** disabled Currency shows **`{iso-code} - {Description}`** (currencies metadata `iso-code`, not row Code) by composing that text into `BoDropDownListItem.Description` with `DisplayCode=false`; bound `Value` remains the currencies row **Code** |
 | `AllowMultiple` | Multi-select; closed control shows removable **chips** + control-level **Clear all**; open list toggles rows (no checkboxes in the list) |
 | `KeepOpen` | Single-select only: when true, the panel stays open after a selection (repeated-add / picker flows). Multi-select already stays open; ignored when `AllowMultiple` is true |
 | `ClearAfterSelect` | Single-select only: after raising `ValueChanged`, clears the bound Value so the closed control returns to placeholder. Typical with `KeepOpen` for add-pickers; ignored when `AllowMultiple` is true |
-| `ReadOnly` | Single: Description for selected Code. Multi: one checked Description **per line** (`;` → line breaks for UI) |
+| `ReadOnly` | **Same display-format rules as editable closed value** via `BoDropDownSelection.FormatDisplay` / `DisplayCode` (not Description-only). Single: one formatted line. Multi: one formatted line **per Code** (`;` → line breaks for UI). Product Process View prefers `BoFieldReadOnly` + the same formatter for display-result parity |
+| `IsWrapping` | ReadOnly path only (ignored when editable). **Default false** = single-line ellipsis + conditional overflow `title` (no unconditional `title`); **true** = wrap without truncation/title. Forwarded by `BoPeoplePicker` |
 | `Placeholder` | Optional override. When null/whitespace, uses resource **`Field_DropDown_Placeholder_Default`** ("Select a value"). **Do not** echo the field label or column header — [ux-conventions.md](../patterns/ux-conventions.md) § Placeholders. **Always omitted when `Disabled`** |
 | `ValidationGroup` | Optional group for scoped Submit validation |
 | `Disabled`, `ErrorText` | Standard field chrome; Disabled hides chevron/clear, no open, greyer fill, **muted text (same color as a disabled Text Field)**, and **omits Placeholder** |
@@ -385,7 +392,7 @@ Platform-standard **user** selector for BreezeOn applications (group membership,
 | --- | --- |
 | `Label` / `FieldKey` | Same as Drop-Down List |
 | `Value` / `ValueChanged` | `string?` — **UserGUID** (`"D"` format) single; when `AllowMultiple`, UserGUIDs joined by **`;`**. No typed `Guid` / collection bind API in V1 |
-| `Required` / `Disabled` / `ReadOnly` / `AllowMultiple` | Same as Drop-Down List (`Required` = Mandatory; `AllowMultiple` = multi-select) |
+| `Required` / `Disabled` / `ReadOnly` / `IsWrapping` / `AllowMultiple` | Same as Drop-Down List (`Required` = Mandatory; `AllowMultiple` = multi-select; `IsWrapping` forwarded on ReadOnly) |
 | `Placeholder` | Default resource **`Field_PeoplePicker_Placeholder_Default`** ("Select a person"). Same override rules as Drop-Down List; **omitted when `Disabled`** — [ux-conventions.md](../patterns/ux-conventions.md) |
 | `SearchDebounceMilliseconds` / `ProviderMaxItems` | Default 300 / **100** |
 | `ItemsProvider` | Optional override (Gallery fake / host custom). When null, uses `IBoPeoplePickerQueries` |
@@ -395,11 +402,12 @@ Platform-standard **user** selector for BreezeOn applications (group membership,
 
 **Bound value rules**
 
-- Persist **`UserGUID` only**. Never bind `UsersId`, Email, UPN, or `ExternalObjectId`.
-- Display text: **`DisplayName (Email)`** with null-safe fallback (DisplayName → Email → UPN → GUID string). When resolve succeeds for an active user, the closed/disabled control **must** show that display text — never the raw GUID as the primary label.
+- Persist **`UserGUID` only**. Never bind `UsersId`, Email, UPN, or `ExternalObjectId`. Do **not** denormalize DisplayName onto process tables.
+- Display text: **`DisplayText`** = **`DisplayName (Email)`** with null-safe fallback (DisplayName → Email → UPN). When resolve succeeds, the editable closed/disabled control **must** show that display text — never the raw GUID as the primary label.
+- **Process View / read surfaces:** use **`BoFieldReadOnly`** with host batch `ResolveAsync` → `DisplayText` (or SHARED-UI unavailable label). **Forbidden:** presenting people with `BoPeoplePicker` (including `ReadOnly` / `Disabled`) on Process View — display-result parity, not control parity.
 - Bound `Value` Codes are matched **case-insensitively** to hydrated item Codes (GUID casing must not break display).
 - Search fields: DisplayName, Email, UserPrincipalName.
-- **Active users only** (`Identity.Users.IsEnabled = 1`). The picker model does **not** expose `IsEnabled`. Disabled users are never returned; a bound GUID that is no longer enabled falls back to showing the raw GUID string (last resort only).
+- **Search:** active users only (`Identity.Users.IsEnabled = 1`). **Display resolve** may include disabled users so Process View can still show `DisplayText`. Missing / deleted: SHARED-UI localized **Unavailable** string as the primary label (GUID may appear only in diagnostic `title` if needed) — never raw GUID as normal user-facing chrome.
 - **No photos / avatars** in V1.
 
 **Data contract**
@@ -411,7 +419,7 @@ Platform-standard **user** selector for BreezeOn applications (group membership,
 - C# adapter: `IBoPeoplePickerQueries` (`SearchAsync` / `ResolveAsync`) registered by `AddBreezeOnAuthentication`. Admin grid search (`IBoIdentityUserQueries`) remains separate.
 - Gallery demos use an in-memory fake `ItemsProvider` (no database) — [example-governance.md](../example-governance.md).
 
-**Gallery reference:** Components → People Picker — Parameters: Mandatory / Disabled / AllowMultiple / Hide editable; Preview (editable \| read-only \| Backend Value); Loading Sub with delayed fake provider.
+**Gallery reference:** Components → People Picker — Parameters: Mandatory / Disabled / AllowMultiple / Hide editable / Is wrapping; Preview (editable \| read-only \| Backend Value); Loading Sub with delayed fake provider.
 
 ## Filter execution (query-driven)
 
@@ -553,7 +561,7 @@ Numeric entry with Text Field chrome. Public API is `Bo*` only; input uses Fluen
 | `NumberOfDecimals` | `int?` — meaningful when `!IsInteger`; default **0** when unset |
 | `IsCurrency` / `CurrencyIsoCode` | Currency mode; approved ISO codes **CAD** / **USD** / **GBP** (internal catalog). `IsCurrency` and `IsPercent` are **mutually exclusive** |
 | `IsPercent` | UI shows **0–100**; bound value is **entered ÷ 100** (e.g. 90 → `0.90m`). SSOT: [percentage-standard.md](percentage-standard.md) |
-| `Alignment` | `BoNumberFieldAlignment`: `Left` / `Center` / `Right`; **default Right** (also apply to read-only companions). **Approved product exception:** INV Request Details **Budget Amount** uses `Alignment=Left` (intentionally not right-aligned) |
+| `Alignment` | `BoNumberFieldAlignment`: `Left` / `Center` / `Right`; **default Left** outside grids (number / percent / currency). **Inside a grid column** (incl. cell editors): default / expected **Right** — set `Alignment=Right` (and column `Align=Right`) explicitly. Explicit overrides always allowed. No dense-comparison or runtime control-counting rules |
 | `Required` / `Disabled` / `IsHidden` | Same deferred mandatory rules as Text Field (Disabled / hidden skip participation) |
 | `Placeholder` | Optional; default resource **`Field_Number_Placeholder_Default`** ("Enter value"); **hidden when Disabled or ReadOnly** |
 | `ReadOnly` | Not editable; **flat** display (no Fluent input chrome); no asterisk / required validation. Still uses **`BoNumberDisplay.Format`** with the same `IsCurrency` / `CurrencyIsoCode` / `IsPercent` / `IsInteger` / `NumberOfDecimals` / locale as the editable unfocused value |

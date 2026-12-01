@@ -105,8 +105,12 @@ Authority: [process-request-section.md](ui/patterns/process-request-section.md) 
 - [ ] Row uses **exactly three** field children (Request Number, Initiator, Requested Date)
 - [ ] Initiator auto-population implemented (authenticated user)
 - [ ] Requested Date auto-population implemented (current **local** calendar date)
-- [ ] People display **`DisplayName (Email)`** when resolve succeeds (GUID last resort only)
-- [ ] Process View **App Title = `[Request Number] - [Application Name]`**; stacked SubTitle + Context Cards via SHARED-UI; browser document title = Request Number only — [process-view.md](ui/patterns/process-view.md)
+- [ ] People display **`DisplayText`** (`DisplayName (Email)`) when resolve succeeds; Process View uses **`BoFieldReadOnly`** + batch resolve (never raw GUID as primary label; never `BoPeoplePicker` on Process View) — [forms.md](ui/controls/forms.md) · [process-view.md](ui/patterns/process-view.md)
+- [ ] Process View is **in scope** unless requirements explicitly exclude it (mandatory platform pattern)
+- [ ] Process View **App Title = `[Request Number] - [Application Name]`**; stacked SubTitle; browser document title = Request Number only — [process-view.md](ui/patterns/process-view.md)
+- [ ] Process View Context Cards: **non-empty** (zero cards = fail); **Status first** (`Globe`); preferred Status + 3 business cards; accents via SHARED-UI palette derivation — [process-view.md](ui/patterns/process-view.md)
+- [ ] Process View people/lookup hydrate: **display-result parity** with initiation (`DisplayText` / BD `displayFormat`) into `BoFieldReadOnly`
+- [ ] Architecture review covers Process View Header, Subtitle, Context Cards, General Information, Process History
 
 ## Database
 

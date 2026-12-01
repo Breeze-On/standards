@@ -86,7 +86,7 @@ Unless a plan explicitly overrides (encoded in schema defaults / omission behavi
 | Platform display name | **`Breeze On`** for org/Gallery chrome (distinct from Customer Name default `BreezeOn`) |
 | Process Request section | **Mandatory baseline** on New Request (and later process Detail/Edit): first tab **General Information**, first section **Process Request** (Initiator + Requested Date) — [process-request-section.md](../ui/patterns/process-request-section.md). Implementation is **application-owned** (no SHARED-UI package). |
 | Initiation experience | **Default**: header General Information Form (outlined) icon; shell footer Save (`BoButtonVariant.Save` Filled icon) + Submit Primary via `BoPageFooterActions`; no top Actions Save\|Discard — [initiation-experience.md](../ui/patterns/initiation-experience.md) · [page-footer-actions.md](../ui/patterns/page-footer-actions.md) |
-| People display | **Default** `DisplayName (Email)` in person controls; GUID last-resort only — [forms.md](../ui/controls/forms.md) |
+| People display | Editable: `DisplayText` (`DisplayName (Email)`); Process View: `BoFieldReadOnly` + resolve (never raw GUID as primary; no People Picker on Process View) — [forms.md](../ui/controls/forms.md) |
 | Process table | **Mandatory** primary table `{UniqueCode}.Process` with `ProcessId`, `ProcessGUID`, flat fields, and audit columns — [database.md](../database.md) § Process table convention |
 
 ---
@@ -165,6 +165,7 @@ Do not fork Identity/Security schemas.
 **Mandatory business baseline (all new apps)** — in addition to the IA shell. Full rows: [application-bootstrap-checklist.md](../application-bootstrap-checklist.md).
 
 - [ ] **Process Request** section on New Request: tab **General Information** (first), section **Process Request** (first), Row 1 Initiator + Requested Date per [process-request-section.md](../ui/patterns/process-request-section.md) (application-owned implementation); initiation footer Save+Submit per [initiation-experience.md](../ui/patterns/initiation-experience.md).
+- [ ] **Process View** included unless requirements explicitly exclude it; Status-first non-empty Context Cards (prefer Status+3); Header/Subtitle/GI/History reviewed — [process-view.md](../ui/patterns/process-view.md).
 - [ ] Primary process table `{UniqueCode}.Process` under product `sql/current_model/` with `ProcessId`, `ProcessGUID`, baseline flat fields, and audit columns — [database.md](../database.md) § Process table convention; `docs/db-model.md` in the same change set.
 - [ ] Consumer `dev-reset.ps1` applies the app’s own `sql/current_model/` (and `sql/seed/` when present) **after** the EAC subprocess.
 

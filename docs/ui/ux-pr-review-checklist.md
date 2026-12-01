@@ -35,10 +35,21 @@ SSOT: [business-definitions.md](../business-definitions.md). **Completion Gating
 ## Conventions
 
 - [ ] Placeholders are platform defaults (no label/header echo; semantic exceptions documented)
-- [ ] Long closed values and open Drop-Down / People Picker option rows truncate with ellipsis; `title` only when truncated; selected values do not resize controls
-- [ ] Disabled vs read-only vs N/A (`IsHidden`) used correctly
+- [ ] Long closed values, form read-only scalars (`IsWrapping` default false), and open Drop-Down / People Picker option rows truncate with ellipsis; `title` only when truncated; selected values do not resize controls
+- [ ] Disabled vs read-only vs N/A (`IsHidden`) used correctly; `IsWrapping=true` only when intentional wrap is required
 - [ ] Admin-facing copy has no implementation identifiers
 - [ ] Navigation / workspace primary view reset documented when context changes
+- [ ] `BoNumberField` alignment: Left outside grids; Right inside grid columns (explicit override OK)
+
+## Process View (when in scope — default for product apps)
+
+SSOT: [process-view.md](patterns/process-view.md).
+
+- [ ] Process View not silently omitted (explicit exclusion required to skip)
+- [ ] Header / Subtitle / Context Cards / General Information / Process History reviewed
+- [ ] Context Cards **non-empty**; Status first (`Globe`); preferred Status + 3
+- [ ] People / lookups: `BoFieldReadOnly` + shared resolve / BD `displayFormat` (no People Picker on Process View; no raw GUID as primary label)
+- [ ] Context Card accents via SHARED-UI (no app card CSS forks)
 
 ## Page Freeze
 

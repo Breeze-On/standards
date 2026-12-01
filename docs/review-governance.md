@@ -85,6 +85,20 @@ When a review covers business panel UI (structure, display, or UI validation), v
 
 SSOT: [business-definitions.md](business-definitions.md) · [percentage-standard.md](ui/controls/percentage-standard.md). Discrepancies between plans/implementation and the UI BD are **findings** and must be resolved. **Completion Gating:** implementation is **not Done** until UI BD updates for hierarchy, labels, display behavior, validation rules, and validation messages are complete in the **same change set**.
 
+## Process View compliance (architecture / UX review)
+
+When a product application includes (or should include) Process View — **default unless requirements explicitly exclude it** — verify:
+
+| Check | Finding if failed |
+| --- | --- |
+| Process View present (or explicit exclusion documented) | Missing mandatory Process View finding |
+| Header, Subtitle, Context Cards, General Information, Process History reviewed | Incomplete Process View review finding |
+| Context Cards **non-empty**; Status first (`Globe`); preferred Status + 3 | Context Cards compliance failure (zero cards is not stylistic) |
+| People / lookups use `BoFieldReadOnly` + shared resolve / BD `displayFormat` (no People Picker on Process View; no raw GUID as primary label) | Process View display-result parity finding |
+| Numeric fields Left outside grids / Right inside grid columns | Number alignment finding |
+
+SSOT: [process-view.md](ui/patterns/process-view.md) · [forms.md](ui/controls/forms.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md).
+
 ---
 
 ## Executive Summary (required)

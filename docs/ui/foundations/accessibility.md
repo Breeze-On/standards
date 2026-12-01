@@ -46,7 +46,7 @@ Current reality only.
 - Do not convey information by color alone (validation uses icon/badge + text + color; sort uses arrow + weight).
 - Use palette tokens only ([tokens.md § Palette rules](tokens.md#palette-rules-locked)); Save / Discard token pairs are specified at ≥ 4.5:1 foreground-on-fill in both modes.
 - When Customer Branding supplies `primaryColor` / `secondaryColor` / `tertiaryColor`, the palette generator **must** keep exact Primary in Light and Dark by default, derive FocusIndicator from Primary (≥3:1), validate AA pairs, and document accessible role-specific variants when an exact brand hex cannot safely serve a role — [application-theme-palette.md](application-theme-palette.md) · [application-theme-palette-governance-checklist.md](application-theme-palette-governance-checklist.md).
-- **Dark mode contrast across all components is Future Validation** (FV-002) — a full audit (focus ring, toast, field borders on dark surfaces) has not been performed.
+- **Dark mode contrast (FV-002) — partial:** Platform Standard charcoal surfaces and text AA on Canvas/Card/Field were validated with the surface-ladder change. **Residual:** platform-default Dark FocusIndicator (`#3A6F56`) vs field fill (`#282828`) remains below 3:1 (~2.5:1); custom Primaries still derive FocusIndicator against `DarkFieldSurface`. Toast / remaining chrome border audit still open.
 
 ## Motion (Tier 1)
 
@@ -70,7 +70,7 @@ Two shipped breakpoints: **≤ 768px** (Home hub stacks cards then brand — [sh
 
 | Id | Item |
 | --- | --- |
-| FV-002 | Dark-mode focus-ring / toast / border contrast audit |
+| FV-002 | Dark-mode focus-ring / toast / border contrast audit (partial: surface text AA done; platform-default focus vs charcoal field + toast/chrome residual) |
 | FV-004 | Shuffle Card keyboard reorder |
 | FV-009 | Automated accessibility checks (axe or equivalent) in Gallery CI |
 | FV-012 | Shuffle Card Grid header row is `aria-hidden`; cell editors have no programmatic column name ([shuffle-card-grid.md § Accessibility](../controls/shuffle-card-grid.md#accessibility)) |

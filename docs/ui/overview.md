@@ -85,7 +85,7 @@ Legacy words map onto tiers: "locked" / "hard standard" / **MUST** → Tier 1; "
 | [patterns/initiation-experience.md](patterns/initiation-experience.md) | Default New Request initiation chrome (Form icon, footer Save+Submit, Process Request) |
 | [patterns/page-footer-actions.md](patterns/page-footer-actions.md) | Shell footer **`BoPageFooterActions`** (Save Filled icon + Submit Primary) |
 | [patterns/process-persistence.md](patterns/process-persistence.md) | Save/Submit → PE `CreateProcessAsync` + extension + Process History; freeze ≥1500ms; redirect to Process View |
-| [patterns/process-view.md](patterns/process-view.md) | Terminal read-only Process View (`AE` + `PGUID`); Application Error on hydrate failure |
+| [patterns/process-view.md](patterns/process-view.md) | Mandatory terminal read-only Process View (`AE` + `PGUID`); Status-first Context Cards; Application Error on hydrate failure |
 | [patterns/process-history.md](patterns/process-history.md) | Process History Table + Feed + Comments; PE display-ready GET; initiation `00`/`va`/`va1` |
 | [controls/grids.md](controls/grids.md) | Grid Family Standards + `BoGrid` — Read-Only / Row Edit / Inline Edit / Nested View; Server `QueryMode`; Add New top + focus |
 | [controls/shuffle-card-grid.md](controls/shuffle-card-grid.md) | Shuffle Card Grid (`BoShuffleCardGrid`) — Grid-family card + DnD; premium reorder motion ([motion.md](foundations/motion.md)); `InsertNewAtTopAsync`; inherits Family Standards |
@@ -155,7 +155,7 @@ Inventory with UX pointers only. **Parameters, events, and types** for every com
 | `BoCheckbox` | Boolean (`Required` / `ReadOnly` Yes-No) | [forms.md](controls/forms.md) |
 | `BoDateField` | Date / DateTime UI; bound type always `DateTime?` (never `DateOnly`); `ReadOnly`; locale (`FormatCulture`) + fixed calendar popover | [forms.md](controls/forms.md) |
 | `BoDateDisplay` | Format culture for wall-clock values (`Format`); UTC→user timezone + culture for instants (`FormatUtc`) — standard for grids / read-only datetime text | [i18n.md](foundations/i18n.md) |
-| `BoNumberField` | Number UI; bound type always `decimal?`; integer/decimals; currency/% (mutex); focus raw / blur formatted; `ReadOnly` flat display uses same `BoNumberDisplay.Format`; alignment default Right; needs host `bo-number-field.js` when editable | [forms.md](controls/forms.md) |
+| `BoNumberField` | Number UI; bound type always `decimal?`; integer/decimals; currency/% (mutex); focus raw / blur formatted; `ReadOnly` flat display uses same `BoNumberDisplay.Format`; alignment default Left outside grids / Right in grid columns; needs host `bo-number-field.js` when editable | [forms.md](controls/forms.md) |
 | `BoButton` | Button (`BoButtonVariant`: Primary / Secondary / Stealth / **Danger**); corner radius `--bo-button-radius`; `HtmlType` (`BoButtonType`); optional icon | [button.md](controls/button.md) |
 | `BoIconButton` | Icon-only button (required `AriaLabel`; default Stealth; any `BoButtonVariant`) | [button.md](controls/button.md) |
 | `BoToggle` | Presentation-only segmented toggle; host-owned `SelectedToggleKey`; `ToggleRequested` intent; required icon+label per item; sliding selection pill via shared `bo-sliding-selection.js` | [toggle.md](controls/toggle.md), [selection-and-navigation.md](controls/selection-and-navigation.md) |

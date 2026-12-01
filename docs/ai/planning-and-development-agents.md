@@ -189,12 +189,13 @@ For every **UI-bearing** plan, Planning Agents **must** complete a **UX Standard
 - Page Freeze expectations
 - Placeholder strategy
 - Navigation-state behavior
-- Truncation strategy
+- Truncation strategy (prefer default non-wrapping read-only scalars / `IsWrapping=false`; set `IsWrapping=true` only when intentional wrap is required)
 - Disabled / read-only behavior
 - Intentional deviations with justification
 - For any editable multi-row table: a **Selected Shared UI surface** table (`Component`, `Mode`, `Gallery path`, `SSOT`, `Deviations`). Plans that say “grid” without naming `BoGrid` + mode are **incomplete** ([grids.md § Product adoption](../ui/controls/grids.md#product-adoption-locked)).
+- **Process View (mandatory unless requirements explicitly exclude it):** assume Process View exists; inherit emerging Process View standards by default; review Header, Subtitle, Context Cards, General Information, Process History (+ future mandatory sections). When requirements are silent on header cards, **automatically propose Status + at least 3** meaningful Context Cards (dates, people/ownership, aggregates, monetary values, operational indicators). Zero Context Cards = **platform compliance failure**. People/lookups on Process View use **display-result parity** into `BoFieldReadOnly` (not People Picker / disabled-editor chrome). Numeric fields: Left outside grids / Right inside grid columns — [process-view.md](../ui/patterns/process-view.md) · [forms.md](../ui/controls/forms.md).
 
-SSOT detail: [ux-conventions.md](../ui/patterns/ux-conventions.md) · [page-development.md](../ui/page-development.md) · [example-governance.md](../ui/example-governance.md).
+SSOT detail: [ux-conventions.md](../ui/patterns/ux-conventions.md) · [page-development.md](../ui/page-development.md) · [example-governance.md](../ui/example-governance.md) · [process-view.md](../ui/patterns/process-view.md).
 
 ### Configuration Session Review (mandatory peer gate)
 

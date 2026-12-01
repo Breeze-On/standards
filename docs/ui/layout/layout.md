@@ -219,7 +219,7 @@ Planning agents **must not** invent additional `control` values. For List and Wo
 | `isCurrency` | boolean | No | Number Field only; mutually exclusive with `isPercent` |
 | `currencyIsoCode` | string | No | Number Field only: `CAD` / `USD` / `GBP` when `isCurrency` |
 | `isPercent` | boolean | No | Number Field only; UI 0–100, bind ÷100 (fraction); planning/BD figures use UI percent (`20` not `0.20`); mutually exclusive with `isCurrency` — [percentage-standard.md](../controls/percentage-standard.md) |
-| `alignment` | string | No | Number Field only: `"Left"` \| `"Center"` \| `"Right"` (default `"Right"`) |
+| `alignment` | string | No | Number Field only: `"Left"` \| `"Center"` \| `"Right"` (default `"Left"` outside grids; use `"Right"` inside grid columns) |
 | `allowMultiple` | boolean | No | Drop-Down List / People Picker only: multi-select; bound value is `;`-joined Codes / UserGUIDs (default false) |
 
 ### Translation rules (JSON → Razor)

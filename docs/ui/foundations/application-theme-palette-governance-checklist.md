@@ -30,11 +30,20 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - [ ] No application-local palette CSS forks (`breezeon-ui.css` remains authoritative)
 - [ ] Host registers triad via Shared UI generator / `BoThemePaletteConfiguration` only
 - [ ] Platform-default apps (no custom triad) retain platform Primary/focus greens
+- [ ] Apps do **not** override Platform Standard surfaces (canvas, card, field fill, border, elevation)
+
+## Surface hierarchy
+
+- [ ] Light Canvas → Card → Field are distinct with **subtle** ΔL\* steps (documented 0.02–0.06 band); borders reinforce separation
+- [ ] Anti-sticker: fields do **not** visually dominate cards or read as disconnected white tiles (forms, grids, dialogs, inline-edit)
+- [ ] Dark neutrals are brand-neutral charcoal (near-zero chroma); no green-tinted Class C surfaces; accents remain independent of neutrals
+- [ ] Card shadow remains soft; does not create sticker-like field elevation
 
 ## Accessibility
 
 - [ ] WCAG validation documented (text/icons 4.5:1; focus/UI 3:1)
 - [ ] Any generated accessible variants documented (`AccessibleVariants` with role, authoritative hex, accessible hex, reason)
+- [ ] Text AA verified on Canvas, Card, and Field fills in both modes
 
 ## Documentation
 
@@ -57,3 +66,7 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - Theme-specific Home icon branding
 - Expanding onboarding / application-definition to add FocusIndicator, OnPrimary, hover, or other Generated Runtime Roles
 - Promoting Generated Runtime Roles into host-configurable triad peers
+- Deriving canvas/card/field/border from each application brand triad
+- Application-local surface CSS forks or component hardcoded surface colors
+- High-contrast Light field-on-card pairs that create a sticker / pasted-tile reading
+- Reintroducing brand-hue tint into Platform Standard Dark neutrals

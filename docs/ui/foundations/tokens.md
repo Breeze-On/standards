@@ -13,17 +13,29 @@ Configured via `BoThemeOptions` / `BoThemeProvider` / `IBoThemeModeService`. Fon
 
 - **Dual palettes, one semantic name per role.** CSS variables stay `--bo-color-primary` (etc.). Do **not** use `*-light` / `*-dark` suffixes on token names or markup.
 - `BoThemeMode` = `Light` | `Dark`. `IBoThemeModeService` applies `BoThemePalettes.Light` / `.Dark` onto the active `BoThemeOptions`.
-- **Cookie persistence (shipped):** name `bo-theme-mode`; values `light` \| `dark` (lowercase); `Path=/`; `Max-Age≈31536000` (1 year); `SameSite=Lax`; `Secure` when the page is HTTPS; `HttpOnly=false` (JS-readable for Interactive Server restore). Invalid/missing → **Light**. `BoThemeModeService` eagerly restores from the HTTP request cookie when `HttpContext` is available (SSR/prerender) so `BoThemeProvider` first paint matches the saved mode. `BoProviders` hosts `BoThemeModeBootstrap` which calls `InitializeAsync()` once per circuit (JS fallback when the request cookie was unavailable). Hosts must load `_content/BreezeOn.UI/js/bo-theme-mode.js` early (before first paint) so `document.documentElement.dataset.boThemeMode` is set from the cookie; `breezeon-ui.css` paints `html`/`body` canvas backgrounds from that dataset (`#F6F7F8` Light / `#121614` Dark) and hides a mismatched `.bo-theme-root` until mode sync completes — eliminating white-flash / Light FOIT on refresh.
-- Gallery Theme (`/theme`) shows **both** Light and Dark palette values as read-only fields (`BoFieldReadOnly`) under separate Main Sections. It does not live-recolor the shell; the header theme switch does.
+- **Cookie persistence (shipped):** name `bo-theme-mode`; values `light` \| `dark` (lowercase); `Path=/`; `Max-Age≈31536000` (1 year); `SameSite=Lax`; `Secure` when the page is HTTPS; `HttpOnly=false` (JS-readable for Interactive Server restore). Invalid/missing → **Light**. `BoThemeModeService` eagerly restores from the HTTP request cookie when `HttpContext` is available (SSR/prerender) so `BoThemeProvider` first paint matches the saved mode. `BoProviders` hosts `BoThemeModeBootstrap` which calls `InitializeAsync()` once per circuit (JS fallback when the request cookie was unavailable). Hosts must load `_content/BreezeOn.UI/js/bo-theme-mode.js` early (before first paint) so `document.documentElement.dataset.boThemeMode` is set from the cookie; `breezeon-ui.css` paints `html`/`body` canvas backgrounds from that dataset (`#E6EBF0` Light / `#141414` Dark) and hides a mismatched `.bo-theme-root` until mode sync completes — eliminating white-flash / Light FOIT on refresh.
+- Gallery Theme (`/theme`) shows **both** Light and Dark palette values as read-only fields (`BoFieldReadOnly`) under separate Main Sections (Primary, Secondary, Tertiary, Background/Canvas, Card, Field Fill, Border, Field Label). It does not live-recolor the shell; the header theme switch does.
 
 ## Palette rules (locked)
 
 1. **Canonical white / black** exist once: `color-semantic-white` (`#FFFFFF`) and `color-semantic-black` (`#000000`) in both modes.
-2. Light mode: roles that need pure white or black (**card fill**, **nav text**, **section labels**, etc.) match semantic white/black.
-3. Dark mode: surfaces and labels that are not pure white/black use **independent** palette values (e.g. dark card fill, light section labels). Do not invent parallel pure `#FFFFFF` / `#000000` tokens.
+2. Light mode: roles that need pure white or black (**field fill**, **nav text**, **section labels**, etc.) match semantic white/black. **Card fill is not required to be semantic white** — it sits between canvas and field on the Platform Standard surface ladder (see below).
+3. Dark mode: surfaces and labels that are not pure white/black use **independent** palette values (e.g. dark card fill, light section labels). Do not invent parallel pure `#FFFFFF` / `#000000` tokens. Dark **neutral surfaces** are brand-neutral charcoal (near-zero chroma) — not brand-hue-tinted and not derived from each app triad.
 4. **Any color not listed in this document** must **not** be introduced as a new hex requirement. Update this file in the same change set when a new independent token is intentional.
 
-**Known gaps (recorded, not rules):** `breezeon-ui.css` still contains some literal hex values that are not named tokens (new work must derive from tokens per rule 4; migration is Minor Implementation). **Dark-mode contrast** across all components (focus ring, toast, field borders on dark surfaces) has not been audited — Future Validation FV-002 ([accessibility.md](accessibility.md)).
+### Platform Standard surface ladder (Canvas → Card → Field)
+
+Shared UI owns structural surfaces as Class C Platform Standard Roles ([application-theme-palette.md](application-theme-palette.md)). Applications do **not** configure canvas, card, field fill, border, or elevation via brand triad.
+
+| Step | Role | Intent |
+| --- | --- | --- |
+| Canvas | `color-background` | Recessed page behind shell cards |
+| Card | `color-card-container-background` | Content containers / panels / dialogs |
+| Field | `color-field-background` | Editable input fill |
+
+**Light hierarchy:** perceptible but **subtle** (anti-sticker). Adjacent fill ΔL\* stays in a **0.02–0.06** band; borders carry more separation than large fill jumps. Reject palettes where fields read as disconnected white tiles on cards. **Dark hierarchy:** three charcoal steps with the same semantic order; accents (Primary / Focus) stay brand- or platform-green independently of neutrals.
+
+**Known gaps (recorded, not rules):** `breezeon-ui.css` still contains some literal hex values that are not named tokens (new work must derive from tokens per rule 4; migration is Minor Implementation). **FV-002:** platform-default Dark FocusIndicator (`#3A6F56`) vs charcoal field fill remains below the 3:1 non-text target; custom Primaries still derive FocusIndicator against `DarkFieldSurface`. Broader Dark UI chrome (toast, field borders) residual audit — [accessibility.md](accessibility.md).
 
 ## Color tokens (current)
 
@@ -31,26 +43,26 @@ Configured via `BoThemeOptions` / `BoThemeProvider` / `IBoThemeModeService`. Fon
 | --- | --- | --- | --- | --- |
 | `color-semantic-white` | `--bo-color-semantic-white` | `#FFFFFF` | `#FFFFFF` | Canonical white |
 | `color-semantic-black` | `--bo-color-semantic-black` | `#000000` | `#000000` | Canonical black |
-| `color-section-tab-label` | `--bo-color-section-tab-label` | `#000000` | `#F2F5F3` | Section headers; header-tab default text/icon |
-| `color-text-field-label` | `--bo-color-text-field-label` | `#757575` | `#A8B2AC` | Text Field label (10px bold uppercase) |
-| `color-field-background` | `--bo-color-field-background` | `#FFFFFF` | `#252D29` | Text Field input fill |
-| `color-caret` | `--bo-color-caret` | `#224D3A` | `#EEF2EF` | Native input `caret-color` (Text / Number / Date) |
+| `color-section-tab-label` | `--bo-color-section-tab-label` | `#000000` | `#F5F5F5` | Section headers; header-tab default text/icon |
+| `color-text-field-label` | `--bo-color-text-field-label` | `#757575` | `#A8A8A8` | Text Field label (10px bold uppercase) |
+| `color-field-background` | `--bo-color-field-background` | `#FFFFFF` | `#282828` | Text Field input fill (Platform Standard ladder) |
+| `color-caret` | `--bo-color-caret` | `#224D3A` | `#F0F0F0` | Native input `caret-color` (Text / Number / Date) |
 | `color-selection-bg` | `--bo-color-selection-bg` | `color-mix(… primary 22%, white)` | `color-mix(… primary-hover 45%, field-bg)` | Native `::selection` background |
-| `color-selection-fg` | `--bo-color-selection-fg` | `#242424` | `#EEF2EF` | Native `::selection` foreground |
+| `color-selection-fg` | `--bo-color-selection-fg` | `#242424` | `#F0F0F0` | Native `::selection` foreground |
 | `color-field-border-hover` | `--bo-color-field-border-hover` | `color-mix(… primary 40%, border)` | `color-mix(… primary-hover 35%, border)` | Editable field border on hover |
 | `color-field-border-focus` | `--bo-color-field-border-focus` | `#224D3A` | `#3A6F56` | Editable field **full** border on focus. Platform defaults shown. With a **custom Primary**, value is the generated **FocusIndicator** (from Primary; ≥3:1 vs field fill) — not left on platform green |
 | `color-on-primary` | `--bo-color-on-primary` | `#FFFFFF` | `#FFFFFF` | Generated OnPrimary foreground on Primary fills (buttons, Theme-Invariant Brand Surfaces). Runtime token — not a Step 1 / host accent input |
-| `color-background` | `--bo-color-background` | `#F6F7F8` | `#121614` | Page/canvas behind shell cards (Platform Standard) |
-| `color-card-container-background` | `--bo-color-card-container-background` | `#FFFFFF` | `#1E2622` | Shell and content card fill (Platform Standard) |
-| `color-card-container-border` | `--bo-color-card-container-border` | `#E8EDF1` | `#4A5650` | Card / divider borders (Platform Standard) |
+| `color-background` | `--bo-color-background` | `#E6EBF0` | `#141414` | Page/canvas behind shell cards (Platform Standard) |
+| `color-card-container-background` | `--bo-color-card-container-background` | `#F4F6F8` | `#1F1F1F` | Shell and content card fill (Platform Standard; Light near-white, not semantic white) |
+| `color-card-container-border` | `--bo-color-card-container-border` | `#B0B8C0` | `#505050` | Card / divider borders (Platform Standard; Light softened after surface-ladder ship — still stronger than pre-hierarchy `#E8EDF1`) |
 | `color-primary` | `--bo-color-primary` | `#224D3A` | `#2D5A45` | Accent: nav panel fill, primary buttons, Theme-Invariant Brand Surface backgrounds. Custom triad: **exact** supplied Primary in Light **and** Dark by default (platform Dark default remains the built-in green shift) |
 | `color-primary-hover` | `--bo-color-primary-hover` | `#1A3A2C` | `#3A6F56` | Primary button hover (Generated Runtime when triad supplied) |
 | `color-secondary` | `--bo-color-secondary` | `#7CF76C` | `#7CF76C` | Secondary accent |
 | `color-tertiary` | `--bo-color-tertiary` | `#D8F3DC` | `#3D5C4A` | Soft surface: secondary buttons, tab fills (not selected nav) |
 | `color-nav-selected` | `--bo-color-nav-selected` | `#D8F3DC` | `#D8F3DC` | Selected left-nav item fill — **same as Light tertiary in both modes** |
-| `color-nav-logo-divider` | `--bo-color-nav-logo-divider` | `#E8EDF1` | `#E8EDF1` | Horizontal rule under nav brand logos — **same as Light card-container-border in both modes** |
-| `color-text` | `--bo-color-text` | `#242424` | `#EEF2EF` | Default body text |
-| `color-text-muted` | `--bo-color-text-muted` | `#616161` | `#A8B2AC` | Muted text (e.g. character count) |
+| `color-nav-logo-divider` | `--bo-color-nav-logo-divider` | `#B0B8C0` | `#B0B8C0` | Horizontal rule under nav brand logos — **same as Light card-container-border in both modes** |
+| `color-text` | `--bo-color-text` | `#242424` | `#F0F0F0` | Default body text |
+| `color-text-muted` | `--bo-color-text-muted` | `#616161` | `#A8A8A8` | Muted text (e.g. character count) |
 | `color-danger` | `--bo-color-danger` | `#C50F1F` | `#E35D6A` | Danger / mandatory asterisk / invalid chrome (SHARED-UI `BoThemePalettes`; Dark must not be overwritten by Light `BoThemeOptions.ColorDanger` — use `ColorDangerDark` for Dark host overrides) |
 | `color-success` | `--bo-color-success` | `#0E700E` | `#4ADE80` | Success |
 | `color-save-button-background` | `--bo-color-save-button-background` | `#D9F0FF` | `#10354A` | Soft positive Save action fill (Data Entities Actions today) |
@@ -65,14 +77,22 @@ Configured via `BoThemeOptions` / `BoThemeProvider` / `IBoThemeModeService`. Fon
 | `color-discard-button-background-pressed` | `--bo-color-discard-button-background-pressed` | `#F8BEBE` | `#6E2424` | Discard action fill when pressed |
 | `color-warning` | `--bo-color-warning` | `#C19C00` | `#C19C00` | Alert toast accent / badge gradient |
 | `color-info` | `--bo-color-info` | `#0078D4` | `#0078D4` | Information accent (Information toasts) |
-| `color-process-context-blue` | `--bo-color-process-context-blue` | `#0078D4` | `#4AA3DF` | Context Card **starter** accent (Blue) — SHARED-UI-shipped; not a required Process-View hue |
-| `color-process-context-blue-soft` | `--bo-color-process-context-blue-soft` | `#E5F3FB` | `#16324A` | Context Card soft fill for Blue starter |
-| `color-process-context-turquoise` | `--bo-color-process-context-turquoise` | `#038387` | `#3DB8BC` | Context Card **starter** accent (Turquoise) |
-| `color-process-context-turquoise-soft` | `--bo-color-process-context-turquoise-soft` | `#D9F5F5` | `#143838` | Context Card soft fill for Turquoise starter |
-| `color-process-context-purple` | `--bo-color-process-context-purple` | `#5C2D91` | `#A67CDE` | Context Card **starter** accent (Purple) |
-| `color-process-context-purple-soft` | `--bo-color-process-context-purple-soft` | `#F0E8F8` | `#2E1A45` | Context Card soft fill for Purple starter |
-| `color-process-context-green` | `--bo-color-process-context-green` | `#0E700E` | `#4ADE80` | Context Card **starter** accent (Green) |
-| `color-process-context-green-soft` | `--bo-color-process-context-green-soft` | `#E0F5E0` | `#14351A` | Context Card soft fill for Green starter |
+| `color-process-context-blue` | `--bo-color-process-context-blue` | `#0078D4` | `#4AA3DF` | Context Card cool starter accent (Blue) — SHARED-UI-shipped; planner default sequence |
+| `color-process-context-blue-soft` | `--bo-color-process-context-blue-soft` | `#E5F3FB` | `#16324A` | Context Card soft fill for Blue |
+| `color-process-context-turquoise` | `--bo-color-process-context-turquoise` | `#038387` | `#3DB8BC` | Context Card cool starter accent (Turquoise) |
+| `color-process-context-turquoise-soft` | `--bo-color-process-context-turquoise-soft` | `#D9F5F5` | `#143838` | Context Card soft fill for Turquoise |
+| `color-process-context-purple` | `--bo-color-process-context-purple` | `#5C2D91` | `#A67CDE` | Context Card cool starter accent (Purple) |
+| `color-process-context-purple-soft` | `--bo-color-process-context-purple-soft` | `#F0E8F8` | `#2E1A45` | Context Card soft fill for Purple |
+| `color-process-context-green` | `--bo-color-process-context-green` | `#0E700E` | `#4ADE80` | Context Card cool starter accent (Green) |
+| `color-process-context-green-soft` | `--bo-color-process-context-green-soft` | `#E0F5E0` | `#14351A` | Context Card soft fill for Green |
+| `color-process-context-gold` | `--bo-color-process-context-gold` | `#9A7B3C` | `#C9AE6E` | Context Card warm accent (Gold) — brand-aligned overrides (e.g. QCR Status) |
+| `color-process-context-gold-soft` | `--bo-color-process-context-gold-soft` | `#F5EEDF` | `#322A14` | Soft fill for Gold |
+| `color-process-context-bronze` | `--bo-color-process-context-bronze` | `#8B6B45` | `#C4A07A` | Context Card warm accent (Bronze / tan) |
+| `color-process-context-bronze-soft` | `--bo-color-process-context-bronze-soft` | `#F3E9DE` | `#2E2218` | Soft fill for Bronze |
+| `color-process-context-burgundy` | `--bo-color-process-context-burgundy` | `#7A2430` | `#C45C6A` | Context Card warm accent (Burgundy — distinct from Primary red) |
+| `color-process-context-burgundy-soft` | `--bo-color-process-context-burgundy-soft` | `#F6E8EA` | `#2A1216` | Soft fill for Burgundy |
+| `color-process-context-warmbrown` | `--bo-color-process-context-warmbrown` | `#6E5C3F` | `#B09A74` | Context Card warm accent (WarmBrown / olive-beige) |
+| `color-process-context-warmbrown-soft` | `--bo-color-process-context-warmbrown-soft` | `#F0EBE2` | `#241E14` | Soft fill for WarmBrown |
 | `color-overlay-scrim` | `--bo-color-overlay-scrim` | `rgba(0,0,0,0.35)` | `rgba(0,0,0,0.35)` | Modal / profile-menu scrim |
 | `page-freeze-scrim` | `--bo-page-freeze-scrim` | `rgba(0,0,0,0.28)` | `rgba(0,0,0,0.28)` | Page freeze backdrop tint (`BoThemeOptions.ColorPageFreezeScrim`) |
 | `color-nav-text` | `--bo-color-nav-text` | `#FFFFFF` | `#FFFFFF` | Unselected nav text/icon |
@@ -88,15 +108,16 @@ Legacy aliases still emitted: `--bo-color-surface` → card-container-background
 
 ### Context Card accent mechanism
 
-Process View standardizes **accent placement and usage** on `BoCardContext` (left accent + soft icon tile), **not** specific colors — [process-view.md](../patterns/process-view.md).
+Process View standardizes **accent placement and usage** on `BoCardContext` (left accent + soft icon tile). Hues are **SHARED-UI-owned** named families — [process-view.md](../patterns/process-view.md).
 
 | Concern | Rule |
 | --- | --- |
-| Mechanism | SHARED-UI owns how accents render; apps select `BoCardContextAccent` (including **Neutral** — no color differentiation). |
-| Starter families | `--bo-color-process-context-{blue\|turquoise\|purple\|green}(-soft)` are SHARED-UI-shipped starters. **INV** uses Blue / Turquoise / Purple / Green as a **product** choice — not a Process-View color mandate. |
-| Branding / themes | Blue-, red-, orange-, or customer-branded apps align Context Card accents with approved branding through **SHARED-UI** accent families / theme tokens (extend SHARED-UI when new approved families are needed). Apps must **not** fork card CSS. |
-| Optional | Accent is optional; repeats and all-Neutral layouts are allowed. |
-| Reuse ban (starters) | Do **not** reuse `--bo-color-process-context-*` for unrelated badges, alerts, banners, pills, toasts, or buttons. |
+| Mechanism | SHARED-UI owns how accents render and ships named accent families. Apps may set `BoCardContextAccent` (including explicit **Neutral**) or omit Accent so `BoContextCardAccentPlanner` auto-assigns cool starters. |
+| Cool starters | `--bo-color-process-context-{blue\|turquoise\|purple\|green}(-soft)` — planner default sequence. **INV** uses these explicitly as a product choice. |
+| Warm families | `--bo-color-process-context-{gold\|bronze\|burgundy\|warmbrown}(-soft)` — brand-aligned overrides (e.g. **QCR** Status→Gold, Start Date→Bronze, Auditor→Burgundy, Budget→WarmBrown). Enterprise warm metals / earth tones — not sports chrome. |
+| Branding / themes | Align Context Card accents through SHARED-UI families (extend tokens/enum when new approved families are needed). Apps must **not** fork card CSS. |
+| Default vs Neutral | Auto-assigned accents for mandatory card sets must **not** silently default everything to Neutral. Neutral is **opt-in**. |
+| Reuse ban | Do **not** reuse `--bo-color-process-context-*` for unrelated badges, alerts, banners, pills, toasts, or buttons. |
 
 ## Non-color shell tokens (current)
 
