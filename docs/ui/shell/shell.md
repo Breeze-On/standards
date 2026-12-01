@@ -155,7 +155,7 @@ Use for each product app’s **Home** (or equivalent landing hub). This is **not
 | **External** (`IsExternal` true) | New tab; `rel="noopener noreferrer"` |
 | Card chrome | `--bo-color-card-container-*` fill/border/shadow; hover lift ~200ms + light tertiary wash |
 | Header row | Icon tile + **large label** on one row, vertically centered |
-| Icon tile | Centered glyph; fluid size via `clamp`/`cqi`; Light: primary glyph on tertiary-tinted tile; **Dark: white glyph at rest**; hover → primary fill + scale/rotate |
+| Icon tile | **Theme-Invariant Brand Surface** (first implementation): centered glyph; fluid size via `clamp`/`cqi`; **Primary background + OnPrimary foreground in Light and Dark (identical identity)**; hover may emphasize with motion but keeps Primary + OnPrimary — [application-theme-palette.md](../foundations/application-theme-palette.md). Product alias: BoNavigationHyperlinks → this component |
 | In-card rule | ~**90%** width horizontal rule under header |
 | Description | Same chrome as Text Field label: **10px**, bold, **uppercase**, `--bo-color-text-field-label` |
 | Fluid type | Label / icon / padding use `clamp` + container `cqi` so zoom/narrow columns stay inside the card |

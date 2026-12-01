@@ -1,0 +1,59 @@
+<!-- Classification: AA; Scope: platform; Domain: UI; Capability: Foundations -->
+# UI — Color Palette Governance Checklist
+
+Owner: UI
+
+Reusable formal quality gate for application theme palettes. Elevates palette quality above informal visual review.
+
+**SSOT model:** [application-theme-palette.md](application-theme-palette.md) · **Tokens:** [tokens.md](tokens.md) · **A11y:** [accessibility.md](accessibility.md)
+
+**Use for:** new application onboarding · bootstrap validation · demo readiness · UX review · adoption review · future application audits · planning/development agent gates
+
+---
+
+## Identity
+
+- [ ] Primary is preserved across Light and Dark unless a documented accessibility exception / `AccessibleVariants` entry exists
+- [ ] Authoritative brand hex values are retained in documentation even when a runtime accessible variant is emitted
+- [ ] Theme-Invariant Brand Surfaces (Home `BoNavCardStyleHyperlink` icon tiles first) use authoritative Primary background + OnPrimary foreground in **both** modes
+- [ ] No theme-specific Home icon branding forks
+
+## Focus
+
+- [ ] FocusIndicator is generated from Primary (never an onboarding / schema / host-config input)
+- [ ] No platform-default green focus colors remain when a custom palette exists (`--bo-color-field-border-focus` / `--bo-focus-ring`)
+- [ ] Keyboard focus across representative forms, navigation, buttons, grids, and dialogs uses the generated focus token
+- [ ] FocusIndicator was **not** added as a Step 1 or `BoThemePaletteModeConfiguration` field
+
+## Consistency
+
+- [ ] No application-local palette CSS forks (`breezeon-ui.css` remains authoritative)
+- [ ] Host registers triad via Shared UI generator / `BoThemePaletteConfiguration` only
+- [ ] Platform-default apps (no custom triad) retain platform Primary/focus greens
+
+## Accessibility
+
+- [ ] WCAG validation documented (text/icons 4.5:1; focus/UI 3:1)
+- [ ] Any generated accessible variants documented (`AccessibleVariants` with role, authoritative hex, accessible hex, reason)
+
+## Documentation
+
+- [ ] Palette classification matrix (A/B/C) consulted and roles correctly classified
+- [ ] All generated variants explained for review
+- [ ] Color inventory fields available without reverse-engineering code (identifier, name, value, origin, classification, description, generated relationship, a11y notes) — see [application-theme-palette.md](application-theme-palette.md) § Color inventory
+
+## Agent enforcement
+
+- [ ] Planning agent validated palette compliance during design
+- [ ] Development agent validated palette compliance during implementation
+- [ ] Bootstrap / adoption review validated palette compliance (this checklist)
+
+---
+
+## Anti-patterns (fail the gate)
+
+- Leaving platform-default focus active when a custom palette exists
+- Automatically altering Dark Primary merely because Dark mode is active
+- Theme-specific Home icon branding
+- Expanding onboarding / application-definition to add FocusIndicator, OnPrimary, hover, or other Generated Runtime Roles
+- Promoting Generated Runtime Roles into host-configurable triad peers

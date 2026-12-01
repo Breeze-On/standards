@@ -153,7 +153,7 @@
         "secondaryColor",
         "tertiaryColor"
       ],
-      "rule": "Only primaryColor, secondaryColor, and tertiaryColor may ever be persisted as user-configurable theme inputs in application-definition. Hover, pressed, selected, borders, foregrounds, dark variants, accessibility variants, and other generated colors are implementation outputs only and must never become application-definition fields. Future customization requests change palette-generation logic, not this schema.",
+      "rule": "Only primaryColor, secondaryColor, and tertiaryColor may ever be persisted as user-configurable theme inputs in application-definition. Hover, pressed, selected, borders, foregrounds, FocusIndicator, OnPrimary, dark variants, accessibility variants, and other generated colors are implementation outputs only and must never become application-definition fields, onboarding inputs, customer-branding fields, or host-configurable triad peers. Agents must not invent a FocusIndicator (or any Generated Runtime Role) Step 1 field to compensate for palette-generation gaps. Future customization requests change palette-generation logic, not this schema. See application-theme-palette.md classification matrix A/B/C.",
       "modes": {
         "supported": ["Light", "Dark"],
         "step1Configurable": false,
@@ -201,9 +201,10 @@
       "Fill an instance from the user prompt; apply schema defaults for omitted optionals.",
       "Ask only for missing non-defaulted required fields (repositoryName, uniqueCode, code, hostedAppRegistrationName, applicationDisplayName). Derive uniqueCode from repositoryName via ToUpperInvariant when not supplied.",
       "Do not require customerName (default BreezeOn), customerLogo, or brand colors unless the user wants to customize Customer Branding.",
-      "Do not ask for navigationLogo, browserFavicon, themePalette, primaryHover, or any derived theme colors as Step 1 inputs.",
+      "Do not ask for navigationLogo, browserFavicon, themePalette, primaryHover, FocusIndicator, OnPrimary, or any derived theme colors as Step 1 inputs.",
       "If any of primaryColor / secondaryColor / tertiaryColor is supplied, require all three; otherwise omit all three and use platform default palettes.",
-      "Derive complete Light and Dark Theme Palettes from the three brand colors; never persist derived colors into the application-definition instance.",
+      "Derive complete Light and Dark Theme Palettes from the three brand colors (exact Primary in both modes by default; FocusIndicator from Primary); never persist derived colors into the application-definition instance; never promote Generated Runtime Roles into configuration inputs.",
+      "Validate palette compliance via application-theme-palette-governance-checklist.md during planning and implementation (not bootstrap-only).",
       "Do not require the user to read the markdown process doc to discover inputs.",
       "Do not copy illustrative example instances (e.g. INV) as platform defaults."
     ],

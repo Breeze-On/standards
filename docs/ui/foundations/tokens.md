@@ -7,7 +7,7 @@ Shell and accent tokens currently shipped by `BreezeOn.UI`. Related: [shell.md](
 
 Configured via `BoThemeOptions` / `BoThemeProvider` / `IBoThemeModeService`. Font family: [typography.md](typography.md).
 
-**Per-application Theme Palette** (which tokens apps may customize vs platform-controlled): [application-theme-palette.md](application-theme-palette.md).
+**Per-application Theme Palette** (classification A/B/C, FocusIndicator, Theme-Invariant Brand Surfaces): [application-theme-palette.md](application-theme-palette.md) · Governance gate: [application-theme-palette-governance-checklist.md](application-theme-palette-governance-checklist.md).
 
 ## Theme mode (locked)
 
@@ -38,12 +38,13 @@ Configured via `BoThemeOptions` / `BoThemeProvider` / `IBoThemeModeService`. Fon
 | `color-selection-bg` | `--bo-color-selection-bg` | `color-mix(… primary 22%, white)` | `color-mix(… primary-hover 45%, field-bg)` | Native `::selection` background |
 | `color-selection-fg` | `--bo-color-selection-fg` | `#242424` | `#EEF2EF` | Native `::selection` foreground |
 | `color-field-border-hover` | `--bo-color-field-border-hover` | `color-mix(… primary 40%, border)` | `color-mix(… primary-hover 35%, border)` | Editable field border on hover |
-| `color-field-border-focus` | `--bo-color-field-border-focus` | `#224D3A` | `#3A6F56` | Editable field **full** border on focus (Dark uses brighter stroke than primary for contrast on field fill) |
-| `color-background` | `--bo-color-background` | `#F6F7F8` | `#121614` | Page/canvas behind shell cards |
-| `color-card-container-background` | `--bo-color-card-container-background` | `#FFFFFF` | `#1E2622` | Shell and content card fill |
-| `color-card-container-border` | `--bo-color-card-container-border` | `#E8EDF1` | `#4A5650` | Card / divider borders |
-| `color-primary` | `--bo-color-primary` | `#224D3A` | `#2D5A45` | Accent: nav panel fill, primary buttons |
-| `color-primary-hover` | `--bo-color-primary-hover` | `#1A3A2C` | `#3A6F56` | Primary button hover |
+| `color-field-border-focus` | `--bo-color-field-border-focus` | `#224D3A` | `#3A6F56` | Editable field **full** border on focus. Platform defaults shown. With a **custom Primary**, value is the generated **FocusIndicator** (from Primary; ≥3:1 vs field fill) — not left on platform green |
+| `color-on-primary` | `--bo-color-on-primary` | `#FFFFFF` | `#FFFFFF` | Generated OnPrimary foreground on Primary fills (buttons, Theme-Invariant Brand Surfaces). Runtime token — not a Step 1 / host accent input |
+| `color-background` | `--bo-color-background` | `#F6F7F8` | `#121614` | Page/canvas behind shell cards (Platform Standard) |
+| `color-card-container-background` | `--bo-color-card-container-background` | `#FFFFFF` | `#1E2622` | Shell and content card fill (Platform Standard) |
+| `color-card-container-border` | `--bo-color-card-container-border` | `#E8EDF1` | `#4A5650` | Card / divider borders (Platform Standard) |
+| `color-primary` | `--bo-color-primary` | `#224D3A` | `#2D5A45` | Accent: nav panel fill, primary buttons, Theme-Invariant Brand Surface backgrounds. Custom triad: **exact** supplied Primary in Light **and** Dark by default (platform Dark default remains the built-in green shift) |
+| `color-primary-hover` | `--bo-color-primary-hover` | `#1A3A2C` | `#3A6F56` | Primary button hover (Generated Runtime when triad supplied) |
 | `color-secondary` | `--bo-color-secondary` | `#7CF76C` | `#7CF76C` | Secondary accent |
 | `color-tertiary` | `--bo-color-tertiary` | `#D8F3DC` | `#3D5C4A` | Soft surface: secondary buttons, tab fills (not selected nav) |
 | `color-nav-selected` | `--bo-color-nav-selected` | `#D8F3DC` | `#D8F3DC` | Selected left-nav item fill — **same as Light tertiary in both modes** |
@@ -203,7 +204,7 @@ Emitted by `BoThemeProvider` (z-index / focus are fixed values; freeze scrim/blu
 | `--bo-z-popup` | `10000` | Popup panel (above dialogs) |
 | `--bo-z-toast` | `11000` | Toasts |
 | `--bo-z-page-freeze` | `12000` | Page freeze (above toast) — [overlays.md](../shell/overlays.md) |
-| `--bo-focus-ring` | `0 0 0 2px var(--bo-color-primary)` | Shared keyboard focus ring on interactive controls (buttons, tabs, nav — not the editable field full-border focus) |
+| `--bo-focus-ring` | `0 0 0 2px var(--bo-color-field-border-focus)` | Shared keyboard focus ring (buttons, tabs, nav). Uses generated **FocusIndicator** (same token as editable field focus) so custom palettes cannot diverge onto platform green |
 
 ### Drop-Down List popup tokens (current)
 

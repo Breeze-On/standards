@@ -55,6 +55,15 @@ Also update [application-development-process.md](ai/application-development-proc
 - [ ] Concurrent EAC + product execution demonstrated using only documented `dev-reset` / `dev-run` (no ad-hoc scripts); ports assertable via `standards/scripts/assert-localhost-ports.ps1`
 - [ ] Forbidden designs absent: stop-EAC-to-run-product, stop-product-to-run-EAC, separate local DBs, manual config switching between apps, AUTH only in EAC while product `.env` omits `AUTHENTICATION__*`
 
+## Theme / palette
+
+Authority: [application-theme-palette.md](ui/foundations/application-theme-palette.md) · [application-theme-palette-governance-checklist.md](ui/foundations/application-theme-palette-governance-checklist.md)
+
+- [ ] Brand triad registered via Shared UI `BoThemePaletteGenerator` / `BoThemePaletteConfiguration` (or platform defaults when omitted) — **no** app-local palette CSS forks
+- [ ] [Color Palette Governance Checklist](ui/foundations/application-theme-palette-governance-checklist.md) completed (identity, focus, consistency, a11y, documentation, agent gates)
+- [ ] Custom palette: Primary exact in Light and Dark unless documented AccessibleVariant; FocusIndicator from Primary (no residual platform green focus); Home `BoNavCardStyleHyperlink` Theme-Invariant Brand Surfaces use Primary + OnPrimary in both modes
+- [ ] FocusIndicator / OnPrimary / other Generated Runtime Roles were **not** added as Step 1 or host-config inputs
+
 ## Pages
 
 - [ ] Home page implemented (`BoNavHub` / Product Host Contract)

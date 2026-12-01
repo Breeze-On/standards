@@ -20,3 +20,4 @@ Do not invent local planning/output rules that conflict with STANDARDS.
 - Transfer lasting knowledge out of the plan into permanent docs
 - When complete: prefer delete after knowledge transfer; retain under `docs/plans/implemented/` only when justified
 - Failed/blocked/partial: keep the plan under `docs/plans/in-progress/`; update status with deltas only
+- **Theme palette (when in scope):** before accepting implementation, verify Focus from Primary (no residual platform green with custom palette); Dark Primary equals Light Primary unless AccessibleVariant; Theme-Invariant Brand Surfaces; never add FocusIndicator/OnPrimary as host/Step 1 inputs — STANDARDS `application-theme-palette-governance-checklist.md`

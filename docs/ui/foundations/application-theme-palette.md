@@ -3,9 +3,9 @@
 
 Owner: UI
 
-Reusable theming model for per-application visual identity. Does **not** finalize product hex values — it defines which tokens applications may customize, how Light/Dark are structured, and how Step 1 brand colors derive the full palette.
+Reusable theming model for per-application visual identity. Does **not** finalize product hex values — it defines which tokens applications may customize, how Light/Dark are structured, how Step 1 brand colors derive the full palette, and how every color is classified for review.
 
-Related: [tokens.md](tokens.md) (full platform token inventory) · [application-branding.md](../shell/application-branding.md) · [application-development-process.md](../../ai/application-development-process.md) · [application-definition.schema.json](../../ai/application-definition.schema.json) · [accessibility.md](accessibility.md)
+Related: [tokens.md](tokens.md) · [application-theme-palette-governance-checklist.md](application-theme-palette-governance-checklist.md) · [application-branding.md](../shell/application-branding.md) · [application-development-process.md](../../ai/application-development-process.md) · [application-definition.schema.json](../../ai/application-definition.schema.json) · [accessibility.md](accessibility.md) · [shell.md](../shell/shell.md)
 
 **Mandatory:** every BreezeOn application supports **Light** and **Dark** themes (`BoThemeMode` / `IBoThemeModeService`). Applications **cannot** add or remove theme modes through Step 1 configuration.
 
@@ -17,6 +17,7 @@ Related: [tokens.md](tokens.md) (full platform token inventory) · [application-
 2. Applications customize identity without Shared UI code changes
 3. Platform retains control of structural, text, field, and locked-nav chrome tokens
 4. Step 1 collects at most three brand colors; all other palette roles are derived
+5. Every color is classifiable, traceable, and exportable for external review
 
 ---
 
@@ -44,71 +45,111 @@ The **only** user-configurable theme inputs that may **ever** be persisted in ap
 - `secondaryColor`
 - `tertiaryColor`
 
-Derived values — including hover, pressed, selected, subtle surfaces, borders, foregrounds, dark-mode counterparts, accessibility variants, and any other generated colors — are **implementation outputs only**. They must **never** become application-definition fields. Future requests to customize generated colors must be handled by changing **palette-generation logic**, not by expanding the schema.
+Derived values — including hover, pressed, selected, subtle surfaces, borders, foregrounds, **FocusIndicator**, **OnPrimary**, dark-mode counterparts, accessibility variants, and any other generated colors — are **implementation outputs only**. They must **never** become application-definition fields, onboarding inputs, customer-branding fields, or host-configurable triad peers. Future requests to customize generated colors must be handled by changing **palette-generation logic**, not by expanding the schema.
+
+**Agents must not** introduce a `FocusIndicator` (or any Generated Runtime Role) Step 1 / schema / `BoThemePaletteModeConfiguration` field to compensate for palette-generation gaps.
 
 ---
 
-## Derived Theme Palette roles
+## Palette classification matrix (A / B / C)
 
-From the three brand colors (or platform defaults), the development agent / Shared UI generator produces matching Light and Dark palettes that include at least:
+Every palette-related value belongs to **exactly one** bucket. This matrix is the SSOT catalog for color inventory / export review (“show me all colors used by application X”).
 
-| Role | Platform token(s) | Notes |
+| Bucket | Meaning | Application-configurable? | Generated? | Platform-owned? |
+| --- | --- | --- | --- | --- |
+| **A. Authoritative Brand Roles** | Step 1 Customer Branding triad when supplied; otherwise platform default accents | Yes (triad only) | No (exact inputs) | Defaults only when triad omitted |
+| **B. Generated Runtime Roles** | Deterministic generator / runtime outputs | **Never** | Yes | No (derived from A or platform accents) |
+| **C. Platform Standard Roles** | Shared UI structural / system colors apps normally inherit | No (default) | No | **Yes** |
+
+Applications should **default to Platform Standard Roles** unless a documented need exists. Agents must know which colors stay platform-owned vs application-owned.
+
+### A. Authoritative Brand Roles
+
+| Code | Name | Description | Source | App-configurable | Generated | Platform-owned | Typical surfaces |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `Primary` | Primary | Authoritative brand accent | Step 1 `primaryColor` or platform default | Yes (triad) | No | Default only | Nav rail, primary buttons, Theme-Invariant Brand Surfaces |
+| `Secondary` | Secondary | Authoritative secondary accent | Step 1 `secondaryColor` or platform default | Yes (triad) | No | Default only | Secondary accent usages |
+| `Tertiary` | Tertiary | Authoritative soft accent | Step 1 `tertiaryColor` or platform default | Yes (triad) | No | Default only | Soft surfaces, Home hub wash |
+
+**Primary identity rule (locked):** the supplied Primary hex is authoritative in **both** Light and Dark by default. Do **not** modify Dark Primary merely because Dark mode is active. Emit a role-specific accessible runtime variant only when exact Primary fails a documented accessibility requirement for a specific role/background pair; retain the supplied hex as authoritative brand value.
+
+Secondary and Tertiary may use per-mode derivation for Dark (existing role-specific rules). Expanding exact-hex dual-mode preservation to Secondary/Tertiary requires a separate product decision.
+
+### B. Generated Runtime Roles
+
+| Code | Name | Description | Source / origin | App-configurable | Generated | Platform-owned | Typical surfaces |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `PrimaryHover` | Primary hover | Interaction hover companion | Darken/lighten Primary | Never | Yes | No | Primary button / control hover |
+| `Pressed` | Pressed | Pressed companion | Darken Primary (when mapped) | Never | Yes | No | Pressed chrome |
+| `Selected` | Selected | Selected / subtle brand mixes | Tertiary mixes (when mapped) | Never | Yes | No | Soft selected fills |
+| `Subtle` | Subtle | Subtle brand wash | Tertiary / canvas mixes | Never | Yes | No | Soft washes |
+| `FocusIndicator` | Focus indicator | **Always derived from Primary**; mapped to `--bo-color-field-border-focus` / `--bo-focus-ring` | Exact Primary if ≥3:1 vs adjacent surface; else closest accessible variant | **Never** | Yes | No | Field focus borders, keyboard rings |
+| `OnPrimary` | On Primary | Accessible foreground on Primary fills | Best AA on-color (`#FFFFFF` / `#000000`) | Never | Yes | No | Primary buttons, Theme-Invariant Brand Surface glyphs |
+| `BorderAccent` | Border accent | Brand-tinted borders when mapped | Primary mix toward card border | Never | Yes | No | Derived border accents |
+| `AccessibleVariants` | Accessible variants | Documented substitutions when exact role fails contrast | Generator `AccessibleVariants` list | Never | Yes | No | Review / inventory export |
+
+**FocusIndicator (locked architectural decision):** generated runtime role only. Not an onboarding field, application-definition field, host-configurable palette role, customer-branding field, or peer of Primary / Secondary / Tertiary. Applications never configure it; hosts never register it; agents must not invent an input for it.
+
+### C. Platform Standard Roles (representative)
+
+| Code | Name | Description | Source | App-configurable | Generated | Platform-owned | Typical surfaces |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `Canvas` / `Background` | Canvas | Page behind shell cards | Platform palette | No | No | Yes | Page background |
+| `CardBorder` | Card border | Card container border | Platform palette | No | No | Yes | Cards, panels |
+| `CardFill` | Card fill | Card container background | Platform palette | No | No | Yes | Cards |
+| `NavText` | Nav text | Left-nav labels/icons | Platform palette | No | No | Yes | Nav pane |
+| `NavSelected` | Nav selected | Locked Light-stable selected fill | Platform nav-stable | No | No | Yes | Selected nav item |
+| `FieldChrome` | Field chrome (rest) | Rest borders, field fill (non-focus) | Platform palette | No | No | Yes | Editable fields |
+| `Semantic*` | Semantic status | Success / warning / error / info defaults | Platform palette | Host exception only | No | Yes | Toasts, validation |
+| `SaveDiscard` | Save / Discard | Soft action families | Platform palette | No | No | Yes | Footer persistence |
+
+Full structural inventory: [tokens.md](tokens.md). When a custom Primary is active, **field focus** leaves Platform Standard green and is re-derived as Generated Runtime `FocusIndicator` — rest field chrome remains platform-owned unless token architecture already derives it.
+
+---
+
+## Theme-Invariant Brand Surfaces
+
+**Definition:** surfaces whose purpose is **application identity**, not theme expression. They preserve authoritative brand coloration across Light and Dark. Accessibility variants are introduced only when objectively required by documented accessibility rules (same authoritative-vs-variant model as the palette system).
+
+**Initial examples:**
+
+- Home navigation icon surfaces (`BoNavCardStyleHyperlink`; product alias BoNavigationHyperlinks) — **first implementation**
+- Future application identity badges
+- Future application-branded tiles
+- Future application-marketing / showcase surfaces
+
+**Home icon tiles (first implementation):**
+
+| Concern | Standard |
+| --- | --- |
+| Background | Authoritative Primary (`--bo-color-primary`) — identical in Light and Dark |
+| Foreground | Generated OnPrimary (`--bo-color-on-primary`) |
+| Theme behavior | Theme-invariant — do **not** derive alternate icon backgrounds per theme; do **not** use platform-default icon treatments when a custom palette is supplied |
+| Hover | May emphasize with motion; must not invent a second brand identity color |
+
+This is a **platform category**, not a one-off special case for one control. Standards and agents teach the principle.
+
+---
+
+## Derived Theme Palette roles (summary)
+
+From the three brand colors (or platform defaults), Shared UI (`BoThemePaletteGenerator`) produces matching Light and Dark palettes:
+
+| Role | Classification | Notes |
 | --- | --- | --- |
-| Primary | `color-primary` | Nav rail fill, primary actions — Light primary retains the supplied `primaryColor` as the authoritative brand value |
-| Primary hover | `color-primary-hover` | **Derived** — never a Step 1 field |
-| Secondary | `color-secondary` | Light secondary retains supplied `secondaryColor` |
-| Tertiary | `color-tertiary` | Soft surfaces, Home hub wash — Light tertiary retains supplied `tertiaryColor` |
-| Pressed / selected / subtle / borders / on-color foregrounds | Implementation roles mapped onto existing tokens where present | **Derived** |
-
-**Primary hover is not a separately supplied Step 1 value.**
-
-### Optional semantic overrides (runtime host only)
-
-Product hosts **may** still override Success / Warning / Error / Info through Shared UI configuration for exceptional cases; Step 1 **does not** collect them. Omitted → platform defaults from [tokens.md](tokens.md). Prefer leaving semantics as platform defaults unless an existing token binding already derives from accents.
-
-| Role | Platform token(s) |
-| --- | --- |
-| Success | `color-success` (Light / Dark palette values differ; host Dark override → `BoThemeOptions.ColorSuccessDark` / Theme Palette `Dark.Success`) |
-| Warning | `color-warning` |
-| Error | `color-danger` (Light `#C50F1F` / Dark `#E35D6A`; host Dark override → `BoThemeOptions.ColorDangerDark` / Theme Palette `Dark.Error` — never apply Light `ColorDanger` in Dark mode) |
-| Info | `color-info` |
-
----
-
-## Evaluated roles — disposition
-
-| Candidate | Disposition |
-| --- | --- |
-| Primary / Secondary / Tertiary | **Step 1 brand colors** (optional triad) → Light authoritative values |
-| Primary hover / pressed / selected / subtle / borders / foregrounds | **Derived** implementation outputs |
-| Navigation Background | **Not a separate app token** — bound to **Primary** (`--bo-color-nav-background` → primary) |
-| Navigation Text | **Platform-controlled** (`color-nav-text*`) |
-| Navigation Accent | **Platform-controlled** for selected fill — `color-nav-selected` remains the locked Light-tertiary-stable token ([tokens.md](tokens.md) § Nav-stable) |
-| Home Page Accent | **Not a separate app token** — Home hub derives from **Tertiary** (+ card-container) per [shell.md](../shell/shell.md) |
-| Card Accent | **Not a separate app token** — use Tertiary / card-container platform roles |
-| Success / Warning / Error / Info | Platform defaults unless host overrides outside Step 1 |
-
----
-
-## Platform-controlled (not part of Theme Palette)
-
-Remain Shared UI / STANDARDS-owned unless a superseding ADR says otherwise:
-
-- Semantic white / black
-- Canvas `color-background`, card-container fill/border/shadow
-- Body / muted / field-label / field chrome / caret / selection
-- Nav text, nav hover, **nav-selected**, **nav-logo-divider**
-- Overlay / page-freeze scrims
-- Save / Discard soft action families
-- All spacing, radius, type, and motion tokens
-
-Apps customize **identity accents**, not the entire design system. Platform neutrals and semantic status colors remain platform defaults unless the token architecture already requires a derived equivalent (e.g. nav background → primary).
+| Primary | A | Exact in Light **and** Dark by default |
+| Primary hover | B | Never a Step 1 field |
+| Secondary / Tertiary | A (Light exact); Dark may use role-specific derivation | |
+| FocusIndicator | B | From Primary; never configurable |
+| OnPrimary | B | AA on-color foreground |
+| Pressed / selected / subtle / borders | B | When mapped |
+| Success / Warning / Error / Info | C (defaults); optional host override outside Step 1 | Prefer platform defaults |
 
 ---
 
 ## Deterministic palette generation
 
-Same three `#RRGGBB` inputs **always** produce the same Light and Dark palettes (no LLM improvisation).
+Same three `#RRGGBB` inputs **always** produce the same Light and Dark palettes (no LLM improvisation). Implementation: Shared UI `BoThemePaletteGenerator.FromBrandColors`.
 
 ### Algorithm (normative)
 
@@ -119,35 +160,38 @@ Parse each input as sRGB 0–255 → convert to HSL with stable rounding.
 1. `Primary` = `primaryColor` (exact)
 2. `Secondary` = `secondaryColor` (exact)
 3. `Tertiary` = `tertiaryColor` (exact)
-4. `PrimaryHover` = darken Primary by **12%** relative lightness (clamp 0–100); round channel components to nearest integer hex
+4. `PrimaryHover` = darken Primary by **12%** relative lightness (clamp 0–100)
 5. `Pressed` (when mapped) = darken Primary by **18%** relative lightness
-6. `Selected` / subtle surfaces = mix Tertiary toward canvas white at fixed ratios (Tertiary 70% / white 30% for subtle; document in generator tests)
-7. Border accents from Primary at **35%** mix toward card-border neutral when a derived border role is required
-8. On-color foreground for Primary/Secondary actions = `#FFFFFF` or `#000000`, whichever yields higher contrast against the role background (WCAG 2.2 AA)
+6. `Selected` / subtle surfaces = mix Tertiary toward canvas at fixed ratios (document in generator tests)
+7. Border accents from Primary at fixed mixes toward card-border neutral when required
+8. `OnPrimary` = `#FFFFFF` or `#000000`, whichever yields higher contrast (WCAG 2.2 AA ≥4.5:1)
+9. `FocusIndicator` = exact Primary when ≥**3:1** against the Light field surface; otherwise closest deterministic accessible variant (document in `AccessibleVariants`)
 
 **Dark mode:**
 
-1. `Primary` = lighten Light Primary by **8%** relative lightness (clamp); if still failing contrast against dark canvas, continue lightening in **2%** steps until AA for the required fg/bg pair or lightness 85%
-2. `Secondary` = Light Secondary with saturation preserved; lightness nudged toward **55%** if outside 40–70%
+1. `Primary` = **exact** Light / supplied Primary by default. Emit a Dark Primary **runtime accessible variant** only when exact Primary fails a documented accessibility requirement for a specific role/background pair (e.g. AA on-color). Do **not** lighten merely because Dark mode is active.
+2. `Secondary` = Light Secondary with saturation preserved; lightness nudged toward **55%** if outside 40–70% (role-specific Dark derivation — not exact-hex dual-mode)
 3. `Tertiary` = darken Light Tertiary toward dark-canvas-compatible surface (target lightness **28–36%**)
-4. `PrimaryHover` = lighten Dark Primary by **10%** relative lightness
-5. Remaining interaction roles follow the same relative deltas as Light, applied to the Dark base colors
+4. `PrimaryHover` = lighten Dark Primary (runtime) by **10%** relative lightness
+5. `OnPrimary` = AA on-color against Dark Primary (runtime)
+6. `FocusIndicator` = exact Dark Primary when ≥**3:1** against the Dark field surface; otherwise closest deterministic accessible variant (document in `AccessibleVariants`)
+7. Remaining interaction roles follow relative deltas applied to Dark base colors
 
 **Authoritative vs accessible variant (locked):**
 
 - Always retain each supplied brand hex as the **authoritative brand color** for documentation and brand identity.
-- If that exact hex cannot safely serve a particular role (contrast failure), emit a **role-specific accessible variant** for runtime use and **document** the variant.
+- If that exact hex cannot safely serve a particular role (contrast failure), emit a **role-specific accessible variant** for runtime use and **document** the variant (`AccessibleVariants`).
 - Do **not** silently replace or overwrite the supplied input in application-definition.
 
 ### Contrast validation
 
-Validate generated foreground/background pairs to **WCAG 2.2 AA** ([accessibility.md](accessibility.md)): text/icons **4.5:1** (large text **3:1**); UI boundaries/focus **3:1**. Generator tests must include golden vectors and failing-contrast cases that produce documented accessible variants.
+Validate generated foreground/background pairs to **WCAG 2.2 AA** ([accessibility.md](accessibility.md)): text/icons **4.5:1** (large text **3:1**); UI boundaries/focus **3:1**. Generator tests must include exact-Primary dual-mode vectors, FocusIndicator derivation, and failing-contrast cases that produce documented accessible variants.
 
 ---
 
 ## Representation in host configuration
 
-Step 1 persists only the three brand colors. The **runtime** Theme Palette object (Shared UI) remains:
+Step 1 persists only the three brand colors. Host-configurable Theme Palette accents remain:
 
 ```text
 ThemePalette
@@ -159,13 +203,42 @@ ThemePalette
     [optional] Success, Warning, Error, Info
 ```
 
+**Not host-configurable:** FocusIndicator, OnPrimary, hover/pressed/selected (except PrimaryHover as generator output already folded into accents), AccessibleVariants.
+
 Rules:
 
-- Light and Dark are **sibling** objects (dual palettes, one semantic name per role — same rule as [tokens.md](tokens.md) § Theme mode).
+- Light and Dark are **sibling** objects (dual palettes, one semantic name per role — [tokens.md](tokens.md) § Theme mode).
 - Do **not** invent `*-light` / `*-dark` CSS variable name suffixes.
-- Omitted brand-color triad → platform default palette for both modes.
-- Product hosts apply the derived palette through Shared UI theme APIs (`BoThemePaletteConfiguration` / `BoThemeOptions` / provider) — **no** per-app fork of `breezeon-ui.css`.
+- Omitted brand-color triad → platform default palette for both modes (including platform Focus greens).
+- Custom Primary → Shared UI **internally** re-derives FocusIndicator into `--bo-color-field-border-focus` and aligns `--bo-focus-ring`; emit `--bo-color-on-primary`.
+- Product hosts apply the derived palette through Shared UI APIs — **no** per-app fork of `breezeon-ui.css`.
 - Do **not** write derived roles back into the application-definition instance.
+
+---
+
+## Color inventory / export review
+
+A reviewer must be able to request “show me all colors used by application X” and receive, **without reverse-engineering source code**:
+
+| Field | Source |
+| --- | --- |
+| Identifier / code | Classification matrix Code |
+| Name | Classification matrix Name |
+| Current value | Runtime tokens / generator result for that app |
+| Origin | Authoritative brand input, generated relationship, or platform default |
+| Role classification | A / B / C |
+| Description | Matrix Description |
+| Generated relationship | e.g. FocusIndicator ← Primary; AccessibleVariants entries |
+| Accessibility notes | Contrast rules + documented variants |
+
+**Support in this change set:**
+
+1. This classification matrix (SSOT catalog)
+2. Generator `AccessibleVariants` + FocusIndicator / OnPrimary result fields
+3. Gallery Theme page should surface authoritative vs generated vs platform values for the active palette (keyed by this matrix)
+4. Future optional export of a per-app inventory file may key rows by matrix Codes — document the shape here; full exporter tooling may follow later
+
+Governance gate: [application-theme-palette-governance-checklist.md](application-theme-palette-governance-checklist.md).
 
 ---
 
@@ -175,8 +248,9 @@ Rules:
 | --- | --- |
 | Modes | Light and Dark both required; not Step 1–configurable |
 | Switching | Existing `IBoThemeModeService` + cookie persistence |
-| Per-mode values | Derived roles may differ between Light and Dark |
-| Derived relationships | Nav background follows Primary; Home wash follows Tertiary; do not duplicate those as separate mandatory app tokens |
+| Per-mode values | Generated roles may differ between Light and Dark |
+| Theme-Invariant Brand Surfaces | Authoritative Primary (+ OnPrimary) identical across modes |
+| Derived relationships | Nav background follows Primary; Home wash follows Tertiary; Home **icon tiles** follow Theme-Invariant Brand Surfaces |
 
 ---
 
@@ -184,19 +258,35 @@ Rules:
 
 1. Support Light and Dark theme switching
 2. Accept three optional brand colors (all-or-nothing) or omit for platform defaults
-3. Derive Primary hover and other interaction/presentation roles — never collect them as Step 1 fields
+3. Derive Primary hover, FocusIndicator, OnPrimary, and other Generated Runtime Roles — never collect them as Step 1 fields
 4. Keep Application Branding (`applicationLogo`) and Customer Branding (`customerName`, `customerLogo`, three colors) as separate packages ([application-branding.md](../shell/application-branding.md))
+5. Pass the [Color Palette Governance Checklist](application-theme-palette-governance-checklist.md)
+
+---
+
+## Agent enforcement (design and implementation)
+
+Before accepting palette-related design or implementation, planning and development agents **must** verify:
+
+1. Focus derives from Primary (generated FocusIndicator); no platform-default focus remains when a custom palette exists
+2. Dark Primary equals Light Primary unless a documented accessibility exception / AccessibleVariant exists
+3. Theme-Invariant Brand Surfaces preserve authoritative branding across modes
+4. No new onboarding / application-definition / customer-branding fields were introduced
+5. No Generated Runtime Roles were promoted into configuration inputs or triad peers
+6. Palette classification (A/B/C) remains compliant
+
+These gates apply during **plan and build**, not only at bootstrap.
 
 ---
 
 ## Implementation status
 
-Token **values** for product apps remain platform defaults until a product supplies the three brand colors.
-
 **Shipped configuration surface (Shared UI):**
 
-- Brand-color triad → deterministic generator → `BoThemePaletteConfiguration` with `Light` / `Dark` (`BoThemePaletteModeConfiguration`: Primary, PrimaryHover, Secondary, Tertiary, optional Success / Warning / Error / Info)
-- Register via `Configure<BoThemePaletteConfiguration>(…)` after `AddBreezeOnUI` (typically with generator output)
-- Applied by `BoThemeModeService` without per-app CSS forks
+- Brand-color triad → `BoThemePaletteGenerator.FromBrandColors` → `BoThemePaletteConfiguration` accents + internal FocusIndicator / OnPrimary runtime outputs
+- Register accents via `Configure<BoThemePaletteConfiguration>(…)` after `AddBreezeOnUI`
+- `BoThemeModeService` re-derives field focus / OnPrimary when custom Primary is active
+- Theme-Invariant Brand Surfaces: Home `.bo-nav-card__icon` uses Primary + OnPrimary in both modes
+- Applied without per-app CSS forks
 
-This file remains the model SSOT for which tokens are app-configurable vs platform-controlled and for Step 1 theme persistence limits.
+This file remains the model SSOT for classification, Step 1 persistence limits, generation rules, and Theme-Invariant Brand Surfaces.

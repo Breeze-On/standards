@@ -170,7 +170,7 @@ Hosts should bind Home card descriptions and page subtitles from the **same** re
 
 ## Theme inputs (Customer Branding)
 
-Only these user-configurable theme inputs may be persisted in application-definition: `primaryColor`, `secondaryColor`, `tertiaryColor`. See [application-theme-palette.md](../foundations/application-theme-palette.md).
+Only these user-configurable theme inputs may be persisted in application-definition: `primaryColor`, `secondaryColor`, `tertiaryColor`. FocusIndicator, OnPrimary, hover, and other Generated Runtime Roles are never Step 1 / customer-branding fields. See [application-theme-palette.md](../foundations/application-theme-palette.md) · [application-theme-palette-governance-checklist.md](../foundations/application-theme-palette-governance-checklist.md).
 
 ---
 
@@ -185,4 +185,4 @@ Only these user-configurable theme inputs may be persisted in application-defini
 | Application Logo | `app-logo.svg` via `BoNavHub ApplicationLogoSrc` |
 | Customer Logo | `customer-logo.svg` → generated `nav-logo.svg` / `favicon.svg` via `BoNavPane` + favicon bindings |
 | Browser title | `<BoDocumentTitle PageTitle="…" />` on each page |
-| Theme | Three brand colors → derived `BoThemePaletteConfiguration` — [application-theme-palette.md](../foundations/application-theme-palette.md) |
+| Theme | Three brand colors → `BoThemePaletteGenerator` → accents + internal FocusIndicator/OnPrimary; Theme-Invariant Brand Surfaces on Home icons — [application-theme-palette.md](../foundations/application-theme-palette.md) |

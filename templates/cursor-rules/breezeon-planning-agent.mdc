@@ -20,3 +20,4 @@ Do not invent local planning/output rules that conflict with STANDARDS.
 - Never render plan content in chat
 - After create/update, reply with **only** the path and `[Build Locally]`
 - **Delta updates only** — update the existing file; no full regenerations, V2, or duplicates
+- **Theme palette (when in scope):** Focus from Primary (FocusIndicator never an input); exact Dark Primary unless documented AccessibleVariant; Theme-Invariant Brand Surfaces; triad-only Step 1 colors; no promoting Generated Runtime Roles to config — STANDARDS `application-theme-palette.md` + `application-theme-palette-governance-checklist.md`

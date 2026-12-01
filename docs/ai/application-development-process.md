@@ -49,7 +49,7 @@ When optional inputs are omitted (schema `x-breezeon.omissionBehavior`):
 - Standard default pages and **standard subtitles** are used ([application-branding.md](../ui/shell/application-branding.md))
 - Customer Name defaults to **`BreezeOn`**; expanded nav shows Customer Logo + Customer Name; minimized nav shows Customer Logo only
 - Customer Logo defaults to **`customer-logo.svg`**; placement assets `nav-logo.svg` and `favicon.svg` are **generated** from that source (never separate Step 1 inputs)
-- Brand colors omitted → complete platform-default Light and Dark palettes; derived roles (hover, pressed, selected, borders, foregrounds, dark/accessibility variants) are implementation outputs only and are never application-definition fields
+- Brand colors omitted → complete platform-default Light and Dark palettes; derived roles (hover, pressed, selected, borders, foregrounds, **FocusIndicator**, **OnPrimary**, dark/accessibility variants) are implementation outputs only and are never application-definition fields — [application-theme-palette.md](../ui/foundations/application-theme-palette.md) · [application-theme-palette-governance-checklist.md](../ui/foundations/application-theme-palette-governance-checklist.md)
 - Application Branding is **`app-logo.svg` only**; Application Display Name remains a required application-definition field outside both branding packages
 - Browser title uses `<Page Title> - <Application Display Name>`
 
@@ -81,7 +81,7 @@ Unless a plan explicitly overrides (encoded in schema defaults / omission behavi
 | Browser title | `<Page Title> - <Application Display Name>` via `BoDocumentTitle` |
 | Customer Logo assets | Source `customer-logo.svg`; generated `nav-logo.svg` + `favicon.svg` — rename customer uploads to the source name |
 | Application Logo | `app-logo.svg` — Application Branding package only |
-| Themes | Light and Dark both mandatory; not Step 1–configurable; only `primaryColor` / `secondaryColor` / `tertiaryColor` may be persisted as theme inputs |
+| Themes | Light and Dark both mandatory; not Step 1–configurable; only `primaryColor` / `secondaryColor` / `tertiaryColor` may be persisted as theme inputs; Primary exact in both modes by default; FocusIndicator generated from Primary (never an input); Theme-Invariant Brand Surfaces (Home icons) use Primary + OnPrimary in both modes — [application-theme-palette.md](../ui/foundations/application-theme-palette.md) |
 | Branding packages | Customer Branding (`customerName`, `customerLogo`, three colors) decoupled from Application Branding (`applicationLogo` only); `applicationDisplayName` outside both |
 | Platform display name | **`Breeze On`** for org/Gallery chrome (distinct from Customer Name default `BreezeOn`) |
 | Process Request section | **Mandatory baseline** on New Request (and later process Detail/Edit): first tab **General Information**, first section **Process Request** (Initiator + Requested Date) — [process-request-section.md](../ui/patterns/process-request-section.md). Implementation is **application-owned** (no SHARED-UI package). |
@@ -109,6 +109,8 @@ Generate a **local-development** roadmap from the inputs and existing standards 
 Default plan scope stops when the application can be **built and run locally** and **Platform bootstrap completion** (Step 5) passes, unless the current prompt expands scope.
 
 Include UX Standards Compliance covering Home subtitle omission, card description = page subtitle, Customer vs Application Branding packages, and three-color theme derivation.
+
+**Palette compliance (mandatory during Step 2 design — not bootstrap-only):** verify Focus derives from Primary; Dark Primary equals Light Primary unless a documented AccessibleVariant exists; Theme-Invariant Brand Surfaces preserve identity; no new onboarding fields; no Generated Runtime Roles promoted to inputs; classification A/B/C compliant — [application-theme-palette-governance-checklist.md](../ui/foundations/application-theme-palette-governance-checklist.md).
 
 Plans may be authored under STANDARDS or another planning workspace while the target application repository does not yet exist. Planning does **not** continue as the implementation workspace after Step 3.
 
@@ -154,7 +156,9 @@ The implementation agent, working **in the application repository**, implements 
 5. Sign in
 6. Navigate the defined pages
 
-Mandatory host contract: [page-development.md](../ui/page-development.md) § Product Host Contract. Branding: [application-branding.md](../ui/shell/application-branding.md). Reference host: `breezeon-system-admin-eac`. Shared UI: `BreezeOn.UI`. Local entry: [local-development-scripts.md](../local-development-scripts.md) (`dev-reset.ps1` + `dev-run.ps1` required).
+Mandatory host contract: [page-development.md](../ui/page-development.md) § Product Host Contract. Branding: [application-branding.md](../ui/shell/application-branding.md). Theme palette: [application-theme-palette.md](../ui/foundations/application-theme-palette.md). Reference host: `breezeon-system-admin-eac`. Shared UI: `BreezeOn.UI`. Local entry: [local-development-scripts.md](../local-development-scripts.md) (`dev-reset.ps1` + `dev-run.ps1` required).
+
+**Palette compliance (mandatory during Step 4 implementation):** before accepting palette-related work, verify Focus derives from Primary; Dark Primary equals Light Primary unless documented AccessibleVariant; Theme-Invariant Brand Surfaces preserve identity; no new onboarding fields; no Generated Runtime Roles promoted to inputs — complete [application-theme-palette-governance-checklist.md](../ui/foundations/application-theme-palette-governance-checklist.md).
 
 Do not fork Identity/Security schemas.
 

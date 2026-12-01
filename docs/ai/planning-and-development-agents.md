@@ -164,6 +164,19 @@ Permanent documentation must represent **implemented reality**.
 - Do **not** leave implementation plans referenced inside standards documentation.
 - Do **not** leave speculative content in permanent documentation.
 
+### Theme palette compliance (mandatory when branding/theme is in scope)
+
+Before accepting palette-related design, Planning Agents **must** verify ([application-theme-palette.md](../ui/foundations/application-theme-palette.md) · [application-theme-palette-governance-checklist.md](../ui/foundations/application-theme-palette-governance-checklist.md)):
+
+1. Focus derives from Primary (generated FocusIndicator) — never an onboarding/schema/host-config input
+2. Dark Primary equals Light Primary unless a documented accessibility exception / AccessibleVariant exists
+3. Theme-Invariant Brand Surfaces (Home `BoNavCardStyleHyperlink` icons first) preserve authoritative branding across modes
+4. No new onboarding / application-definition fields were introduced for generated roles
+5. No Generated Runtime Roles were promoted into configuration inputs or triad peers
+6. Palette classification (A/B/C) remains compliant
+
+Anti-patterns that fail the gate: platform-default focus with a custom palette; automatic Dark Primary lighten; theme-specific Home icon branding; expanding onboarding to close generator gaps.
+
 ### UX Standards Compliance Review (mandatory peer gate)
 
 For every **UI-bearing** plan, Planning Agents **must** complete a **UX Standards Compliance Review** before development — peer gate to architecture, data, and security. Architecture approval is **not** UX approval.
@@ -258,6 +271,7 @@ When **Build Locally** is executed:
 4. Implement directly from the markdown plan.
 5. Preserve architecture decisions documented in the plan.
 6. For UI work: require the plan’s **UX Standards Compliance** subsection; follow [page-development.md](../ui/page-development.md) and [ux-conventions.md](../ui/patterns/ux-conventions.md).
+6b. For theme/branding work: re-validate theme palette compliance (Focus from Primary; exact Dark Primary unless AccessibleVariant; Theme-Invariant Brand Surfaces; triad-only inputs; A/B/C classification) using [application-theme-palette-governance-checklist.md](../ui/foundations/application-theme-palette-governance-checklist.md) before accepting the implementation.
 7. For business-panel UI work: require the plan’s **UI Business Definition Review**; update `docs/business-definitions/*.ui-business-definition.json` in the **same change set**; follow [business-definitions.md](../business-definitions.md). **Definition of Done / Completion Gating:** implementation is **not Done** when required UI BDs are missing/outdated or hierarchy/labels/display behavior/validation rules/validation messages drift from the BD.
 8. For percent fields: follow [percentage-standard.md](../ui/controls/percentage-standard.md) — convert UI-percent defaults to fraction before bind; never `@bind-Value` a 0–100 property with `IsPercent`; no ad-hoc `%` formatting.
 9. Update the plan status throughout implementation if appropriate (delta updates only).
