@@ -74,7 +74,7 @@ One-off platform read procedure for `BoPeoplePicker` (breezeon-system-shared-ui)
 | `@ExcludeUserGuids` | JSON array of UserGUID strings to exclude |
 | `@ResolveUserGuids` | JSON array for hydration of selected GUIDs |
 
-Always filters `IsEnabled = 1`. Projection: `UserGUID`, `DisplayName`, `Email`, `UserPrincipalName`, `DisplayText` (`DisplayName (Email)` with null-safe fallback). Bound UI value is always **`UserGUID`**. Detail: STANDARDS [forms.md — People Picker](../../docs/ui/controls/forms.md#people-picker-bopeoplepicker) · [database.md](../../docs/database.md#platform-identity-procedure-people-picker--one-off).
+Search/email-resolve filters `IsEnabled = 1`; GUID display-resolve may include disabled users. Projection: `UserGUID`, `DisplayName`, `Email`, `UserPrincipalName`, `DisplayText` (`DisplayName (Email)` with null-safe fallback — **editable/Disabled** contract). Read-only / Process View / Context Cards use SHARED-UI `BoPeopleDisplay` (**DisplayName only**). Bound UI value is always **`UserGUID`**. Detail: STANDARDS [forms.md — People Picker](../../docs/ui/controls/forms.md#people-picker-bopeoplepicker) · [database.md](../../docs/database.md#platform-identity-procedure-people-picker--one-off).
 
 ### `Identity.UsersLogins`
 

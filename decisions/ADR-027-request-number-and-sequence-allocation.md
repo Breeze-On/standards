@@ -98,7 +98,8 @@ Request Numbers are **not** required to be unique across applications. Uniquenes
 | Surface | Contract |
 | --- | --- |
 | Process Request section | **Three** fields: **Request Number** (left), **Initiator**, **Requested Date** |
-| Request Number control | `BoFieldReadOnly` (computed display; not an editable scalar column) |
+| Request Number control (initiation) | Disabled `BoTextField`; resolve AE Variables via `IProcessMetadataResolver`, then `IRequestNumberFormatter.FormatInitiationDisplay` — never format from unset model `SequenceDisplay` |
+| Request Number control (Process View) | `BoFieldReadOnly` (computed display; not an editable scalar column) |
 | Process View | Same Request Number display in Process Request; **App Title = `[Request Number] - [Application Name]`**; browser document title = Request Number only — [process-view.md](../docs/ui/patterns/process-view.md) |
 
 SSOT patterns: [process-request-section.md](../docs/ui/patterns/process-request-section.md) · [process-view.md](../docs/ui/patterns/process-view.md).

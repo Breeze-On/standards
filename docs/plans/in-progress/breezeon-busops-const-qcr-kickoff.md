@@ -117,7 +117,7 @@ No other contradictions challenged — remaining requirements are intentional.
 - Shared UI: `BoAppShell` / header / footer `BoPageFooterActions`, `BoSection`, `BoRow` / `BoRowItem`, Data Entity dropdowns, `BoPeoplePicker`, `BoDateField`, `BoNumberField`, `BoTextField` / `BoTextArea`, grid for Review Topics, mandatory-failure field chrome (no custom weight visuals).
 - **Exception:** no `BoTabs` / `BoTabPanels` on New Request; continuous scroll of sections.
 - Process Request first ([process-request-section.md](docs/ui/patterns/process-request-section.md)); footer Submit only (`va`); Page Freeze on hydrate/submit.
-- People display `DisplayName (Email)`; Disabled for auto-populated people/dates/budget; Process-View uses `ReadOnly=true` (not Disabled) with same format params.
+- People display: editable/Disabled `DisplayName (Email)`; Process-View fields + header Context Cards use `BoPeopleDisplay` DisplayName only (no email) via `BoFieldReadOnly` — not People Picker chrome; Disabled for auto-populated people/dates/budget on initiation.
 - Percent weights: `BoNumberField` `IsPercent` + integer; persist fractional (UI 20 → `0.20`); sum UI totals must equal **100**.
 - Gallery illustrative only; STANDARDS win.
 

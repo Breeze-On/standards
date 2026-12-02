@@ -27,7 +27,7 @@ Current reality only.
 
 - **Focus must be visible** on every interactive element. The shared ring is `--bo-focus-ring` (`0 0 0 2px var(--bo-color-field-border-focus)`) — backed by the generated **FocusIndicator** role (from Primary; never a Step 1 input) — [tokens.md](tokens.md) · [application-theme-palette.md](application-theme-palette.md). Editable fields use the same FocusIndicator via the full-border focus model (`--bo-color-field-border-focus`). Custom palettes must **not** retain platform-default green focus.
 - Do not remove outlines (`outline: none`) without an equivalent visible indicator.
-- Focus order after a state change: new content that appears because of a user action (Add New row, opened dialog, navigate-to-error) receives focus deliberately; closing an overlay returns focus to its opener.
+- Focus order after a state change: new content that appears because of a user action (Add New row, opened dialog, navigate-to-error / Submit navigate-to-first-failure) receives focus deliberately; closing an overlay returns focus to its opener.
 
 ## Names, roles, and states (Tier 1)
 
@@ -64,6 +64,7 @@ Two shipped breakpoints: **≤ 768px** (Home hub stacks cards then brand — [sh
 
 - Required fields: asterisk immediately; error chrome only **after** a validation attempt ([forms.md](../controls/forms.md#deferred-mandatory-validation-locked)).
 - Multi-row save failures always use field chrome + toast; use [Validation Summary](../patterns/validation-summary.md) with navigate-to-error when opted in / Adoption Matrix Required.
+- Form / Process Submit failures use field chrome + Alert toast + [navigate-to-first-failure](../controls/forms.md#navigate-to-first-failure-forms--locked); every blocker must resolve to a focusable `FieldKey` or `ValidationAnchorKey` ([ADR-029](../../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md)).
 - Toast and page-state semantics: [page-states.md](../patterns/page-states.md).
 
 ## Future Validation

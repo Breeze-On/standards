@@ -23,8 +23,8 @@ Definitions are Application-scoped (portable via App Config JSON by **Code**). R
 | **Search** | `TOP 100` typeahead; `SearchText` matches row Code or display Description |
 | **Resolve** | Exact Codes for already-saved values (max 100); independent of the Search window; unknown Codes omitted |
 | Result | `Code` + `Description` (requested language → `en-CA` → Code; never blank) + **`MetadataJson`** (`[{ "code", "value" }]` by column Code; empty `[]` when none) |
-| Sort | Default **Code**. Description is an **explicit** `SortField` override. Resolve is always Code order |
-| Approved override | INV Supplier / `suppliers` sorts by localized Description |
+| Sort (Search) | Default **SortOrder** (then Code). **Code** / **Description** are explicit `SortField` overrides (`BoDataEntityLookupSortFields`). Null/empty/unknown → SortOrder. Resolve is always Code order |
+| Approved Description override | INV Supplier / `suppliers` sorts by localized Description |
 | Authorization | Fails closed to an empty set (Global System Administrator or Security Group member of the AE) |
 
 Do not use Search to hydrate saved values; do not use Resolve for open-ended search.

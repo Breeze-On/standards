@@ -26,7 +26,7 @@ The Gallery Components Library **Other** tab (Grid, Page Freeze, Dialog, Toggle,
 | --- | --- |
 | 10–30 navigation items | Vertical card list; ellipsis labels; scroll inside left panel |
 | Large forms | Independent panel scrolling; Section→Row→Field inside Fill |
-| Validation across hidden sections | Keep-alive regions; `Validate(null)`; fail badges on every nav group |
+| Validation across hidden sections | Keep-alive regions; `Validate(null)`; fail badges on every nav group; UI-presentation hide **must** still validate ([forms.md](../controls/forms.md#validation-participation--business-vs-ui-hidden-locked) · [ADR-029](../../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md)); Submit fail → `IBoValidationNavigator` activates failing panel |
 | Long-lived form state | Never unmount inactive sections |
 | Future deep linking | Stable bindable `SelectedItem` string keys |
 | Future panel collapse | Reserved `IsCollapsible` / `IsCollapsed` on `BoPanel` |

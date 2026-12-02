@@ -142,6 +142,8 @@ See also [navigation.md § Branding ownership](navigation.md#branding-ownership-
 - User interaction should be prevented until completion
 - Loading lookups that hit the backend at a scale users can perceive (e.g. full hierarchy fetch before an edit dialog)
 - Process View hydrate ([process-view.md](../patterns/process-view.md))
+- **New Request / initiation hydrate** — `CompleteHandoffOrRunAsync` around required init; **do not render** page content until ready (gate with a ready flag). Soft navigation keeps shell route-enter motion ([navigation-motion.md](navigation-motion.md)); freeze covers the hydrate gap.
+- **Application Context cold resolve** (`BoApplicationContextGate` when blanking `ChildContent`) — `RunHandoffAsync` so the body is not left empty without freeze; destination pages finish via `CompleteHandoffOrRunAsync`
 - **Workspace or configuration hydration** that performs one or more backend round-trips expected to be user-perceptible — including panel/tab **activation that reloads data** (not chrome-only flips)
 
 Cross-control summary: [ux-conventions.md](../patterns/ux-conventions.md) § Page Freeze.
@@ -157,7 +159,7 @@ Cross-control summary: [ux-conventions.md](../patterns/ux-conventions.md) § Pag
 - Validation-only actions (e.g. field blur format checks)
 - Local UI state changes
 - Fast in-memory / sub-second operations
-- Ordinary route navigation that paints page chrome before optional secondary fetches (initial route mount **without** heavy config hydrate)
+- Ordinary route navigation that paints page chrome before optional secondary fetches (initial route mount **without** required init/hydrate). Required page init (New Request, Process View, cold AE resolve) remains a MUST above — never flash empty editable content while awaiting those loads
 
 ### Optional
 

@@ -55,11 +55,13 @@ Use `BoRow` with **exactly three** field children (equal `Weight` / default **1*
 | Control (Process View) | `BoFieldReadOnly` (read-only display parity with other Process View scalars) |
 | Source | Computed via Process Engine formatter from `SequenceDisplay` + `Sequence` (or `DRAFT` when sequence is null) — **never** a persisted column |
 | Digits | Host `ProcessSequence:Digits` (default 4) — [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md) |
-| Pending (initiation) | Until **every** bracket token in Variables `sequence-template` **and** `sequence-display` has a non-whitespace process-context value (`ResolvedProcessMetadata.AllTokensSatisfied`), leave **Value empty** and show Placeholder **`Pending below selections...`** (app resource; fr-CA localized). Do **not** show a partial/token-stripped Request Number. |
+| Initiation resolve (required) | Call `IProcessMetadataResolver.ResolveSequenceMetadataAsync` with a `ProcessContextSnapshot`, then bind Value via `IRequestNumberFormatter.FormatInitiationDisplay(metadata)`. **Do not** format from an unset model `SequenceDisplay` — that silently yields bare `DRAFT` and ignores configured `sequence-display`. |
+| Pending (initiation) | Until **every** bracket token in Variables `sequence-template` **and** `sequence-display` has a non-whitespace process-context value (`ResolvedProcessMetadata.AllTokensSatisfied`), leave **Value empty** (`FormatInitiationDisplay` returns `null`) and show Placeholder **`Pending below selections...`** (app resource; fr-CA localized). Do **not** show a partial/token-stripped Request Number. |
+| Satisfied draft (initiation) | When tokens are satisfied and `Sequence` is null → resolved `SequenceDisplay` + `DRAFT` (e.g. `QCR-DRAFT`). Bare `DRAFT` is valid **only** when the AE Variable resolves to `""`. |
 | Disabled / Required | Initiation: `Disabled=true`, `Required=false`. Process View: read-only display. |
 | Placement | **Left** of Initiator |
 
-Do not bind an editable text field to a `RequestNumber` column. SSOT: [process-metadata](../../../architecture/process-metadata/README.md) · [process-engine](../../../architecture/process-engine/README.md).
+Do not bind an editable text field to a `RequestNumber` column. Do **not** hardcode or concatenate an application prefix in product UI. SSOT: [process-metadata](../../../architecture/process-metadata/README.md) · [process-engine](../../../architecture/process-engine/README.md).
 
 ### Initiator
 
@@ -74,7 +76,7 @@ Do not bind an editable text field to a `RequestNumber` column. SSOT: [process-m
 | Required | **No** (`Required="false"`) |
 | Auto-populate | Logged-in user (`UserGUID` from authenticated context) on new process |
 
-Persist **UserGUID** only (string `"D"` format for the picker `Value`; case-insensitive match to hydrated Codes). Never UsersId / Email / UPN / ExternalObjectId. Display **`DisplayName (Email)`** when the user resolves — never show a GUID to end users as the primary label when resolve succeeds ([forms.md](../controls/forms.md)).
+Persist **UserGUID** only (string `"D"` format for the picker `Value`; case-insensitive match to hydrated Codes). Never UsersId / Email / UPN / ExternalObjectId. **Initiation (Disabled People Picker):** display **`DisplayName (Email)`** when the user resolves. **Process View (`BoFieldReadOnly`):** display **DisplayName only** via `BoPeopleDisplay` — never show a GUID to end users as the primary label when resolve succeeds ([forms.md](../controls/forms.md)).
 
 ### Requested Date
 

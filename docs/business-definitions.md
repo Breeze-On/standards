@@ -209,8 +209,12 @@ Represent **separately**. Do not conflate.
 - `maxLength` / `minLength`
 - `allowedValues`
 - `completeRow` (grid)
-- `crossFieldValidation` (describe UI/business validity requirements only — not stamp/persist/workflow ownership). For percent totals, word as **UI percents sum to 100** (never “sum to 1.0” in BD text)
+- `crossFieldValidation` (describe UI/business validity requirements only — not stamp/persist/workflow ownership). For percent totals, word as **UI percents sum to 100** (never “sum to 1.0” in BD text). Cross-field blockers must name a navigable `FieldKey` or `ValidationAnchorKey` destination for runtime ([ADR-029](../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md))
 - `userFacingMessages` (stable message keys and/or default text)
+
+### Visibility × required (runtime mapping)
+
+`validationRules.required: true` with business `displayRules.visible: false` means the field is **non-participating while hidden** (map to field `IsHidden` or unmount + prune) — not “required but invisible.” UI-presentation hide (inactive tab/panel) must **not** use field `IsHidden`; keep-alive fields still validate. SSOT: [forms.md](ui/controls/forms.md#validation-participation--business-vs-ui-hidden-locked).
 
 ### Percentage fields (hard standard)
 

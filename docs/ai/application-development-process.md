@@ -84,9 +84,9 @@ Unless a plan explicitly overrides (encoded in schema defaults / omission behavi
 | Themes | Light and Dark both mandatory; not Step 1–configurable; only `primaryColor` / `secondaryColor` / `tertiaryColor` may be persisted as theme inputs; Primary exact in both modes by default; FocusIndicator generated from Primary (never an input); Theme-Invariant Brand Surfaces (Home icons) use Primary + OnPrimary in both modes — [application-theme-palette.md](../ui/foundations/application-theme-palette.md) |
 | Branding packages | Customer Branding (`customerName`, `customerLogo`, three colors) decoupled from Application Branding (`applicationLogo` only); `applicationDisplayName` outside both |
 | Platform display name | **`Breeze On`** for org/Gallery chrome (distinct from Customer Name default `BreezeOn`) |
-| Process Request section | **Mandatory baseline** on New Request (and later process Detail/Edit): first tab **General Information**, first section **Process Request** (Initiator + Requested Date) — [process-request-section.md](../ui/patterns/process-request-section.md). Implementation is **application-owned** (no SHARED-UI package). |
+| Process Request section | **Mandatory baseline** on New Request (and later process Detail/Edit): first tab **General Information**, first section **Process Request** (Request Number + Initiator + Requested Date) — [process-request-section.md](../ui/patterns/process-request-section.md). Request Number initiation path: `IProcessMetadataResolver` → `IRequestNumberFormatter.FormatInitiationDisplay` (no unset-model / hardcoded prefix). Implementation is **application-owned** (no SHARED-UI package). |
 | Initiation experience | **Default**: header General Information Form (outlined) icon; shell footer Save (`BoButtonVariant.Save` Filled icon) + Submit Primary via `BoPageFooterActions`; no top Actions Save\|Discard — [initiation-experience.md](../ui/patterns/initiation-experience.md) · [page-footer-actions.md](../ui/patterns/page-footer-actions.md) |
-| People display | Editable: `DisplayText` (`DisplayName (Email)`); Process View: `BoFieldReadOnly` + resolve (never raw GUID as primary; no People Picker on Process View) — [forms.md](../ui/controls/forms.md) |
+| People display | Editable/Disabled: `DisplayText` (`DisplayName (Email)`); Process View fields + header Context Cards + other read-only: `BoFieldReadOnly` / `BoPeopleDisplay` **DisplayName only** (no email) unless requirements **explicitly** deviate; never raw GUID as primary; no People Picker on Process View — [forms.md](../ui/controls/forms.md) |
 | Process table | **Mandatory** primary table `{UniqueCode}.Process` with `ProcessId`, `ProcessGUID`, flat fields, and audit columns — [database.md](../database.md) § Process table convention |
 
 ---
@@ -214,8 +214,9 @@ Platform foundation is complete only when **all** of the following are true (det
 | 5 | **Repo baselines** — thin `README` / `README_AI` / `AGENTS`, Dependabot from templates, deploy workflow metadata present | [BREEZEON-AI-APPLICATION-ADOPTION.md](BREEZEON-AI-APPLICATION-ADOPTION.md) Must; procedures stay in [hosted-deployment.md](../hosted-deployment.md) (Step 6 execution still separate) |
 | 6 | **IA shell** — Home + defined destination routes exist as standards-compliant shell pages | [application-branding.md](../ui/shell/application-branding.md) |
 | 7 | **Process Request baseline** — General Information / Process Request section + `{UniqueCode}.Process` table present when the app creates process instances (mandatory for new apps per Default UX rules) | [process-request-section.md](../ui/patterns/process-request-section.md) · [database.md](../database.md) § Process table convention |
+| 8 | **Validation UX Audit** — participation, navigate-to-first, navigable blockers, mandatory progression test | [application-bootstrap-checklist.md](../application-bootstrap-checklist.md) § Validation UX Audit · [forms.md](../ui/controls/forms.md) · [ADR-029](../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) · [testing.md](../testing.md) |
 
-**Future Validation** items stay **out** of this gate until they are promoted into Must consume or other mandatory new-app rules.
+**Future Validation** items stay **out** of this gate until they are promoted into Must consume or other mandatory new-app rules (including automated CI detection that every Submit path invokes `IBoValidationNavigator` — see ADR-029).
 
 ### Step 6 — Manual and deployment activities (separate request)
 

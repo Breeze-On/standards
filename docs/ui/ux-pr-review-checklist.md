@@ -48,7 +48,7 @@ SSOT: [process-view.md](patterns/process-view.md).
 - [ ] Process View not silently omitted (explicit exclusion required to skip)
 - [ ] Header / Subtitle / Context Cards / General Information / Process History reviewed
 - [ ] Context Cards **non-empty**; Status first (`Globe`); preferred Status + 3
-- [ ] People / lookups: `BoFieldReadOnly` + shared resolve / BD `displayFormat` (no People Picker on Process View; no raw GUID as primary label)
+- [ ] People / lookups: `BoFieldReadOnly` + shared resolve; lookups BD `displayFormat`; people `BoPeopleDisplay` DisplayName only on fields + Context Cards (no email unless requirements explicitly deviate; no People Picker on Process View; no raw GUID as primary label)
 - [ ] Context Card accents via SHARED-UI (no app card CSS forks)
 
 ## Page Freeze
@@ -56,6 +56,19 @@ SSOT: [process-view.md](patterns/process-view.md).
 - [ ] Saves / bulk / sync / import / export freeze
 - [ ] Perceptible workspace/config hydrations freeze (including tab activation that reloads data)
 - [ ] Filter / sort / page / chrome-only tabs do **not** freeze
+
+## Validation UX Audit
+
+SSOT: [forms.md](controls/forms.md) · [ADR-029](../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md). Required when the PR touches initiation/progression Submit, mandatory fields, or domain validators.
+
+- [ ] Business-hidden fields do not participate in validation
+- [ ] UI-hidden fields continue to participate in validation
+- [ ] Failed submit navigates to the first blocking error (smooth scroll)
+- [ ] Mandatory progression test exists (or is updated when validation rules change)
+- [ ] All blocking domain validation errors resolve to a navigable `FieldKey` or `ValidationAnchorKey`
+- [ ] Empty-required uses universal `Validation_FieldRequired` (no field-label-specific required `ErrorText`)
+- [ ] Validation chrome clears live after correction (including domain `ErrorText`)
+- [ ] `ReadOnly` fields do not show field-level validation messages
 
 ## Definition of Done (library standards)
 

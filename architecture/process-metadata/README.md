@@ -57,6 +57,21 @@ Never persist `RequestNumber` or `SequenceDigits`. `Global.Process` stays [ADR-0
 | After `Sequence` set | Template + Display frozen |
 | Generate | Allocate + set `Sequence`; fail if already generated with exact message in ADR-027 |
 
+## Initiation display (New Request)
+
+Product New Request pages **must**:
+
+1. Resolve AE Variables via Process Engine `IProcessMetadataResolver.ResolveSequenceMetadataAsync`
+2. Bind Request Number Value via `IRequestNumberFormatter.FormatInitiationDisplay(metadata)`
+
+| Condition | UI Value |
+| --- | --- |
+| `AllTokensSatisfied == false` | empty (`null`) + pending Placeholder |
+| tokens satisfied, `Sequence` null | resolved `SequenceDisplay` + `DRAFT` (e.g. `QCR-DRAFT`) |
+| resolved display is `""` | bare `DRAFT` (documented empty-Variable fallback only) |
+
+Do **not** format from an unset model `SequenceDisplay`, hardcode an application prefix, or ship a second Request Number formatter. Process View uses the same PE formatter with persisted `SequenceDisplay` + `Sequence`. UI pattern SSOT: [process-request-section.md](../../docs/ui/patterns/process-request-section.md).
+
 ## Related
 
 - [docs/database.md](../../docs/database.md) § Process table convention

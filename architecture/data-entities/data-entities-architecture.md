@@ -101,7 +101,7 @@ Decision: [ADR-023](../../decisions/ADR-023-consumer-data-entity-lookup.md). Con
 | --- | --- |
 | `@Mode` | `Search` or `Resolve` |
 | `@ApplicationEnabledGUID`, `@DataEntityCode`, `@LanguageCode`, `@UserGUID` | AE, Data Entity **Code** (not GUID), display language, caller (authorization fails closed → empty) |
-| `@SearchText`, `@MaxItems`, `@SortField` | Search only: Code/Description substring; **TOP 100** (clamped 1–100); `Code` (default) or `Description` |
+| `@SearchText`, `@MaxItems`, `@SortField` | Search only: Code/Description substring; **TOP 100** (clamped 1–100); `SortOrder` (default) or explicit `Code` / `Description` |
 | `@ResolveCodesJson` | Resolve only: JSON string array, first 100 exact Codes |
 
 Separate from the Values grid (`P_GET_EACDataEntitiesRows`) and Excel full-load SP. SHARED-UI consumes it via `IBoDataEntityLookupQueries`.

@@ -113,7 +113,7 @@ public bool PreserveLayoutWhenHidden { get; set; } = false;
 
 | Surface | Standard |
 | --- | --- |
-| `IsHidden` (default) | Chrome hidden; layout collapses; Weight ignored; skips required validation |
+| `IsHidden` (default) | Chrome hidden; layout collapses; Weight ignored; skips required validation (**business-excluded / N/A only** — never for tab/panel/accordion presentation; [forms.md](../controls/forms.md#validation-participation--business-vs-ui-hidden-locked)) |
 | `PreserveLayoutWhenHidden` | Only meaningful while `IsHidden`; reserves slot + Weight |
 | `BoEmptyField` | Permanent empty alignment slot (no label/value); still has `Weight` (default 1). Prefer for structural holes; prefer preserve-hidden for temporary hide |
 

@@ -158,7 +158,7 @@ Contract: [process-request-section.md](patterns/process-request-section.md) · [
 - [ ] Persistence: Process Engine `CreateProcessAsync` then `{UniqueCode}.Process` extension (no app-minted `ProcessGUID`); freeze ≥1500ms; redirect to Process View — [process-persistence.md](patterns/process-persistence.md) · [ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md).
 - [ ] Process View is in scope unless requirements explicitly exclude it; hydrate / terminal rules followed — [process-view.md](patterns/process-view.md).
 - [ ] Process View header: `TitleLayout=Stacked`; AppTitle = `[Request Number] - [Application Name]`; contextual SubTitle; **non-empty** Context Cards (Status first + preferred Status+3) via SHARED-UI (`BoContextCards` / `BoCardContext`); browser document title = Request Number only — [process-view.md](patterns/process-view.md) · [shell.md](shell/shell.md#header-titles-per-page).
-- [ ] Process View people/lookups use `BoFieldReadOnly` with shared resolve / BD `displayFormat` (display-result parity; no People Picker on Process View) — [forms.md](controls/forms.md#read-only-formatting-parity-locked).
+- [ ] Process View people/lookups use `BoFieldReadOnly` with shared resolve; lookups = BD `displayFormat` parity; people = `BoPeopleDisplay` DisplayName only (including Context Cards; no email unless requirements explicitly deviate; no People Picker on Process View) — [forms.md](controls/forms.md#read-only-formatting-parity-locked).
 - [ ] Process View tabs live in **header** `BoAppHeader.TabsContent` (not body card); body has `BoTabPanels` only; Process History icon = **`Flowchart` Regular 16** (`BoProcessViewRoute.ProcessHistoryIconName`); Process Request is **three** equal-`Weight` fields (no `BoEmptyField` pad); History tab also hosts SHARED-UI `BoProcessHistory` (Table + Feed) — [process-view.md](patterns/process-view.md) · [process-history.md](patterns/process-history.md) · [icons.md](foundations/icons.md) · [process-request-section.md](patterns/process-request-section.md) · [shell.md](shell/shell.md#header-tabs-optional-page-sections).
 
 ### Layout (forms and structured content)
@@ -298,14 +298,18 @@ Cross-control SSOT: [ux-conventions.md](patterns/ux-conventions.md). UI plans re
 
 - [ ] Deferred mandatory validation pattern respected (asterisk immediately; error chrome **after** attempt) — [forms.md § Deferred mandatory validation](controls/forms.md#deferred-mandatory-validation-locked).
 - [ ] Multi-row editable Save failures always use field chrome + Alert toast. Use [Validation Summary](patterns/validation-summary.md) only when the **Adoption Matrix** says Required or the product opts in (`ShowValidationSummary` / composed summary + navigate-to-error). BoGrid default is summary **off**. Do not invent host `<ul>` error lists.
-- [ ] Required fields use standard behavior; **Disabled** fields skip required validation.
+- [ ] Required fields use standard behavior; **Disabled** / business-**`IsHidden`** fields skip required validation. UI-presentation hide (keep-alive) must **not** use field `IsHidden` — [forms.md § Validation participation](controls/forms.md#validation-participation--business-vs-ui-hidden-locked).
 - [ ] Universal required message (`Validation_FieldRequired`); never field-label-specific.
 - [ ] Fields expose `FieldKey` + `ValidationGroup` (header tab **or** workspace panel-nav key); sections set `SectionKey` so failures report Field → Sub → Main → Tab/Panel.
-- [ ] Submit integrates with **`BoValidationContext`** / **`IBoSubmitInterceptor`**. Prefer `Validate(null)` (all keep-alive groups, including inactive panel-nav sections).
-- [ ] `Validate(group)` attempts only that group (unrelated groups show no required chrome); `Validate(null)` attempts all — [forms.md](controls/forms.md#deferred-mandatory-validation-locked). Host `ErrorText` marks a field invalid.
+- [ ] Every blocking domain error resolves to a navigable `FieldKey` or `ValidationAnchorKey` — [forms.md § Navigable blocking validation](controls/forms.md#navigable-blocking-validation-locked) · [ADR-029](../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md).
+- [ ] Empty-required messages use universal `Validation_FieldRequired` (“This field is required”); do **not** bind field-label-specific “* is required.” host `ErrorText`.
+- [ ] After attempt, domain `ErrorText` recomputes on value change so chrome clears live; `ReadOnly` fields never show field-level validation messages.
+- [ ] Submit integrates with **`BoValidationContext`** / **`IBoSubmitInterceptor`**. Prefer `Validate(null)` (all keep-alive groups, including inactive panel-nav sections). On fail call **`IBoValidationNavigator`** (smooth scroll).
+- [ ] `Validate(group)` attempts only that group (unrelated groups show no required chrome); `Validate(null)` attempts all — [forms.md](controls/forms.md#deferred-mandatory-validation-locked). Host `ErrorText` marks an **editable** field invalid.
 - [ ] Format numbers/dates with `IBoLocaleService.FormatCulture`, not ambient `CurrentCulture` — [i18n.md](foundations/i18n.md).
 - [ ] Fail badges (`BoValidationFailBadge`) on failed tabs **or** `BoPanelNavigation` items + Main/Sub headers in the **left icon slot** (replaces normal icon while failed); clear live when fields are fixed.
-- [ ] Validation fail → **Alert** toast (Main + Body resources); do not open success Submit dialog on fail.
+- [ ] Validation fail → **Alert** toast (Main + Body resources) **and** navigate-to-first-failure; do not open success Submit dialog on fail.
+- [ ] Validation UX Audit complete for initiation/progression forms — [application-bootstrap-checklist.md](../application-bootstrap-checklist.md) · [ux-pr-review-checklist.md](ux-pr-review-checklist.md).
 - [ ] New/changed field controls: follow [forms.md § Field component checklist](controls/forms.md#field-component-checklist).
 
 ### Localization

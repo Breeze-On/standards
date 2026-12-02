@@ -65,6 +65,23 @@ Evidence-only tables without Recommended Action / Scope / Owner Decision / Revie
 
 ---
 
+## Validation UX Audit verification
+
+When the change set touches form Submit, mandatory fields, domain validators, or initiation/progression flows, verify:
+
+| Check | If missing → |
+| --- | --- |
+| Business-hidden fields do not participate in validation | Validation UX finding |
+| UI-hidden fields continue to participate in validation | Validation UX finding |
+| Failed submit navigates to the first blocking error (smooth scroll) | Validation UX finding |
+| Mandatory progression test exists / updated | Validation UX finding |
+| All blocking domain errors resolve to navigable `FieldKey` or `ValidationAnchorKey` | Validation UX finding |
+| Empty-required uses universal `Validation_FieldRequired` (no label-specific required `ErrorText`) | Validation UX finding |
+| Validation chrome clears live after correction | Validation UX finding |
+| `ReadOnly` fields do not show field-level validation messages | Validation UX finding |
+
+SSOT: [forms.md](ui/controls/forms.md) · [ADR-029](../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § Validation UX Audit.
+
 ## UI Business Definition verification
 
 When a review covers business panel UI (structure, display, or UI validation), verify:
@@ -94,7 +111,7 @@ When a product application includes (or should include) Process View — **defau
 | Process View present (or explicit exclusion documented) | Missing mandatory Process View finding |
 | Header, Subtitle, Context Cards, General Information, Process History reviewed | Incomplete Process View review finding |
 | Context Cards **non-empty**; Status first (`Globe`); preferred Status + 3 | Context Cards compliance failure (zero cards is not stylistic) |
-| People / lookups use `BoFieldReadOnly` + shared resolve / BD `displayFormat` (no People Picker on Process View; no raw GUID as primary label) | Process View display-result parity finding |
+| People / lookups use `BoFieldReadOnly` + shared resolve; lookups BD `displayFormat`; people DisplayName only via `BoPeopleDisplay` on fields + Context Cards (no email unless requirements explicitly deviate; no People Picker on Process View; no raw GUID as primary label) | Process View people/lookup display finding |
 | Numeric fields Left outside grids / Right inside grid columns | Number alignment finding |
 
 SSOT: [process-view.md](ui/patterns/process-view.md) · [forms.md](ui/controls/forms.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md).

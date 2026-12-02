@@ -60,13 +60,15 @@ When Validation Summary is used, hosts cascade `BoFieldErrorMessageOptions.Highl
 
 ### Navigate-to-error
 
-When Validation Summary is used, each issue **must** be actionable when `RowKey` / `FieldKey` can resolve. Prefer focus by `FieldKey` (`data-bo-field-key`); otherwise focus/scroll the row via Grid-family helpers (`FocusRowAsync` / `bo-grid.js`).
+When Validation Summary is used, each issue **must** be actionable when `RowKey` / `FieldKey` / `ValidationAnchorKey` can resolve. Prefer focus by `FieldKey` (`data-bo-field-key`); else `ValidationAnchorKey` (`data-bo-validation-anchor-key` / `boGrid.focusAnchorByKey`); otherwise focus/scroll the row via Grid-family helpers (`FocusRowAsync` / `bo-grid.js`).
+
+Form / Process **Submit** auto navigate-to-first-failure is owned by [ADR-029](../../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) / [forms.md](../controls/forms.md) (`IBoValidationNavigator`) — complementary to this Summary click-nav pattern; Summary Adoption Matrix is unchanged.
 
 ## Data shape (host → shell)
 
 | Type | Fields |
 | --- | --- |
-| `BoValidationIssue` | `Severity`, `RowKey`, `RowLabel` (Code, else `Row {n}`), `FieldKey`, `FieldLabel` (column label only), `Message` |
+| `BoValidationIssue` | `Severity`, `RowKey`, `RowLabel` (Code, else `Row {n}`), `FieldKey`, `ValidationAnchorKey`, `FieldLabel` (column label only), `Message` |
 | `BoValidationIssueSeverity` | `Error` / `Warning` |
 
 Hosts map domain failures into these rows. Prefer **one issue per failing row/field** — do not `Distinct()` away duplicate messages across different rows.

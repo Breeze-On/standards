@@ -97,7 +97,8 @@ Authority: [initiation-experience.md](ui/patterns/initiation-experience.md) · [
 
 Authority: [process-request-section.md](ui/patterns/process-request-section.md) · [forms.md](ui/controls/forms.md) · [ADR-027](../decisions/ADR-027-request-number-and-sequence-allocation.md)
 
-- [ ] **Request Number** field implemented (`BoFieldReadOnly`, **left** of Initiator) — computed; never a persisted column
+- [ ] **Request Number** field implemented (**left** of Initiator) — initiation: Disabled `BoTextField`; Process View: `BoFieldReadOnly`; computed; never a persisted column
+- [ ] Initiation Request Number calls `IProcessMetadataResolver.ResolveSequenceMetadataAsync` then `IRequestNumberFormatter.FormatInitiationDisplay` (pending Placeholder until `AllTokensSatisfied`; otherwise resolved `sequence-display` + `DRAFT`) — **never** format from unset model `SequenceDisplay` / hardcode an app prefix
 - [ ] Initiator field implemented (`BoPeoplePicker`, single, Disabled, not Required)
 - [ ] `InitiatorUserGUID` field mapped (persist UserGUID only; Value `"D"` format)
 - [ ] Requested Date field implemented (`BoDateField`, Date mode, `DateTime?`, Disabled)
@@ -105,11 +106,11 @@ Authority: [process-request-section.md](ui/patterns/process-request-section.md) 
 - [ ] Row uses **exactly three** field children (Request Number, Initiator, Requested Date)
 - [ ] Initiator auto-population implemented (authenticated user)
 - [ ] Requested Date auto-population implemented (current **local** calendar date)
-- [ ] People display **`DisplayText`** (`DisplayName (Email)`) when resolve succeeds; Process View uses **`BoFieldReadOnly`** + batch resolve (never raw GUID as primary label; never `BoPeoplePicker` on Process View) — [forms.md](ui/controls/forms.md) · [process-view.md](ui/patterns/process-view.md)
+- [ ] People display: editable/Disabled **`DisplayText`** (`DisplayName (Email)`); Process View fields **and** header Context Cards use **`BoPeopleDisplay`** DisplayName only (no email) via **`BoFieldReadOnly`** + batch resolve unless requirements explicitly deviate (never raw GUID as primary label; never `BoPeoplePicker` on Process View) — [forms.md](ui/controls/forms.md) · [process-view.md](ui/patterns/process-view.md)
 - [ ] Process View is **in scope** unless requirements explicitly exclude it (mandatory platform pattern)
 - [ ] Process View **App Title = `[Request Number] - [Application Name]`**; stacked SubTitle; browser document title = Request Number only — [process-view.md](ui/patterns/process-view.md)
 - [ ] Process View Context Cards: **non-empty** (zero cards = fail); **Status first** (`Globe`); preferred Status + 3 business cards; accents via SHARED-UI palette derivation — [process-view.md](ui/patterns/process-view.md)
-- [ ] Process View people/lookup hydrate: **display-result parity** with initiation (`DisplayText` / BD `displayFormat`) into `BoFieldReadOnly`
+- [ ] Process View people/lookup hydrate: lookups use BD `displayFormat` parity; people use **`BoPeopleDisplay` DisplayName only** (fields + Context Cards) into `BoFieldReadOnly` — not editable `DisplayText`
 - [ ] Architecture review covers Process View Header, Subtitle, Context Cards, General Information, Process History
 
 ## Database
@@ -159,6 +160,19 @@ SSOT: [business-definitions.md](business-definitions.md) · schema [ui-business-
 - [ ] Application `README.md` / `README_AI.md` / `AGENTS.md` updated (thin ENT trio)
 - [ ] Architecture / landscape application AA updated when the app is registered in STANDARDS
 - [ ] Standards compliance reviewed (this checklist + Platform bootstrap completion)
+
+## Validation UX Audit
+
+SSOT: [forms.md](ui/controls/forms.md) · [ADR-029](../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) · [testing.md](testing.md). Required for every new product app with initiation/progression Submit.
+
+- [ ] Business-hidden fields do not participate in validation (`IsHidden` / unmount + domain prune — not presentation hide)
+- [ ] UI-hidden fields continue to participate in validation (keep-alive tabs/panels/collapsed disclosure — never field `IsHidden` for presentation)
+- [ ] Failed submit navigates to the first blocking error (`IBoValidationNavigator`) with subtle smooth scroll
+- [ ] Mandatory progression test exists (complete mandatory fixture → validator/Submit gate passes)
+- [ ] All blocking domain validation errors resolve to a navigable `FieldKey` or `ValidationAnchorKey`
+- [ ] Empty-required messages use Shared UI universal `Validation_FieldRequired` (“This field is required”) — never field-label-specific host `ErrorText`
+- [ ] Validation chrome clears live when the user corrects the value (UI + domain `ErrorText` recompute after attempt)
+- [ ] `ReadOnly` / computed fields never show field-level validation messages; editable sources are painted instead
 
 ---
 

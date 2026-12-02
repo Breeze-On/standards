@@ -36,7 +36,7 @@ Apps may add tabs and sections below Process Request. Body panels use `BoTabPane
 
 ## People fields
 
-Person controls use **`DisplayName (Email)`** when the user resolves — [forms.md](../controls/forms.md). GUID strings are last-resort fallback only (unresolved / empty profile). Bound PeoplePicker Values match Codes **case-insensitively**.
+Editable / Disabled person controls use **`DisplayName (Email)`** when the user resolves — [forms.md](../controls/forms.md). Process View / read-only people (including header Context Cards) use **DisplayName only** via `BoPeopleDisplay` (not editable `DisplayText`) unless requirements explicitly deviate. GUID strings are last-resort fallback only (unresolved / empty profile). Bound PeoplePicker Values match Codes **case-insensitively**.
 
 ## Override guidance
 

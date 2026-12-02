@@ -3,7 +3,7 @@
 
 Owner: Documentation
 
-**Status:** Partially defined (EAC framework sync slice only). Broader org-wide testing standards are not yet formalized.
+**Status:** Partially defined — EAC framework sync slice **and** mandatory validation progression / navigability (ADR-029). Broader org-wide testing standards remain otherwise not yet formalized.
 
 ## EAC framework deploy validation (current)
 
@@ -17,6 +17,26 @@ For EAC framework SQL / allowlist synchronization ([database.md](database.md) §
 
 CI does not replace local fail-fast. Consumer bootstrap must not be the first detector of missing framework objects.
 
+## Mandatory validation progression (current)
+
+Authority: [ADR-029](../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) · [forms.md](ui/controls/forms.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § Validation UX Audit.
+
+Every product application with initiation / progression Submit **must** ship at least:
+
+| Layer | Required coverage |
+| --- | --- |
+| Domain unit | Complete mandatory fixture → initiation/submit validator **passes** |
+| Domain unit | Incomplete required field → fails with expected navigable `FieldKey` (or documented `ValidationAnchorKey`) |
+| Domain unit | Business-excluded / N/A keys **absent** from failures |
+| Domain unit | Every blocking error in negative fixtures has `FieldKey` or `ValidationAnchorKey` |
+| Shared UI unit | `BoFieldChromeRules`: universal required message preferred; ReadOnly suppresses DisplayError / invalid chrome; host ErrorText participation excludes ReadOnly |
+| Host / Shared UI | Failed Submit triggers navigate-to-first (Shared UI owns reusable navigator tests; apps prove wiring on Process/initiation forms) |
+| Host | Empty-required domain keys are gated so they are **not** bound as field-label-specific `ErrorText` |
+
+Shared UI: `BoValidationContext.GetFirstFailure`, presentation reveal, Gallery Submit auto-nav (including anchor-based cross-field demo), smooth scroll navigate helpers.
+
+**Out of current org bar:** full Playwright matrix per app; CI analyzer proving every Submit path invokes `IBoValidationNavigator` (Future Validation until a low-false-positive detector exists — see ADR-029).
+
 ## Scope of future standards
 
 When conventions are established more broadly, this document may also cover:
@@ -26,6 +46,7 @@ When conventions are established more broadly, this document may also cover:
 - Smoke testing
 - Naming conventions
 - Coverage expectations
+- Automated Submit→navigator architectural tests
 
 ## Current practice (other areas)
 

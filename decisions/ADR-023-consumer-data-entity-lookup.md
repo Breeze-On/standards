@@ -16,8 +16,8 @@ Product applications persist Data Entity (DE) selections on their own `{UniqueCo
    - **Resolve** — exact row Codes (`@ResolveCodesJson`, first 100) for already-selected values; independent of the Search window.
 2. SHARED-UI owns `IBoDataEntityLookupQueries` (`SearchAsync` / `ResolveAsync`) as the only product-facing helper over that procedure.
 3. **Search and Resolve stay separate.** Typeahead must not be used to hydrate saved values (a saved Code can fall outside the Top-N window); Resolve must not be used for open-ended search.
-4. **Sort:** default `SortField = Code`. Description sort (localized display text, then Code as tie-breaker) is an **explicit caller override**. Resolve always orders by Code.
-5. **Approved exception:** the INV Supplier / `suppliers` lookup overrides to Description because users recognize suppliers by name. Any other Description override requires its own justification in the product's docs.
+4. **Sort (Search):** default `SortField = SortOrder` (row `SortOrder` ASC, then Code ASC). **Code** and **Description** (localized display text, then Code as tie-breaker) are **explicit caller overrides** via `SortField`. Null/empty/unknown `SortField` → SortOrder. Resolve always orders by Code.
+5. **Approved Description override:** the INV Supplier / `suppliers` lookup overrides to Description because users recognize suppliers by name. Any other Description (or Code) override requires its own justification in the product's docs.
 6. Result shape is `Code` + `Description` (requested language → `en-CA` → Code; never blank) + **`MetadataJson`** (`[{ "code", "value" }]` by column Code). Controls bind **Code**.
 7. **Persist Code only.** Product apps store DE selections as `*Code` columns on `{UniqueCode}.Process` — never Description, never `DataEntityRowGUID`. Do not snapshot Descriptions; resolve current EAC values at read time.
 8. Products must **not** query `System.EACDataEntities*` tables directly, and must **not** reuse `P_GET_EACDataEntitiesRows` (or the Excel full-load SP) for typeahead or Process View hydrate.

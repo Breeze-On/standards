@@ -141,7 +141,7 @@ Do **not** treat this name as the start of a `P_GET_*ComponentValues` family acr
 
 - `@Mode` = `Search` (**TOP 100**, `@MaxItems` clamped 1..100; `@SearchText` on Code or display Description) or `Resolve` (`@ResolveCodesJson` — JSON string array, first 100 exact Codes).
 - Keyed by `@ApplicationEnabledGUID` + `@DataEntityCode` (Code, not GUID) + `@LanguageCode` + `@UserGUID`.
-- `@SortField`: `Code` default; `Description` only as an explicit caller override (INV Supplier / `suppliers` is the approved exception).
+- `@SortField` (Search only): `SortOrder` default (`SortOrder` ASC, then Code); `Code` / `Description` are explicit caller overrides (INV Supplier / `suppliers` → Description). Null/empty/unknown → SortOrder. Resolve always orders by Code.
 - Returns `Code`, `Description` (language → `en-CA` → Code; never blank), and **`MetadataJson`** (`[{ "code", "value" }]` by column Code; `'[]'` when none).
 - Authorization fails closed to an empty set.
 - Consumed only through SHARED-UI `IBoDataEntityLookupQueries`. Product apps do **not** query `System.EACDataEntities*` or reuse `P_GET_EACDataEntitiesRows` for typeahead.

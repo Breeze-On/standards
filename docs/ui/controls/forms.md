@@ -31,16 +31,46 @@ Multi-row live editors always keep deferred field chrome + Alert toasts after a 
 | Asterisk | When `Required` is true **and the field is not `Disabled`**, show the red `*` immediately |
 | Error chrome | **Only after a validation attempt** (e.g. shell Submit). Until then, empty required fields show no error text and no red border |
 | Error text size | **10px** (shared `.bo-field__error`) — danger color; not body 14px |
-| Required message | Universal resource string — English **"This field is required"** (`Validation_FieldRequired`). Same for every control; never field-label-specific |
+| Required message | Universal resource string — English **"This field is required"** (`Validation_FieldRequired`). No field label. No trailing period. Same for every control and every app; never field-label-specific host `ErrorText` for empty-required |
 | Invalid border | Danger color (`--bo-color-danger`) on the **control edge only** (same as Text Field input border) when the required-empty rule fails after attempt — **not** a wash/outline on the BoRow item container |
+| Live clear | After an attempt, value changes call `NotifyFieldChanged()` and hosts **recompute** domain `ErrorText` when present so chrome clears as soon as the condition is resolved |
+| Read-only | **`ReadOnly`** fields never show field-level validation messages or required/invalid chrome from host `ErrorText`. Paint editable source fields (or use toast / Validation Summary) instead |
 | Disabled | A `Disabled` field **never** shows the mandatory asterisk, **never** shows character count, and **never** participates in required validation (Submit ignores it for mandatory checks) |
-| Hidden (`IsHidden`) | Same as Disabled for mandatory participation — no asterisk / required fail while hidden; layout collapses unless `PreserveLayoutWhenHidden` |
-| Mechanism | Cascading `BoValidationContext`; fields register via `IBoValidatableField`; pages gate Submit with `IBoSubmitInterceptor` |
+| Hidden (`IsHidden`) | Same as Disabled for mandatory participation — no asterisk / required fail while hidden; layout collapses unless `PreserveLayoutWhenHidden`. Use **only** for **business-excluded** / N/A fields — never for tab/panel/accordion presentation hide |
+| Mechanism | Cascading `BoValidationContext`; fields register via `IBoValidatableField`; pages gate Submit with `IBoSubmitInterceptor`; failed Submit calls `IBoValidationNavigator` |
 | Scope | Gallery Submit validates **all** registered groups (`Validate(null)`), not only the active tab |
 | Group scoping | `BoValidationContext.IsAttempted(group)` drives field chrome. `Validate(group)` attempts **only** that group — fields in other groups do not show required chrome or fail badges. `Validate(null)` attempts all groups. Fields with no `ValidationGroup` participate only in a `Validate(null)` attempt |
 | Host `ErrorText` | A non-empty `ErrorText` on a field sets `IsInvalid` (fails `BoValidationContext` validation / fail badges) **and** shows the red invalid chrome + error text, independent of `Required`. Required-empty after attempt still shows the universal required message instead |
 | Live clear | After attempt, field value changes call `NotifyFieldChanged()` — one O(n) pass over registered fields; fail badges clear when that ancestor no longer has required-empty fields |
-| Fail path (gallery) | Toast **Alert** — Main `Validation_MandatoryFieldsToast`; Body `Validation_MandatoryFieldsToastBody` (“Required information is missing. Review and complete all required fields.”) |
+| Fail path (gallery / Process forms) | Toast **Alert** — Main `Validation_MandatoryFieldsToast`; Body `Validation_MandatoryFieldsToastBody` (“Required information is missing. Review and complete all required fields.”) **plus** navigate-to-first-failure |
+
+### Validation participation — business vs UI hidden (locked)
+
+| Situation | Mechanism | Validation |
+| --- | --- | --- |
+| Business N/A / out of active context | Field `IsHidden` **or** conditional unmount + prune domain state | **Must not** participate |
+| UI presentation only (inactive tab/panel, collapsed disclosure with DOM retention, virtualized keep-alive) | Container presentation — **never** field `IsHidden` | **Must** still participate on `Validate(null)` / group validate |
+
+Hard rule: do **not** use `@if (SelectedItem == …)` for validated workspace regions ([panels.md](../layout/panels.md)). ADR: [ADR-029](../../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md).
+
+### Navigable blocking validation (locked)
+
+Every **blocking** validation error **must** resolve to a navigable destination:
+
+- a **`FieldKey`** (`data-bo-field-key`), and/or
+- a **`ValidationAnchorKey`** (`BoValidationAnchor` / `data-bo-validation-anchor-key`) for cross-field / region failures.
+
+Blocking errors that cannot be navigated to are **prohibited**. Generic blockers such as “Configuration invalid” are unacceptable unless they map to a navigable key. Toast alone is **not** a navigable destination.
+
+### Navigate-to-first-failure (forms — locked)
+
+After a failed page/process Submit validation attempt, call `IBoValidationNavigator.NavigateToFirstFailureAsync`:
+
+1. Resolve the first navigable failure (`GetFirstFailure`, optional `ActiveValidationGroup` / host `AdditionalFailures`).
+2. Activate owning tab/panel; expand owning collapsible sections.
+3. Subtle smooth scroll (`behavior: smooth`, `block: center`; `auto` when `prefers-reduced-motion`) then focus field or validation anchor (`boGrid.focusFieldByKey` / `focusAnchorByKey` with `preventScroll` so focus does not jump again).
+
+Complementary to [Validation Summary](../patterns/validation-summary.md) click-nav ([ADR-021](../../../decisions/ADR-021-validation-summary-experience.md)). Form Submit auto-nav is mandatory for Process initiation / progression forms.
 
 ### Value-source parity (locked)
 
@@ -50,16 +80,17 @@ For **percent** fields: BD/requirements express **UI percent**; the value applie
 
 ### Failure ancestry (structured)
 
-Each required-empty failure is a `BoValidationFailure`:
+Each blocking failure is a `BoValidationFailure`:
 
 | Identifier | Source |
 | --- | --- |
-| `FieldKey` | Field `FieldKey` |
+| `FieldKey` | Field `FieldKey` (navigable when set) |
+| `ValidationAnchorKey` | Region anchor when no single field applies (navigable when set) |
 | `SectionSubKey` | Cascaded from `BoSectionSub.SectionKey` (if any) |
 | `SectionMainKey` | Cascaded from `BoSectionMain.SectionKey` (if any) |
 | `TabKey` | Field `ValidationGroup` (match `BoTab.TabKey` when using tabs) |
 
-Context aggregates: `Failures`, `FailedGroups` (tabs), `FailedSectionMains`, `FailedSectionSubs`.
+At least one of `FieldKey` / `ValidationAnchorKey` is required for navigability (`IsNavigable`). Context aggregates: `Failures`, `FailedGroups` (tabs), `FailedSectionMains`, `FailedSectionSubs`; `GetFirstFailure` / presentation participants support Submit auto-nav.
 
 ### Fail badges
 
@@ -77,10 +108,10 @@ When shipping or changing a form `Bo*` control:
 - [ ] Direct child of `BoRow` inside a Section
 - [ ] `FieldKey` + `@bind-Value` to typed model; never hardcode user-visible labels
 - [ ] `Required` / `Disabled` / deferred validation via `IBoValidatableField` (expose `FieldKey`, `ValidationGroup`, section keys from cascade)
-- [ ] Call `BoValidationContext.NotifyFieldChanged()` after value changes
-- [ ] Invalid chrome = control edge only; universal `Validation_FieldRequired`; host `ErrorText` also sets invalid chrome (`BoFieldChromeRules.IsInvalidChrome`)
+- [ ] Call `BoValidationContext.NotifyFieldChanged()` after value changes (hosts with domain `ErrorText` must also recompute domain chrome so messages clear live)
+- [ ] Invalid chrome = control edge only; universal `Validation_FieldRequired` (“This field is required”); host `ErrorText` only for non-required domain rules on **editable** fields (`BoFieldChromeRules.IsInvalidChrome` / `DisplayError` ignore ReadOnly)
 - [ ] Root classes via `BoFieldChromeRules.RootClass` (invalid / disabled / hidden modifiers) — all editable controls, including Number Field
-- [ ] `ReadOnly` (Text / Text Area / Number / Date): not editable, skips required validation; `Disabled` / `IsHidden` unchanged
+- [ ] `ReadOnly` (Text / Text Area / Number / Date): not editable, skips required validation, **never** shows field-level validation messages; `Disabled` / `IsHidden` unchanged
 - [ ] Read-only scalars (`BoFieldReadOnly` / Text / DDL / People ReadOnly): `IsWrapping` default false = single-line ellipsis + `title` only when truncated; `true` = wrap without truncation
 - [ ] `<label for>` points at the control id (`FieldKey` → `bo-field-{FieldKey}`, else an auto id)
 - [ ] Unmatched attributes (`AdditionalAttributes`, captured) are forwarded by the control (root field chrome only — do **not** use them for `autocomplete`; use `AutoComplete` on Text/Text Area/Number)
@@ -128,7 +159,7 @@ Success bar: routine saved-value / history suggestions stay off for admin text/n
 | Date / DateTime | **`BoDateField` `ReadOnly=true`** with the same `Mode` | `BoDateDisplay.Format` |
 | Multiline text | **`BoTextArea` `ReadOnly=true`** | Plain text + linkify |
 | Lookup (DE / dropdown) | **`BoFieldReadOnly`** with host-resolved text using SHARED-UI `BoDropDownSelection.FormatDisplay` (or equivalent) for the field’s BD `displayRules.displayFormat` / initiation `DisplayCode` — **display-result parity**, not control parity | UI BD `displayFormat` + `BoDropDownSelection.FormatDisplay` |
-| People | **`BoFieldReadOnly`** with host batch `IBoPeoplePickerQueries.ResolveAsync` → **`DisplayText`** (or SHARED-UI unavailable label). **Forbidden:** `BoPeoplePicker` (including ReadOnly/Disabled) on Process View | Identity `DisplayText` |
+| People | **`BoFieldReadOnly`** with host batch `IBoPeoplePickerQueries.ResolveAsync` → **`BoPeopleDisplay`** (**DisplayName only** — no parenthetical email; or SHARED-UI unavailable label). Same formatter for header Context Cards / other Process View people chrome. **Forbidden:** `BoPeoplePicker` (including ReadOnly/Disabled) on Process View. **Exception to display-result parity:** editable/Disabled closed value remains `DisplayText` = `DisplayName (Email)`; read-only omits email unless requirements **explicitly** deviate | `BoPeopleDisplay` (not editable `DisplayText`) |
 | Simple scalars (codes, PO number) | `BoFieldReadOnly` | Host string as stored/displayed |
 
 **Rule emphasis:** Process View is a **display surface**. Prefer **same displayed value** as initiation, not the same editable control. Do **not** introduce disabled-editor UX for people or lookups.
@@ -346,7 +377,7 @@ Same field chrome as Text Field (label + **4px** label-to-control gap, mandatory
 
 ### Data Entity-backed lists (product Process forms)
 
-DE-backed `BoDropDownList` on product `{UniqueCode}.Process` forms loads via SHARED-UI `IBoDataEntityLookupQueries` (`SearchAsync` for typeahead, `ResolveAsync` for saved Codes). `Value` = **Code** (persisted in a `*Code` column); sort defaults to **Code** (Description only by explicit override). Contract: [using-data-entities.md](../../../architecture/data-entities/using-data-entities.md) · [ADR-023](../../../decisions/ADR-023-consumer-data-entity-lookup.md).
+DE-backed `BoDropDownList` on product `{UniqueCode}.Process` forms loads via SHARED-UI `IBoDataEntityLookupQueries` (`SearchAsync` for typeahead, `ResolveAsync` for saved Codes). `Value` = **Code** (persisted in a `*Code` column); Search sort defaults to **SortOrder** (Code / Description only by explicit `SortField` override — `BoDataEntityLookupSortFields`). Contract: [using-data-entities.md](../../../architecture/data-entities/using-data-entities.md) · [ADR-023](../../../decisions/ADR-023-consumer-data-entity-lookup.md).
 
 ### Search and list
 
@@ -403,11 +434,11 @@ Platform-standard **user** selector for BreezeOn applications (group membership,
 **Bound value rules**
 
 - Persist **`UserGUID` only**. Never bind `UsersId`, Email, UPN, or `ExternalObjectId`. Do **not** denormalize DisplayName onto process tables.
-- Display text: **`DisplayText`** = **`DisplayName (Email)`** with null-safe fallback (DisplayName → Email → UPN). When resolve succeeds, the editable closed/disabled control **must** show that display text — never the raw GUID as the primary label.
-- **Process View / read surfaces:** use **`BoFieldReadOnly`** with host batch `ResolveAsync` → `DisplayText` (or SHARED-UI unavailable label). **Forbidden:** presenting people with `BoPeoplePicker` (including `ReadOnly` / `Disabled`) on Process View — display-result parity, not control parity.
+- **Editable / Disabled** display text: **`DisplayText`** = **`DisplayName (Email)`** with null-safe fallback (DisplayName → Email → UPN). When resolve succeeds, the editable closed/disabled control **must** show that display text — never the raw GUID as the primary label.
+- **Read-only / Process View / header Context Cards** (and any other people read surface): show **DisplayName only** (no parenthetical email) via SHARED-UI **`BoPeopleDisplay`** (fallback DisplayName → Email → UPN → Unavailable). Use **`BoFieldReadOnly`** with host batch `ResolveAsync` → `BoPeopleDisplay` (or unavailable label). **`BoPeoplePicker` `ReadOnly=true`** uses the same DisplayName-only rule. **Forbidden:** presenting people with `BoPeoplePicker` (including `ReadOnly` / `Disabled`) on Process View — prefer `BoFieldReadOnly`. Showing `DisplayName (Email)` on a read-only people surface is allowed **only** when product requirements **explicitly** state that deviation; silent “match editable” is non-compliant.
 - Bound `Value` Codes are matched **case-insensitively** to hydrated item Codes (GUID casing must not break display).
 - Search fields: DisplayName, Email, UserPrincipalName.
-- **Search:** active users only (`Identity.Users.IsEnabled = 1`). **Display resolve** may include disabled users so Process View can still show `DisplayText`. Missing / deleted: SHARED-UI localized **Unavailable** string as the primary label (GUID may appear only in diagnostic `title` if needed) — never raw GUID as normal user-facing chrome.
+- **Search:** active users only (`Identity.Users.IsEnabled = 1`). **Display resolve** may include disabled users so Process View can still show a read-only people label. Missing / deleted: SHARED-UI localized **Unavailable** string as the primary label (GUID may appear only in diagnostic `title` if needed) — never raw GUID as normal user-facing chrome.
 - **No photos / avatars** in V1.
 
 **Data contract**
