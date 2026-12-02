@@ -22,17 +22,17 @@ The sizes below are the sizes the shipped library uses. **Choose from this scale
 | **Heading** | 18px (1.125rem) | Bold | `BoCard` title |
 | **Subtitle / lead** | 16px (1rem) | Regular | `BoAppHeader` `Subtitle`; Error Message message |
 | **Body large** | 15px (0.9375rem) | Regular | Page Freeze message; Error Message detail copy |
-| **Body** | 14px (0.875rem) | Regular | Editable field input text; dialog footer error; detail values |
+| **Body** | 14px (0.875rem) | Regular (editable); **Semibold 600** (flat read-only values) | Editable field input text; dialog footer error; editable detail values. Flat read-only field values (`BoFieldReadOnly` / typed `ReadOnly`) use the same **14px** size with Semibold for business-data emphasis — not a larger size |
 | **Label / control** | 13px (0.8125rem) | Bold for section labels; regular for tab / panel-nav / toast body | Main Section label (**uppercase**); header-tab label; Panel Navigation item label; toast Body; Gallery / admin controls |
 | **Meta** | 12px (0.75rem) | Regular | Grid cell text and pager; Drop-Down chips and chevron; profile identity |
 | **Caption** | 11px (0.6875rem) | Bold | Sub Section label (**not** uppercase); calendar weekday; Nav-card category / badge |
-| **Field label** | 10px | Bold, **uppercase** | Field label chrome (`--bo-color-text-field-label`): Text Field / Drop-Down / Date / Number / Read-Only; grid and Shuffle Card column headers; Nav-card description; validation "required" text |
+| **Field label** | 10px | Bold, **uppercase** | Field label chrome (`--bo-color-text-field-label`): Text Field / Drop-Down / Date / Number / Read-Only — **same standard in editable and read-only states**; grid and Shuffle Card column headers; Nav-card description; validation "required" text |
 
 Rules:
 
-1. **Field-label chrome is 10px bold uppercase** everywhere a field or column label appears — one definition, reused by grid headers and Home card descriptions ([forms.md](../controls/forms.md), [grids.md](../controls/grids.md), [shell.md](../shell/shell.md)).
+1. **Field-label chrome is 10px bold uppercase** everywhere a field or column label appears — **one platform-wide definition** for editable and read-only surfaces (New Request, Edit, Process View, read-only details). Reused by grid headers and Home card descriptions ([forms.md](../controls/forms.md), [grids.md](../controls/grids.md), [shell.md](../shell/shell.md)). Do **not** invent a separate read-only label size or weight.
 2. **Main Section = 13px bold uppercase; Sub Section = 11px bold, not uppercase** ([sections.md](../layout/sections.md)).
-3. Body text for inputs and read-only values is **14px**; do not shrink to fit — truncate with ellipsis + hover title ([ux-conventions.md](../patterns/ux-conventions.md#control-width-and-truncation-locked)).
+3. Body text for inputs and read-only values is **14px** (same size in both states); do not shrink to fit — truncate with ellipsis + hover title ([ux-conventions.md](../patterns/ux-conventions.md#control-width-and-truncation-locked)). **Editable** values use Regular (400). **Flat read-only** values use Semibold (600) for scanability — weight alone; not 15px / Body large. Grid / Shuffle dense cells stay Regular ([forms.md](../controls/forms.md)).
 4. Icons pair with the 16px step at 13px labels; see [icons.md](icons.md).
 5. Fluid sizes (`clamp` / `cqi`) are used only for the Home hub card (label / icon / padding) so zoom and narrow columns stay inside the card ([shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern)); do not copy fluid type elsewhere.
 6. Color for text comes from tokens (`--bo-color-text`, `--bo-color-text-muted`, `--bo-color-text-field-label`) — [tokens.md](tokens.md).
