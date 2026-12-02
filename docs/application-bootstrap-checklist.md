@@ -112,6 +112,8 @@ Authority: [process-request-section.md](ui/patterns/process-request-section.md) 
 - [ ] Process View Context Cards: **non-empty** (zero cards = fail); **Status first** (`Globe`); preferred Status + 3 business cards; accents via SHARED-UI palette derivation — [process-view.md](ui/patterns/process-view.md)
 - [ ] Process View people/lookup hydrate: lookups use BD `displayFormat` parity; people use **`BoPeopleDisplay` DisplayName only** (fields + Context Cards) into `BoFieldReadOnly` — not editable `DisplayText`
 - [ ] Architecture review covers Process View Header, Subtitle, Context Cards, General Information, Process History
+- [ ] Process View sections: every `BoSectionMain` / `BoSectionSub` (including grids) is `IsCollapsible="true"` (default Expanded) — [process-view.md](ui/patterns/process-view.md)
+- [ ] Process View nested panel workspaces: outer Main + `Layout=Content` + Left `BoSectionSub` **Navigation** (ArrowSplit) + Fill topic Subs (EAC parity; not peer Mains; not bare nav; not ArrowSplit on outer Main) — [process-view.md](ui/patterns/process-view.md) · [panels.md](ui/layout/panels.md)
 
 ## Database
 
@@ -173,6 +175,38 @@ SSOT: [forms.md](ui/controls/forms.md) · [ADR-029](../decisions/ADR-029-validat
 - [ ] Empty-required messages use Shared UI universal `Validation_FieldRequired` (“This field is required”) — never field-label-specific host `ErrorText`
 - [ ] Validation chrome clears live when the user corrects the value (UI + domain `ErrorText` recompute after attempt)
 - [ ] `ReadOnly` / computed fields never show field-level validation messages; editable sources are painted instead
+- [ ] Multi-layer Submit sound: clear domain chrome + re-render before `Validate`; do not gate domain chrome on `fieldsOk`; Phase B cross-field (aggregates) only after Phase A; no `IsPercent` NumberField for aggregates that can exceed 100%; Phase B-only failures toast domain messages not Mandatory Fields — [forms.md § Multi-layer validation](ui/controls/forms.md#multi-layer-validation--shared-ui--domain-locked)
+- [ ] Aggregate / cross-field failures prefer `ValidationAnchorKey` (not fake FieldKey ownership) — [forms.md § Navigable blocking validation](ui/controls/forms.md#navigable-blocking-validation-locked)
+
+## Validation Lifecycle Audit
+
+SSOT: [forms.md](ui/controls/forms.md) § Platform standards · Business exclusion lifecycle · [ADR-029](../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) · [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md) · [testing.md](testing.md). Required for every new product app with initiation/progression Submit (peer to Validation UX Audit).
+
+- [ ] Error appears when validation fails
+- [ ] Error clears immediately when the condition is resolved
+- [ ] Business exclusion removes validation state (chrome, host `ErrorText`, anchors, failure badges, failed-group indicators)
+- [ ] Reinitialization starts from a clean validation state
+- [ ] Read-only controls never display validation messages
+- [ ] All blocking validation errors are navigable (`FieldKey` and/or `ValidationAnchorKey`)
+- [ ] Required-field validation uses the platform-standard generic required message (“This field is required” / `Validation_FieldRequired`)
+- [ ] No field-label-specific required messages are permitted
+
+See also: [Validation UX Audit](#validation-ux-audit) (participation / navigate-to-first / progression tests) · [Business Exclusion Lifecycle Audit](#business-exclusion-lifecycle-audit) (value clear / Save prune).
+
+## Business Exclusion Lifecycle Audit
+
+SSOT: [forms.md](ui/controls/forms.md#business-exclusion-state-lifecycle-locked) · [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md) · [testing.md](testing.md) · [business-definitions.md](business-definitions.md). Required for every product app (or change set) with conditional business exclusion / N/A applicability.
+
+Platform owns lifecycle **rules**; applications declare applicability + defaults and may execute transitions in host working-model services (future shared orchestration approved). Applications must not invent alternate exclusion semantics.
+
+- [ ] Business exclusion clears working/domain/session-cache state immediately (not hide-but-retain)
+- [ ] Business exclusion clears validation session state immediately (chrome / ErrorText / anchors / badges) — [Validation Lifecycle Audit](#validation-lifecycle-audit)
+- [ ] Shared UI `IsHidden` used for business N/A only; host mutates working model (fields do not auto-clear binds)
+- [ ] Same-session reactivation uses default initialization only — never restores prior user-entered, loaded, or cached excluded values
+- [ ] Before Save: storage unchanged when content becomes excluded mid-edit
+- [ ] On Save: business-excluded content absent from persistable payload (cleared/nulled/removed per persistence model)
+- [ ] Loaded-record mid-session exclude clears working model immediately; reactivation does not restore previously loaded values
+- [ ] Mandatory exclusion lifecycle tests exist ([testing.md](testing.md) § Business exclusion lifecycle)
 
 ---
 

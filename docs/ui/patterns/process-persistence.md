@@ -14,6 +14,8 @@ Save and Submit share the same persistence behavior:
 | **Save** | Yes | Yes | Yes | No |
 | **Submit** | Yes | Yes | Yes | Yes |
 
+Submit mandatory validation is **multi-layer** (Shared UI `Validate` + domain Submit validate, Phase A then Phase B cross-field). See [forms.md § Multi-layer validation](../controls/forms.md#multi-layer-validation--shared-ui--domain-locked). Save still skips that gate.
+
 No workflow engine / step-transition execution in v1. Initiation Save/Submit **do** write a Process History row for the completed option (`00`/`va` or `00`/`va1`) — [ADR-025](../../../decisions/ADR-025-process-history.md).
 
 ## Layering

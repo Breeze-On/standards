@@ -79,8 +79,43 @@ When the change set touches form Submit, mandatory fields, domain validators, or
 | Empty-required uses universal `Validation_FieldRequired` (no label-specific required `ErrorText`) | Validation UX finding |
 | Validation chrome clears live after correction | Validation UX finding |
 | `ReadOnly` fields do not show field-level validation messages | Validation UX finding |
+| Aggregate / cross-field failures prefer `ValidationAnchorKey` (no fake FieldKey) | Validation UX finding |
 
 SSOT: [forms.md](ui/controls/forms.md) · [ADR-029](../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § Validation UX Audit.
+
+## Validation Lifecycle Audit verification
+
+When the change set touches form Submit, domain validators, business exclusion, or initiation/progression flows, verify:
+
+| Check | If missing → |
+| --- | --- |
+| Error appears when validation fails | Validation Lifecycle finding |
+| Error clears immediately when the condition is resolved | Validation Lifecycle finding |
+| Business exclusion removes validation state (chrome / ErrorText / anchors / badges) | Validation Lifecycle finding |
+| Reinitialization starts from a clean validation state | Validation Lifecycle finding |
+| Read-only controls never display validation messages | Validation Lifecycle finding |
+| All blocking validation errors are navigable | Validation Lifecycle finding |
+| Required-field validation uses platform generic “This field is required” | Validation Lifecycle finding |
+| No field-label-specific required messages | Validation Lifecycle finding |
+
+SSOT: [forms.md](ui/controls/forms.md) § Platform standards · [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § Validation Lifecycle Audit · [ADR-029](../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) · [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md).
+
+## Business Exclusion Lifecycle Audit verification
+
+When the change set touches conditional business exclusion / N/A applicability, hide-driven domain state, or Save mapping for excluded content, verify:
+
+| Check | If missing → |
+| --- | --- |
+| Platform exclusion semantics followed (no app-invented alternate lifecycle) | Business exclusion finding |
+| Working/domain/session state cleared immediately on exclude | Business exclusion finding |
+| Validation session state cleared immediately on exclude | Business exclusion finding / Validation Lifecycle finding |
+| Same-session reactivation uses default initialization only (no user/loaded/cache restore) | Business exclusion finding |
+| Mid-edit exclusion does not rewrite storage before Save | Business exclusion finding |
+| Save omit/clear/null excluded content from persistable payload | Business exclusion finding |
+| Loaded-record mid-session exclude clears working model; reactivation does not restore loaded values | Business exclusion finding |
+| Exclusion lifecycle tests exist / updated | Business exclusion finding |
+
+SSOT: [forms.md](ui/controls/forms.md#business-exclusion-state-lifecycle-locked) · [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § Business Exclusion Lifecycle Audit · [testing.md](testing.md).
 
 ## UI Business Definition verification
 
@@ -113,8 +148,10 @@ When a product application includes (or should include) Process View — **defau
 | Context Cards **non-empty**; Status first (`Globe`); preferred Status + 3 | Context Cards compliance failure (zero cards is not stylistic) |
 | People / lookups use `BoFieldReadOnly` + shared resolve; lookups BD `displayFormat`; people DisplayName only via `BoPeopleDisplay` on fields + Context Cards (no email unless requirements explicitly deviate; no People Picker on Process View; no raw GUID as primary label) | Process View people/lookup display finding |
 | Numeric fields Left outside grids / Right inside grid columns | Number alignment finding |
+| Every Process View section (including grid wrappers) is `IsCollapsible="true"` (default Expanded) | Process View section collapse finding |
+| Nested panel nav: outer Main (no ArrowSplit) + `Layout=Content` + Left `BoSectionSub` Navigation + ArrowSplit + Fill topic Subs; no peer Mains / bare nav; Fill not clipped | Process View panel workspace finding |
 
-SSOT: [process-view.md](ui/patterns/process-view.md) · [forms.md](ui/controls/forms.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md).
+SSOT: [process-view.md](ui/patterns/process-view.md) · [panels.md](ui/layout/panels.md) · [forms.md](ui/controls/forms.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md).
 
 ---
 

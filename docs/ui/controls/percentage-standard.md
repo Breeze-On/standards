@@ -49,6 +49,7 @@ The **implementation layer** alone converts UI/business percentages into the fra
 4. **All value sources** (typed, default, import, calculate, stamp) must end as a fraction before bind / persist for percent fields.
 5. **Non-Bo\* stores** (Variables, Data Entity NUMBER): if the semantic is percent and the value will bind to `BoNumberField` `IsPercent`, store **fraction**. Author-facing / BD language remains UI percent per the Business Definition Rule. Otherwise do not call it a percent field that uses `IsPercent`.
 6. **SQL scale:** for UI decimals `D`, persisted fraction needs scale at least `D + 2` (÷100). Prefer `decimal(36, N)` where **`N = max(2, NumberOfDecimals + 2)`** for percent columns (host owns SQL).
+7. **Aggregate / computed totals that can exceed UI 100%** must **not** use `BoNumberField` `IsPercent` (including ReadOnly). Out-of-range fraction (&gt; 1) registers `IsInvalid` and can falsely fail Shared UI `Validate` (often with null `FieldKey`). Display with `BoFieldReadOnly` + `BoNumberDisplay.Format(..., isPercent: true)`; keep cross-field chrome on editable source percent fields. Multi-layer rules: [forms.md § Multi-layer validation](forms.md#multi-layer-validation--shared-ui--domain-locked).
 
 ---
 
@@ -78,6 +79,7 @@ A value that is invalid for manual entry must not silently appear via defaults, 
 | BD / plan `defaultValue: 0.20` for “20%” | Violates Business Definition Rule |
 | Literal `{total:0}%` / ad-hoc `ToString` + `%` | Bypasses Shared UI formatting and locale affix rules |
 | Excel/`P` format without a documented scale | Easy 0–1 vs 0–100 mismatch |
+| `BoNumberField` `IsPercent` ReadOnly bound to a sum that can be &gt;100% UI | Percent out-of-range → `IsInvalid` / false Shared UI Submit fail |
 
 ---
 

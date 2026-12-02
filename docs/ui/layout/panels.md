@@ -27,7 +27,8 @@ The Gallery Components Library **Other** tab (Grid, Page Freeze, Dialog, Toggle,
 | 10–30 navigation items | Vertical card list; ellipsis labels; scroll inside left panel |
 | Large forms | Independent panel scrolling; Section→Row→Field inside Fill |
 | Validation across hidden sections | Keep-alive regions; `Validate(null)`; fail badges on every nav group; UI-presentation hide **must** still validate ([forms.md](../controls/forms.md#validation-participation--business-vs-ui-hidden-locked) · [ADR-029](../../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md)); Submit fail → `IBoValidationNavigator` activates failing panel |
-| Long-lived form state | Never unmount inactive sections |
+| Business-excluded (N/A) content | Not keep-alive presentation: clear working/domain/session state on exclude; Save omits from persistable payload; reactivation = default init only ([forms.md](../controls/forms.md#business-exclusion-state-lifecycle-locked) · [ADR-030](../../../decisions/ADR-030-business-exclusion-state-lifecycle.md)) |
+| Long-lived form state | Never unmount inactive **presentation** sections (keep-alive). Business-excluded content follows ADR-030 clear/reinit — do not retain excluded values for “long-lived” convenience |
 | Future deep linking | Stable bindable `SelectedItem` string keys |
 | Future panel collapse | Reserved `IsCollapsible` / `IsCollapsed` on `BoPanel` |
 | Future workspace layouts | Host/panel not coupled to `BoAppBody`; Left/Fill/Right (Top/Bottom later) |
@@ -69,11 +70,27 @@ Generic independently scrolling regions. **Not** owned by `BoAppBody` — reusab
 | `MinWidth` | `BoPanel` | Default `10rem`; Left/Right only |
 | `IsCollapsible` / `IsCollapsed` | `BoPanel` | **Reserved** — no collapse chrome in current release; CSS modifiers ready |
 | `ChildContent` | both | Panel / host body |
+| `Layout` | `BoPanelHost` | `Workspace` (default) or `Content` — see [Content-sized host](#content-sized-host-locked) |
 | `Class` / `Style` | both | Escape hatches |
 
-**Scrolling:** each panel scrolls in `.bo-panel__scroll`. Host does not scroll. When a **visible** host is under `BoAppBody`, body scroll is suppressed (same exception class as Home hub). Hosts inside **hidden** keep-alive tab panels must not disable body scroll for other tabs.
+**Scrolling (Workspace):** each panel scrolls in `.bo-panel__scroll`. Host does not scroll. When a **visible** Workspace host is under `BoAppBody`, body scroll is suppressed (same exception class as Home hub). Hosts inside **hidden** keep-alive tab panels must not disable body scroll for other tabs.
 
-**Separation:** host gap uses `--bo-panel-host-gap` (default `--bo-space-lg` / 1.5rem). A subtle vertical divider (1px `--bo-color-card-container-border`, **80%** of panel height, vertically centered) is structural chrome on the Left dock (`::after`) — it sits in the gap and does **not** scroll with either panel’s content. The panel **shell** uses `overflow: visible` so that divider can paint into the gap; clipping/scroll remain on `.bo-panel__scroll`. On stacked layouts (`max-width: 48rem`) the same rule becomes a centered horizontal divider under Left.
+### Content-sized host (locked)
+
+Use `BoPanelHost Layout="Content"` (`bo-panel-host--content`) when the host is **nested under stacked Process View / form sections** (not the sole root of a tab):
+
+| Concern | Rule |
+| --- | --- |
+| Height | Host sizes to **`max(left, fill)`** (`height: auto`; `align-items: stretch`) |
+| Body scroll | Does **not** suppress `BoAppBody` scroll — page scrolls for tall Fill content |
+| Fill | Fill `.bo-panel__scroll` is `overflow: visible` so content is not clipped in a short viewport slot |
+| Left / Right | Side panels keep independent `.bo-panel__scroll` (`overflow: auto`) for long navigators |
+| Process View | Required for Topic Details / equivalent nested nav+content — [process-view.md](../patterns/process-view.md#nested-panel-navigation-topic-details--equivalent) |
+| Anti-pattern | Nesting default **Workspace** host under Project Details + grids on Process View (clips Fill; fights body scroll) |
+
+Full-viewport App Config / onboarding workspaces continue to use default `Layout=Workspace`.
+
+**Separation:** vertical divider on the Left dock is the **same rule** as [`.bo-section__header-rule`](sections.md) — `1px solid var(--bo-color-card-container-border)`. It starts **below** the first dock section header rule plus that section’s body top padding (does not cut through Navigation / peer Sub or Main title chrome); stacked: full-width horizontal under Left. Host gap defaults to **0** (divider is the only separator). Panel **shell** uses `overflow: visible`; clipping/scroll remain on `.bo-panel__scroll`.
 
 **Responsive:** below `48rem`, host stacks column (Left → Fill → Right); side panels use `max-height: 40vh`.
 
@@ -111,12 +128,22 @@ When Fill content needs a stable [Actions area](../patterns/actions-area.md) / t
 | Parameter | Notes |
 | --- | --- |
 | `Items` | `IEnumerable<BoPanelNavigationItem>` (`Key`, `Label`, optional `IconContent`) |
+| `AutoHideWhenSingleItem` | `bool` (default **true**) — when fewer than two items, hide navigator chrome; CSS collapses the owning Left/Right `BoPanel` (including Navigation section) so Fill is full-width. Selection still defaults to the sole item. Set `false` only when a single card must remain visible |
 | `SelectedItem` / `SelectedItemChanged` | Bindable key; defaults to first item; deep-link-ready |
 | `Class` / `Style` | Escape hatches |
 
 Does **not** render section content. Item DOM ids: `bo-panel-nav-{key}`.
 
-**Visual:** compact administrative cards (not landing-page density); subtle hover; selected uses tertiary fill + thin inset accent bar (~2px; primary in light, semantic white in dark — not left-nav `--bo-color-nav-selected`); single-line label ellipsis (~13px). Prefer hosting inside `BoSectionMain` (or `BoSectionSub` when the Fill peer is also Sub, e.g. EAC App Config Steps workspace) with title **Navigation**, icon Fluent **ArrowSplit** Regular rotated −90° via `bo-icon--rotate-90` so forks point right.
+**Visual:** compact administrative cards (not landing-page density); subtle hover; selected uses tertiary fill + thin inset accent bar (~2px; primary in light, semantic white in dark — not left-nav `--bo-color-nav-selected`); single-line label ellipsis (~13px).
+
+**Hosting chrome (locked — EAC parity):**
+
+| Fill peer | Left navigator host |
+| --- | --- |
+| `BoSectionMain` content | Prefer `BoSectionMain` titled **Navigation** |
+| `BoSectionSub` content (incl. Process View Topic Details) | **Must** use `BoSectionSub` titled **Navigation** |
+
+Always: icon Fluent **ArrowSplit** Regular **16**, rotated −90° via `bo-icon--rotate-90` so forks point right — on the **Navigation** section, **not** on an outer wrapping Main. Bare `BoPanelNavigation` without Navigation section chrome is refused when Fill uses section peers. Process View nested layout: [process-view.md](../patterns/process-view.md#nested-panel-navigation-topic-details--equivalent).
 
 **A11y:** `role="tablist"` + `aria-orientation="vertical"`; items `role="tab"`; Arrow Up/Down / Home/End; `:focus-visible` primary outline. Full keyboard / ARIA contract: [selection-and-navigation.md](../controls/selection-and-navigation.md#panel-navigation-bopanelnavigation).
 

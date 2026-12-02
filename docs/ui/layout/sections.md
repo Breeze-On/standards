@@ -9,14 +9,40 @@ Main Section and Sub Section content grouping. Related: [layout.md](layout.md) (
 
 ## Optional collapse (`IsCollapsible`)
 
-Form Sections may opt into collapse without changing default behavior:
+Form Sections may opt into collapse without changing default behavior **outside Process View**:
 
 | Parameter | Default | Notes |
 | --- | --- | --- |
 | `IsCollapsible` | **`false`** | When false, behavior/visuals match legacy always-open sections (zero migration) |
 | `Expanded` / `ExpandedChanged` | **`true`** | Bindable; when unbound, default **true** so content is not hidden by surprise |
 
+### Process View collapse (locked)
+
+On **Process View** pages, collapse is **mandatory**, not optional:
+
+- Every `BoSectionMain` / `BoSectionSub` (including `BoGrid`-owned wrappers) **must** set `IsCollapsible="true"`
+- Default `Expanded` remains **true** (sections open on load)
+- Same mount / in-page-navigation rules as below
+
+SSOT: [process-view.md](../patterns/process-view.md#body-sections--panel-workspaces-locked).
+
 When `IsCollapsible=true`, the section header becomes a WAI-ARIA disclosure control; the body uses the **same disclosure engine** as [`BoExpandableSection`](expandable-section.md) (animation, reduced-motion, DOM retention, `inert`/`aria-hidden` when collapsed). Main/Sub typography, header rule, validation badge, `Required`, and `HeaderActions` are retained. `HeaderActions` clicks must not toggle collapse.
+
+### Collapsible header chrome (locked)
+
+**Single BreezeOn disclosure pattern** for `BoSectionMain`, `BoSectionSub`, and `BoExpandableSection` (Main/Sub share the same collapse chrome):
+
+```text
+[Chevron] 8px [Validation OR Icon] 8px [Label]
+```
+
+| Concern | Standard |
+| --- | --- |
+| Order (left → right) | **1** Expand/collapse chevron · **2** Validation fail badge **or** `IconContent` (mutually exclusive) · **3** Section label (+ optional `Required` `*`) · **4** `HeaderActions` outside the trigger on the right |
+| Spacing | **8px** (`--bo-space-sm`) between chevron and icon/validation; **8px** between icon/validation and label. When no icon/validation, **8px** between chevron and label. Same for Main and Sub; Light and Dark |
+| Glyph | Fluent **`ChevronDown` Regular 16** only; **CSS rotation** for state (collapsed ≈ `›` / `-90deg`; expanded ≈ `⌄` / `0deg`). Do **not** use ChevronRight / ChevronUp / ChevronLeft or state-specific icon swapping |
+| Icon priority | Chevron → validation status (if failed) → standard section icon (if no validation) → label |
+| Non-collapsible | No chevron; `IconContent` / validation badge remain left of the label (legacy header chrome) |
 
 ### Default expand vs in-page navigation (locked)
 
@@ -60,7 +86,7 @@ Header is **optional**. When omitted, only the body content is rendered.
 | Concern | Standard |
 | --- | --- |
 | Label | Bold, **13px**, **uppercase**; color `--bo-color-section-tab-label` (alias of `color-semantic-black`, default `#000000`); top-left aligned — see [tokens.md](../foundations/tokens.md) |
-| Icon | Optional; to the **left** of the label; ~13px; tight **2px** gap to label; **vertically center-aligned** with the label; same color as label (prefer `BoIcon` in `IconContent`) |
+| Icon | Optional; to the **left** of the label; ~13px; **vertically center-aligned** with the label; same color as label (prefer `BoIcon` in `IconContent`). Non-collapsible: tight gap to label. Collapsible: follow [Collapsible header chrome](#collapsible-header-chrome-locked) (**8px** gaps; chevron left of icon) |
 | Rule | Grey horizontal line **directly under** the header text/icon row; almost no gap (~2px); uses `--bo-color-card-container-border` |
 | Flush to body | Content container sits **immediately under** the header rule — **no gap** |
 | API | `SectionKey` (stable id for validation ancestry / fail badge); `Title` and/or `TitleContent`; optional `Required` (red asterisk after title — e.g. mandatory [grid](../controls/grids.md)); optional `IconContent`; optional `HeaderActions` (inline after title — e.g. grid Add New / Save); optional `IsCollapsible` / `Expanded` (see above); body via `ChildContent` |
@@ -92,7 +118,7 @@ A **Sub Section** is for nested/subordinate groupings inside a Main Section. It 
 | Validation fail | Same badge as Main when `SectionKey` ∈ `FailedSectionSubs`; cascades Main + Sub keys to child fields |
 | Content body padding | **6px** equal on all four sides (same as Main) |
 | Label | Bold, **11px** (Main 13px − 2), **not uppercase** (sentence / title case as provided); color `--bo-color-section-tab-label` |
-| Icon (when present) | ~11px; **2px** gap to label; same alignment rules as Main |
+| Icon (when present) | ~11px; same alignment rules as Main (collapsible: [Collapsible header chrome](#collapsible-header-chrome-locked)) |
 | Outside left / right margin | **6px** each (indent vs Main) |
 | Outside top margin | **8px** |
 | Outside bottom margin | **4px** (tighter than Main’s 16px) |

@@ -459,6 +459,38 @@ Related:
 - [ui/controls/forms.md](ui/controls/forms.md)
 - [ui/layout/layout.md](ui/layout/layout.md)
 
+## Active (business exclusion)
+
+Content that is in the active business context and may participate in UI, validation, domain state, and persistable state as applicable. Opposite of [Business-excluded](#business-excluded). SSOT: [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md) · [forms.md](ui/controls/forms.md).
+
+## Business-excluded
+
+Out of the active business context: non-participating in validation; working/domain/cache contributions removed immediately; validation session state (chrome, host `ErrorText`, anchors, failure badges, failed-group indicators) cleared immediately; must not appear in the next Save persistable payload. Storage is unchanged until Save. Not the same as UI-presentation keep-alive hide. SSOT: [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md) · [forms.md](ui/controls/forms.md).
+
+## Validation session state
+
+Attempt-scoped validation UI and host state for the current edit session: host `ErrorText`, invalid chrome, validation anchors as navigable targets, failure badges, and failed-group / failed-section membership. Cleared immediately when content becomes [Business-excluded](#business-excluded); reactivation starts clean. SSOT: [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md) · [forms.md](ui/controls/forms.md#business-exclusion-state-lifecycle-locked).
+
+## Reinitialized
+
+Returned to [Active](#active-business-exclusion) after [Business-excluded](#business-excluded) via [Default initialization](#default-initialization) only — never by restoring prior user-entered, loaded, or cached excluded values; validation session state starts clean. SSOT: [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md).
+
+## Default initialization
+
+Empty values, BD `defaultValue`, generated values, Business Definition defaults, or factory-created defaults applied as if first-time activation. Required path when content is [Reinitialized](#reinitialized). SSOT: [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md) · [business-definitions.md](business-definitions.md).
+
+## User-entered state
+
+Values produced by user interaction during the current activation of content. Discarded on business exclusion; never auto-restored on same-session reactivation. SSOT: [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md).
+
+## Domain state
+
+Working-model / domain representation used by validators and orchestration for the active edit session. Business-excluded content must be absent from domain state. SSOT: [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md).
+
+## Persistable state
+
+Payload written on Save. Must exclude [Business-excluded](#business-excluded) content. Exclusion without Save does not rewrite storage. SSOT: [ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md).
+
 ## Business Definitions
 
 Umbrella documentation category for authoritative business artifacts. **Version 1** is UI Business Definitions; future families (workflow, DB mapping, reporting) may be added later under the same umbrella.

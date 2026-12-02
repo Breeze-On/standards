@@ -57,6 +57,7 @@ Applications provide **configuration and data only**. Applications must **not** 
 | Footer | **No** page footer / sticky action footer (`ShowFooter=false`) |
 | Fields | **Read-only display** — **not** `Disabled` and **not** editable-control chrome for people/lookups. Prefer **display-result parity** with initiation: Number → `BoNumberField` `ReadOnly=true` (same currency/%/decimals/alignment); Date → `BoDateField` `ReadOnly=true` (same `Mode`); multiline → `BoTextArea` `ReadOnly=true`. Lookups → `BoFieldReadOnly` with host-resolved text matching editable closed value (BD `displayFormat`). **People → `BoFieldReadOnly` + `BoPeopleDisplay` (DisplayName only — no email)**; same rule for people values on header Context Cards / SubTitle fragments. **Exception:** people intentionally do **not** mirror editable `DisplayText` (`DisplayName (Email)`) unless requirements explicitly deviate. **Not** `BoPeoplePicker` / `BoDropDownList` on Process View. Request Number uses `BoFieldReadOnly` ([process-request-section.md](process-request-section.md)). See [forms.md § Read-only formatting parity](../controls/forms.md#read-only-formatting-parity-locked). **Typography:** inherit SHARED-UI field chrome only — **same labels** as initiation (10px bold uppercase); flat read-only **values** are 14px Semibold (600) for scanability (not larger type; no app fonts) — [typography.md](../foundations/typography.md). **Truncation:** Process View inherits default non-wrapping read-only scalars (`IsWrapping=false`) via `BoFieldReadOnly` / typed ReadOnly — single-line ellipsis + title only when truncated; no app-local truncation CSS. Set `IsWrapping=true` only when a field intentionally wraps |
 | General Information layout | Mirror initiation **business** sections (e.g. Request Details) when the app has them — **same rows/fields and formatting**. Do **not** place **Process Request** on this tab. Do **not** keep a separate Purpose-of-Service section if initiation places Purpose as Request Details Row 4 |
+| Section collapse | **Every** Process View `BoSectionMain` / `BoSectionSub` (including grid-owned Main/Sub wrappers) **must** set `IsCollapsible="true"`. Unbound `Expanded` defaults **true** (Expanded). Do **not** leave Process View sections non-collapsible. Collapse chrome inherits SHARED-UI left-chevron disclosure (`[Chevron] 8px [Icon|Validation] 8px [Label]`) — [sections.md](../layout/sections.md#collapsible-header-chrome-locked) · [process-view collapse](../layout/sections.md#process-view-collapse-locked) |
 | Tabs | At least **General Information** + **Process History** |
 | Tab icons | General Information: `Form` Regular 16. Process History: **`Flowchart` Regular (outlined) 16** — same in every app (`BoProcessViewRoute.ProcessHistoryIconName`). Do **not** use `History`. — [icons.md](../foundations/icons.md) |
 | Tab placement | **Header only** — `BoAppHeader.TabsContent` → `BoTabs` / `BoTab`; body hosts **`BoTabPanels` only** (cascade selected key). Do **not** place `BoTabs` inside the shell body / main content card. Same rule as [shell.md](../shell/shell.md#header-tabs-optional-page-sections) · [initiation-experience.md](initiation-experience.md). Gallery copy-source: `/process-view-page`. |
@@ -125,6 +126,58 @@ Default for new apps: `BoContextCardAccentPlanner` cool starters unless the app 
 ### Context Cards vs future Summary tab
 
 Header Context Cards provide **process context**. A future Summary tab would provide **process dashboards / analytical summaries**. These are intentionally separate responsibilities. The Context Card framework must remain independent so both can coexist without duplicating roles.
+
+## Body sections + panel workspaces (locked)
+
+### Collapsible sections
+
+On Process View, **all** form sections are collapsible and default Expanded:
+
+- `BoSectionMain` / `BoSectionSub` with `IsCollapsible="true"`
+- Grid-owned sections (`BoGrid` `OwnsSection`) must forward `IsCollapsible="true"` (SHARED-UI `BoGrid` exposes the parameter)
+- Do not use constant `Expanded="true|false"` without `@bind-Expanded` on user-toggleable sections — [sections.md](../layout/sections.md)
+
+Silent non-collapsible Process View sections are a **platform compliance failure**.
+
+### Nested panel navigation (Topic Details / equivalent)
+
+When Process View embeds `BoPanelNavigation` + keep-alive content under stacked business sections (not as the sole tab root):
+
+```text
+BoSectionMain "Topic Details" (IsCollapsible=true)     ← single Main; no ArrowSplit icon on Main
+└─ BoPanelHost Layout=Content
+   ├─ BoPanel Left
+   │  └─ BoSectionSub "Navigation" (IsCollapsible=true)
+   │     Icon = ArrowSplit Regular 16 + bo-icon--rotate-90
+   │     └─ BoPanelNavigation
+   └─ BoPanel Fill → BoKeepAlivePanels
+      └─ BoSectionSub "{Selected topic/section title}"  ← content Sub peer to Navigation Sub
+```
+
+Match **EAC** feel: when Fill content uses `BoSectionSub`, Left hosts **`BoSectionSub` titled Navigation** with the ArrowSplit icon — never put that icon on the outer Main, and never leave the navigator bare without Navigation section chrome. SSOT hosting rule: [panels.md](../layout/panels.md#bopanelnavigation-navigator-only).
+
+**Hard rules:**
+
+| Concern | Rule |
+| --- | --- |
+| Single Main | One outer `BoSectionMain` owns the workspace (e.g. **Topic Details**). Do **not** render **Navigation** or the selected topic as separate peer `BoSectionMain`s |
+| Navigation chrome | Left panel **must** wrap `BoPanelNavigation` in `BoSectionSub` **Navigation** + ArrowSplit (rotated) when Fill peers are Subs — same as EAC App Config Steps / Data Entities |
+| Outer Main icon | Do **not** place ArrowSplit (or any nav icon) on the Topic Details / outer Main header |
+| Content placement | Selected topic/section content is Fill keep-alive `BoSectionSub` — not a second Main |
+| Host layout | **`BoPanelHostLayout.Content`** — host height = `max(left, fill)`; does **not** suppress `BoAppBody` scroll; Fill content must not be clipped |
+| Left scroll | Left panel retains independent scroll for long navigators |
+| Single nav item | `BoPanelNavigation.AutoHideWhenSingleItem` (default **true**) hides navigator chrome **and** collapses the Left Navigation panel so Fill is full-width when fewer than two cards — [panels.md](../layout/panels.md#bopanelnavigation-navigator-only) |
+| Workspace layout | Full-viewport `BoPanelHostLayout.Workspace` (default) is for sole-tab workspaces (App Config). Do **not** nest Workspace hosts under stacked Process View sections |
+
+Anti-patterns (refuse):
+
+- Peer `BoSectionMain` “Navigation” + peer `BoSectionMain` “Financial Compliance” (or other topic) under a free-floating Workspace `BoPanelHost`
+- Bare `BoPanelNavigation` with no **Navigation** `BoSectionSub` when Fill uses Subs
+- ArrowSplit (or nav icon) on the outer Topic Details Main instead of the Navigation Sub
+- Product CSS that fights body `overflow:hidden` instead of using `Layout=Content`
+- Truncating Fill content in a tiny panel scroll region when the host should grow with content
+
+SSOT detail: [panels.md](../layout/panels.md#content-sized-host-locked).
 
 ## Validation
 

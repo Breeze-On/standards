@@ -42,7 +42,58 @@ Multi-row live editors always keep deferred field chrome + Alert toasts after a 
 | Group scoping | `BoValidationContext.IsAttempted(group)` drives field chrome. `Validate(group)` attempts **only** that group — fields in other groups do not show required chrome or fail badges. `Validate(null)` attempts all groups. Fields with no `ValidationGroup` participate only in a `Validate(null)` attempt |
 | Host `ErrorText` | A non-empty `ErrorText` on a field sets `IsInvalid` (fails `BoValidationContext` validation / fail badges) **and** shows the red invalid chrome + error text, independent of `Required`. Required-empty after attempt still shows the universal required message instead |
 | Live clear | After attempt, field value changes call `NotifyFieldChanged()` — one O(n) pass over registered fields; fail badges clear when that ancestor no longer has required-empty fields |
-| Fail path (gallery / Process forms) | Toast **Alert** — Main `Validation_MandatoryFieldsToast`; Body `Validation_MandatoryFieldsToastBody` (“Required information is missing. Review and complete all required fields.”) **plus** navigate-to-first-failure |
+| Fail path (gallery / Process forms) | Toast **Alert** — Main `Validation_MandatoryFieldsToast`; Body `Validation_MandatoryFieldsToastBody` (“Required information is missing. Review and complete all required fields.”) **plus** navigate-to-first-failure — **except** when the blocking result is exclusively non-mandatory domain cross-field messages (see [Multi-layer validation](#multi-layer-validation--shared-ui--domain-locked)) |
+
+See also: [Business exclusion state lifecycle](#business-exclusion-state-lifecycle-locked) (validation session cleanup on exclude) · [Platform standards](#platform-standards-not-application-choices).
+
+### Multi-layer validation — Shared UI + domain (locked)
+
+Process / initiation hosts typically run **two layers** on Submit (Save still skips mandatory / Submit-domain validation per [process-persistence.md](../patterns/process-persistence.md)):
+
+| Layer | Mechanism | Owns |
+| --- | --- | --- |
+| Shared UI | `BoValidationContext.Validate(null)` (or scoped `Validate(group)`) | Required-empty + field `IsInvalid` (including host `ErrorText` participation on **editable** fields) |
+| Domain | Host `ValidateForSubmit` (or equivalent) | Structural/mandatory business rules + cross-field aggregates (percent totals, uniqueness, date order, …) |
+
+#### Priority (hard)
+
+1. **Phase A — mandatory / structural** (Shared UI required-empty **and** domain required/structural rules) runs first.
+2. **Phase B — cross-field aggregates** (e.g. percent/weight totals = **exactly 100%** UI) run **only when Phase A passes** at the domain layer.
+3. Users must **not** see Phase B aggregate messages or aggregate chrome while Phase A failures still exist.
+4. Every Phase B blocker remains navigable (`FieldKey` and/or `ValidationAnchorKey`) — [Navigable blocking validation](#navigable-blocking-validation-locked).
+
+See also: [Business exclusion state lifecycle](#business-exclusion-state-lifecycle-locked) · [Platform standards](#platform-standards-not-application-choices).
+
+#### Host `ErrorText` ↔ `Validate` interaction (hard)
+
+A non-empty host `ErrorText` on an **editable** field sets `IBoValidatableField.IsInvalid` → the next `Validate(null)` **fails** even when required fields are filled.
+
+| Rule | Detail |
+| --- | --- |
+| Do **not** gate applying domain chrome on Shared UI `fieldsOk` | After an aggregate failure paints `ErrorText`, the next Submit’s `Validate` fails because of that `IsInvalid`, and a `fieldsOk`-gated apply **suppresses** aggregate chrome (blank highlight + wrong toast) |
+| Before Submit `Validate` | Clear domain `ErrorText` / aggregate flags, **flush render** (`StateHasChanged` or equivalent), then `NotifyFieldChanged()`, **then** `Validate(null)` + domain validate |
+| Live recompute after attempt | Re-run domain validate and re-apply chrome; do **not** use `Failures.Count == 0` as “allow cross-field chrome” — aggregate `ErrorText` itself populates Failures |
+| Domain emit gate | Prefer omitting Phase B errors from the domain result while Phase A domain errors exist (single authoritative list) |
+
+#### Display-only percent totals (hard)
+
+Do **not** bind a `BoNumberField` with `IsPercent=true` (including `ReadOnly`) to an **aggregate** that can exceed UI **100%** (fraction &gt; 1). Shared UI treats that as percent out-of-range → `IsInvalid`, often with **null `FieldKey`**, which falsely fails Shared UI `Validate` and steals the Mandatory Fields toast.
+
+| Use | Avoid |
+| --- | --- |
+| `BoFieldReadOnly` + `BoNumberDisplay.Format(..., isPercent: true)` for computed totals | `BoNumberField` `IsPercent` ReadOnly bound to sum that can be 110%, 0%, etc. |
+| Paint Phase B chrome on **editable** source contribution cells + navigate via `ValidationAnchorKey` | Putting `ErrorText` on the ReadOnly total (ReadOnly suppresses field-level messages) |
+
+SSOT percent bind/persist: [percentage-standard.md](percentage-standard.md).
+
+#### Submit fail toast (hard)
+
+| Blocking result | Toast |
+| --- | --- |
+| Any Shared UI required-empty **or** domain Phase A / mixed failures | `Validation_MandatoryFieldsToast` + `Validation_MandatoryFieldsToastBody` |
+| Domain result is **exclusively** Phase B cross-field messages (e.g. aggregate `userFacingMessages`) | Toast Main/Body = those domain messages (BD + `.resx` same change set) — **do not** mislabel as Mandatory Fields Missing |
+
+Always pair toast with navigate-to-first-failure.
 
 ### Validation participation — business vs UI hidden (locked)
 
@@ -53,6 +104,37 @@ Multi-row live editors always keep deferred field chrome + Alert toasts after a 
 
 Hard rule: do **not** use `@if (SelectedItem == …)` for validated workspace regions ([panels.md](../layout/panels.md)). ADR: [ADR-029](../../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md).
 
+### Business exclusion state lifecycle (locked)
+
+Business exclusion is a **state lifecycle transition**, not a visibility concern. Authority: [ADR-030](../../../decisions/ADR-030-business-exclusion-state-lifecycle.md) · [glossary.md](../../glossary.md).
+
+**Platform ownership:** Business Exclusion Lifecycle is a platform-owned behavior. Current implementations may execute lifecycle transitions within host working-model services, but future shared lifecycle orchestration remains an approved evolution path. Applications declare applicability and default initialization; they must **not** invent alternate exclusion semantics. Shared UI `IsHidden` skips validation participation and collapses layout — it does **not** auto-clear bound values.
+
+**On exclude** (same change set as applicability ends):
+
+- End validation participation (ADR-029).
+- Remove user-entered / domain / session-cache state for that content from the active working model immediately.
+- Ensure the content does **not** contribute to persistable state for the next Save.
+- Exclusion alone does **not** rewrite storage.
+- **Validation session cleanup (hard):** immediately remove validation state, validation chrome, host `ErrorText`, validation anchors (no longer navigable for that content), failure badges, and failed-group / failed-section indicators for the excluded content. Excluded content must behave as though it **never participated** in the current validation attempt/session. Stale `ErrorText` / chrome after exclusion is a defect ([ADR-030](../../../decisions/ADR-030-business-exclusion-state-lifecycle.md); [Multi-layer validation](#multi-layer-validation--shared-ui--domain-locked)).
+
+**On same-session reactivate:**
+
+- Do **not** restore prior user-entered, prior loaded, or previously excluded cached values.
+- Rebuild via default initialization only (empty, BD `defaultValue`, generated, factory) — first-time activation behavior.
+- Start from a **clean validation state** (no residual chrome, `ErrorText`, anchors, or badges from prior exclusion).
+
+**Persisted edit sessions:**
+
+| Phase | Rule |
+| --- | --- |
+| Before Save | Storage unchanged; exclusion clears active session state only |
+| On Save | Business-excluded content absent from persistable payload; Save clears/nulls/removes prior persisted values per the app persistence model |
+
+**Loaded-record mid-session exclude:** clear working model immediately; no cache retain; reactivation never restores the previously loaded value.
+
+Scenario coverage: single field, group/section, business-excluded tab content (not keep-alive), child collection item, dynamic grid row, conditional business object, BD `displayRules.visible: false`.
+
 ### Navigable blocking validation (locked)
 
 Every **blocking** validation error **must** resolve to a navigable destination:
@@ -60,17 +142,44 @@ Every **blocking** validation error **must** resolve to a navigable destination:
 - a **`FieldKey`** (`data-bo-field-key`), and/or
 - a **`ValidationAnchorKey`** (`BoValidationAnchor` / `data-bo-validation-anchor-key`) for cross-field / region failures.
 
-Blocking errors that cannot be navigated to are **prohibited**. Generic blockers such as “Configuration invalid” are unacceptable unless they map to a navigable key. Toast alone is **not** a navigable destination.
+| Failure kind | Preferred destination |
+| --- | --- |
+| Specific **editable** field owns the rule | **`FieldKey`** |
+| Aggregate, cross-field, section-level, or region-level | **`ValidationAnchorKey`** (preferred) |
 
-### Navigate-to-first-failure (forms — locked)
+Do **not** invent artificial / fake field ownership for aggregates (no surrogate editable field solely to carry aggregate `ErrorText`). Aggregate failures stay fully navigable: anchor for navigation + invalid chrome on contributing **editable** source fields.
+
+Blocking errors that cannot be navigated to are **prohibited**. Generic blockers such as “Configuration invalid” are unacceptable unless they map to a navigable key. Toast alone is **not** a navigable destination. ADR: [ADR-029](../../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md).
+
+### Navigate-to-first-failure (forms — locked) — Phase 1
 
 After a failed page/process Submit validation attempt, call `IBoValidationNavigator.NavigateToFirstFailureAsync`:
 
-1. Resolve the first navigable failure (`GetFirstFailure`, optional `ActiveValidationGroup` / host `AdditionalFailures`).
-2. Activate owning tab/panel; expand owning collapsible sections.
+1. Resolve the first navigable failure within the **active validation context** (`GetFirstFailure`, optional `ActiveValidationGroup` / host `AdditionalFailures`).
+2. Activate owning tab/panel; expand owning collapsible sections (presentation surfaces required by the current navigator contract).
 3. Subtle smooth scroll (`behavior: smooth`, `block: center`; `auto` when `prefers-reduced-motion`) then focus field or validation anchor (`boGrid.focusFieldByKey` / `focusAnchorByKey` with `preventScroll` so focus does not jump again).
 
+**Phase 1 (current bar):** no cross-context navigation requirement beyond today’s navigator contract.
+
+**Future Considerations (non-normative):** nested navigation regions, multi-panel workspaces, and deeper validation hierarchies may eventually expand first-failure resolution — not Must-consume until STANDARDS promote them. See [ADR-029](../../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md).
+
 Complementary to [Validation Summary](../patterns/validation-summary.md) click-nav ([ADR-021](../../../decisions/ADR-021-validation-summary-experience.md)). Form Submit auto-nav is mandatory for Process initiation / progression forms.
+
+### Platform standards (not application choices)
+
+These are **platform standards**. Applications must not invent alternatives:
+
+| Standard | Rule |
+| --- | --- |
+| Generic required message | English **“This field is required”** (`Validation_FieldRequired`) |
+| No label-specific required messages | Never field-label-specific “* is required.” host `ErrorText` |
+| Live validation clearing | Errors clear immediately when the condition is resolved (UI + domain `ErrorText` recompute) |
+| Read-only validation prohibition | `ReadOnly` / computed fields never show field-level validation messages |
+| Navigable validation | Every blocking error has `FieldKey` and/or `ValidationAnchorKey` |
+| Business-exclusion validation cleanup | Exclusion removes validation session state immediately ([ADR-030](../../../decisions/ADR-030-business-exclusion-state-lifecycle.md)) |
+| Navigate-to-first-failure | Phase 1 behavior after failed Submit ([ADR-029](../../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md)) |
+
+Governance: Validation UX Audit + **Validation Lifecycle Audit** ([application-bootstrap-checklist.md](../../application-bootstrap-checklist.md)).
 
 ### Value-source parity (locked)
 

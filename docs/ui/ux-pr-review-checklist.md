@@ -50,6 +50,8 @@ SSOT: [process-view.md](patterns/process-view.md).
 - [ ] Context Cards **non-empty**; Status first (`Globe`); preferred Status + 3
 - [ ] People / lookups: `BoFieldReadOnly` + shared resolve; lookups BD `displayFormat`; people `BoPeopleDisplay` DisplayName only on fields + Context Cards (no email unless requirements explicitly deviate; no People Picker on Process View; no raw GUID as primary label)
 - [ ] Context Card accents via SHARED-UI (no app card CSS forks)
+- [ ] Every Process View `BoSectionMain` / `BoSectionSub` (including grids) is `IsCollapsible="true"` (default Expanded)
+- [ ] Nested panel nav: outer Main (no ArrowSplit) + `BoPanelHost Layout=Content` + Left `BoSectionSub` Navigation + ArrowSplit + Fill topic Subs (EAC parity; no peer Mains; no bare nav; Fill not clipped)
 
 ## Page Freeze
 
@@ -68,7 +70,33 @@ SSOT: [forms.md](controls/forms.md) · [ADR-029](../../decisions/ADR-029-validat
 - [ ] All blocking domain validation errors resolve to a navigable `FieldKey` or `ValidationAnchorKey`
 - [ ] Empty-required uses universal `Validation_FieldRequired` (no field-label-specific required `ErrorText`)
 - [ ] Validation chrome clears live after correction (including domain `ErrorText`)
+- [ ] Multi-layer Submit: no `fieldsOk`-gated domain chrome; Phase B after Phase A; no `IsPercent` aggregate totals that can exceed 100%; Phase B-only toast ≠ Mandatory Fields — [forms.md § Multi-layer validation](controls/forms.md#multi-layer-validation--shared-ui--domain-locked)
+- [ ] Aggregate / cross-field failures prefer `ValidationAnchorKey` (no fake FieldKey ownership)
 - [ ] `ReadOnly` fields do not show field-level validation messages
+
+## Validation Lifecycle Audit
+
+SSOT: [forms.md](controls/forms.md) § Platform standards · [ADR-029](../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) · [ADR-030](../../decisions/ADR-030-business-exclusion-state-lifecycle.md). Required for initiation/progression Submit PRs (peer to Validation UX Audit).
+
+- [ ] Error appears when validation fails
+- [ ] Error clears immediately when the condition is resolved
+- [ ] Business exclusion removes validation state
+- [ ] Reinitialization starts from a clean validation state
+- [ ] Read-only controls never display validation messages
+- [ ] All blocking validation errors are navigable
+- [ ] Required-field validation uses the platform-standard generic required message
+- [ ] No field-label-specific required messages are permitted
+
+## Business Exclusion Lifecycle Audit
+
+SSOT: [forms.md](controls/forms.md#business-exclusion-state-lifecycle-locked) · [ADR-030](../../decisions/ADR-030-business-exclusion-state-lifecycle.md). Required when the PR touches conditional business exclusion / N/A applicability, hide-driven domain state, or Save mapping for excluded content.
+
+- [ ] Exclusion clears working/domain/session state immediately (no hide-but-retain; no app-invented alternate semantics)
+- [ ] Same-session reactivation uses default initialization only (never restore user/loaded/cache values)
+- [ ] Before Save: storage unchanged on mid-edit exclusion
+- [ ] On Save: excluded content absent from persistable payload
+- [ ] Loaded-record mid-session exclude clears working model; reactivation does not restore previously loaded values
+- [ ] Exclusion lifecycle tests updated when rules change
 
 ## Definition of Done (library standards)
 

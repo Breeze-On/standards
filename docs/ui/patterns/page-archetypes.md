@@ -87,6 +87,8 @@ Terminal read-only process surface after Create → Save/Submit. Route `/process
 | Fields | Read-only **display** (not Disabled editors) |
 | Footer | **Off** (`ShowFooter = false`) — no sticky Save/Submit |
 | Tabs | At least General Information + Process History |
+| Sections | Every `BoSectionMain` / `BoSectionSub` (including grids) **`IsCollapsible="true"`** (default Expanded) |
+| Nested panel nav | Outer Main + `BoPanelHost Layout=Content`; Left `BoSectionSub` Navigation + ArrowSplit; Fill topic Subs (EAC parity) — [process-view.md](process-view.md#nested-panel-navigation-topic-details--equivalent) |
 | Terminal | No Edit / Resume / Reopen / Withdraw / Delete in v1 |
 | Failures | Application Error framework — no custom Process error page |
 
@@ -95,17 +97,19 @@ Terminal read-only process surface after Create → Save/Submit. Route `/process
 A large multi-section configuration experience (App Configuration, onboarding, admin).
 
 ```text
-BoPanelHost
+BoPanelHost Layout=Workspace   ← sole tab root (default)
 ├─ BoPanel Dock=Left   BoSectionMain "Navigation" → BoPanelNavigation (10–30 items)
 └─ BoPanel Dock=Fill   [pinned Actions area]
                        BoKeepAlivePanels → BoKeepAlivePanel per Key (always mounted)
 ```
 
+Do **not** use this Workspace tree as a nested host under stacked Process View sections — use `Layout=Content` inside one Process View Main instead.
+
 | Concern | Standard |
 | --- | --- |
 | Navigator | `BoPanelNavigation` — **not** header tabs; nav `Key` ≡ field `ValidationGroup` ≡ keep-alive `Key` — [panels.md](../layout/panels.md) |
 | Content | `BoKeepAlivePanels` (never `@if` unmount validated sections); Section → Row → Field inside each panel |
-| Scrolling | Each panel scrolls independently; body scroll suppressed while the host is visible; Actions pinned above the Fill scroll region ([panels.md § Pinned chrome](../layout/panels.md#pinned-chrome-inside-fill-eac-reference-composition)) |
+| Scrolling | Each panel scrolls independently; body scroll suppressed while the **Workspace** host is visible; Actions pinned above the Fill scroll region ([panels.md § Pinned chrome](../layout/panels.md#pinned-chrome-inside-fill-eac-reference-composition)) |
 | Abandon guard | Panel Navigation has no intent callback today — guard via Dirty State in `SelectedItemChanged` (interim; FV-008) — [selection-and-navigation.md](../controls/selection-and-navigation.md#selection-authority-model-tier-1--locked) |
 | States | Page Freeze on cold hydration / panel activation that reloads data — [page-states.md](page-states.md) |
 

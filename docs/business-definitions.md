@@ -209,12 +209,23 @@ Represent **separately**. Do not conflate.
 - `maxLength` / `minLength`
 - `allowedValues`
 - `completeRow` (grid)
-- `crossFieldValidation` (describe UI/business validity requirements only — not stamp/persist/workflow ownership). For percent totals, word as **UI percents sum to 100** (never “sum to 1.0” in BD text). Cross-field blockers must name a navigable `FieldKey` or `ValidationAnchorKey` destination for runtime ([ADR-029](../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md))
-- `userFacingMessages` (stable message keys and/or default text)
+- `crossFieldValidation` (describe UI/business validity requirements only — not stamp/persist/workflow ownership). For percent totals, word as **UI percents sum to 100** (never “sum to 1.0” in BD text). Cross-field / aggregate blockers prefer a navigable **`ValidationAnchorKey`** at runtime; use `FieldKey` only when a specific editable field owns the failure — never invent fake field ownership ([ADR-029](../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) · [forms.md § Navigable blocking validation](ui/controls/forms.md#navigable-blocking-validation-locked)). Runtime hosts run these as **Phase B** only after mandatory/structural Phase A — [forms.md § Multi-layer validation](ui/controls/forms.md#multi-layer-validation--shared-ui--domain-locked)
+- `userFacingMessages` (stable message keys and/or default text; aggregate / Phase B messages are first-class toast/chrome copy when the domain result is exclusively those keys)
 
 ### Visibility × required (runtime mapping)
 
 `validationRules.required: true` with business `displayRules.visible: false` means the field is **non-participating while hidden** (map to field `IsHidden` or unmount + prune) — not “required but invisible.” UI-presentation hide (inactive tab/panel) must **not** use field `IsHidden`; keep-alive fields still validate. SSOT: [forms.md](ui/controls/forms.md#validation-participation--business-vs-ui-hidden-locked).
+
+### Visibility × business exclusion lifecycle (runtime mapping)
+
+Business `displayRules.visible: false` (or equivalent conditional applicability) maps to the **Business Exclusion Lifecycle** ([ADR-030](../decisions/ADR-030-business-exclusion-state-lifecycle.md) · [forms.md](ui/controls/forms.md#business-exclusion-state-lifecycle-locked)):
+
+- Not “hide but keep.” Clear working/domain/session-cache state for that content immediately.
+- On same-session reactivation, apply **default initialization** only (`defaultValue` / factory / empty) — never restore prior user-entered, loaded, or cached excluded values.
+- Applications **declare** applicability and defaults here; they must not invent alternate exclusion semantics. Platform owns the lifecycle rules; hosts may execute transitions in working-model services until shared orchestration exists.
+- Save is when storage updates: excluded content must be absent from the persistable payload; exclusion alone does not rewrite the database.
+
+No new BD schema properties for this lifecycle.
 
 ### Percentage fields (hard standard)
 

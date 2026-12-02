@@ -32,6 +32,20 @@ Do **not** invent custom page expand/collapse. Do **not** use `BoSectionMain`/`B
 - Expanded bindable; **default `Expanded = true`** when unbound
 - Page-default expand/collapse resets **only on page load / remount** — not on in-page tab or panel navigation; hosts must `@bind-Expanded` (see [sections.md](sections.md#default-expand-vs-in-page-navigation-locked))
 
+### Trigger chrome (locked)
+
+Same BreezeOn disclosure visual language as collapsible form sections ([sections.md § Collapsible header chrome](sections.md#collapsible-header-chrome-locked)):
+
+```text
+[Chevron] 8px [Label]
+```
+
+| Concern | Standard |
+| --- | --- |
+| Order | Expand/collapse chevron **left** of the title (not trailing / not `space-between`) |
+| Spacing | **8px** (`--bo-space-sm`) between chevron and label |
+| Glyph | Fluent **`ChevronDown` Regular 16** only; CSS rotation for collapsed/expanded — no ChevronRight/Up/Left swap |
+
 ## DOM retention (hard rule)
 
 Collapsed content **remains mounted in the DOM**. Expand/collapse controls visibility only and must **not** destroy or recreate content (`@if (Expanded) { @ChildContent }` is forbidden).
