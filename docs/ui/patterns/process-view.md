@@ -168,7 +168,7 @@ Match **EAC** feel: when Fill content uses `BoSectionSub`, Left hosts **`BoSecti
 | Left scroll | Left panel retains independent scroll for long navigators |
 | Single nav item | `BoPanelNavigation.AutoHideWhenSingleItem` (default **true**) hides navigator chrome **and** collapses the Left Navigation panel so Fill is full-width when fewer than two cards — [panels.md](../layout/panels.md#bopanelnavigation-navigator-only) |
 | Workspace layout | Full-viewport `BoPanelHostLayout.Workspace` (default) is for sole-tab workspaces (App Config). Do **not** nest Workspace hosts under stacked Process View sections |
-| Selected chrome | Theme-derived Tertiary fill + OnTertiary foreground in **both** Light and Dark — vibrant, intentional, clearly selectable. Do **not** use Primary as Dark selected fill. Color-family identity follows the app tertiary seed — [application-theme-palette.md](../foundations/application-theme-palette.md) · [panels.md](../layout/panels.md#bopanelnavigation-navigator-only) |
+| Selected chrome | Theme-derived Tertiary fill + OnTertiary foreground in **both** Light and Dark. Light Tertiary is a **soft surface tint** (aligned with Header Card icon soft hierarchy — only slightly more prominent than surrounding surfaces). Do **not** use Primary as Dark selected fill. — [application-theme-palette.md](../foundations/application-theme-palette.md) · [panels.md](../layout/panels.md#bopanelnavigation-navigator-only) |
 
 Anti-patterns (refuse):
 
@@ -178,7 +178,7 @@ Anti-patterns (refuse):
 - Product CSS that fights body `overflow:hidden` instead of using `Layout=Content`
 - Truncating Fill content in a tiny panel scroll region when the host should grow with content
 - Dark selected BoPanelNavigation / Process-View topic cards filled with Primary instead of theme-derived Tertiary
-- Muted or washed selected Tertiary that no longer reads as the brand tertiary family
+- Light selected Tertiary strong enough to read as a button, badge, warning, or accent control
 
 SSOT detail: [panels.md](../layout/panels.md#content-sized-host-locked).
 

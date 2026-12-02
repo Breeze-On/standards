@@ -28,10 +28,10 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 ## Tertiary theme derivation
 
 - [ ] Step 1 `tertiaryColor` is retained as the authoritative **seed**; emitted Light/Dark `--bo-color-tertiary` are OKLCH theme-derived (not exact dual-mode seed hex)
-- [ ] Light Tertiary uses the broad-band optimizer priorities: contrast → canvas distinction → color identity → visual quality (no forced single L destination)
-- [ ] Theme-derived Tertiary remains recognizably in the seed’s color family (hue / character / vibrancy preserved)
-- [ ] Results are not muddy, grayish, desaturated, beige-washed, or brand-detached
-- [ ] Selected-state / Process-View Tertiary surfaces feel vibrant, alive, intentional, and clearly selectable in both themes
+- [ ] Light Tertiary comes from the same tertiary-seed soft-surface source as Header Card icon backgrounds; ≈3% darker; same hue; nearly identical chroma; **no saturation increase**; **not from Primary**
+- [ ] Light Tertiary behaves as a soft surface tint (not an accent); selected tabs do not resemble buttons, badges, warnings, or accent controls
+- [ ] Theme-derived Tertiary remains recognizably in the seed’s color family
+- [ ] Header Card / Context Card icon soft generation keeps existing algorithms/tokens; Light Tertiary aligns visually with that soft hierarchy
 
 ## Interactive-state foregrounds
 
@@ -46,7 +46,7 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - [ ] Color identity preserved; source tertiary remains recognizable in both themes
 - [ ] Process-View cards / selected navigation surfaces feel vibrant and visually engaging
 - [ ] Selected-state surfaces remain obvious and attractive in Light and Dark
-- [ ] QCR reference (when applicable): Light = bright attractive gold selection; Dark = rich vibrant gold selection — neither washed out nor dull
+- [ ] QCR reference (when applicable): Light selected Tertiary = soft gold tint slightly stronger than Header Card icon soft (not accent-heavy); Dark = rich gold selection that stays selectable
 
 ## Consistency
 
@@ -95,7 +95,7 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - Reintroducing brand-hue tint into Platform Standard Dark neutrals
 - Forcing selected-tab / panel-nav text white or black by theme mode when Tertiary contrast requires the opposite
 - Using Dark Primary as BoPanelNavigation (or other selected-card) fill instead of theme-derived Tertiary
-- Forcing all Light Tertiary seeds toward a single lightness midpoint when that weakens color identity
-- Muddy, grayish, desaturated, or beige-washed theme-derived Tertiary fills
-- Muted / overly conservative Process-View selected Tertiary treatments that defeat “clearly selectable”
+- Generating Light Tertiary from Primary, or increasing saturation above the Header Card soft surface
+- Light Tertiary strong enough to read as a button, badge, warning, or accent control
+- Muddy, grayish, or brand-detached theme-derived Tertiary fills
 - Excessively muted Context Card accent families that defeat rapid scanning (unless required for a11y)

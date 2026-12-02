@@ -168,7 +168,7 @@ Parse each input as sRGB 0–255. Primary / Secondary hover paths still use HSL 
 
 1. `Primary` = `primaryColor` (exact)
 2. `Secondary` = `secondaryColor` (exact)
-3. `Tertiary` (emitted) = **OKLCH theme-derived** from `tertiaryColor` seed via broad-band Light optimizer (not exact seed hex)
+3. `Tertiary` (emitted) = **OKLCH soft surface tint** from `tertiaryColor` seed: Header Card icon soft surface, then ≈3% darker (not exact seed hex; not from Primary; no saturation increase)
 4. `PrimaryHover` = darken Primary by **12%** relative lightness (clamp 0–100)
 5. `Pressed` (when mapped) = darken Primary by **18%** relative lightness
 6. `Selected` / subtle surfaces = mix emitted Tertiary toward canvas at fixed ratios (document in generator tests)
@@ -190,23 +190,32 @@ Parse each input as sRGB 0–255. Primary / Secondary hover paths still use HSL 
 
 ### Tertiary OKLCH derivation (normative)
 
-Hold seed **hue**; protect **chroma** so results stay in the seed’s color family. Deterministic clamp + stable hex rounding. Implementation: Shared UI `BoColorMath`.
+Hold seed **hue**. Deterministic clamp + stable hex rounding. Implementation: Shared UI `BoColorMath`. **Never** derive Tertiary from Primary.
 
-**Light Tertiary — broad-band optimizer (not a forced L destination):**
+**Light hierarchy (locked):**
 
-- Acceptable outcome space: pale / accessible Light surfaces that still read as the seed family (wide L latitude; do **not** collapse every seed to one lightness midpoint).
-- Optimize with this **priority order**: (1) foreground contrast (BestOnColor dark; ≥4.5:1), (2) visual distinction from Light canvas/background, (3) color identity (hue / character / vibrancy), (4) visual quality.
-- Prefer the candidate closest to the seed’s character that still satisfies higher priorities. Do **not** weaken the source color merely to hit a theoretical lightness target.
+| Role | Intent |
+| --- | --- |
+| Header Card icon soft surface | Palest colored surface from the tertiary **seed** (`DeriveHeaderCardIconSoftSurfaceForLight`) — reduced chroma, high lightness. Context Card named soft families keep their existing CSS algorithms/tokens. |
+| Light Tertiary | Soft surface tint ≈ **3% darker** (OKLCH L − 0.03) than that Header Card icon soft surface; **same hue family**; **nearly identical chroma**; **do not increase saturation** |
+| Secondary | Clear accent (Step 1 / role rules) |
+| Primary | Dominant brand color |
+
+**Light Tertiary rules:**
+
+- Source = tertiary seed → Header Card icon soft surface → Tertiary (not Primary).
+- Soft surface tint behavior — selected tabs / tertiary fills must feel only slightly more prominent than surrounding surfaces and align with Header Card icon soft backgrounds.
+- **Validation:** if a selected tab visually resembles a button, badge, warning state, or accent control, Tertiary is too strong — regenerate with lower saturation and higher lightness.
 
 **Dark Tertiary — rich deepen:**
 
-- Deepen within a rich Dark-accent band; preserve hue; floor chroma to avoid mud/gray; require BestOnColor white ≥4.5:1; remain distinguishable from Dark canvas/card charcoal; stay vibrant (not dull).
+- Deepen within a rich Dark-accent band; preserve hue; floor chroma to avoid mud/gray; require BestOnColor white ≥4.5:1; remain distinguishable from Dark canvas/card charcoal.
 
-**Selected-state / Process-View emphasis:**
+**Selected-state surfaces (Light):**
 
-When Tertiary fills BoPanelNavigation selections, selected navigation cards, Process-View cards, or other selected-state surfaces, the result must feel **vibrant, alive, intentional, and clearly selectable** — not muted or overly conservative. Future apps inherit this automatically via the generator + Shared UI tokens.
+BoPanelNavigation / tabs / Process-View selected chrome use soft Tertiary tints — clearly selectable but **not** accent-strong. Future apps inherit via generator + Shared UI tokens.
 
-**Anti-results (fail derivation / fail review):** muddy, grayish, desaturated, beige-washed, or visually detached from the seed.
+**Anti-results (fail derivation / fail review):** muddy, grayish, brand-detached fills; Light Tertiary that reads as a button/badge/accent; saturation boosts above the Header Card soft surface.
 
 **Authoritative vs accessible variant (locked):**
 
@@ -305,10 +314,10 @@ Before accepting palette-related design or implementation, planning and developm
 4. No new onboarding / application-definition / customer-branding fields were introduced
 5. No Generated Runtime Roles were promoted into configuration inputs or triad peers
 6. Palette classification (A/B/C) remains compliant
-7. Custom-triad Tertiary is **theme-derived in OKLCH** (Light and Dark); seed remains authoritative; emitted fills are not forced to a single Light L destination
-8. Tertiary color-family identity is preserved (no muddy / gray / beige-washed / brand-detached fills)
+7. Custom-triad Tertiary is **theme-derived in OKLCH** (Light and Dark); seed remains authoritative; Light Tertiary is a soft tint ≈3% darker than Header Card icon soft surface (same source; no saturation increase; not from Primary)
+8. Tertiary color-family identity is preserved (no muddy / gray / brand-detached fills)
 9. Selected Tertiary consumers (tabs, BoPanelNavigation, Process-View selected cards) use `--bo-color-tertiary` + `--bo-color-on-tertiary` — never Dark Primary fill for panel-nav selected; never hardcoded FG by theme mode alone
-10. Process-View / selected-state Tertiary surfaces remain vibrant and clearly selectable in both themes
+10. Light selected Tertiary must not read as a button/badge/accent; stays aligned with Header Card icon soft surfaces
 
 These gates apply during **plan and build**, not only at bootstrap.
 
