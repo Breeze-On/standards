@@ -136,7 +136,7 @@ The library **never** talks to SQL or application repositories.
 | --- | --- |
 | `Cache` | Required `BoGridCache<TItem>` |
 | `Mode` | `ReadOnly` (default) / `RowEdit` / `InlineEdit` / `NestedView` |
-| `Title`, `SectionKind`, `SectionKey`, `IconContent` | Optional section chrome; when Title/Icon set, wraps Main or Sub |
+| `Title`, `SectionKind`, `SectionKey`, `IconContent` | Optional section chrome; when Title/Icon set, wraps Main or Sub. Process View peer Mains that sit inside `BoValidationAnchor` keep **16px** bottom margin via Shared UI peer-position rules — [sections.md § Peer spacing](../layout/sections.md#peer-spacing-for-wrapper-owned-mains-locked) |
 | `Required` | At least one row; section title asterisk when grid owns the section; registers with `BoValidationContext` |
 | `FieldKey`, `ValidationGroup` | Submit ancestry for grid Mandatory |
 | `IsPagination` | Default **false** (Nested View: pages **root** cache rows only) |

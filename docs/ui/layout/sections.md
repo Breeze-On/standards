@@ -76,7 +76,7 @@ A **Main Section** groups related page content. It is intentionally **not** a fl
 | Outer chrome | No border, no shadow; transparent background | Card-container border / shadow / fill |
 | Content body padding | **6px** equal on all four sides | Theme spacing on the card |
 | Content body width | Full width of the section (edge-to-edge) | Within card padding |
-| Outside bottom margin | **16px** between stacked Main Sections; **0** when the Main Section is `:last-child` (shell body padding provides the bottom inset) | N/A |
+| Outside bottom margin | **16px** between stacked Main Sections; **0** when the Main is the last stacking **peer** (shell body padding provides the bottom inset). Wrapper-owned Mains (`BoValidationAnchor` around a grid, etc.) follow the **wrapper’s** peer position — not `:last-child` inside the wrapper — so mid-stack peers keep **16px** | N/A |
 | Optional header | Yes (see below) | Simple title/footer (card chrome) |
 
 Header is **optional**. When omitted, only the body content is rendered.
@@ -97,7 +97,21 @@ Header is **optional**. When omitted, only the body content is rendered.
 
 The body (`ChildContent`) is the section **content container**: full section width, **6px** inside padding on **all four sides** (equal top/right/bottom/left), flush under the header rule when a header is present.
 
-**Outside bottom margin:** **16px** below the section when another sibling follows (space after the content body / blue-box edge when stacked). When the Main Section is the parent’s `:last-child`, Shared UI sets **0** so it does not stack with `.bo-app-body` padding (keeps bottom inset equal to the top pad and avoids a phantom scrollbar). Do not rely on `BoStack` gap for Main/Sub spacing — use `Gap="0"` (or equivalent) when stacking sections so inter-section margin is not doubled.
+**Outside bottom margin:** **16px** below the section when another sibling follows (space after the content body / blue-box edge when stacked). When the Main is the last stacking **peer**, Shared UI sets **0** so it does not stack with `.bo-app-body` padding (keeps bottom inset equal to the top pad and avoids a phantom scrollbar). Do not rely on `BoStack` gap for Main/Sub spacing — use `Gap="0"` (or equivalent) when stacking sections so inter-section margin is not doubled. Wrapper-owned Mains: [Peer spacing for wrapper-owned Mains](#peer-spacing-for-wrapper-owned-mains-locked).
+
+### Peer spacing for wrapper-owned Mains (locked)
+
+Stacked Main Sections must keep **identical 16px** gaps between peers. A Main that is the only/last child of a host wrapper can match CSS `:last-child` even when more section peers follow in `BoStack` — that must **not** collapse mid-stack spacing.
+
+| Concern | Standard |
+| --- | --- |
+| Unwrapped Main | `.bo-section-main` → **16px**; `:last-child` → **0** (page/stack bottom) |
+| `BoStack` peers | Last direct `.bo-section-main` or last `.bo-validation-anchor` owned Main → **0** |
+| `BoValidationAnchor` owned Main | Follow the **wrapper’s** peer position: non-last anchor → owned Main keeps **16px**; `:last-child` anchor → owned Main **0** |
+| App CSS | Forbidden — inherit Shared UI; do not invent page-level section margins |
+| New wrappers | Any future single-child wrapper around `BoSectionMain` must use the same peer-position model (or `display` that does not false-trigger `:last-child`) |
+
+Typical host pattern: `BoValidationAnchor` around `BoGrid` with `OwnsSection` / `SectionKind=Main` (weight-sum / cross-field navigable region) between other Process View Mains — [forms.md § Navigable blocking validation](../controls/forms.md#navigable-blocking-validation-locked) · [grids.md](../controls/grids.md).
 
 Product apps must use `BoSectionMain` for Main Sections — do not reimplement this chrome in page CSS.
 

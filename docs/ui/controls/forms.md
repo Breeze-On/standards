@@ -140,7 +140,7 @@ Scenario coverage: single field, group/section, business-excluded tab content (n
 Every **blocking** validation error **must** resolve to a navigable destination:
 
 - a **`FieldKey`** (`data-bo-field-key`), and/or
-- a **`ValidationAnchorKey`** (`BoValidationAnchor` / `data-bo-validation-anchor-key`) for cross-field / region failures.
+- a **`ValidationAnchorKey`** (`BoValidationAnchor` / `data-bo-validation-anchor-key`) for cross-field / region failures. When the anchor wraps a section-owning `BoGrid` (or other Main) among stacked peers, Shared UI section bottom margin follows the **anchor’s** peer position so mid-stack gaps stay **16px** — [sections.md § Peer spacing for wrapper-owned Mains](../layout/sections.md#peer-spacing-for-wrapper-owned-mains-locked).
 
 | Failure kind | Preferred destination |
 | --- | --- |
