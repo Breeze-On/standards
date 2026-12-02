@@ -26,7 +26,7 @@ Using `BackgroundColor` / `ForegroundColor` to imitate Danger, Save, or Discard 
 | Variant | Emphasis | Use for | Do not use for |
 | --- | --- | --- | --- |
 | **Primary** | Highest — filled `--bo-color-primary`, white label | The **one** main action in a region (Add New, sole dominant Save, dialog confirm, Submit) | More than one Primary per action group |
-| **Secondary** | Medium — filled `--bo-color-tertiary` | Normal / alternative actions (Discard, Filters, Cancel in a footer) | The only way to perform a destructive action |
+| **Secondary** | Medium — filled `--bo-color-tertiary` + `--bo-color-on-tertiary` label | Normal / alternative actions (Discard, Filters, Cancel in a footer) | The only way to perform a destructive action |
 | **Save** | Soft persist — `--bo-color-save-button-*` fill/border/foreground | Persist progress when **another** action remains Primary (Save+Submit, Save+Continue, Save+Approve) | Sole dominant Save; inferring variant from the word “Save” alone |
 | **Danger** | Highest warning — filled `--bo-color-danger`, white label | Destructive or hard-to-undo actions (Delete, Remove, Reset) | Routine actions; non-destructive "Cancel" |
 | **Stealth** | Low — transparent | Low-emphasis tertiary actions, toolbar chrome, links-as-buttons | Primary workflows; the only visible action |
@@ -42,7 +42,7 @@ Rules:
 
 ### Chrome (Tier 2 — STANDARD)
 
-- **Fill by variant:** Primary `--bo-color-primary` (white label, hover `--bo-color-primary-hover`); Secondary `--bo-color-tertiary`; Save `--bo-color-save-button-*` (1px border); Danger `--bo-color-danger` (white label); Stealth transparent. Optional `BackgroundColor` / `ForegroundColor` exist for exceptional cases only — prefer a variant.
+- **Fill by variant:** Primary `--bo-color-primary` (OnPrimary label, hover `--bo-color-primary-hover`); Secondary `--bo-color-tertiary` with **`--bo-color-on-tertiary`** label/icon; Save `--bo-color-save-button-*` (1px border); Danger `--bo-color-danger` (white label); Stealth transparent. Optional `BackgroundColor` / `ForegroundColor` exist for exceptional cases only — prefer a variant.
 - **Border:** none except **Save** (token border). Soft shadow + hover lift on most variants (Save uses soft chrome without aggressive shadow; reduced motion: no lift — [motion.md](../foundations/motion.md)).
 - **Bold label**; optional leading `IconContent` (16px — [icons.md](../foundations/icons.md)).
 - **Padding:** shorter and wider than the spacing default — half the vertical and double the horizontal of `--bo-space-md` ([tokens.md § Spacing scale](../foundations/tokens.md#spacing-scale)).

@@ -58,7 +58,7 @@ Shared UI owns structural surfaces as Class C Platform Standard Roles ([applicat
 | `color-primary` | `--bo-color-primary` | `#224D3A` | `#2D5A45` | Accent: nav panel fill, primary buttons, Theme-Invariant Brand Surface backgrounds. Custom triad: **exact** supplied Primary in Light **and** Dark by default (platform Dark default remains the built-in green shift) |
 | `color-primary-hover` | `--bo-color-primary-hover` | `#1A3A2C` | `#3A6F56` | Primary button hover (Generated Runtime when triad supplied) |
 | `color-secondary` | `--bo-color-secondary` | `#7CF76C` | `#7CF76C` | Secondary accent |
-| `color-tertiary` | `--bo-color-tertiary` | `#D8F3DC` | `#3D5C4A` | Soft surface: secondary buttons, tab fills (not selected nav) |
+| `color-tertiary` | `--bo-color-tertiary` | `#D8F3DC` | `#3D5C4A` | Soft / selected accent surface: secondary buttons, tab fills, BoPanelNavigation selected, Process-View selected cards. Platform defaults shown. With a **custom triad**, Light and Dark values are **OKLCH theme-derived** from Step 1 `tertiaryColor` (seed retained separately; not exact dual-mode seed hex) — [application-theme-palette.md](application-theme-palette.md) |
 | `color-nav-selected` | `--bo-color-nav-selected` | `#D8F3DC` | `#D8F3DC` | Selected left-nav item fill — **same as Light tertiary in both modes** |
 | `color-nav-logo-divider` | `--bo-color-nav-logo-divider` | `#B0B8C0` | `#B0B8C0` | Horizontal rule under nav brand logos — **same as Light card-container-border in both modes** |
 | `color-text` | `--bo-color-text` | `#242424` | `#F0F0F0` | Default body text |
@@ -93,7 +93,7 @@ Shared UI owns structural surfaces as Class C Platform Standard Roles ([applicat
 | `color-process-context-burgundy-soft` | `--bo-color-process-context-burgundy-soft` | `#FFE5EA` | `#3A1018` | Soft fill for Burgundy |
 | `color-process-context-warmbrown` | `--bo-color-process-context-warmbrown` | `#A68620` | `#E0C050` | Context Card warm accent (WarmBrown / olive-gold) |
 | `color-process-context-warmbrown-soft` | `--bo-color-process-context-warmbrown-soft` | `#F7F0C8` | `#2E2810` | Soft fill for WarmBrown |
-| `color-on-tertiary` | `--bo-color-on-tertiary` | `#000000` | `#FFFFFF` | Generated BestOnColor on Tertiary — selected tab / panel-nav foreground (platform defaults shown) |
+| `color-on-tertiary` | `--bo-color-on-tertiary` | `#000000` | `#FFFFFF` | Generated BestOnColor on emitted Tertiary — selected tab / panel-nav / Process-View selected / secondary-button foreground. Light Tertiary ⇒ dark FG; Dark Tertiary ⇒ light FG (contrast vs fill, not theme mode alone) |
 | `color-overlay-scrim` | `--bo-color-overlay-scrim` | `rgba(0,0,0,0.35)` | `rgba(0,0,0,0.35)` | Modal / profile-menu scrim |
 | `page-freeze-scrim` | `--bo-page-freeze-scrim` | `rgba(0,0,0,0.28)` | `rgba(0,0,0,0.28)` | Page freeze backdrop tint (`BoThemeOptions.ColorPageFreezeScrim`) |
 | `color-nav-text` | `--bo-color-nav-text` | `#FFFFFF` | `#FFFFFF` | Unselected nav text/icon |

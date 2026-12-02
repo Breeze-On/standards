@@ -69,11 +69,13 @@ Applications should **default to Platform Standard Roles** unless a documented n
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `Primary` | Primary | Authoritative brand accent | Step 1 `primaryColor` or platform default | Yes (triad) | No | Default only | Nav rail, primary buttons, Theme-Invariant Brand Surfaces |
 | `Secondary` | Secondary | Authoritative secondary accent | Step 1 `secondaryColor` or platform default | Yes (triad) | No | Default only | Secondary accent usages |
-| `Tertiary` | Tertiary | Authoritative soft accent | Step 1 `tertiaryColor` or platform default | Yes (triad) | No | Default only | Soft surfaces, Home hub wash |
+| `Tertiary` | Tertiary (seed) | Authoritative soft-accent **seed** | Step 1 `tertiaryColor` or platform default | Yes (triad) | No (seed exact) | Default only | Input to theme-derived Light/Dark Tertiary fills |
 
 **Primary identity rule (locked):** the supplied Primary hex is authoritative in **both** Light and Dark by default. Do **not** modify Dark Primary merely because Dark mode is active. Emit a role-specific accessible runtime variant only when exact Primary fails a documented accessibility requirement for a specific role/background pair; retain the supplied hex as authoritative brand value.
 
-Secondary and Tertiary may use per-mode derivation for Dark (existing role-specific rules). Expanding exact-hex dual-mode preservation to Secondary/Tertiary requires a separate product decision.
+**Tertiary theme-derivation rule (locked):** Step 1 `tertiaryColor` is the authoritative **seed** only. Emitted Light and Dark `--bo-color-tertiary` are **Generated Runtime Roles** derived in **OKLCH** from that seed (not exact dual-mode hex; not simplistic HSL lighten/darken). Secondary may still use role-specific Dark derivation. Expanding exact-hex dual-mode preservation to Secondary remains a separate product decision; Tertiary is **intentionally** theme-derived.
+
+**Tertiary color-identity rule (locked):** Theme-derived Tertiary colors must remain recognizably part of the **same color family** as the configured tertiary seed. Preserve hue identity, visual character, and vibrancy. Reject muddy, grayish, desaturated, beige-washed, or brand-detached results. **Color identity takes precedence over reaching a theoretical lightness target.**
 
 ### B. Generated Runtime Roles
 
@@ -81,11 +83,12 @@ Secondary and Tertiary may use per-mode derivation for Dark (existing role-speci
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `PrimaryHover` | Primary hover | Interaction hover companion | Darken/lighten Primary | Never | Yes | No | Primary button / control hover |
 | `Pressed` | Pressed | Pressed companion | Darken Primary (when mapped) | Never | Yes | No | Pressed chrome |
+| `TertiaryLight` / `TertiaryDark` | Tertiary (emitted) | Theme-derived soft accent fills | OKLCH derivation from Tertiary seed — Light pale/accessible band optimizer; Dark rich deepen | Never | Yes | No | Selected tabs, BoPanelNavigation, Process-View selected cards, secondary buttons, soft washes |
 | `Selected` | Selected | Selected / subtle brand mixes | Tertiary mixes (when mapped) | Never | Yes | No | Soft selected fills |
 | `Subtle` | Subtle | Subtle brand wash | Tertiary / canvas mixes | Never | Yes | No | Soft washes |
 | `FocusIndicator` | Focus indicator | **Always derived from Primary**; mapped to `--bo-color-field-border-focus` / `--bo-focus-ring` | Exact Primary if ≥3:1 vs adjacent surface; else closest accessible variant | **Never** | Yes | No | Field focus borders, keyboard rings |
 | `OnPrimary` | On Primary | Accessible foreground on Primary fills | Best AA on-color (`#FFFFFF` / `#000000`) | Never | Yes | No | Primary buttons, Theme-Invariant Brand Surface glyphs |
-| `OnTertiary` | On Tertiary | Accessible foreground on Tertiary fills | BestOnColor(Tertiary) — **contrast vs tertiary background**, not theme mode alone | Never | Yes | No | Selected header tabs, panel-nav selected, tertiary hover text |
+| `OnTertiary` | On Tertiary | Accessible foreground on Tertiary fills | BestOnColor(emitted Tertiary) — **contrast vs tertiary background**, not theme mode alone. Light Tertiary ⇒ dark FG; Dark Tertiary ⇒ light FG | Never | Yes | No | Selected header tabs, panel-nav selected, Process-View selected cards, secondary button labels |
 | `BorderAccent` | Border accent | Brand-tinted borders when mapped | Primary mix toward card border | Never | Yes | No | Derived border accents |
 | `AccessibleVariants` | Accessible variants | Documented substitutions when exact role fails contrast | Generator `AccessibleVariants` list | Never | Yes | No | Review / inventory export |
 
@@ -142,10 +145,12 @@ From the three brand colors (or platform defaults), Shared UI (`BoThemePaletteGe
 | --- | --- | --- |
 | Primary | A | Exact in Light **and** Dark by default |
 | Primary hover | B | Never a Step 1 field |
-| Secondary / Tertiary | A (Light exact); Dark may use role-specific derivation | |
+| Secondary | A (Light exact); Dark may use role-specific derivation | |
+| Tertiary seed | A | Step 1 `tertiaryColor` — authoritative brand seed only |
+| Tertiary (emitted Light/Dark) | B | OKLCH theme-derived from seed; both modes |
 | FocusIndicator | B | From Primary; never configurable |
 | OnPrimary | B | AA on-color foreground |
-| OnTertiary | B | BestOnColor(Tertiary) — selected tab / panel-nav foreground |
+| OnTertiary | B | BestOnColor(emitted Tertiary) — selected tab / panel-nav / Process-View selected FG |
 | Pressed / selected / subtle / borders | B | When mapped |
 | Success / Warning / Error / Info | C (defaults); optional host override outside Step 1 | Prefer platform defaults |
 
@@ -157,29 +162,51 @@ Same three `#RRGGBB` inputs **always** produce the same Light and Dark palettes 
 
 ### Algorithm (normative)
 
-Parse each input as sRGB 0–255 → convert to HSL with stable rounding.
+Parse each input as sRGB 0–255. Primary / Secondary hover paths still use HSL with stable rounding. **Tertiary derivation uses OKLCH** (`BoColorMath.DeriveTertiaryForLight` / `DeriveTertiaryForDark`).
 
-**Light mode (authoritative brand values):**
+**Light mode:**
 
 1. `Primary` = `primaryColor` (exact)
 2. `Secondary` = `secondaryColor` (exact)
-3. `Tertiary` = `tertiaryColor` (exact)
+3. `Tertiary` (emitted) = **OKLCH theme-derived** from `tertiaryColor` seed via broad-band Light optimizer (not exact seed hex)
 4. `PrimaryHover` = darken Primary by **12%** relative lightness (clamp 0–100)
 5. `Pressed` (when mapped) = darken Primary by **18%** relative lightness
-6. `Selected` / subtle surfaces = mix Tertiary toward canvas at fixed ratios (document in generator tests)
+6. `Selected` / subtle surfaces = mix emitted Tertiary toward canvas at fixed ratios (document in generator tests)
 7. Border accents from Primary at fixed mixes toward card-border neutral when required
 8. `OnPrimary` = `#FFFFFF` or `#000000`, whichever yields higher contrast (WCAG 2.2 AA ≥4.5:1)
-9. `FocusIndicator` = exact Primary when ≥**3:1** against the Light field surface; otherwise closest deterministic accessible variant (document in `AccessibleVariants`)
+9. `OnTertiary` = BestOnColor(emitted Light Tertiary) — expected **dark** FG
+10. `FocusIndicator` = exact Primary when ≥**3:1** against the Light field surface; otherwise closest deterministic accessible variant (document in `AccessibleVariants`)
 
 **Dark mode:**
 
 1. `Primary` = **exact** Light / supplied Primary by default. Emit a Dark Primary **runtime accessible variant** only when exact Primary fails a documented accessibility requirement for a specific role/background pair (e.g. AA on-color). Do **not** lighten merely because Dark mode is active.
 2. `Secondary` = Light Secondary with saturation preserved; lightness nudged toward **55%** if outside 40–70% (role-specific Dark derivation — not exact-hex dual-mode)
-3. `Tertiary` = darken Light Tertiary toward dark-canvas-compatible surface (target lightness **28–36%**)
+3. `Tertiary` (emitted) = **OKLCH theme-derived** from the same seed via Dark rich-accent deepen (not HSL `SetLightness`)
 4. `PrimaryHover` = lighten Dark Primary (runtime) by **10%** relative lightness
 5. `OnPrimary` = AA on-color against Dark Primary (runtime)
-6. `FocusIndicator` = exact Dark Primary when ≥**3:1** against the Dark field surface; otherwise closest deterministic accessible variant (document in `AccessibleVariants`)
-7. Remaining interaction roles follow relative deltas applied to Dark base colors
+6. `OnTertiary` = BestOnColor(emitted Dark Tertiary) — expected **light** FG
+7. `FocusIndicator` = exact Dark Primary when ≥**3:1** against the Dark field surface; otherwise closest deterministic accessible variant (document in `AccessibleVariants`)
+8. Remaining interaction roles follow relative deltas applied to Dark base colors
+
+### Tertiary OKLCH derivation (normative)
+
+Hold seed **hue**; protect **chroma** so results stay in the seed’s color family. Deterministic clamp + stable hex rounding. Implementation: Shared UI `BoColorMath`.
+
+**Light Tertiary — broad-band optimizer (not a forced L destination):**
+
+- Acceptable outcome space: pale / accessible Light surfaces that still read as the seed family (wide L latitude; do **not** collapse every seed to one lightness midpoint).
+- Optimize with this **priority order**: (1) foreground contrast (BestOnColor dark; ≥4.5:1), (2) visual distinction from Light canvas/background, (3) color identity (hue / character / vibrancy), (4) visual quality.
+- Prefer the candidate closest to the seed’s character that still satisfies higher priorities. Do **not** weaken the source color merely to hit a theoretical lightness target.
+
+**Dark Tertiary — rich deepen:**
+
+- Deepen within a rich Dark-accent band; preserve hue; floor chroma to avoid mud/gray; require BestOnColor white ≥4.5:1; remain distinguishable from Dark canvas/card charcoal; stay vibrant (not dull).
+
+**Selected-state / Process-View emphasis:**
+
+When Tertiary fills BoPanelNavigation selections, selected navigation cards, Process-View cards, or other selected-state surfaces, the result must feel **vibrant, alive, intentional, and clearly selectable** — not muted or overly conservative. Future apps inherit this automatically via the generator + Shared UI tokens.
+
+**Anti-results (fail derivation / fail review):** muddy, grayish, desaturated, beige-washed, or visually detached from the seed.
 
 **Authoritative vs accessible variant (locked):**
 
@@ -278,6 +305,10 @@ Before accepting palette-related design or implementation, planning and developm
 4. No new onboarding / application-definition / customer-branding fields were introduced
 5. No Generated Runtime Roles were promoted into configuration inputs or triad peers
 6. Palette classification (A/B/C) remains compliant
+7. Custom-triad Tertiary is **theme-derived in OKLCH** (Light and Dark); seed remains authoritative; emitted fills are not forced to a single Light L destination
+8. Tertiary color-family identity is preserved (no muddy / gray / beige-washed / brand-detached fills)
+9. Selected Tertiary consumers (tabs, BoPanelNavigation, Process-View selected cards) use `--bo-color-tertiary` + `--bo-color-on-tertiary` — never Dark Primary fill for panel-nav selected; never hardcoded FG by theme mode alone
+10. Process-View / selected-state Tertiary surfaces remain vibrant and clearly selectable in both themes
 
 These gates apply during **plan and build**, not only at bootstrap.
 
@@ -287,10 +318,12 @@ These gates apply during **plan and build**, not only at bootstrap.
 
 **Shipped configuration surface (Shared UI):**
 
-- Brand-color triad → `BoThemePaletteGenerator.FromBrandColors` → `BoThemePaletteConfiguration` accents + internal FocusIndicator / OnPrimary runtime outputs
+- Brand-color triad → `BoThemePaletteGenerator.FromBrandColors` → `BoThemePaletteConfiguration` accents + internal FocusIndicator / OnPrimary / theme-derived Tertiary / OnTertiary runtime outputs
+- Tertiary seed → OKLCH `DeriveTertiaryForLight` / `DeriveTertiaryForDark` (emitted `--bo-color-tertiary`); authoritative seed retained on the generation result
 - Register accents via `Configure<BoThemePaletteConfiguration>(…)` after `AddBreezeOnUI`
-- `BoThemeModeService` re-derives field focus / OnPrimary when custom Primary is active
+- `BoThemeModeService` re-derives field focus / OnPrimary / OnTertiary when custom accents are active
 - Theme-Invariant Brand Surfaces: Home `.bo-nav-card__icon` uses Primary + OnPrimary in both modes
+- BoPanelNavigation selected: Tertiary + OnTertiary in both modes (not Dark Primary fill)
 - Applied without per-app CSS forks
 
-This file remains the model SSOT for classification, Step 1 persistence limits, generation rules, and Theme-Invariant Brand Surfaces.
+This file remains the model SSOT for classification, Step 1 persistence limits, generation rules, Tertiary theme derivation, and Theme-Invariant Brand Surfaces.

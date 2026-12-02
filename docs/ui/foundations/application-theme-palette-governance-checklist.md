@@ -25,11 +25,28 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - [ ] Keyboard focus across representative forms, navigation, buttons, grids, and dialogs uses the generated focus token
 - [ ] FocusIndicator was **not** added as a Step 1 or `BoThemePaletteModeConfiguration` field
 
+## Tertiary theme derivation
+
+- [ ] Step 1 `tertiaryColor` is retained as the authoritative **seed**; emitted Light/Dark `--bo-color-tertiary` are OKLCH theme-derived (not exact dual-mode seed hex)
+- [ ] Light Tertiary uses the broad-band optimizer priorities: contrast → canvas distinction → color identity → visual quality (no forced single L destination)
+- [ ] Theme-derived Tertiary remains recognizably in the seed’s color family (hue / character / vibrancy preserved)
+- [ ] Results are not muddy, grayish, desaturated, beige-washed, or brand-detached
+- [ ] Selected-state / Process-View Tertiary surfaces feel vibrant, alive, intentional, and clearly selectable in both themes
+
 ## Interactive-state foregrounds
 
-- [ ] Selected header-tab / panel-nav foreground uses `--bo-color-on-tertiary` (BestOnColor of Tertiary), not theme-mode label color alone
-- [ ] Identical semantic selected backgrounds yield identical selected foregrounds unless accessibility requires otherwise
+- [ ] Selected header-tab / panel-nav / Process-View selected-card foreground uses `--bo-color-on-tertiary` (BestOnColor of emitted Tertiary), not theme-mode label color alone
+- [ ] Light Tertiary fills expect dark FG; Dark Tertiary fills expect light FG (via OnTertiary)
+- [ ] BoPanelNavigation selected fill is Tertiary in **both** Light and Dark (not Dark Primary)
 - [ ] OnTertiary was **not** added as a Step 1 / host triad peer
+
+## Subjective visual review (required for custom triad)
+
+- [ ] Contrast and accessibility objective checks pass
+- [ ] Color identity preserved; source tertiary remains recognizable in both themes
+- [ ] Process-View cards / selected navigation surfaces feel vibrant and visually engaging
+- [ ] Selected-state surfaces remain obvious and attractive in Light and Dark
+- [ ] QCR reference (when applicable): Light = bright attractive gold selection; Dark = rich vibrant gold selection — neither washed out nor dull
 
 ## Consistency
 
@@ -77,4 +94,8 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - High-contrast Light field-on-card pairs that create a sticker / pasted-tile reading
 - Reintroducing brand-hue tint into Platform Standard Dark neutrals
 - Forcing selected-tab / panel-nav text white or black by theme mode when Tertiary contrast requires the opposite
+- Using Dark Primary as BoPanelNavigation (or other selected-card) fill instead of theme-derived Tertiary
+- Forcing all Light Tertiary seeds toward a single lightness midpoint when that weakens color identity
+- Muddy, grayish, desaturated, or beige-washed theme-derived Tertiary fills
+- Muted / overly conservative Process-View selected Tertiary treatments that defeat “clearly selectable”
 - Excessively muted Context Card accent families that defeat rapid scanning (unless required for a11y)

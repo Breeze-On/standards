@@ -138,8 +138,10 @@ Does **not** render section content. Item DOM ids: `bo-panel-nav-{key}`.
 
 | Mode | Left accent (~2px inset rail, slight less-than-full corner wrap) | Background | Font |
 | --- | --- | --- | --- |
-| Light | Primary | Tertiary | Black |
-| Dark | White | Primary | White |
+| Light | Primary | Theme-derived Tertiary (`--bo-color-tertiary`) | `--bo-color-on-tertiary` (dark FG) |
+| Dark | White | Theme-derived Tertiary (`--bo-color-tertiary`) | `--bo-color-on-tertiary` (light FG) |
+
+Selected Tertiary must feel **vibrant, alive, intentional, and clearly selectable** in both themes (Process-View topic cards included). Do **not** use Primary as the Dark selected fill. Foreground is OnTertiary (BestOnColor of Tertiary), not hardcoded black/white by theme mode alone — [application-theme-palette.md](../foundations/application-theme-palette.md).
 
 Single-line label ellipsis (~13px).
 
@@ -158,7 +160,7 @@ Always: icon Fluent **ArrowSplit** Regular **16**, rotated −90° via `bo-icon-
 
 **Validation:** `Key` ≡ field `ValidationGroup`. After Submit (`Validate(null)`), failed groups show `BoValidationFailBadge` in the left icon slot (same contract as header tabs).
 
-**Selected chrome:** locked Light/Dark table above (not BestOnColor / on-tertiary). Outline = `--bo-color-card-container-border` (not primary-tinted). Left accent is `inset` box-shadow (follows radius) with a slight negative spread so corner wrap is a touch less than a full rail.
+**Selected chrome:** locked Light/Dark table above — Tertiary fill + OnTertiary foreground in both modes. Outline = `--bo-color-card-container-border` (not primary-tinted). Left accent is `inset` box-shadow (follows radius) with a slight negative spread so corner wrap is a touch less than a full rail.
 
 ## Keep-alive content — `BoKeepAlivePanels` / `BoKeepAlivePanel`
 
