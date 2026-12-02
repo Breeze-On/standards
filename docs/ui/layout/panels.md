@@ -90,7 +90,7 @@ Use `BoPanelHost Layout="Content"` (`bo-panel-host--content`) when the host is *
 
 Full-viewport App Config / onboarding workspaces continue to use default `Layout=Workspace`.
 
-**Separation:** vertical divider on the Left dock is the **same rule** as [`.bo-section__header-rule`](sections.md) — `1px solid var(--bo-color-card-container-border)`. It starts **below** the first dock section header rule plus that section’s body top padding (does not cut through Navigation / peer Sub or Main title chrome); stacked: full-width horizontal under Left. Host gap defaults to **0** (divider is the only separator). Panel **shell** uses `overflow: visible`; clipping/scroll remain on `.bo-panel__scroll`.
+**Separation:** vertical divider on the Left dock is the **same color/weight** as [`.bo-section__header-rule`](sections.md) — `1px` `--bo-color-card-container-border`. It starts **below** the first dock section header rule plus that section’s body top padding, including `BoSectionSub`’s `margin-top` when Left opens with a Sub (does not cut through Navigation / peer Sub or Main title chrome). Soft fade at both ends uses the same mask pattern as the Process History feed rail (`--bo-panel-divider-fade`, default 28px). Stacked: full-width horizontal under Left with L/R fade. Host gap defaults to **0** (divider is the only separator). Panel **shell** uses `overflow: visible`; clipping/scroll remain on `.bo-panel__scroll`.
 
 **Responsive:** below `48rem`, host stacks column (Left → Fill → Right); side panels use `max-height: 40vh`.
 
@@ -134,7 +134,14 @@ When Fill content needs a stable [Actions area](../patterns/actions-area.md) / t
 
 Does **not** render section content. Item DOM ids: `bo-panel-nav-{key}`.
 
-**Visual:** compact administrative cards (not landing-page density); subtle hover; selected uses tertiary fill + thin inset accent bar (~2px; primary in light, semantic white in dark — not left-nav `--bo-color-nav-selected`); single-line label ellipsis (~13px).
+**Visual:** compact administrative cards (not landing-page density); subtle hover; selected outline keeps the normal card border (not primary-tinted). Selected fill / text / left accent:
+
+| Mode | Left accent (~2px inset rail, slight less-than-full corner wrap) | Background | Font |
+| --- | --- | --- | --- |
+| Light | Primary | Tertiary | Black |
+| Dark | White | Primary | White |
+
+Single-line label ellipsis (~13px).
 
 **Hosting chrome (locked — EAC parity):**
 
@@ -151,7 +158,7 @@ Always: icon Fluent **ArrowSplit** Regular **16**, rotated −90° via `bo-icon-
 
 **Validation:** `Key` ≡ field `ValidationGroup`. After Submit (`Validate(null)`), failed groups show `BoValidationFailBadge` in the left icon slot (same contract as header tabs).
 
-**Selected chrome:** selected item fill is Tertiary; selected text/icon uses `--bo-color-on-tertiary` (BestOnColor of Tertiary — contrast vs fill, not theme mode alone). Same contract as header tabs ([shell.md](../shell/shell.md#header-tabs-optional-page-sections)).
+**Selected chrome:** locked Light/Dark table above (not BestOnColor / on-tertiary). Outline = `--bo-color-card-container-border` (not primary-tinted). Left accent is `inset` box-shadow (follows radius) with a slight negative spread so corner wrap is a touch less than a full rail.
 
 ## Keep-alive content — `BoKeepAlivePanels` / `BoKeepAlivePanel`
 
