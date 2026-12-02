@@ -90,7 +90,7 @@ Use `BoPanelHost Layout="Content"` (`bo-panel-host--content`) when the host is *
 
 Full-viewport App Config / onboarding workspaces continue to use default `Layout=Workspace`.
 
-**Separation:** vertical divider on the Left dock is the **same color/weight** as [`.bo-section__header-rule`](sections.md) — `1px` `--bo-color-card-container-border`. It starts **below** the first dock section header rule plus that section’s body top padding, including `BoSectionSub`’s `margin-top` when Left opens with a Sub (does not cut through Navigation / peer Sub or Main title chrome). Soft fade at both ends uses the same mask pattern as the Process History feed rail (`--bo-panel-divider-fade`, default 28px). Stacked: full-width horizontal under Left with L/R fade. Host gap defaults to **0** (divider is the only separator). Panel **shell** uses `overflow: visible`; clipping/scroll remain on `.bo-panel__scroll`.
+**Separation:** vertical divider on the Left dock is the **same color/weight** as [`.bo-section__header-rule`](sections.md) — `1px` `--bo-color-card-container-border`. It starts **below** the first dock section header rule plus that section’s body top padding, including `BoSectionSub`’s `margin-top` when Left opens with a Sub (does not cut through Navigation / peer Sub or Main title chrome). Soft fade at both ends uses the same mask pattern as the Process History feed rail (`--bo-panel-divider-fade`, default 28px). Stacked: full-width horizontal under Left with L/R fade. Host gap defaults to **16px** (`--bo-panel-host-gap`); the hairline is **centered** in that channel between Left and Fill. Panel **shell** uses `overflow: visible`; clipping/scroll remain on `.bo-panel__scroll`.
 
 **Responsive:** below `48rem`, host stacks column (Left → Fill → Right); side panels use `max-height: 40vh`.
 
@@ -141,7 +141,7 @@ Does **not** render section content. Item DOM ids: `bo-panel-nav-{key}`.
 | Light | Primary | Theme-derived Tertiary (`--bo-color-tertiary`) | `--bo-color-on-tertiary` (dark FG) |
 | Dark | White | Theme-derived Tertiary (`--bo-color-tertiary`) | `--bo-color-on-tertiary` (light FG) |
 
-Selected Tertiary must feel **vibrant, alive, intentional, and clearly selectable** in both themes (Process-View topic cards included). Do **not** use Primary as the Dark selected fill. Foreground is OnTertiary (BestOnColor of Tertiary), not hardcoded black/white by theme mode alone — [application-theme-palette.md](../foundations/application-theme-palette.md).
+Light selected Tertiary is a **soft surface tint** (slightly stronger than Header Card icon soft surfaces — not accent-strong). Dark uses theme-derived Tertiary + OnTertiary. Do **not** use Primary as the Dark selected fill. Foreground is OnTertiary (BestOnColor of Tertiary), not hardcoded black/white by theme mode alone — [application-theme-palette.md](../foundations/application-theme-palette.md).
 
 Single-line label ellipsis (~13px).
 
