@@ -3,7 +3,9 @@
 
 ## Status
 
-Accepted
+Amended
+
+Global schema container ownership and `Global.P_GET_ProcessTable` are consolidated under Process Engine by [ADR-031](ADR-031-schema-ownership-and-current-model-ssot.md). Process Runtime capability ownership in this ADR remains in force.
 
 ## Context
 
@@ -54,9 +56,9 @@ Application Transaction
 Commit
 ```
 
-### Global schema nuance
+### Global schema ownership (amended by ADR-031)
 
-This decision transfers **Process Runtime capability** ownership only. It does **not** transfer ownership of the entire `Global` schema. EAC continues to own the schema container script (`00_schema_Global.sql`) and other EAC-owned Global objects (notably `Global.P_GET_ProcessTable`).
+**`breezeon-system-process-engine` owns the entire `Global` schema**, including the container script (`00_schema_Global.sql`), Process Runtime objects, and `Global.P_GET_ProcessTable`. EAC must not author Global DDL.
 
 ### Single authoritative SQL source (hard rule)
 
@@ -75,9 +77,9 @@ Clarifications:
 - Application registration and Application Context
 - Process Framework definitions and configuration
 - Administrative capabilities and configuration contracts consumed by Process Engine
-- `Global.P_GET_ProcessTable` (registry join; PE consumes via `IProcessTableResolver`)
 - AE delete fail-closed when `Global.Process` dependents exist
-- Local DB lifecycle orchestration (drop/recreate, seed import), including **deployment** of PE runtime SQL from the PE repo path
+- Local DB lifecycle orchestration (drop/recreate, seed import), including **deployment** of PE Global `current_model.sql` from the PE repo path
+- `Global.P_GET_ProcessTable` is owned by Process Engine (ADR-031); EAC retains the `System.EACApplications` registry that the procedure soft-reads
 
 ### What SHARED-UI retains / must not own
 

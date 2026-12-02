@@ -129,7 +129,8 @@ Authority: [database.md](database.md) § Process table convention (two-tier) · 
 - [ ] Create order: `CreateProcessAsync` → insert `{UniqueCode}.Process` → resolve SequenceTemplate/Display on Save → `RecordProcessHistoryAsync` (`00`/`va` or `00`/`va1`) → `GenerateProcessSequence` (app-chosen; typically after Submit) → one transaction → redirect to Process View
 - [ ] Flat fields mapped to extension Process table (baseline: `InitiatorUserGUID`, `RequestedDate`) — **no** Comments column on extension
 - [ ] Mandatory audit columns present
-- [ ] Consumer `dev-reset.ps1` applies app `sql/current_model/` **after** EAC subprocess (Global schema + PE full runtime pack before consumer Process FK)
+- [ ] App scaffolds `sql/current_model/` + regenerated `sql/current_model.sql` on day one (ADR-031; no `current-state.sql`)
+- [ ] Consumer `dev-reset.ps1` applies app `sql/current_model.sql` **after** EAC + Process Engine (soft-ref `ProcessGUID` to Global — no cross-owner FK)
 - [ ] Process View History tab: Process Request (three fields) + SHARED-UI `BoProcessHistory` (Keyword + Feed|Table) consuming PE-projected columns including `UserGUID` (SHARED-UI display models only; newest-first)
 
 ## Architecture

@@ -7,7 +7,7 @@ Owner: Architecture
 
 | Concern | Owner |
 | --- | --- |
-| Schema / table definitions | breezeon-system-shared-ui (`sql/security/`) |
+| Schema / table definitions | breezeon-system-admin-eac (`sql/current_model/` — ADR-031) |
 | Physical tables | Customer database (with Identity) |
 | Groups administration UI | EAC |
 

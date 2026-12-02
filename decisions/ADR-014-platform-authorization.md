@@ -1,7 +1,9 @@
 <!-- Classification: DEC; Scope: platform; Domain: Security; Capability: Authorization -->
 # ADR-014: Platform authorization
 
-Status: Accepted
+Status: Amended
+
+Ownership of Security **T-SQL definitions** is amended by [ADR-031](ADR-031-schema-ownership-and-current-model-ssot.md): **breezeon-system-admin-eac** owns Security DDL under `sql/current_model/`. SHARED-UI retains authorization **services** (`IBoAuthorizationService`, group query/mutation APIs). Schema shape and evaluation rules in this ADR remain in force.
 
 ## Context
 
@@ -11,7 +13,7 @@ EAC is the administration surface for security access. Authorization must be a p
 
 ## Decision
 
-- Platform schema **`Security`** in the customer database, owned by **breezeon-system-shared-ui** (`sql/security/`):
+- Platform schema **`Security`** in the customer database; **T-SQL definitions** owned by **breezeon-system-admin-eac** (`sql/current_model/` — ADR-031); SHARED-UI owns authorization services:
   - **`Security.Groups`** — `GroupsId`, `GroupGUID`, `Code`, `Name`, `Description`, `Metadata`, **`IsManuallyCreated`** (`BIT NOT NULL`, default `1`; lifecycle ownership SSOT: `1` manual, `0` automatic), ADR-005 audit columns. **No `IsEnabled`.** Column details: [security-schema-standard.md](../architecture/authorization/security-schema-standard.md).
   - **`Security.GroupsMembers`** — `GroupsMembersId`, `GroupMemberGUID`, `GroupGUID`, `UserGUID`, ADR-005 audit columns. Relationships by GUID only.
 - Seed group **`GLOBAL-SYSTEM-ADMINISTRATORS`**. First membership is operator **Workflow G** (SQL bootstrap by `UserGUID`); no user/membership seed by default.

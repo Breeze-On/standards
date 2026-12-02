@@ -41,7 +41,7 @@ It is the configuration and access hub for the Breeze On ecosystem.
 | Configuration Session Cache | Circuit-scoped `EacConfigurationSession` baselines for App Configuration modules after Application + Business Entity selection; lazy segments; Values Never Cache; warm nav without freeze ([ADR-020](../../decisions/ADR-020-configuration-session-cache.md) · [configuration-session-cache.md](../app-configuration/configuration-session-cache.md)). |
 | Localization | EAC `EacResources.resx` / `EacResources.fr.resx` via `IEacLocalizer` (not Gallery `BoUi`) |
 | Data access | EF Core + SQL Server provider (`ApplicationDbContext` + empty `InitialBaseline` for `__EFMigrationsHistory`; business schema via SQL scripts; audit stamps via `IAuditActorProvider` → authenticated actor (UPN/oid)) |
-| SQL scripts | Platform Identity + Security from SHARED-UI `sql/identity/` + `sql/security/` + EAC `sql/current_model/` (`System` catalog + **`Global`** Process runtime) |
+| SQL scripts | EAC `sql/current_model/` (`Identity` + `Security` + `System`) + PE `Global` pack deploy on reset (ADR-031) |
 | DB model doc | [`docs/db-model.md`](https://github.com/Breeze-On/breezeon-system-admin-eac/blob/main/docs/db-model.md) (`breezeon-system-admin-eac`; ) |
 | Portability | Applications + Business Entity Types + Business Entities JSON (merge/upsert) + Application Configuration JSON (synchronize; includes Process Framework sections) — [data-portability.md](../../docs/data-portability.md) (EAC-owned; not a shared service) |
 | Local database | SQL Server Docker (`BreezeOnLocal`); see [local-database.md](../../docs/local-database.md) |
@@ -95,7 +95,7 @@ Route `/business-entities` (legacy `/organisation-entities` redirects). Header t
 | Engine | SQL Server 2022 container (`docker-compose.yml` in EAC repo) |
 | Physical database | `BreezeOnLocal` |
 | Auth | SQL `sa` (password via `.env` / `LocalSql:SaPassword` or `MSSQL_SA_PASSWORD`) |
-| Init | `scripts/local-db-init.ps1` / `dev-reset` builds `generated/current-model.sql` from **allowlisted** `sql/current_model/` sources (`Get-EacCurrentModelScriptNames`) → one `sqlcmd`; consolidator fails on orphan/missing scripts; post-deploy required-object smoke ([database.md](../../docs/database.md) § EAC Framework Synchronization) |
+| Init | `scripts/local-db-init.ps1` / `dev-reset` applies EAC `sql/current_model.sql` (owned-schema cleanup + Identity/Security/System) then PE Global pack; consolidator fails on orphan/missing scripts; post-deploy required-object smoke ([database.md](../../docs/database.md) · ADR-031) |
 | Seed | `scripts/local-db-seed.ps1` builds `generated/seed.sql` from `sql/seed/` (+ JSON→T-SQL) → one `sqlcmd` (required local fake data for EAC itself; keep in sync with schema) |
 | Consumer app configuration | EAC `scripts/dev-reset.ps1` owns destructive reset of shared `BreezeOnLocal` and EAC-owned `sql/seed` only. Each product applies its own `seed/eac/` via EAC `scripts/seed-product-owned.ps1` (explicit path; no sibling discovery/merge). EAC does not hold other apps' configuration under `sql/seed/` — [data-portability.md](../../docs/data-portability.md) § Per-application `seed/eac` |
 

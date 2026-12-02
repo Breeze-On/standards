@@ -1,7 +1,9 @@
 <!-- Classification: DEC; Scope: platform; Domain: Engineering; Capability: AdrProcess -->
 # ADR-010: Platform Identity schema
 
-Status: Accepted
+Status: Amended
+
+Ownership of Identity **T-SQL definitions** is amended by [ADR-031](ADR-031-schema-ownership-and-current-model-ssot.md): **breezeon-system-admin-eac** owns Identity DDL under `sql/current_model/`. SHARED-UI retains Identity **services** (directory writer, synchronizer, photo service, query helpers). Schema shape and runtime contracts in this ADR remain in force.
 
 ## Context
 
@@ -29,7 +31,7 @@ Earlier wording treated `UsersId` as the shared cross-application identity refer
   - `UserPhotos.UserGUID` → `Users.UserGUID` (1:1)
 - `Identity.Tenants` shape: `TenantsId` (physical PK), `TenantGUID` (BreezeOn platform tenant id), `TenantId` (Entra `tid`, UNIQUE external key).
 - GUID column naming: singular entity + `GUID` (e.g. `UserGUID`, `UserLoginGUID`, `UserPhotoGUID`, `TenantGUID`) — never plural stems such as `UsersGuid`.
-- **breezeon-system-shared-ui** owns T-SQL definitions (`sql/identity/`), the default SQL directory writer, directory synchronizer, photo service, and user query helpers. SHARED-UI does **not** own a database.
+- **breezeon-system-admin-eac** owns Identity **T-SQL definitions** (`sql/current_model/` — ADR-031). **breezeon-system-shared-ui** owns the default SQL directory writer, directory synchronizer, photo service, and user query helpers. SHARED-UI does **not** own a database or authoritative Identity DDL.
 - Physical tables live in the **customer database** (shared by EAC, VMR, and other products for that customer-environment). Products must not create competing identity masters or a second Identity catalog for the same customer.
 - Login path: upsert user, enforce `IsEnabled` (disabled users do not receive a cookie), set `LastLoginUtc` and insert login row when enabled via `IBoIdentityDirectory` (default SQL implementation); discover `Identity.Tenants` without setting `IsSyncEnabled`; hosts only register a connection factory to the customer database.
 - Concurrent first logins are serialized with `UPDLOCK, HOLDLOCK` plus the unique `(TenantId, ExternalObjectId)` constraint.
@@ -38,8 +40,8 @@ Earlier wording treated `UsersId` as the shared cross-application identity refer
 
 ## Consequences
 
-- Adopting apps apply SHARED-UI Identity scripts into the customer DB init/deploy order.
+- Local/hosted bootstrap applies EAC `sql/current_model.sql` (includes Identity) before Process Engine and product schemas ([ADR-031](ADR-031-schema-ownership-and-current-model-ssot.md)).
 - Graph sync targets `Identity.Users` without changing the permanent Entra resolution key ([ADR-013](ADR-013-microsoft-graph-directory-synchronization.md)).
-- Schema changes require SHARED-UI scripts + [identity-schema-standard.md](../architecture/identity-and-authentication/identity-schema-standard.md) + this ADR update in the same change set.
+- Schema changes require EAC `sql/current_model/` + regenerated `sql/current_model.sql` + [identity-schema-standard.md](../architecture/identity-and-authentication/identity-schema-standard.md) + this ADR update in the same change set.
 - Cookie/session behaviour remains per product host ([ADR-012](ADR-012-cookie-session-management.md)); shared Identity ≠ cross-app SSO cookie.
 - Platform authorization references users by `UserGUID` ([ADR-014](ADR-014-platform-authorization.md)).

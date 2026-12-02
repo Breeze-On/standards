@@ -13,7 +13,8 @@ For EAC framework SQL / allowlist synchronization ([database.md](database.md) §
 | --- | --- |
 | **Local consolidator fail-fast** | **Primary** — `dev-reset`, `export-current-model`, and consolidation generation fail when a `sql/current_model` source is not allowlisted or an allowlist entry is missing. |
 | **Post-reset required-object smoke** | Defense in depth — `OBJECT_ID` checks from `sql/framework-required-objects.json` before seed. |
-| **EAC CI (`framework-sync` workflow)** | **Secondary safety net** — allowlist ↔ folder parity, committed `current_model.sql` source coverage, manifest coverage (`scripts/validate-framework-sync.ps1`). |
+| **EAC CI (`framework-sync` workflow)** | Drift gate (allowlist ↔ folder ↔ committed `current_model.sql`, no `current-state.sql`) + SQL triple-apply idempotency for EAC `current_model.sql` (ADR-031). |
+| **Owner CI (`current-model` workflows)** | PE / INV / QCR: regenerate-diff drift gate + triple-apply idempotency against clean SQL. |
 
 CI does not replace local fail-fast. Consumer bootstrap must not be the first detector of missing framework objects.
 

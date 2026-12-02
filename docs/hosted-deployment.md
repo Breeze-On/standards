@@ -164,7 +164,7 @@ Schema evolution is a **mandatory** part of hosted deployment for **data-owning*
 ### Rules (populated hosted databases)
 
 - **`sql/current_model/` is not used** to evolve a **populated** hosted / customer database.
-- Hosted environments use **`sql/migration_scripts/`** (SHARED-UI platform scripts + product scripts) recorded in **`dbo.BreezeOnSchemaVersions`**.
+- Hosted environments use **`sql/migration_scripts/`** (EAC / PE / product owner deltas — non-SSOT) recorded in **`dbo.BreezeOnSchemaVersions`**. Never reconstruct schema by replaying migrations (ADR-031).
 - First-time **empty** catalog bootstrap (or full reset) follows Master Flow Step 1 / [database.md](database.md) — then this procedure for subsequent releases.
 
 Detail SSOT for migration authorship, ledger, and bootstrap-vs-migration doctrine: [database.md](database.md) § Platform schema evolution (hosted). First-time customer-environment catalog: [Customer Onboarding Master Flow](../runbooks/customer-onboarding-master-flow.md) Step 1.
@@ -174,7 +174,7 @@ Detail SSOT for migration authorship, ledger, and bootstrap-vs-migration doctrin
 After Azure App Service, GitHub Environment, secrets, MI SQL access, and workflow are configured:
 
 1. **Evaluate pending migrations** — compare SHARED-UI and product `migration_scripts/` to applied rows in `dbo.BreezeOnSchemaVersions` for the target customer database.
-2. **Apply required SHARED-UI migrations** — platform ledger / Identity / Security (and any other SHARED-UI-owned scripts) in documented ownership order: platform → Identity → Security (see [database.md](database.md)).
+2. **Apply required owner migrations** — EAC (Identity / Security / System / ledger) then Process Engine (Global) then product UniqueCode, in documented order (see [database.md](database.md) · ADR-031).
 3. **Apply required product migrations** — application schemas (e.g. EAC `System`) from the product repo `sql/migration_scripts/`. EAC System object evolution must include the matching `current_model` source **and** deploy allowlist update for local reset parity ([database.md](database.md) § EAC Framework Synchronization) — migrations alone do not update the local allowlist path.
 4. **Validate `BreezeOnSchemaVersions` state** — confirm expected scripts are recorded; do not publish if required migrations failed or remain pending. Prefer also verifying required framework objects from EAC `sql/framework-required-objects.json` (`OBJECT_ID`) after System migrations.
 5. **Publish application** — GitHub Actions:
@@ -188,10 +188,9 @@ After Azure App Service, GitHub Environment, secrets, MI SQL access, and workflo
 
 | Order | Apply from | Notes |
 | --- | --- | --- |
-| 1 | SHARED-UI `sql/platform/migration_scripts/` | Includes schema-version ledger when not yet present |
-| 2 | SHARED-UI `sql/identity/migration_scripts/` | Platform Identity |
-| 3 | SHARED-UI `sql/security/migration_scripts/` | Platform Security |
-| 4 | Product `sql/migration_scripts/` | Application schemas only |
+| 1 | EAC `sql/migration_scripts/` | Identity / Security / System / ledger deltas (non-SSOT) |
+| 2 | Process Engine `sql/migration_scripts/` | Global deltas when present (non-SSOT) |
+| 3 | Product `sql/migration_scripts/` | UniqueCode schema deltas only |
 
 Apps **without** a business / customer database skip steps 1–4 and publish + smoke only (Gallery pattern).
 

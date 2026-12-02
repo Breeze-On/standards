@@ -7,7 +7,7 @@ Owner: Architecture
 
 | Concern | Owner |
 | --- | --- |
-| Schema / table / People Picker procedure definitions (T-SQL current model + seed) | breezeon-system-shared-ui (`sql/identity/`) |
+| Schema / table / People Picker procedure definitions (T-SQL current model) | breezeon-system-admin-eac (`sql/current_model/` — ADR-031) |
 | Physical tables | **Customer database** (one catalog per customer-environment; shared by all BreezeOn product applications in that environment) |
 | Login-time upsert / login insert / tenant discovery | breezeon-system-shared-ui default SQL directory writer |
 | Directory sync / photo refresh / user queries | breezeon-system-shared-ui ([directory-synchronization-standard.md](directory-synchronization-standard.md), [ADR-013](../../decisions/ADR-013-microsoft-graph-directory-synchronization.md)) |
@@ -142,4 +142,4 @@ Failure to retrieve a photo must never block login; existing rows remain.
 - [Directory synchronization standard](directory-synchronization-standard.md)
 - [Session management standard](session-management-standard.md)
 - [Platform authorization](../authorization/README.md)
-- Canonical scripts: breezeon-system-shared-ui `sql/identity/current_model/`
+- Canonical scripts: breezeon-system-admin-eac `sql/current_model/` (Identity.*) · rebuild via `sql/current_model.sql` (ADR-031)
