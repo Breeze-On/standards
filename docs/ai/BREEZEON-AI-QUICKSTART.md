@@ -229,6 +229,7 @@ Full matrix: [ai-agent-governance.md](ai-agent-governance.md).
 | Review governance / severity | [`review-governance.md`](../review-governance.md) |
 | Construct selection (**EAC-scoped**) | [`construct-selection.md`](../../architecture/app-configuration/construct-selection.md) |
 | AI authoring contracts (**EAC-scoped**) | [Variables](../../architecture/variables/ai-authoring-contract.md) · [DE](../../architecture/data-entities/ai-authoring-contract.md) · [PF](../../architecture/process-framework/ai-authoring-contract.md) |
+| AI analysis contract (**EAC-scoped PF**) | [PF analysis](../../architecture/process-framework/ai-analysis-contract.md) · happy-path Option Code `va` ([PF README](../../architecture/process-framework/README.md)) |
 | Dependency / vulns (Phase 1) | [`security-governance.md`](../security-governance.md) |
 | Runbooks (OPS index) | [`runbooks/README.md`](../../runbooks/README.md) |
 | Templates index | [`templates/`](../../templates/) |

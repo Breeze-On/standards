@@ -3,7 +3,7 @@
 
 Owner: Architecture (EAC)
 
-For Application Administrators and Business Analysts who need to author a process definition **without** reading schema or Razor. Normative semantics: [README.md](README.md). Worked examples: [worked-examples.md](worked-examples.md). AI contract: [ai-authoring-contract.md](ai-authoring-contract.md).
+For Application Administrators and Business Analysts who need to author a process definition **without** reading schema or Razor. Normative semantics (mental model, traversal, happy path): [README.md](README.md). Worked examples: [worked-examples.md](worked-examples.md). AI authoring: [ai-authoring-contract.md](ai-authoring-contract.md). AI analysis: [ai-analysis-contract.md](ai-analysis-contract.md).
 
 ---
 
@@ -15,6 +15,8 @@ For Application Administrators and Business Analysts who need to author a proces
 
 **UI card order (authoring order in the product):** Steps → Options → Roles.  
 **Recommended design order (think first, then click):** Roles → Steps → Options → Metadata columns → validate → export/import.
+
+**Mental model (read once):** **Role** = who acts; **Step** = unit of work / stage; **Option** = routing outcome from a Step; **`nextStepCode`** = where flow continues. The process starts at the **Entry Step** (lowest `sortOrder`). Option Code **`va`** is the platform **happy-path** route on every Actionable Step — follow `va` recursively until a Terminal Step. Details: [README.md](README.md).
 
 ---
 
@@ -49,8 +51,8 @@ On **Steps** (Entity view):
 | Requirement | Detail |
 | --- | --- |
 | Entry Step code | **`00`** (lowest `sortOrder`) |
-| Submit | Option **`va`** on step `00` (required) |
-| Save | Option **`va1`** on step `00` (optional). **Save meaning only on step `00`** — do not reuse `va1` elsewhere to mean Save |
+| Submit | Option **`va`** on step `00` (required) — also the happy-path Option leaving Entry |
+| Save | Option **`va1`** on step `00` (optional). **Save meaning only on step `00`** — do not reuse `va1` elsewhere to mean Save. **`va1` is not the happy path** |
 | Response Status | Option metadata **`response-status`** required on every option that can generate Process History |
 
 See [ADR-025](../../decisions/ADR-025-process-history.md).
@@ -61,8 +63,11 @@ On **Options** (Entity view):
 
 1. For each Actionable Step, add one Option per business decision.
 2. Set **Step**, **Code**, **Next Step**, sort order.
-3. Use metadata `name` / `description` and **`response-status`** (required for Process History).
-4. Loops are allowed (Next Step can point earlier in the flow).
+3. **Happy-path convention:** use Option Code **`va`** for the primary continue/approve/default route on **every** Actionable Step (including Entry). Alternate routes use other Codes (`return`, `reject`, `rj`, …).
+4. Use metadata `name` / `description` and **`response-status`** (required for Process History).
+5. Loops are allowed (Next Step can point earlier in the flow).
+
+**Exception duty:** if this Application does **not** use `va` for the primary route, document the alternative rule in the application’s AA docs. Silent divergence is not allowed — AI agents and future apps rely on `va`.
 
 ### 4. Create Metadata (Settings)
 
@@ -78,9 +83,11 @@ For each of Steps / Options / Roles → **Settings**:
 Import Analysis / planning may **warn** (never block) when:
 
 - No terminal Step exists  
-- Some Steps are unreachable from the Entry Step  
+- Some Steps are unreachable (no inbound Option `nextStepCode`, excluding Entry)  
 - A Step has a Role but zero Options  
 - A Role’s Security Group Attribute Code is missing from the import file’s Security Groups (when that section participates)
+
+Also self-check: every Actionable Step has a **`va`** happy-path Option unless you documented an exception.
 
 Fix warnings before promoting to hosted environments when possible.
 

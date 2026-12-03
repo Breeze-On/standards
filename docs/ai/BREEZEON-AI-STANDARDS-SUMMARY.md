@@ -42,6 +42,7 @@ Before new patterns: read relevant ADRs ([adr.md](../adr.md), [decisions/README.
 | Runbooks / Templates | OPS procedures index; operator/agent/SQL/Dependabot starters | [runbooks/README.md](../../runbooks/README.md) · [templates/](../../templates/) |
 | Construct selection (**EAC-scoped**, not platform-promoted) | Variable vs DE vs PF vs BE vs SG; envelope `[]` hazards | [construct-selection.md](../../architecture/app-configuration/construct-selection.md) |
 | AI authoring contracts (**EAC-scoped**) | Field contracts + hazards for Variables / DE / PF | [variables](../../architecture/variables/ai-authoring-contract.md) · [data-entities](../../architecture/data-entities/ai-authoring-contract.md) · [process-framework](../../architecture/process-framework/ai-authoring-contract.md) |
+| AI analysis contract (**EAC-scoped PF**) | Graph rebuild, happy path (`va`), alternate routes, unreachable/orphan/cycle findings, docs/diagrams from config | [ai-analysis-contract.md](../../architecture/process-framework/ai-analysis-contract.md) · [PF README](../../architecture/process-framework/README.md) |
 
 ---
 

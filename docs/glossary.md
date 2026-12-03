@@ -345,15 +345,15 @@ In Process Framework v1: the **Application** is the single process definition. T
 
 ## Step (Process Framework)
 
-Business activity or state in a Process Framework definition. Valid shapes: Actionable (Role + Options), Terminal (no Options), Informational (no Role). See [architecture/process-framework/README.md](../architecture/process-framework/README.md).
+Business activity or state (unit of work / stage) in a Process Framework definition. Valid shapes: Actionable (Role + Options), Terminal (no Options), Informational (no Role). See [architecture/process-framework/README.md](../architecture/process-framework/README.md).
 
 ## Option (Process Framework)
 
-Business decision or response on a Step; routes to a Next Step ([Route](#route-process-framework)).
+Business decision or response on a Step; routes to a Next Step ([Route](#route-process-framework)). Platform happy-path Option Code is **`va`** unless a documented application exception exists.
 
 ## Role (Process Framework)
 
-Business actor group — who is expected to act. **Not** an authorization permission grant. Soft-links to an App Config Security Group via Attribute Code.
+Business actor group — who performs / is expected to act. **Not** an authorization permission grant. Soft-links to an App Config Security Group via Attribute Code.
 
 ## Route (Process Framework)
 
@@ -361,11 +361,23 @@ Directed edge from an Option to its Next Step (explicit routing).
 
 ## Entry Step
 
-In Process Framework: the Step with the **lowest `sortOrder`**. Start of the authored flow.
+In Process Framework: the Step with the **lowest `sortOrder`**. Start of the authored flow. For Process History–capable apps, Entry code must be **`00`** ([ADR-025](../decisions/ADR-025-process-history.md)).
 
 ## Terminal Step
 
 Process Framework Step with **no outgoing Options** — an outcome / end state.
+
+## Unreachable Step (Process Framework)
+
+A Step for which **no Option** points to it through `nextStepCode`, **excluding the [Entry Step](#entry-step)**. Distinct from [not on the happy path](#happy-path-process-framework) / alternate-path-only. SSOT: [architecture/process-framework/README.md](../architecture/process-framework/README.md).
+
+## Happy path (Process Framework)
+
+Platform convention: recursively follow Option Code **`va`** from the [Entry Step](#entry-step) via each Option’s `nextStepCode` until a [Terminal Step](#terminal-step). Applications that diverge must document an exception. Algorithm SSOT: [architecture/process-framework/README.md](../architecture/process-framework/README.md). AI analysis: [ai-analysis-contract.md](../architecture/process-framework/ai-analysis-contract.md).
+
+## Initiation Step (`00`)
+
+Process History Entry / PanelInitiation Step code **`00`** (must also be lowest `sortOrder`). On this Step: Option **`va`** = Submit (and happy-path leave-Entry); Option **`va1`** = Save (optional; Save meaning **only** on `00`; not happy path). [ADR-025](../decisions/ADR-025-process-history.md).
 
 ## Informational Step
 
@@ -374,6 +386,10 @@ Process Framework Step with **no Role** and no action required (state / notice).
 ## Outcome (Process Framework)
 
 Reaching a [Terminal Step](#terminal-step) in a Process Framework definition (business end state).
+
+## Alternate route (Process Framework)
+
+Any Option that is **not** the happy-path Option Code `va` (including initiation Save `va1` on Step `00`). Still a reachable [Route](#route-process-framework) when chosen; not the same as [Unreachable Step](#unreachable-step-process-framework).
 
 ## Row
 

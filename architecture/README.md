@@ -15,7 +15,7 @@ Current reality only — do not place planned or speculative designs here. How w
 | [Ecosystem](ecosystem.md) | Org identity and existing repositories |
 | [EAC](applications/eac.md) | Enterprise Administration Center (current) |
 | [Data Entities](data-entities/README.md) | Configurable master / reference data framework owned by EAC ([ADR-016](../decisions/ADR-016-data-entity-ownership.md)) |
-| [Process Framework](process-framework/README.md) | Roles / Steps / Options configuration metadata (vision for the future Workflow Engine + current reality) owned by EAC ([ADR-019](../decisions/ADR-019-process-framework-metadata.md)) |
+| [Process Framework](process-framework/README.md) | Roles / Steps / Options configuration metadata (mental model, `va` happy path, AI authoring/analysis) owned by EAC ([ADR-019](../decisions/ADR-019-process-framework-metadata.md) · [ai-analysis-contract.md](process-framework/ai-analysis-contract.md)) |
 | [Process runtime](process-runtime/README.md) | Two-tier `Global.Process` + `{UniqueCode}.Process` + Process History; PE owns runtime ([ADR-024](../decisions/ADR-024-platform-process-root.md) · [ADR-025](../decisions/ADR-025-process-history.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)) |
 | [Process Engine](process-engine/README.md) | Shared library `BreezeOn.ProcessEngine` — Current Implementation vs Future Direction ([ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md)) |
 | [Process Metadata Framework (runtime)](process-metadata/README.md) | Variable templates → tokens → Sequence\* → Request Number; disambiguate ADR-019 ([ADR-027](../decisions/ADR-027-request-number-and-sequence-allocation.md)) |

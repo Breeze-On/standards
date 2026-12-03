@@ -39,6 +39,13 @@ Rows are append-only business decision events keyed by `ProcessGUID`. **Not** fi
 4. Missing `va1` on step `00` → do not render Save.
 5. **`va1` has Save meaning only on Step `00`.** Presence of `va1` on any other step must never imply Save.
 
+**Dual role of Option Code `va` (clarification — complementary, not conflicting):**
+
+- On Step `00`: initiation **Submit** (this ADR; UX/runtime History write triggers unchanged).
+- Across Actionable Steps (including `00`): platform **happy-path / primary route** convention (documentation/governance). Living SSOT: [architecture/process-framework/README.md](../architecture/process-framework/README.md) · analysis: [ai-analysis-contract.md](../architecture/process-framework/ai-analysis-contract.md).
+- **`va1`** remains Save-only on Step `00` and is **not** part of the happy-path walk.
+- No schema `IsDefault` field and no change to History persistence or initiation gating from this clarification.
+
 **`response-status`:**
 
 - Mandatory conventional Option metadata Code on every option that can generate a Process History record.
@@ -61,6 +68,8 @@ Initiation Save/Submit (and future workflow option completion) write history in 
 
 - [ADR-024](ADR-024-platform-process-root.md)
 - [ADR-019](ADR-019-process-framework-metadata.md)
+- [architecture/process-framework/README.md](../architecture/process-framework/README.md) — happy-path / mental model SSOT
+- [architecture/process-framework/ai-analysis-contract.md](../architecture/process-framework/ai-analysis-contract.md)
 - [ADR-005](ADR-005-mandatory-transactional-audit-columns.md)
 - [ADR-028](ADR-028-process-runtime-ownership-process-engine.md)
 - [architecture/process-runtime/README.md](../architecture/process-runtime/README.md)

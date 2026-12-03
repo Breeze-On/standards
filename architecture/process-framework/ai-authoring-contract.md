@@ -3,7 +3,7 @@
 
 Owner: Architecture (EAC)
 
-Machine-oriented contract so agents can generate **structurally valid** and **business-shaped** Process Framework JSON. Semantics: [README.md](README.md). Human guide: [authoring-guide.md](authoring-guide.md). Examples: [worked-examples.md](worked-examples.md). Field tables: [`docs/data-portability.md`](../../docs/data-portability.md#process-framework-sections).
+Machine-oriented contract so agents can generate **structurally valid** and **business-shaped** Process Framework JSON. Semantics (mental model, happy path): [README.md](README.md). Human guide: [authoring-guide.md](authoring-guide.md). Analysis / review: [ai-analysis-contract.md](ai-analysis-contract.md). Examples: [worked-examples.md](worked-examples.md). Field tables: [`docs/data-portability.md`](../../docs/data-portability.md#process-framework-sections).
 
 ---
 
@@ -13,11 +13,14 @@ Machine-oriented contract so agents can generate **structurally valid** and **bu
 2. **Roles** — Extract actor groups; each gets `code`, required `type: "Group"`, `sortOrder`, optional `securityGroupAttributeCode`, metadata `name`/`description`.  
 3. **Steps** — Extract activities/states; assign `sortOrder` (lowest = Entry); set `roleCode` only for Actionable Steps; metadata `name`/`description`.  
 4. **Options** — For each Actionable Step, one Option per decision; set `stepCode`, `code`, `nextStepCode`, `sortOrder`; metadata `name`/`description` and **required** `response-status` (Process History — [ADR-025](../../decisions/ADR-025-process-history.md)).  
-5. **Initiation** — Entry Step code **`00`**; option **`va`** (Submit) required; option **`va1`** (Save) optional and **Save meaning only on step `00`**.  
-6. **Shapes** — Ensure Terminal Steps have no outgoing Options; never emit Role-less Steps with Options.  
-7. **Metadata columns** — Prefer `name` then `description`; for Options also include **`response-status`** (`isRequired: true`).  
-8. **Envelope** — Nest under `processFramework.{steps|options|roles}.{metadataColumns|values}` in schemaVersion **2**.  
-9. **Validate** — Match the field table below; expect graph-lint **warnings** (not hard fails) for broken graphs; missing `response-status` on history-capable options is a **hard** configuration failure.
+5. **Happy path** — On **every** Actionable Step, emit Option Code **`va`** for the primary continue/approve/default route. Use other Codes for alternate routes (`return`, `reject`, `rj`, …). Prefer `va` so future apps stay AI-analyzable ([README happy-path convention](README.md#happy-path-platform-convention-normative)).  
+6. **Initiation** — Entry Step code **`00`**; option **`va`** (Submit + happy path) required; option **`va1`** (Save) optional and **Save meaning only on step `00`** (not happy path).  
+7. **Shapes** — Ensure Terminal Steps have no outgoing Options; never emit Role-less Steps with Options.  
+8. **Metadata columns** — Prefer `name` then `description`; for Options also include **`response-status`** (`isRequired: true`).  
+9. **Envelope** — Nest under `processFramework.{steps|options|roles}.{metadataColumns|values}` in schemaVersion **2**.  
+10. **Validate** — Match the field table below; expect graph-lint **warnings** (not hard fails) for broken graphs; missing `response-status` on history-capable options is a **hard** configuration failure; self-check happy path via [ai-analysis-contract.md](ai-analysis-contract.md).
+
+**Exception duty:** if requirements forbid Code `va` for the primary route, do **not** silently invent another convention — emit the graph as required and state the documented application exception in application AA docs.
 
 ---
 
@@ -47,7 +50,7 @@ Machine-oriented contract so agents can generate **structurally valid** and **bu
 | Field | Required | Notes |
 | --- | --- | --- |
 | `stepCode` | Yes | Existing Step |
-| `code` | Yes | Unique within Step |
+| `code` | Yes | Unique within Step. Platform happy-path / primary route Code = **`va`** on each Actionable Step unless a documented application exception exists |
 | `nextStepCode` | Yes | Existing Step (cycles allowed) |
 | `sortOrder` | Yes | Unique within Step in portable file; UI Save may renumber globally |
 | `metadata` | Yes (Process History) | Prefer `name`, `description`; **`response-status` required** (non-empty en-CA) on every history-capable option |
@@ -76,7 +79,8 @@ Machine-oriented contract so agents can generate **structurally valid** and **bu
 | **Role `type`** | Omitting `type` fails validation. |
 | **Role-less + Options** | Undefined in PF v1 — do not generate. |
 | **TEXT language** | Author `en-CA` for TEXT metadata values. |
-| **Initiation codes** | Entry Step must be `00`; `va` = Submit on `00`; `va1` = Save **only** on `00` — never infer Save from `va1` elsewhere. |
+| **Initiation codes** | Entry Step must be `00`; `va` = Submit on `00` (also happy path); `va1` = Save **only** on `00` — never infer Save from `va1` elsewhere; `va1` is not happy path. |
+| **Happy-path `va`** | Every Actionable Step should have Option Code `va` for the primary route; omit only with a documented application exception. |
 | **`response-status`** | Required on every option that can write Process History; missing = invalid configuration. |
 
 ---
@@ -86,7 +90,8 @@ Machine-oriented contract so agents can generate **structurally valid** and **bu
 Agents should self-check and fix before import when practical:
 
 1. At least one Terminal Step (no outgoing Options)  
-2. Every Step reachable from Entry Step  
+2. Every Step reachable from Entry Step (no Unreachable Steps per README definition)  
 3. Every Step with a Role has ≥1 Option  
+4. Happy path walks Entry → recursive `va` → Terminal without breaks  
 
-Import never fails solely on these warnings.
+Import never fails solely on these warnings. Full analysis checklist: [ai-analysis-contract.md](ai-analysis-contract.md).
