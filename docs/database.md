@@ -485,12 +485,13 @@ Every application that owns business tables must keep a **local-ready** sample s
 
 Every application that consumes EAC keeps its own local EAC configuration in a top-level **`seed/eac/`** folder (portable JSON / xlsx per [data-portability.md](data-portability.md) § Per-application `seed/eac`). It is **not** SQL, is distinct from `sql/seed/`, and has no per-app `README.md`.
 
-**Per-repo seed ownership (hard AA):** each repository owns and executes its own seed. No sibling discovery, no cross-repo merge, no `*.merged.json` aggregates.
+**Execution-context ownership (hard AA):** each repository owns and executes its own seed. No sibling discovery, no cross-repo merge, no `*.merged.json` aggregates, no EAC business-data fallback on product reset.
 
-- **EAC** `scripts/dev-reset.ps1` seeds **only** EAC `sql/seed/` (platform residual; empty Applications allowed).
-- **Product** `scripts/dev-reset.ps1` invokes EAC platform reset, then applies **this** repo's `seed/eac/` via EAC `scripts/seed-product-owned.ps1 -ProductSeedEacDirectory <explicit path>` ([local-development-scripts.md](local-development-scripts.md)).
+- **EAC-direct** `scripts/dev-reset.ps1` (no `-PlatformOnly`) may apply EAC-owned `sql/seed/` business/reference data as EAC chooses.
+- **Product** `scripts/dev-reset.ps1` invokes EAC with **`-SkipLaunch -PlatformOnly`** (platform installer only — schema, Identity/Security residual, GSA bootstrap; **no** BE Types/Entities/Applications/business seed from EAC), then applies **this** repo's complete `seed/eac/` via EAC `scripts/seed-product-owned.ps1 -ProductSeedEacDirectory <explicit path>` ([local-development-scripts.md](local-development-scripts.md)).
+- **Required product triad (fail-fast):** non-empty `Applications.json`, `BusinessEntityTypes.json`, `BusinessEntities.json`. New-app templates under [`templates/seed-eac/`](../templates/seed-eac/) generate these by default.
 - **Mandatory:** product `seed/eac` Security Group Members seed grants AttributeCode `ADMIN` to `david.brisson@davidbrisson1997outlook.onmicrosoft.com` ([data-portability.md](data-portability.md) § Local Docker seed · [`templates/seed-eac/`](../templates/seed-eac/)).
-- **Forbidden:** sibling seed discovery / repository scanning; aggregate merge artifacts; app-owned EAC SQL configuration or current-state seeds in product `sql/seed/`; EAC-owned copies of another app's configuration under `breezeon-system-admin-eac/sql/seed/`.
+- **Forbidden:** sibling seed discovery / repository scanning; aggregate merge artifacts; precedence/resolution/inheritance from EAC business seed; app-owned EAC SQL configuration or current-state seeds in product `sql/seed/`; EAC inserting product business data during `-PlatformOnly`.
 - Local only; never applied to hosted DEV / UAT / PRD.
 
 ### `sql/migration_scripts/`

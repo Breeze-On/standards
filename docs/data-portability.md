@@ -59,13 +59,15 @@ Each repository owns and executes its own seed process. Applications may write t
 
 | Concern | Rule |
 | --- | --- |
-| Ownership split | **EAC** owns platform baseline seed under `sql/seed/` (BE types/tree, empty Applications envelope, bootstrap) and the reusable seed **tools**. **Each product repo** owns and **executes** its own `seed/eac/` (Applications, optional BE delta, Application Configuration, Values, Translations, SG members). |
-| Owner | The consuming application repo (e.g. `breezeon-corp-fin-inv/seed/eac/`, `breezeon-busops-const-qcr/seed/eac/`). **Not** `breezeon-system-admin-eac/sql/seed/`. |
-| Execution | Product `scripts/dev-reset.ps1` invokes EAC platform reset (`-SkipLaunch`), then applies **this** product's `seed/eac` via EAC `scripts/seed-product-owned.ps1 -ProductSeedEacDirectory <explicit path>` ([local-development-scripts.md](local-development-scripts.md)). EAC reset does **not** import product `seed/eac`. |
-| Discovery | **None.** Callers pass their own seed directory explicitly. No sibling scan; no multi-root `EAC_LOCAL_SEED_DIRECTORIES`. |
-| Contents | Portable payloads only (JSON envelopes / `.xlsx`), using the existing kinds: `breezeon.eac.applications` (the app's registry entry and enablement — **non-empty** for product seed), `breezeon.eac.application-configuration`, `breezeon.eac.data-entity-values`, `breezeon.eac.security-group-members`, and Translations Excel as needed. Business Entity Types / Business Entities JSON only when the app needs hierarchy rows that the EAC baseline does not provide. |
-| Order | Product seed follows: registry → hierarchy (if any) → enablement → Application Configuration → Values → translations → **Security Group Members** (Identity users already exist from EAC platform bootstrap). Hosted promote still uses the operator [Promote sequence](#promote-sequence-operators--ai). |
+| Ownership split (execution-context absolute) | **EAC-direct** `dev-reset` (no `-PlatformOnly`) may apply EAC-owned `sql/seed` business/reference data. **Product** `dev-reset` invokes EAC with **`-SkipLaunch -PlatformOnly`**: EAC installs platform only (schema, Identity/Security residual, GSA bootstrap) and **must not** insert Business Entity Types, Business Entities, Applications, or other business/reference seed. The product then installs its complete `seed/eac/`. |
+| Owner | The consuming application repo (e.g. `breezeon-corp-fin-inv/seed/eac/`, `breezeon-busops-const-qcr/seed/eac/`). Product business state is recreated **only** from that repo after platform-only install. |
+| Execution | `EAC Platform Install (-PlatformOnly)` → `Product Seed Install` ([local-development-scripts.md](local-development-scripts.md)). No ownership resolution, precedence, fallback, inheritance, or merge. |
+| Discovery | **None.** Callers pass their own seed directory explicitly. No sibling scan; no multi-root `EAC_LOCAL_SEED_DIRECTORIES`; no EAC business-data substitution when product files are missing. |
+| Contents (required) | **Mandatory** non-empty: `Applications.json`, `BusinessEntityTypes.json`, `BusinessEntities.json`. Plus Application Configuration, Data Entity Values, Translations, Security Group Members as needed. Missing required files → **fail fast**. |
+| Order | Product seed: Business Entity Types + Entities → Applications → enablement → Application Configuration → Values → translations → **Security Group Members** (Identity users already exist from EAC platform bootstrap). Hosted promote still uses the operator [Promote sequence](#promote-sequence-operators--ai). |
 | Hosted | **Never** applied to DEV / UAT / PRD. Hosted promote uses the normal import surfaces. |
+
+**Prohibited (platform-wide):** EAC business-data fallback on product reset; seed ownership resolution; seed source precedence; seed inheritance from EAC; automatic merging of EAC and product business data; product reliance on EAC Business Entity Types, Business Entities, or Applications.
 
 Product apps must **not** carry `System.EAC*` SQL configuration or current-state seeds (e.g. `INSERT` into EAC tables, `P_POST_EAC*` calls) in their own `sql/seed/`; EAC configuration is expressed only as portable payloads under `seed/eac/` ([database.md](database.md) § `seed/eac/`).
 
@@ -275,7 +277,7 @@ Implementation lives in **breezeon-system-admin-eac** (not a shared platform ser
 | `applicationUniqueCode` | Yes | Match key = Application `UniqueCode` (must equal selected Application on import) |
 | `applicationCode` | Export: yes; Import: when present | Short Application `Code`; when present on import must match selected Application |
 | `dataEntities` | Yes | Array (may be empty). **Always synchronized.** Missing property ≡ `[]` ≡ full DE sync (remove Codes absent from file) — **not** omit=skip. Prefer export-then-edit; never omit this key for “PF-only” files. |
-| `securityGroups` | Export: yes; Import: when present | Array of portable definitions (may be empty). When **present** (including `[]`), definitions are materialized onto **every enabled** Business Entity for the Application. When **omitted**, security-group sync is skipped (backward compatible). Export fails if the same `attributeCode` has drifted portable fields across contexts. |
+| `securityGroups` | Export: yes; Import: when present | Array of portable definitions (may be empty). When **present** (including `[]`), definitions are materialized onto **every enabled** Business Entity for the Application. When **omitted**, security-group sync is skipped (backward compatible). Export takes portable fields from the **selected** Application Enabled context (convention Names may differ per BE). |
 | `variables` | Export: yes; Import: when present | Object with required `definitions` + `values` arrays (may be empty). When **present**, definitions sync Application-wide and values sync for the **selected Application Enabled** only. When **omitted**, Variables sync is skipped. See below. Portable artifacts must not contain deployment-target identity (BE/AE) for Variable values. |
 | `processFramework` | Export: yes; Import: when present | Object. Canonical Process Framework node (schemaVersion **2**). Absent = skip all Process Framework sync. See below. |
 | `languages` | Export: yes; Import: when present | Array of `{ businessEntityCode, languageCode, sortOrder }`. When **present**, enabled languages are **replaced** per listed Application Context (`en-CA` required). When **omitted**, language enablement is skipped. **Follow-up:** still embeds deployment-target identity in the payload (same class of risk Variables fixed); remodel to selected-context-only without BE in JSON. |
@@ -320,7 +322,7 @@ Portable **definitions** keyed by `attributeCode` only (Application-scoped in th
 | Field | Required | Notes |
 | --- | --- | --- |
 | `attributeCode` | Yes | `[A-Z0-9_]+`; unique within `securityGroups`; **mutable** (portable rename = remove+create match-key change) |
-| `name` | No (export always; import optional) | Authoritative portable Name metadata as stored (max 600). Export emits the stored value with **no** convention-based rewriting; cross-context drift on Name (or other portable fields) **fails export**. Not applied as runtime `Security.Groups.Name` on sync create. |
+| `name` | No (export always; import optional) | Authoritative portable Name metadata as stored (max 600). Export emits the selected Application Enabled context’s stored value with **no** convention-based rewriting. Not applied as runtime `Security.Groups.Name` on sync create (convention Name is used); updates never overwrite Name. |
 | `description` | Yes | Written to `Security.Groups.Description` on create/update (max 600) |
 | `metadata` | No | Stored on `EACSecurityGroups.Metadata` (max 250). **Export always emits** the property (`null` when unset) so round-trip matches import. |
 | `sortOrder` | Yes | Positive integer; unique within `securityGroups` |

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "breezeon.eac.applications",
+  "exportedAt": "1970-01-01T00:00:00.0000000Z",
+  "applications": [
+    {
+      "uniqueCode": "REPLACE-UNIQUECODE",
+      "code": "REPLACE-CODE",
+      "description": "REPLACE-DESCRIPTION",
+      "metadata": "REPLACE-METADATA",
+      "BusinessEntitiesEnabled": [
+        "REPLACE-BE"
+      ]
+    }
+  ]
+}

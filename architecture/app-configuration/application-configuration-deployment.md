@@ -77,7 +77,7 @@ Contract detail: [`docs/data-portability.md`](../../docs/data-portability.md).
 | Section | In JSON | Synchronized |
 | --- | --- | --- |
 | `dataEntities` | Yes (required) | Always — complete section sync |
-| `securityGroups` | Export always; import when present | Complete sync when key present (incl. `[]`) — AttributeCode definitions materialize to all enabled BEs; **skipped** when omitted. Export fails on cross-context portable-field drift. |
+| `securityGroups` | Export always from the selected Application Enabled; import when present | Complete sync when key present (incl. `[]`) — AttributeCode definitions materialize to all enabled BEs; **skipped** when omitted. Export uses the selected context’s portable fields (convention Names may differ per BE; no cross-context drift fail). |
 | `variables` | Export always as `{ definitions, values }` for the selected AE’s values; import when present | Definitions Application-wide + values for selected Application Enabled only when key present (both arrays required); **skipped** when omitted. Legacy `businessEntityCode` on values ignored. |
 | `processFramework` | Export always as nested tree; import when present | Complete sync of participating nested owners when key present; **skipped** when omitted |
 | `languages` | Export always; import when present | Complete replace of enabled languages for listed contexts when key present; **skipped** when omitted. Residual deployment-target-in-payload risk (follow-up). |
