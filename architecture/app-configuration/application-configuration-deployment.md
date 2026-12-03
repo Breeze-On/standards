@@ -33,25 +33,32 @@ Synchronize is **section-participation based** ([ADR-017](../../decisions/ADR-01
 | Code is identity | Match configuration objects by `Code` within the Application |
 | Application identity | Envelope uses `applicationUniqueCode` (`UniqueCode`); never Application GUID |
 | GUIDs stay local | Never export environment GUIDs; resolve Codes → target GUIDs on import |
+| No deployment-target identity in payload | **Portable Application Configuration artifacts must not contain deployment-target identity. Deployment-target selection belongs to the import context and not to the portable payload.** Do not put Business Entity Code, ApplicationEnabledGUID, or other target keys in portable JSON to decide where rows land. |
 | No rename detection | In portable JSON, a Code change = remove old + create new. EAC **Edit Data Entities** can rename `Code` in place (GUID stable); update deployment/seed JSON deliberately after such renames so sync still matches |
 | SortOrder | Exported and synchronized |
 | Transactional | Validate → plan → confirm → apply all-or-nothing |
 
+### Portable identity vs deployment target vs persistence ownership
+
+| Concept | Meaning | Examples |
+| --- | --- | --- |
+| Portable configuration identity | Stable Codes that identify objects inside the Application payload | Variable `code`; SG `attributeCode`; Data Entity / PF Codes |
+| Deployment target identity | Which Application Enabled / Business Entity receives materialization at import/export time | Operator-selected AE on `/app-configuration`; seed require-BE → AE GUID; sync SP `@ApplicationEnabledGUID` |
+| Persistence ownership | Database owner columns after materialization | Variable definitions → `ApplicationGUID`; Variable values → `ApplicationEnabledGUID`; SG physical rows → `ApplicationEnabledGUID` |
+
 ## Portable unit (current)
 
-- Deployment identity is the **Application** (`UniqueCode`).
-- Business Entity selection on `/app-configuration` gates the workspace; it is **not** part of the portable identity and does **not** limit synchronize scope.
-- Definitions owned by `ApplicationGUID` (Data Entities + Columns, Process Framework Roles / Steps / Options + metadata columns) are in scope ([ADR-016](../../decisions/ADR-016-data-entity-ownership.md), [ADR-019](../../decisions/ADR-019-process-framework-metadata.md)).
+- Envelope deployment identity is the **Application** (`UniqueCode`).
+- Business Entity / Application Enabled selection on `/app-configuration` is the **deployment target** for context-owned sections (Variable **values** export/import). It is **not** part of portable Variable value identity and must not appear in the Variable payload.
+- Definitions owned by `ApplicationGUID` (Data Entities + Columns, Process Framework Roles / Steps / Options + metadata columns, Variable **definitions**) remain Application-scoped synchronize ([ADR-016](../../decisions/ADR-016-data-entity-ownership.md), [ADR-019](../../decisions/ADR-019-process-framework-metadata.md)).
 
-### Operator hazard — Application-scoped synchronize
+### Operator hazards — sync scope by section
 
-Synchronize is **Application-wide**, not limited to the currently selected Business Entity:
+- When `variables` participates: **definitions** synchronize Application-wide; **values** full-replace **only** for the selected Application Enabled context. Sibling enablement values are not updated. Definition removal still cascades values for removed Codes across all enablements (Application-scoped definition ownership).
+- When `securityGroups` participates, portable definitions (by `attributeCode`) materialize onto **every enabled** Business Entity for that Application (intentional fan-out; source BE is not in the payload).
+- `languages` still embeds `businessEntityCode` in the portable payload today (**follow-up** under the no-deployment-target-in-payload rule; not yet remodeled).
 
-- When `variables` participates, **values sync across all enablements** represented in the file (full replace for participating definitions).
-- When `securityGroups` participates, portable definitions (by `attributeCode`) materialize onto **every enabled** Business Entity for that Application.
-- Selecting a Business Entity only opens the workspace; it does not scope the promote.
-
-Import Summary must surface this hazard when Variables or Security Groups participate.
+Import Summary must surface Variable selected-context scope, SG fan-out, and definition-remove cascade when those apply.
 
 ## Included / Excluded / Separate deployment
 
@@ -71,9 +78,9 @@ Contract detail: [`docs/data-portability.md`](../../docs/data-portability.md).
 | --- | --- | --- |
 | `dataEntities` | Yes (required) | Always — complete section sync |
 | `securityGroups` | Export always; import when present | Complete sync when key present (incl. `[]`) — AttributeCode definitions materialize to all enabled BEs; **skipped** when omitted. Export fails on cross-context portable-field drift. |
-| `variables` | Export always as `{ definitions, values }`; import when present | Complete sync when key present (both arrays required); **skipped** when omitted |
+| `variables` | Export always as `{ definitions, values }` for the selected AE’s values; import when present | Definitions Application-wide + values for selected Application Enabled only when key present (both arrays required); **skipped** when omitted. Legacy `businessEntityCode` on values ignored. |
 | `processFramework` | Export always as nested tree; import when present | Complete sync of participating nested owners when key present; **skipped** when omitted |
-| `languages` | Export always; import when present | Complete replace of enabled languages for listed contexts when key present; **skipped** when omitted |
+| `languages` | Export always; import when present | Complete replace of enabled languages for listed contexts when key present; **skipped** when omitted. Residual deployment-target-in-payload risk (follow-up). |
 
 Legacy schemaVersion **1** flat keys (`processMetadataColumns` / `roles` / `steps` / `options`) are still accepted on import (dual-read). schemaVersion **2** nested PF with BE-keyed `securityGroups` is dual-read on import. Export writes schemaVersion **3** (nested PF + AttributeCode-only `securityGroups`). Non-empty legacy `systemConfiguration` is rejected (replaced by `variables`).
 

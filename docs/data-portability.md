@@ -38,7 +38,7 @@ Prefer **export-then-edit** for Application Configuration: export the full envel
 | --- | --- |
 | **Missing `dataEntities` key** | Coerced to **`[]`** → **full Data Entity synchronize** (remove Codes absent from file). **Not** omit=skip. Documented intentional behavior; reject-missing = Future Validation (schema bump only). |
 | `dataEntities: []` | Same as missing key — plans removal of all DE definitions (blocked when rows exist). |
-| `variables` present + `values: []` | Deletes **all** Variable values Application-wide |
+| `variables` present + `values: []` | Deletes Variable values for the **selected Application Enabled context only** (sibling enablements untouched). Definitions still sync Application-wide. |
 | `variables` / `securityGroups` / `processFramework` / `languages` **omitted** | Section **skipped** (target unchanged) |
 | `securityGroups: []` | Synchronize removes all App Config SG definitions for the Application (delete-with-config) |
 | PF owner present + `values: []` or `metadataColumns: []` | Synchronizes that half (can wipe); **absent** half under a present owner = skip that half only |
@@ -276,9 +276,9 @@ Implementation lives in **breezeon-system-admin-eac** (not a shared platform ser
 | `applicationCode` | Export: yes; Import: when present | Short Application `Code`; when present on import must match selected Application |
 | `dataEntities` | Yes | Array (may be empty). **Always synchronized.** Missing property ≡ `[]` ≡ full DE sync (remove Codes absent from file) — **not** omit=skip. Prefer export-then-edit; never omit this key for “PF-only” files. |
 | `securityGroups` | Export: yes; Import: when present | Array of portable definitions (may be empty). When **present** (including `[]`), definitions are materialized onto **every enabled** Business Entity for the Application. When **omitted**, security-group sync is skipped (backward compatible). Export fails if the same `attributeCode` has drifted portable fields across contexts. |
-| `variables` | Export: yes; Import: when present | Object with required `definitions` + `values` arrays (may be empty). When **present**, both are synchronized. When **omitted**, Variables sync is skipped. See below. |
+| `variables` | Export: yes; Import: when present | Object with required `definitions` + `values` arrays (may be empty). When **present**, definitions sync Application-wide and values sync for the **selected Application Enabled** only. When **omitted**, Variables sync is skipped. See below. Portable artifacts must not contain deployment-target identity (BE/AE) for Variable values. |
 | `processFramework` | Export: yes; Import: when present | Object. Canonical Process Framework node (schemaVersion **2**). Absent = skip all Process Framework sync. See below. |
-| `languages` | Export: yes; Import: when present | Array of `{ businessEntityCode, languageCode, sortOrder }`. When **present**, enabled languages are **replaced** per listed Application Context (`en-CA` required). When **omitted**, language enablement is skipped. |
+| `languages` | Export: yes; Import: when present | Array of `{ businessEntityCode, languageCode, sortOrder }`. When **present**, enabled languages are **replaced** per listed Application Context (`en-CA` required). When **omitted**, language enablement is skipped. **Follow-up:** still embeds deployment-target identity in the payload (same class of risk Variables fixed); remodel to selected-context-only without BE in JSON. |
 
 **Legacy flat keys (schemaVersion 1 import only):** `processMetadataColumns`, `roles`, `steps`, `options` at the root. Dual-read normalizes them into the nested ownership model. **Reject** files that mix flat Process Framework keys with `processFramework`. Export never writes the flat keys.
 
@@ -330,7 +330,11 @@ Portable **definitions** keyed by `attributeCode` only (Application-scoped in th
 
 ### Variables
 
-Application-scoped definitions; values per Application Enabled context (resolved via `businessEntityCode`). Export always emits `variables` with both arrays. Import: key absent = skip; present = sync both (both keys required when `variables` is present). No GUIDs / audit in the file. DataType is immutable on update for an existing Code.
+Variable configuration is portable at the Application level, while Variable values are materialized and persisted in the Application Enabled context selected at import time. Business Entity identity is not exported as part of the Variable payload.
+
+Application-scoped definitions; values per Application Enabled context (selected at import/export — not routed by JSON). Export always emits `variables` with both arrays; **values** reflect the selected Application Enabled only. Import: key absent = skip; present = sync definitions Application-wide + values for the selected context (both keys required when `variables` is present). No GUIDs / audit / AE identifiers in the file. DataType is immutable on update for an existing Code.
+
+**Relationship to Security Groups:** SG portable definitions also omit source Business Entity identity and materialize from target enablements (fan-out to every enabled BE). Variable **values** reuse that portable-identity principle but do **not** fan out — values stay sparse and selected-context-scoped in persistence.
 
 #### `variables.definitions` item
 
@@ -347,11 +351,11 @@ Application-scoped definitions; values per Application Enabled context (resolved
 
 | Field | Required | Notes |
 | --- | --- | --- |
-| `businessEntityCode` | Yes | Must be enabled for the Application; resolves to ApplicationEnabledGUID |
-| `code` | Yes | Must match a definition in the file |
+| `code` | Yes | Must match a definition in the file; unique within `values` |
 | `value` | Yes | Typed per definition DataType: TEXT = string or language map; NUMBER = number; BOOLEAN = boolean; DATE / DATETIME = ISO string. Sparse: omit the entry when unset. |
+| `businessEntityCode` | Legacy only | Tolerated on import then stripped; ignored for routing; conflicting values for the same `code` fail validation. Never exported. |
 
-Removing a definition cascades all contexts’ values + TEXT translations. When `variables` is present, values are a **full sync** across enablements for this Application’s variables (absent entries are removed).
+Removing a definition cascades all contexts’ values + TEXT translations. When `variables` is present, values are a **full sync for the selected Application Enabled context only** (absent entries for that context are removed; sibling enablements are untouched).
 
 ### Process Framework sections
 

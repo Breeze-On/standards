@@ -34,7 +34,7 @@ The portable envelope identifies the Application by **`applicationUniqueCode`** 
 
 ### Object identity
 
-Within an Application, configuration objects (Data Entities, Columns, Security Groups, Variables, Process Framework metadata columns / Roles / Steps / Options) match by **`Code`**. Never by GUID, database identity, or environment-specific keys. Variable values additionally match by (`businessEntityCode`, `code`) for Application Enabled contexts.
+Within an Application, configuration objects (Data Entities, Columns, Security Groups, Variables, Process Framework metadata columns / Roles / Steps / Options) match by **`Code`**. Never by GUID, database identity, or environment-specific keys. Variable **values** match by portable `code` and materialize into the Application Enabled context selected at import/export time (deployment-target identity is not part of the portable Variable payload — see STANDARDS `application-configuration-deployment.md` Principles).
 
 ### No rename detection
 
@@ -58,7 +58,7 @@ The Application Configuration kind uses integer `schemaVersion` starting at `1`.
 
 ### Relation to Application Context ownership
 
-Application-scoped definitions (for example Data Entity definitions and columns, Variables definitions, Process Framework Roles / Steps / Options with their metadata, and Security Group **portable definitions** by `attributeCode`) synchronize under this framework. Instance/runtime Data Entity data owned by `ApplicationEnabledGUID` (rows, translations, metadata) and Security Group memberships remain **excluded** ([ADR-016](ADR-016-data-entity-ownership.md), [ADR-006](ADR-006-application-context-ownership.md)). Security Group definitions in the portable file are Application-scoped; synchronize **materializes** them onto each enabled Application Context. **Exception that still ships context-scoped portable rows:** **Variable values** (resolved by `businessEntityCode`).
+Application-scoped definitions (for example Data Entity definitions and columns, Variables definitions, Process Framework Roles / Steps / Options with their metadata, and Security Group **portable definitions** by `attributeCode`) synchronize under this framework. Instance/runtime Data Entity data owned by `ApplicationEnabledGUID` (rows, translations, metadata) and Security Group memberships remain **excluded** ([ADR-016](ADR-016-data-entity-ownership.md), [ADR-006](ADR-006-application-context-ownership.md)). Security Group definitions in the portable file are Application-scoped; synchronize **materializes** them onto each enabled Application Context. **Variable values** are context-owned in persistence (`ApplicationEnabledGUID`) and travel in App Config JSON keyed only by portable `code`; import/export materializes them for the operator-selected Application Enabled context (not by embedding Business Entity identity in the payload).
 
 Removing a Data Entity or Column during sync is blocked when dependents (rows / metadata) exist in any Application Context.
 
