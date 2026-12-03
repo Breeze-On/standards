@@ -126,7 +126,7 @@ Process View standardizes **accent placement and usage** on `BoCardContext` (lef
 | Token name | CSS variable | Where used |
 | --- | --- | --- |
 | `card-container-shadow` | `--bo-shadow-card-container` | Card elevation (palette may vary shadow by mode) |
-| `shell-margin` | `--bo-space-shell-margin` | Slim margins on shell cards; **nav right margin is 0** |
+| `shell-margin` | `--bo-space-shell-margin` | Slim margins on shell cards (default **4px**); **nav right / header bottom / footer top are 0** so adjacent gaps are not doubled |
 | `content-card-margin` | `--bo-space-content-card-margin` | Larger margins for in-body content cards |
 | `row-inset` | `--bo-space-row-inset` | Inside padding for `BoRow` and each field container (default `4px`) — see [layout.md](../layout/layout.md) |
 | `row-gap` | `--bo-space-row-gap` | Gap between field containers in a `BoRow` (default `16px`) — see [layout.md](../layout/layout.md) |
@@ -147,7 +147,7 @@ Component spacing tokens built on the scale (change once, applies everywhere):
 
 | CSS variable | Default | Defined as / where used |
 | --- | --- | --- |
-| `--bo-space-shell-margin` | `8px` | Outer margin on shell regions (`SpaceShellMargin`) |
+| `--bo-space-shell-margin` | `4px` | Outer / inter-region margin on shell cards (`SpaceShellMargin`); body uses full shell on all sides |
 | `--bo-space-content-card-margin` | `16px` | In-body `BoCard` margin (`SpaceContentCardMargin`) |
 | `--bo-space-row-inset` | `4px` | `BoRow` + field container inset (`SpaceRowInset`) — [layout.md](../layout/layout.md) |
 | `--bo-space-row-gap` | `16px` | Gap between field containers (`SpaceRowGap`) — [layout.md](../layout/layout.md) |
