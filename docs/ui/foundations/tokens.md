@@ -100,6 +100,26 @@ Shared UI owns structural surfaces as Class C Platform Standard Roles ([applicat
 | `color-nav-text-selected` | `--bo-color-nav-text-selected` | `#000000` | `#000000` | Selected nav text/icon (black on light selected fill) |
 | `color-nav-text-hover` | `--bo-color-nav-text-hover` | `#FFFFFF` | `#FFFFFF` | Unselected nav text on hover |
 | `color-nav-hover-background` | `--bo-color-nav-hover-background` | `rgba(255,255,255,0.16)` | `rgba(255,255,255,0.12)` | Unselected nav hover fill |
+| `nav-pattern-stroke-opacity` | `--bo-nav-pattern-stroke-opacity` | `0.08` | `0.08` | Peak opacity for locked left-nav A1 wireframe stroke ramp (platform chrome; same Light/Dark) |
+| `nav-ambient-light-peak` | `--bo-nav-ambient-light-peak` | `0.28` | `0.28` | Upper-left ambient material light peak (left-nav surface depth) |
+| `nav-ambient-light-mid` | `--bo-nav-ambient-light-mid` | `0.12` | `0.12` | Upper-left ambient material light mid stop |
+| `nav-ambient-dark-peak` | `--bo-nav-ambient-dark-peak` | `0.187` | `0.187` | Soft lower-right ambient dark peak (UL-biased; not a spotlight) |
+| `nav-ambient-dark-mid` | `--bo-nav-ambient-dark-mid` | `0.068` | `0.068` | Soft lower-right ambient dark mid stop |
+
+**Left-nav surface depth (locked platform chrome — Classification C):** the nav card uses a Primary → Primary-darkened (~8% via CSS `color-mix` with black) vertical gradient plus the ambient tokens above, then the A1 architectural wireframe. Surface bottom color is **Primary-derived in CSS** (not a triad/onboarding input). Same geometry and ambient **structure** in Light and Dark — [navigation.md](../shell/navigation.md) § Nav surface treatment. Values are emitted from SHARED-UI **`BoNavChromeTokens`** via `BoThemeProvider` — **not** `BoThemeOptions`, **not** `AddBreezeOnUI(configureTheme)`, **not** Step 1. Do not invent per-app wireframes. Wireframe is **nav-exclusive** — [navigation.md § Exclusive navigation geometry](../shell/navigation.md#exclusive-navigation-geometry-locked).
+
+**Ambient scale hierarchy (locked):** same upper-left ambient **structure**; intensity is surface-specific. Full philosophy: [navigation.md § Ambient material-depth philosophy](../shell/navigation.md#ambient-material-depth-philosophy-locked).
+
+| Surface | Scale vs nav | Implementation |
+| --- | --- | --- |
+| Left navigation | **1.0×** | `--bo-nav-ambient-*` |
+| Home hub | **1.5×** | `calc(var(--bo-nav-ambient-*) * 1.5)` — ambient only, no wireframe |
+| Selected tab fill (all `BoTabs`) | **0.4×** | `.bo-tabs__indicator` / fallback `.bo-tab--selected` |
+| Selected `BoPanelNavigation` card | **0.4×** | `.bo-panel-nav-item--selected` |
+| Process History Feed time stamp | **0.4×** | `.bo-process-history-feed__time-tag` |
+| Process-View context cards | **0.25×** | `.bo-card-context` |
+
+No separate triad inputs for these scales. Future surfaces require STANDARDS justification in the same change set.
 
 Legacy aliases still emitted: `--bo-color-surface` → card-container-background; `--bo-color-surface-muted` → background; `--bo-color-border` → card-container-border; `--bo-color-nav-background` → primary.
 
@@ -109,7 +129,7 @@ Legacy aliases still emitted: `--bo-color-surface` → card-container-background
 
 ### Context Card accent mechanism
 
-Process View standardizes **accent placement and usage** on `BoCardContext` (left accent + soft icon tile). Hues are **SHARED-UI-owned** named families — [process-view.md](../patterns/process-view.md).
+Process View standardizes **accent placement and usage** on `BoCardContext` (**3px** left accent border + soft icon tile; other sides = standard card-container border). Hues are **SHARED-UI-owned** named families — [process-view.md](../patterns/process-view.md).
 
 | Concern | Rule |
 | --- | --- |
@@ -251,10 +271,11 @@ Emitted on `.bo-ddl__panel` in Shared UI `breezeon-ui.css` (single authority —
 | **Light accents** (`ColorPrimary`, `ColorPrimaryHover`, `ColorSecondary`, `ColorTertiary`) | Applied in **Light** only, and only when the value **differs** from the Light palette default (hex compare, case-insensitive). Setting a value equal to the default is a no-op. Step 1 supplies only Primary/Secondary/Tertiary brand colors; `ColorPrimaryHover` is **derived** (blank hover → falls back to `ColorPrimary`). Do not persist hover or other derived roles in application-definition — [application-theme-palette.md](application-theme-palette.md) |
 | **Dark accents** (`ColorPrimaryDark`, `ColorPrimaryHoverDark`, `ColorSecondaryDark`, `ColorTertiaryDark`) | Applied in **Dark** only, when set (typically from the brand-color generator). `ColorPrimaryHoverDark` blank → hover uses `ColorPrimaryDark`. When unset, Dark keeps the Dark palette accents. Light accent options never leak into Dark |
 | **Success / Danger** (`ColorSuccess` / `ColorDanger`, `ColorSuccessDark` / `ColorDangerDark`) | **Mode-split.** Light applies `ColorSuccess` / `ColorDanger` only in Light. Dark keeps `BoThemePalettes.Dark` (`color-danger` = `#E35D6A`) unless `ColorSuccessDark` / `ColorDangerDark` (or Theme Palette `Dark.Success` / `Dark.Error`) is set. **Never** apply Light `ColorDanger` / `ColorSuccess` in Dark — that wiped Dark danger historically |
-| Other color properties (backgrounds, text, nav, card, border, scrim, …) | Come from the Light/Dark **palette**, not from `configureTheme` |
+| Other color properties (backgrounds, text, nav selected/hover/text, card, border, scrim, …) | Come from the Light/Dark **palette**, not from `configureTheme` |
+| **Nav chrome depth** (wireframe stroke opacity, ambient stop opacities) | **Not** `BoThemeOptions`. Platform constants (`BoNavChromeTokens`) only — hosts **cannot** retune via `configureTheme` |
 
 The `*Dark` names exist only as **option properties**; CSS variable names stay mode-agnostic (`--bo-color-primary`). Without `configureTheme`, the Light and Dark palettes apply unchanged.
 
-Shared accents used by nav and buttons: `PrimaryColor` / `TertiaryColor`. Nav color rules: [navigation.md](../shell/navigation.md). Header tab fills: [shell.md](../shell/shell.md).
+Shared accents used by nav and buttons: `PrimaryColor` / `TertiaryColor`. Nav surface treatment / exclusive geometry / ambient scales: [navigation.md](../shell/navigation.md). Header tab fills: [shell.md](../shell/shell.md).
 
 **Gallery:** Theme (`/theme`) tabs (order) — Primary, Secondary, Tertiary, Background, Border, Field Label. Each tab stacks two Main Sections: `{Friendly Name} Color (Light Theme)` then `{Friendly Name} Color (Dark Theme)` (same tab icon on each). Each Main contains Sub **Attributes** (`BoFieldReadOnly` Hex / Internal Code / Description; FieldKeys suffixed `Light` / `Dark`) and Sub **Preview** (swatch). Values come from `BoThemePalettes.Light` / `.Dark` (not the active shell mode). Main icons: Primary `PaintBrushSparkle` (Regular); Secondary `ColorFill` (Regular); Tertiary `Eyedropper` (Regular); Background `ImageBorder` (Filled); Border `BorderAll` (Regular — Fluent has no `Border` glyph); Field Label `TextCaseTitle` (Regular).

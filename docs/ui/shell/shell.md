@@ -11,7 +11,7 @@ App chrome standards for applications using `BreezeOn.UI`. Related: [navigation.
 
 | Region | Component | Role |
 | --- | --- | --- |
-| Left nav | `BoNavPane` / `BoNavLink` | Platform navigation — see [navigation.md](navigation.md) |
+| Left nav | `BoNavPane` / `BoNavLink` | Platform navigation chrome on the `BoAppShell` nav card (Primary surface + locked architectural wireframe + ambient material depth; true-crop collapse) — see [navigation.md](navigation.md) § Nav surface treatment |
 | Header | `BoAppHeader` | Top header card; **per-page** `AppTitle` / `Subtitle` (host-localized); trailing actions; optional `TabsContent`; Process View may use `TitleLayout=Stacked` + `ContextCardsContent` — [process-view.md](../patterns/process-view.md) |
 | Body | `BoAppBody` | Body region inside a floating card; card **hugs content height** by default (capped to the shell body slot) so short pages keep bottom inset equal to body top pad — no tall empty region inside the card. When content exceeds the slot, scroll **inside** the body (`overflow: auto` on `BoAppBody`). **Platform rule:** containers must provide scrollbars when content exceeds their bounds — do not use `overflow: hidden` on `BoAppBody` except intentional exceptions (e.g. Home / nav hub; **visible** workspace `BoPanelHost` — see [panels.md](../layout/panels.md)). Home / nav hub / visible panel host: card **fills** the slot with **no** body scrollbar (panels scroll independently). Hosts inside **hidden** keep-alive tab panels must not disable body scroll for other tabs. **Owns shell navigation motion** (pathname / `AE` enter) — [navigation-motion.md](navigation-motion.md); product apps must not fork route transitions |
 | Footer | `BoAppFooter` | Optional per page (`ShowFooter`); when shown, fixed bottom footer card |
@@ -21,6 +21,8 @@ App chrome standards for applications using `BreezeOn.UI`. Related: [navigation.
 Route / Application Context page transitions are injected automatically through `BoAppShell` → `BoAppBody`. Product applications inherit them by consuming SHARED-UI; they must not create competing route-transition implementations. Full standard: [navigation-motion.md](navigation-motion.md).
 
 `BoShellCard` provides floating card chrome (border, shadow, `card-container-background`); margin density Shell/Content/None. Token names: [tokens.md](../foundations/tokens.md). Shell floating cards use `--bo-space-shell-margin` (**4px**) for outer and inter-region gaps; nav right, header bottom, and footer top stay **0** so gaps are not doubled. When `ShowFooter` is false, the body card still keeps a full shell margin below it.
+
+**Left-nav card exception (locked):** the nav `BoShellCard` paints platform surface depth on a fixed expanded-width **artboard** (Primary→darkened Primary gradient, upper-left ambient shading, A1 wireframe SVG) behind nav content. Collapsed width **crops** that artboard (same artwork — never a second composition). Home hub uses a flat tertiary-tinted surface (no L→R gradient), the **same ambient origin** at **1.5×** left-nav strength (**locked**), and a quieter dot matrix — **no** architectural wireframe on the hub — [navigation.md](navigation.md) § Nav surface treatment · Home Background below.
 
 Public `Bo*` API / host-integration parameters: [breezeon-system-shared-ui `docs/public-component-api.md`](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md). UX/behavior SSOT remains this STANDARDS `docs/ui/` tree.
 
@@ -38,6 +40,17 @@ Order left → right:
 
 Theme mode / dual palettes: [tokens.md](../foundations/tokens.md). Locale prefs: [i18n.md](../foundations/i18n.md).
 
+## Header card padding (locked)
+
+`BoAppHeader` inside padding (platform exception for breathing room):
+
+| Side | Token expression | Approx (md=16 / lg=24) |
+| --- | --- | --- |
+| Vertical | `calc(var(--bo-space-md) * 0.80)` | ~12.8px |
+| Horizontal | `calc(var(--bo-space-lg) * 0.85)` | ~20.4px |
+
+Slight **horizontal emphasis** vs equal scaling. Preserve flex title/actions alignment and responsive wrap. Process View stacked rhythm: `--bo-process-view-header-gap` = **10px** between title block ↔ context cards ↔ tabs (AppTitle↔SubTitle stays **2px**) — [process-view.md](../patterns/process-view.md).
+
 ## Header titles (per-page)
 
 `AppTitle` and `Subtitle` are **per page**, supplied by the host from that app’s resource library (Gallery: `BoUi` keys such as `Home_Header_AppTitle`). Do not hardcode user-visible strings.
@@ -45,7 +58,7 @@ Theme mode / dual palettes: [tokens.md](../foundations/tokens.md). Locale prefs:
 | Concern | Standard |
 | --- | --- |
 | `AppTitle` | Required for normal pages; localized. On **Home**, use the **Application Display Name** — [application-branding.md](application-branding.md). On **Process View**, use `[Request Number] - [Application Name]` — [process-view.md](../patterns/process-view.md) |
-| `Subtitle` | Optional on most pages. On **Home**, subtitle is **omitted by default** (do not supply a Home subtitle) — [application-branding.md](application-branding.md). On **Process View**, subtitle is a **contextual** line stacked under AppTitle (no dash) — [process-view.md](../patterns/process-view.md) |
+| `Subtitle` | Optional on most pages. On **Home**, subtitle is **omitted by default** (do not supply a Home subtitle) — [application-branding.md](application-branding.md). On **Process View**, subtitle is a **contextual** line stacked under AppTitle (no dash; regular weight; pipe fragments use `  |  `) — [process-view.md](../patterns/process-view.md) |
 | `TitleLayout` | `Inline` (default): single-line title + subtitle. `Stacked`: AppTitle above Subtitle with **no** separator — required on Process View |
 | Dash | **Inline layout only:** shown between a non-empty title and a non-empty subtitle. **Stacked layout:** never show the `  -  ` separator |
 | `ContextCardsContent` | Optional full-width region between the title/actions row and tabs. **Process View requires** non-empty `BoContextCards` here (Status-first); collapse chevron sits on the **tabs row** (`ShowContextCardsCollapse`). Accents: SHARED-UI palette-derived generation with starter fallback; apps may override — [process-view.md](../patterns/process-view.md) |
@@ -73,7 +86,7 @@ Pages **may omit** tabs. When present, use `BoAppHeader.TabsContent` with `BoTab
 | Default colors | Unselected: `--bo-color-section-tab-label`; transparent background |
 | Corner radius | **`--bo-button-radius`** (aliases `--bo-radius-md` / **8px**) — aligned with button chrome; not `--bo-radius-full` |
 | Hover (unselected) | Tertiary fill + **`--bo-color-on-tertiary`** foreground + button-radius chrome + lift; selected has no hover; honor `prefers-reduced-motion` (no lift) |
-| Selected | Traveling tertiary **indicator** (`.bo-tabs__indicator`) via shared selection travel ([motion.md](../foundations/motion.md)); selected text/icon = **`--bo-color-on-tertiary`** (BestOnColor of theme-derived Tertiary — contrast vs selected fill, **not** theme mode alone). Light/Dark Tertiary fills may differ; OnTertiary follows each fill. |
+| Selected | Traveling tertiary **indicator** (`.bo-tabs__indicator`) via shared selection travel ([motion.md](../foundations/motion.md)); selected text/icon = **`--bo-color-on-tertiary`** (BestOnColor of theme-derived Tertiary — contrast vs selected fill, **not** theme mode alone). Light/Dark Tertiary fills may differ; OnTertiary follows each fill. **All** `BoTabs` selected fills layer upper-left **ambient** at **0.4×** nav intensity (tertiary remains the base) — same **0.4×** family as selected `BoPanelNavigation` cards and Process History Feed time stamps — [tokens.md](../foundations/tokens.md). |
 | Host script | `_content/BreezeOn.UI/js/bo-sliding-selection.js` (same module as `BoToggle`; no tabs-specific script) |
 | Vertical separator | Border-token rule centered in the gap between tabs (16px gap) |
 | Horizontal divider under titles | **None** (tabs sit under the title row with no rule between) |
@@ -122,8 +135,9 @@ Use for each product app’s **Home** (or equivalent landing hub). This is **not
 
 | Layer | Standard |
 | --- | --- |
-| Base gradient | Left → right **custom multi-stop** white/card-container → tertiary (not linear). Stops: **0%** solid card-container; **20%** → 40% tertiary mix; **40%** → 55%; **60%** → 70%; **80%** → 85%; **100%** → ~92% tertiary mix (soft, no flat saturated block) |
-| Dot texture | 18px dot matrix over the hub; soft mask ramps visibility **0% → 40%** of hub width (peak from 40%); Light opacity ~0.45, Dark ~0.5 |
+| Base surface | Flat tertiary tint: `color-mix(tertiary 40%, card-container-background)` — **no** left→right multi-stop gradient |
+| Ambient material depth | Same upper-left origin / structure as left-nav ambient ([navigation.md](navigation.md) § Ambient material-depth philosophy); strength = nav ambient × **1.5** (**locked** Home hub scale). Material shading only — not spotlight, glow, bloom, wireframe, or decorative lighting |
+| Dot texture | 18px dot matrix; soft mask ramps visibility **0% → 40%** of hub width (peak from 40%); opacity **20% lower** than the prior hub (Light **0.36**, Dark **0.40**) |
 | Card bloom | Quiet radial behind the card stack (card-container + low tertiary) so cards stay the focal point |
 | Dark mode | Same structure; palette via `IBoThemeModeService` / dual tokens |
 

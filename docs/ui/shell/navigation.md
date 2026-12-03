@@ -11,11 +11,76 @@ Left navigation and URL path standards. Related: [shell.md](shell.md), [navigati
 
 **Required structure (top to bottom):** brand logos (expanded + minimized) → horizontal divider → nav pages with Fluent icons via `BoIcon` → fixed collapse control.
 
-**Fixed (not per-app):** Fluent icons through `BoIcon` for page items; logo divider; page hover (lift); selected fill using **`color-nav-selected`** (`#D8F3DC` Light tertiary — **same hex in Light and Dark**) with **black bold** text/icon; unselected **white** text/icon on **primary** nav panel; brand logo divider using **`color-nav-logo-divider`** (`#B0B8C0` Light card border — **same hex in both modes**); collapse control (transparent background, **white** icon, hover like unselected nav; `PanelRightExpand` when expanded, `PanelLeftExpand` when collapsed). Hover/selected patterns are **left-nav only**.
+**Fixed (not per-app):** Fluent icons through `BoIcon` for page items; logo divider; page hover (lift); selected fill using **`color-nav-selected`** (`#D8F3DC` Light tertiary — **same hex in Light and Dark**) with **black bold** text/icon; unselected **white** text/icon on **primary** nav panel; brand logo divider using **`color-nav-logo-divider`** (`#B0B8C0` Light card border — **same hex in both modes**); collapse control (transparent background, **white** icon, hover like unselected nav; `PanelRightExpand` when expanded, `PanelLeftExpand` when collapsed). Hover/selected patterns are **left-nav only**. Platform nav **surface treatment** (architectural wireframe + ambient material depth) is also fixed — see [Nav surface treatment (locked)](#nav-surface-treatment-locked).
 
 **Fixed values (Tier 2):** *Default expanded width* `192px` (`BoThemeOptions.SizeNavExpanded` / `--bo-size-nav-expanded`); *collapsed icon rail* `56px` (`SizeNavCollapsed` / `--bo-size-nav-collapsed`); default logos ship in `_content/BreezeOn.UI/brand/`. Collapse label: none (no "Minimize" text). Page URL = page name (below).
 
-**Per-application customization:** **Customer Name** (`BrandText`, default `BreezeOn`) and **Customer Logo** (source `customer-logo.svg` → generated `nav-logo.svg` / `favicon.svg` bindings); number of pages, routes, and labels; page icons (except collapse) via `BoNavLink.IconContent` + `BoIcon`; Customer Branding brand colors ([application-theme-palette.md](../foundations/application-theme-palette.md)). **Application Logo** (Home) is a **separate** Application Branding package member — [application-branding.md](application-branding.md).
+**Per-application customization:** **Customer Name** (`BrandText`, default `BreezeOn`) and **Customer Logo** (source `customer-logo.svg` → generated `nav-logo.svg` / `favicon.svg` bindings); number of pages, routes, and labels; page icons (except collapse) via `BoNavLink.IconContent` + `BoIcon`; Customer Branding brand colors ([application-theme-palette.md](../foundations/application-theme-palette.md)). **Application Logo** (Home) is a **separate** Application Branding package member — [application-branding.md](application-branding.md). Product apps do **not** supply nav wireframe artwork, ambient treatments, or alternate nav surface compositions.
+
+### Nav surface treatment (locked)
+
+BreezeOn platform identity for the left rail (EAC, INV, QCR, and future hosts). Implemented in SHARED-UI on the `BoAppShell` nav card — not an application customization and not a Home-hub pattern.
+
+| Layer (bottom → top) | Standard |
+| --- | --- |
+| Primary surface | Fill from **`color-primary`** with a subtle vertical darken toward the bottom (~8% via `color-mix` with black — Primary-derived, not a triad input) |
+| Ambient material depth | See [Ambient material-depth philosophy (locked)](#ambient-material-depth-philosophy-locked) — nav scale **1.0×** |
+| Architectural wireframe | Single locked stroke-only SVG artboard (A1 scaffold): angular / diagonal open forms only; **no** horizontal structural datum; **no** fills, circles, blobs, logos, watermarks, animation, or per-app artwork. Opacity ramps stronger toward the base (peak ~8%). Decorative: `aria-hidden`, non-interactive. **Nav-exclusive** — [Exclusive navigation geometry (locked)](#exclusive-navigation-geometry-locked) |
+| Navigation content | Brand, links, collapse — unchanged stacking above the artboard |
+
+#### Crop-only navigation artwork (locked — regression-sensitive)
+
+**One** SVG artboard sized to the expanded nav width. Expanded shows the full artboard; collapsed **crops** the same artboard through the narrower viewport (same SVG, same coordinates, same composition).
+
+| Must | Must not |
+| --- | --- |
+| Collapsed = **crop** of the expanded artwork | Reposition, regenerate, simplify, or mirror for collapsed |
+| Same geometry Light and Dark | Alternate collapsed-only SVG or second composition |
+| Fixed expanded-width artboard + overflow crop | Per-app or per-theme path sets |
+
+Treat crop-only as a **regression gate** for any nav chrome change. Tokens: [tokens.md](../foundations/tokens.md). Platform constants: SHARED-UI `BoNavChromeTokens` (not `BoThemeOptions` / `configureTheme`).
+
+#### Exclusive navigation geometry (locked)
+
+Architectural **wireframe geometry** is exclusive to left-navigation platform chrome (`BoAppShell` nav artboard).
+
+**Prohibit** wireframe / scaffold / stroke-mesh geometry on:
+
+- headers (`BoAppHeader` and regions)
+- Process-View context cards
+- forms and fields
+- sections
+- grids / shuffle cards
+- dialogs / overlays
+- Home hub / nav cards
+- content containers / body cards
+
+**Material-depth ambient** may be reused on approved surfaces at the locked scales below. **Wireframe may not.**
+
+#### Ambient material-depth philosophy (locked)
+
+Platform material shading (not decoration):
+
+| Rule | Standard |
+| --- | --- |
+| Origin | **Upper-left** soft lift; soft complementary darken toward lower-right |
+| Intent | Richer material depth — crafted surface, not lighting FX |
+| Forbidden | Visible light source, spotlight, bloom, glow, neon, gaming aesthetics, decorative gradient motifs |
+| Theme | Same ambient **structure** in Light and Dark (intensity tokens identical; Primary surface carries mode) |
+| Ownership | Classification **C** platform chrome — never Step 1, never branding onboarding, never `configureTheme` |
+
+**Approved ambient scale hierarchy** (multipliers of left-nav ambient stop opacities):
+
+| Surface | Scale | Notes |
+| --- | --- | --- |
+| Left navigation | **1.0×** | Baseline platform chrome |
+| Home hub background | **1.5×** | Ambient only — **no** wireframe |
+| Selected tab fill (all `BoTabs`) | **0.4×** | Layered on Tertiary indicator |
+| Selected `BoPanelNavigation` card | **0.4×** | Layered on Tertiary selected fill — [panels.md](../layout/panels.md) |
+| Process History Feed time stamp | **0.4×** | Layered on Primary time tag — [process-history.md](../patterns/process-history.md) |
+| Process-View context cards | **0.25×** | `.bo-card-context` only |
+
+Any future ambient usage **must** justify deviation from this table in STANDARDS in the same change set. Shell / Process View / History: [shell.md](shell.md) · [process-view.md](../patterns/process-view.md) · [process-history.md](../patterns/process-history.md).
 
 ### Branding ownership (current)
 

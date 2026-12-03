@@ -48,12 +48,22 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - [ ] Selected-state surfaces remain obvious and attractive in Light and Dark
 - [ ] QCR reference (when applicable): Light selected Tertiary = soft gold tint slightly stronger than Header Card icon soft (not accent-heavy); Dark = rich gold selection that stays selectable
 
+## Platform chrome (Classification C — never Step 1)
+
+- [ ] Navigation **architectural wireframe** is platform-owned and **nav-exclusive** (not on headers, context cards, forms, sections, grids, dialogs, hubs, content containers) — [navigation.md](../shell/navigation.md#exclusive-navigation-geometry-locked)
+- [ ] Navigation **ambient** treatment is platform-owned (upper-left material depth; not spotlight/glow/bloom)
+- [ ] Ambient **scale table** honored: Nav **1.0×** · Home hub **1.5×** · Tabs / Panel-nav selected / Process-History time stamp **0.4×** · Process-View context cards **0.25×** — [navigation.md](../shell/navigation.md#ambient-material-depth-philosophy-locked) · [tokens.md](tokens.md)
+- [ ] Nav wireframe opacity / ambient stop opacities are **not** Step 1, **not** branding onboarding, **not** `configureTheme` / `BoThemeOptions` knobs (`BoNavChromeTokens` only)
+- [ ] Crop-only nav artwork: collapsed = crop of the same expanded artboard (no alternate composition)
+- [ ] Chrome-exclusive visual treatments (wireframe + nav ambient baseline) were **not** opened as application branding inputs
+
 ## Consistency
 
 - [ ] No application-local palette CSS forks (`breezeon-ui.css` remains authoritative)
 - [ ] Host registers triad via Shared UI generator / `BoThemePaletteConfiguration` only
 - [ ] Platform-default apps (no custom triad) retain platform Primary/focus greens
 - [ ] Apps do **not** override Platform Standard surfaces (canvas, card, field fill, border, elevation)
+- [ ] Apps do **not** retune nav wireframe, nav ambient, or ship alternate nav artwork |
 
 ## Surface hierarchy
 
@@ -99,3 +109,7 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - Light Tertiary strong enough to read as a button, badge, warning, or accent control
 - Muddy, grayish, or brand-detached theme-derived Tertiary fills
 - Excessively muted Context Card accent families that defeat rapid scanning (unless required for a11y)
+- Treating nav wireframe / nav ambient / stroke opacity as Step 1 or `configureTheme` branding knobs
+- Shipping per-app nav wireframe artwork or a second collapsed-only composition
+- Applying architectural wireframe geometry outside left-nav chrome
+- Leaving platform chrome multipliers in provisional / “(test)” state in STANDARDS or CSS comments

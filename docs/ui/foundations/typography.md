@@ -20,7 +20,7 @@ The sizes below are the sizes the shipped library uses. **Choose from this scale
 | **Display** | 28px (1.75rem) | Bold | `BoPageHeader` title |
 | **Title** | 24px (1.5rem) | Bold | `BoAppHeader` `AppTitle`; Error Message title |
 | **Heading** | 18px (1.125rem) | Bold | `BoCard` title |
-| **Subtitle / lead** | 16px (1rem) | Regular | `BoAppHeader` `Subtitle`; Error Message message |
+| **Subtitle / lead** | 16px (1rem) | Regular | Inline `BoAppHeader` `Subtitle`; Error Message message. **Not** Process-View stacked SubTitle — that standard lives only in [process-view.md](../patterns/process-view.md) (14px / weight 400 / `  \|  ` pipes) |
 | **Body large** | 15px (0.9375rem) | Regular | Page Freeze message; Error Message detail copy |
 | **Body** | 14px (0.875rem) | Regular (editable); **Semibold 600** (flat read-only values); **Regular 400** (Read-Only `BoTextArea` exception) | Editable field input text; dialog footer error; editable detail values. Flat read-only field values (`BoFieldReadOnly` / typed `ReadOnly`) use the same **14px** size with Semibold for business-data emphasis — not a larger size. **Permanent exception:** Read-Only `BoTextArea` value body stays Regular (400) for long-form readability ([forms.md](../controls/forms.md#text-area-botextarea)) |
 | **Label / control** | 13px (0.8125rem) | Bold for section labels; regular for tab / panel-nav / toast body | Main Section label (**uppercase**); header-tab label; Panel Navigation item label; toast Body; Gallery / admin controls |
@@ -36,6 +36,7 @@ Rules:
 4. Icons pair with the 16px step at 13px labels; see [icons.md](icons.md).
 5. Fluid sizes (`clamp` / `cqi`) are used only for the Home hub card (label / icon / padding) so zoom and narrow columns stay inside the card ([shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern)); do not copy fluid type elsewhere.
 6. Color for text comes from tokens (`--bo-color-text`, `--bo-color-text-muted`, `--bo-color-text-field-label`) — [tokens.md](tokens.md).
+7. **Process-View stacked SubTitle** (size, weight, pipe separators, Stacked-only usage) is **not** defined here. **SSOT:** [process-view.md](../patterns/process-view.md) § Process-View header / SubTitle contract. Do not duplicate those rules in this scale table.
 
 ## Future Validation
 

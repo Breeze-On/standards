@@ -52,7 +52,7 @@ Applications provide **configuration and data only**. Applications must **not** 
 | --- | --- |
 | App Title | **`[Request Number] - [Application Name]`** — Request Number via Process Engine formatter ([ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md)); Application Name = Application Display Name. This is the **Process-View header standard** (exception to inline Home/other-page title patterns). |
 | Browser document title | **Request Number only** (not the composite App Title) so branding does not emit `RN - App - App` — [application-branding.md](../shell/application-branding.md) |
-| SubTitle | Contextual information line **stacked beneath** App Title (`BoAppHeader` `TitleLayout=Stacked`); **no** `  -  ` separator. Concise value summary without field labels (e.g. `PO323409 \| Supplier 001 \| Budget A_0001`). Truncate with ellipsis + native `title` when overflowing. |
+| SubTitle | **SSOT for Process-View stacked SubTitle** (typography.md cross-links here — do not duplicate). Contextual line **stacked beneath** App Title (`BoAppHeader` `TitleLayout=Stacked`); **no** `  -  ` separator; **14px**; **font-weight 400** (not bold). Concise value summary without field labels. Fragment separators use **double space** around the pipe (e.g. `PO323409  \|  Supplier 001  \|  Budget A_0001`). `BoAppHeader` Stacked normalizes `|` spacing to that form. Truncate with ellipsis + native `title` when overflowing. |
 | Context Cards | **Mandatory** SHARED-UI `BoContextCards` + `BoCardContext` under SubTitle, above header tabs. **Zero cards = invalid** (compliance failure). Card[0] = Status. Preferred: Status + 3 business-context cards — [§ Process-View header](#process-view-header-locked). |
 | Footer | **No** page footer / sticky action footer (`ShowFooter=false`) |
 | Fields | **Read-only display** — **not** `Disabled` and **not** editable-control chrome for people/lookups. Prefer **display-result parity** with initiation: Number → `BoNumberField` `ReadOnly=true` (same currency/%/decimals/alignment); Date → `BoDateField` `ReadOnly=true` (same `Mode`); multiline → `BoTextArea` `ReadOnly=true`. Lookups → `BoFieldReadOnly` with host-resolved text matching editable closed value (BD `displayFormat`). **People → `BoFieldReadOnly` + `BoPeopleDisplay` (DisplayName only — no email)**; same rule for people values on header Context Cards / SubTitle fragments. **Exception:** people intentionally do **not** mirror editable `DisplayText` (`DisplayName (Email)`) unless requirements explicitly deviate. **Not** `BoPeoplePicker` / `BoDropDownList` on Process View. Request Number uses `BoFieldReadOnly` ([process-request-section.md](process-request-section.md)). See [forms.md § Read-only formatting parity](../controls/forms.md#read-only-formatting-parity-locked). **Typography:** inherit SHARED-UI field chrome only — **same labels** as initiation (10px bold uppercase); flat read-only **values** are 14px Semibold (600) for scanability (not larger type; no app fonts) — [typography.md](../foundations/typography.md). **Truncation:** Process View inherits default non-wrapping read-only scalars (`IsWrapping=false`) via `BoFieldReadOnly` / typed ReadOnly — single-line ellipsis + title only when truncated; no app-local truncation CSS. Set `IsWrapping=true` only when a field intentionally wraps |
@@ -81,7 +81,7 @@ Use `BoAppHeader` `TitleLayout=Stacked` and `ContextCardsContent`. Hosts push ti
 | Concern | Standard |
 | --- | --- |
 | AppTitle format | `[Request Number] - [Application Name]` |
-| SubTitle | Contextual line only; never Application Name (moved into AppTitle); never leading `-` |
+| SubTitle | Contextual line only; never Application Name (moved into AppTitle); never leading `-`; regular weight (not bold); pipe fragments separated with `  |  ` |
 | Non–Process View pages | Keep shell **Inline** title layout (`AppTitle  -  Subtitle`) — [shell.md](../shell/shell.md#header-titles-per-page) |
 
 ### Context Cards (`BoCardContext` / `BoContextCards`)
@@ -91,6 +91,12 @@ Context Cards are a **lightweight contextual layer** (process identification fac
 **Zero Context Cards is invalid** — a platform compliance failure, not a stylistic choice.
 
 **Framework standardizes (behavior / structure):** layout; hierarchy (label vs value); accent **placement** and **usage** (subtle left accent + icon tile soft fill — no large colored surfaces); responsive wrap; order stability; collapse; accessibility; SHARED-UI visual chrome; **palette-derived accent generation** with starter fallback — [tokens.md](../foundations/tokens.md#context-card-accent-mechanism).
+
+**Header vertical rhythm (locked):** stacked Process View uses `--bo-process-view-header-gap` (**10px**) for title-block ↔ context-cards ↔ tabs separation. AppTitle ↔ SubTitle stays **2px**. Do **not** put architectural wireframe on context cards.
+
+**Context Card surface (locked):** flat card-container fill plus upper-left **ambient material depth** at **0.25×** left-nav ambient intensity (same origin/structure as nav ambient tokens). Applies to **all** Process-View header context cards. Material shading only — no SVG wireframe, mesh, glow, or spotlight. Accents/icon tiles remain the primary chromatic cue. Selected tab fill ambient is a separate control standard (**0.4×**) — [shell.md](../shell/shell.md#header-tabs-optional-page-sections).
+
+**Context Card borders (locked):** non-accent sides use standard `--bo-color-card-container-border` at **1px**. Decorative left accent border keeps the accent color at **3px** (1.5× the prior 2px weight). Do not tint the outline with accent.
 
 | Concern | Standard |
 | --- | --- |

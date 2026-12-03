@@ -65,7 +65,7 @@ Baseline: [accessibility.md](../foundations/accessibility.md).
 | --- | --- |
 | Roles | `role="tablist"` (`aria-orientation="horizontal"`) → `role="tab"` → `role="tabpanel"` |
 | Name | Optional `AriaLabel` on `BoTabs` for the tablist; tabs expose their visible label |
-| Selected chrome | Fill = theme-derived Tertiary (traveling indicator); text/icon = `--bo-color-on-tertiary` (BestOnColor of Tertiary — contrast vs fill, not theme mode alone) — [shell.md](../shell/shell.md#header-tabs-optional-page-sections) · [application-theme-palette.md](../foundations/application-theme-palette.md) |
+| Selected chrome | Fill = theme-derived Tertiary (traveling indicator) + upper-left ambient at **0.4×** nav intensity (**all** `BoTabs`); text/icon = `--bo-color-on-tertiary` (BestOnColor of Tertiary — contrast vs fill, not theme mode alone) — [shell.md](../shell/shell.md#header-tabs-optional-page-sections) · [application-theme-palette.md](../foundations/application-theme-palette.md) · [tokens.md](../foundations/tokens.md) |
 | State | `aria-selected` on every tab |
 | Association | Tab `aria-controls` → panel id `bo-tab-panel-{TabKey}`; panel `aria-labelledby` → tab id `bo-tab-{TabKey}` (`RenderAriaControls` default true; set false only when no panels exist) |
 | Focus | Roving `tabindex`: only the selected tab (first tab if none) is in the Tab order |
@@ -86,7 +86,7 @@ Baseline: [accessibility.md](../foundations/accessibility.md).
 | Concern | Standard |
 | --- | --- |
 | Roles | `role="tablist"` + `aria-orientation="vertical"`; items `role="tab"`, `aria-selected`, id `bo-panel-nav-{key}` |
-| Selected chrome | Fill = theme-derived Tertiary both modes; text/icon = `--bo-color-on-tertiary`; left accent Primary (Light) / white (Dark) — not Dark Primary fill — [panels.md](../layout/panels.md#bopanelnavigation-navigator-only) |
+| Selected chrome | Fill = theme-derived Tertiary both modes + upper-left ambient at **0.4×** nav (same as selected tabs); text/icon = `--bo-color-on-tertiary`; left accent Primary (Light) / white (Dark) — not Dark Primary fill — [panels.md](../layout/panels.md#bopanelnavigation-navigator-only) · [tokens.md](../foundations/tokens.md) |
 | Focus | Roving `tabindex` (selected item = 0) |
 | Keys | **Up / Down** previous / next (clamped, no wrap); **Home / End** first / last; selection follows focus |
 | Panels | `BoKeepAlivePanel` `AriaLabelledBy` = `bo-panel-nav-{key}` |

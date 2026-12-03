@@ -160,7 +160,7 @@ Always: icon Fluent **ArrowSplit** Regular **16**, rotated −90° via `bo-icon-
 
 **Validation:** `Key` ≡ field `ValidationGroup`. After Submit (`Validate(null)`), failed groups show `BoValidationFailBadge` in the left icon slot (same contract as header tabs).
 
-**Selected chrome:** locked Light/Dark table above — Tertiary fill + OnTertiary foreground in both modes. Outline = `--bo-color-card-container-border` (not primary-tinted). Left accent is `inset` box-shadow (follows radius) with a slight negative spread so corner wrap is a touch less than a full rail.
+**Selected chrome:** locked Light/Dark table above — Tertiary fill + OnTertiary foreground in both modes. Outline = `--bo-color-card-container-border` (not primary-tinted). Left accent is `inset` box-shadow (follows radius) with a slight negative spread so corner wrap is a touch less than a full rail. Selected fill layers upper-left **ambient** at **0.4×** nav intensity (same scale as selected `BoTabs`) — platform-owned; apps must not override — [navigation.md § Ambient material-depth philosophy](../shell/navigation.md#ambient-material-depth-philosophy-locked) · [tokens.md](../foundations/tokens.md).
 
 ## Keep-alive content — `BoKeepAlivePanels` / `BoKeepAlivePanel`
 
