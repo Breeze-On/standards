@@ -421,6 +421,15 @@ Shown **inside** the control chrome at the lower-right (same visual family as Te
 
 When `ReadOnly`: flat multiline display (not a non-editable Fluent textarea) with automatic safe `http`/`https` linkify (same security model as `BoFieldReadOnly` `LinkifyUrls`). No asterisk, count, or placeholder.
 
+#### Read-only value typography (locked — permanent exception)
+
+| Concern | Standard |
+| --- | --- |
+| Value weight | **Calibri** **14px** **Regular (400)** — permanent platform exception to flat Read-Only Semibold (600). Long-form multiline content (notes, comments, narratives) stays Regular for readability. Applies Light and Dark ([typography.md](../foundations/typography.md)) |
+| Scope | Read-Only `BoTextArea` value body only (`.bo-field__value--textarea`). Labels stay 10px/700; Read more / Show less chrome unchanged |
+| Other RO controls | `BoTextField`, `BoFieldReadOnly`, DDL / People ReadOnly, Number / Date ReadOnly remain Semibold (600) |
+| Governance | Future Read-Only typography changes must preserve this Regular (400) exception unless an explicit org decision removes it from STANDARDS in the same change set |
+
 #### Read-only height and Read more (locked)
 
 | Concern | Standard |
