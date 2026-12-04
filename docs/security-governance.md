@@ -82,6 +82,7 @@ Every Breeze On application and shared library that restores NuGet packages or r
 
 | Expectation | Detail |
 | --- | --- |
+| Default branch `main` | **Required** ongoing development / default branch name is **`main`** on every Breeze-On GitHub repository. Do **not** use `master`. Org setting `default_repository_branch` is **`main`** (new GitHub-created repos inherit it). When creating a repo via `git init` / first push, name the initial branch `main` (`git init -b main` or `git branch -M main` before push). Existing outliers must be renamed to `main` and the GitHub default branch updated. |
 | Dependabot | Enable version updates for `nuget` and `github-actions` (weekly). Start from [`templates/dependabot/dependabot.yml`](../templates/dependabot/dependabot.yml). **Templates are baselines** — product repos **may extend** with greppable ignores, pins, or supply-chain exceptions (owner + reason). Do **not** wipe documented product extensions when refreshing from the template without owner review. |
 | Delete head branches on merge | **Required** on every Breeze-On GitHub repository: Settings → General → **Automatically delete head branches** (`delete_branch_on_merge: true`). Prevents Dependabot (and other PR) head branches from accumulating after merge. New repos must enable this at creation; existing repos must keep it on. Agent standing hygiene: [ai-agent-governance.md](ai/ai-agent-governance.md) § Standing exception — Dependabot / merged-head branch hygiene. |
 | NuGet audit | Leave SDK audit enabled on restore. See [Phase 1 and Phase 2](#phase-1-and-phase-2). |
@@ -100,7 +101,7 @@ Repos expected to carry Dependabot and a thin pointer today:
 | `breezeon-busops-const-qcr` | Product application |
 | `breezeon-system-process-engine` | Platform component (as applicable) |
 
-**All** Breeze-On GitHub repositories (including STANDARDS and `.github`) must keep **Automatically delete head branches** enabled. STANDARDS is documentation-only (no NuGet restore / Actions deploy). Org profile (`.github`) has no package restore.
+**All** Breeze-On GitHub repositories (including STANDARDS and `.github`) must use default branch **`main`** and keep **Automatically delete head branches** enabled. STANDARDS is documentation-only (no NuGet restore / Actions deploy). Org profile (`.github`) has no package restore.
 
 ---
 

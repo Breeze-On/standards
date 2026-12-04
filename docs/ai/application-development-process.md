@@ -120,7 +120,7 @@ Plans may be authored under STANDARDS or another planning workspace while the ta
 
 Once the roadmap is approved:
 
-1. Create the target application repository if it does not already exist (implementation agent; not a manual prerequisite).
+1. Create the target application repository if it does not already exist (implementation agent; not a manual prerequisite). Default / ongoing development branch **must** be **`main`** (org `default_repository_branch` is `main`; never `master`) — [security-governance.md](../security-governance.md) § Repository expectations.
 2. Move the **implementation conversation / agent workspace** to the **target application repository**.
 3. Place or continue the active roadmap under that repository’s `docs/plans/in-progress/` when further plan deltas are needed.
 4. Perform all subsequent local-development execution from the application repository context.
@@ -139,6 +139,7 @@ Once the roadmap is approved:
 **Validation for Step 3**
 
 - Target repository exists
+- Default branch is **`main`**
 - Repository ownership for implementation is established
 - Implementation context is transferred to that repository
 - Further development is expected from the application repository

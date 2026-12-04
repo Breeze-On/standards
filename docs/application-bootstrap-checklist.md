@@ -41,6 +41,7 @@ Also update [application-development-process.md](ai/application-development-proc
 
 ## Application Foundation
 
+- [ ] GitHub default / ongoing development branch is **`main`** (not `master`) — org `default_repository_branch` is `main`; create with `git init -b main` / `git branch -M main` before first push — [security-governance.md](security-governance.md) § Repository expectations
 - [ ] Application registered in EAC (registry / portable `seed/eac/` config as applicable)
 - [ ] `UniqueCode` defined (`repositoryName.ToUpperInvariant()` — [naming.md](naming.md) · schema)
 - [ ] Navigation entry configured (page catalog + left nav / Home cards)
