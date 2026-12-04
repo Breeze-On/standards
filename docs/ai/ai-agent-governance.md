@@ -106,7 +106,7 @@ Unless the **current prompt** explicitly authorizes the action, AI agents must *
 - Push commits
 - Force push
 - Create branches
-- Delete branches
+- Delete branches (**except** the [Dependabot / merged-head hygiene standing exception](#standing-exception--dependabot--merged-head-branch-hygiene))
 - Create pull requests
 - Approve pull requests
 - Merge pull requests
@@ -139,7 +139,7 @@ Unless the **current prompt** explicitly authorizes the action, AI agents must *
 
 ### Repository administration (live settings)
 
-- Modify repository settings (via GitHub UI/API)
+- Modify repository settings (via GitHub UI/API) (**except** enabling `delete_branch_on_merge` under the [Dependabot / merged-head hygiene standing exception](#standing-exception--dependabot--merged-head-branch-hygiene))
 - Modify organization settings
 - Modify branch protections
 - Modify access controls
@@ -205,6 +205,23 @@ Additional clear present-tense directives in the current prompt are also valid (
 ### After authorized restricted work
 
 Complete only the authorized action(s), report results, and stop. Do not chain additional restricted actions without matching authorization in the current prompt.
+
+---
+
+## Standing exception — Dependabot / merged-head branch hygiene
+
+**Purpose:** Keep Breeze-On repos free of leftover Dependabot (and other merged PR) head branches without relying on the human to remember a per-session directive. Companion policy: [security-governance.md](../security-governance.md) § Repository expectations (`delete_branch_on_merge`).
+
+**Standing authorization (no current-prompt required)** — for **Breeze-On** repositories only, agents **must** perform these hygiene actions when they notice a gap, after Dependabot merges in the session, when creating/onboarding a new Breeze-On repo, or when Dependabot / branch clutter is in scope:
+
+1. **Ensure** GitHub **Automatically delete head branches** is **on** (`delete_branch_on_merge: true`). If it is off, **enable it** via the GitHub API/UI.
+2. **Delete** remote head branches that belong to **already-merged or already-closed** Dependabot PRs (`dependabot/*` refs with no open PR).
+
+**Does not authorize:** merging or closing PRs; deleting non-Dependabot branches; changing any other repository, org, branch-protection, or access settings; push/force-push; deploy; secrets.
+
+**When the current prompt authorizes merging Dependabot PRs:** perform the merge **and** apply this hygiene in the same turn (verify `delete_branch_on_merge`, delete any leftover merged Dependabot heads).
+
+**Report briefly** what was enabled/deleted, then continue or stop per the rest of this standard.
 
 ---
 

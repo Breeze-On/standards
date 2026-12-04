@@ -31,7 +31,7 @@ The **Customer Onboarding Master Flow is not used to create new BreezeOn applica
 - Provide **`scripts/dev-reset.ps1`** and **`scripts/dev-run.ps1`** (+ `.env.example` with `MSSQL_SA_PASSWORD` + `AUTHENTICATION__*`; scripts sync AUTH from **this** repo `.env` → User Secrets)
 - Seed local **ADMIN** membership for `david.brisson@davidbrisson1997outlook.onmicrosoft.com` under `seed/eac/` ([`templates/seed-eac/`](../../templates/seed-eac/))
 - Create thin **`README_AI.md`** and **`AGENTS.md`** (reading-chain to [`docs/ai/README.md`](README.md))
-- Configure **Dependabot** from [`templates/dependabot/`](../../templates/dependabot/) (may extend; see [security-governance.md](../security-governance.md))
+- Configure **Dependabot** from [`templates/dependabot/`](../../templates/dependabot/) (may extend; see [security-governance.md](../security-governance.md)) and enable GitHub **Automatically delete head branches** (`delete_branch_on_merge: true`) on the repo
 - Add product **deploy workflow metadata** per [hosted-deployment.md](../hosted-deployment.md) (procedures stay centralized — do not fork)
 - Capture Step 1 inputs from [`application-definition.schema.json`](application-definition.schema.json) (schema first; do not copy INV example values as defaults)
 
@@ -123,7 +123,7 @@ Remove when adopting cleanly: default Blazor sidebar/`NavMenu`, Bootstrap-first 
 1. Read docs/ai/BREEZEON-AI-QUICKSTART.md (+ governance reading chain)
 2. Step 1: fill application-definition.schema.json instance (schema first); then this kickoff card + docs/application-model.md + docs/ui/page-development.md
 3. Steps 2–3: plan + repository transition per application-development-process.md
-4. Repo baselines: AGENTS.md + README_AI.md (thin reading-chain pointers); Dependabot from templates/dependabot (may extend); review docs/security-governance.md — do not duplicate governance text
+4. Repo baselines: AGENTS.md + README_AI.md (thin reading-chain pointers); Dependabot from templates/dependabot (may extend); enable Automatically delete head branches (delete_branch_on_merge); review docs/security-governance.md — do not duplicate governance text
 5. Clone / sibling `breezeon-system-shared-ui` for ProjectReference (legacy folder `breezeon-system-shared-ui` until rename; NuGet/pinning = Future Validation)
 6. Wire host (Program, App.razor, MainLayout) with **BoAppShell + platform auth/authZ + page catalog**
 7. Add app-owned resources (en/fr) — never copy BoUi keys as the product glossary

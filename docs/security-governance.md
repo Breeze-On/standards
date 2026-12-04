@@ -83,6 +83,7 @@ Every Breeze On application and shared library that restores NuGet packages or r
 | Expectation | Detail |
 | --- | --- |
 | Dependabot | Enable version updates for `nuget` and `github-actions` (weekly). Start from [`templates/dependabot/dependabot.yml`](../templates/dependabot/dependabot.yml). **Templates are baselines** — product repos **may extend** with greppable ignores, pins, or supply-chain exceptions (owner + reason). Do **not** wipe documented product extensions when refreshing from the template without owner review. |
+| Delete head branches on merge | **Required** on every Breeze-On GitHub repository: Settings → General → **Automatically delete head branches** (`delete_branch_on_merge: true`). Prevents Dependabot (and other PR) head branches from accumulating after merge. New repos must enable this at creation; existing repos must keep it on. Agent standing hygiene: [ai-agent-governance.md](ai/ai-agent-governance.md) § Standing exception — Dependabot / merged-head branch hygiene. |
 | NuGet audit | Leave SDK audit enabled on restore. See [Phase 1 and Phase 2](#phase-1-and-phase-2). |
 | Product docs | Thin pointer from `README_AI.md` / `AGENTS.md` to this document. Do not restate severity tables in product repos. |
 | Verification | After High+ fixes: `dotnet list package --vulnerable --include-transitive` must report no vulnerable packages (or only documented exceptions). |
@@ -95,8 +96,11 @@ Repos expected to carry Dependabot and a thin pointer today:
 | --- | --- |
 | `breezeon-system-admin-eac` | Data-owning application |
 | `breezeon-system-shared-ui` | Shared UI library (+ Gallery host) |
+| `breezeon-corp-fin-inv` | Product application |
+| `breezeon-busops-const-qcr` | Product application |
+| `breezeon-system-process-engine` | Platform component (as applicable) |
 
-STANDARDS is documentation-only (no NuGet restore / Actions deploy). Org profile (`.github`) has no package restore.
+**All** Breeze-On GitHub repositories (including STANDARDS and `.github`) must keep **Automatically delete head branches** enabled. STANDARDS is documentation-only (no NuGet restore / Actions deploy). Org profile (`.github`) has no package restore.
 
 ---
 
@@ -259,6 +263,7 @@ Matched to current maturity (manual `workflow_dispatch` deploy; limited PR CI):
 | --- | --- |
 | GitHub Security / Dependabot alerts | Enable; treat Critical/High per severity policy (**manual** until Phase 2) |
 | Dependabot version updates | Weekly `nuget` + `github-actions`; limit open PRs (~5) |
+| Automatically delete head branches | **On** for every Breeze-On repo (`delete_branch_on_merge`) — required hygiene, not optional |
 | Build warnings (`NU19xx`) | Phase 1: visible. Phase 2: High/Critical fail via `WarningsAsErrors` (NU1903/NU1904); Medium stays a warning |
 | Build failures | Do not fail on Medium/Low; no enterprise SCA required |
 | Deploy workflows | Keep simple. Phase 1: no vulnerability gate step. Phase 2: restore/`dotnet publish` already fails on High/Critical — no extra gate required |

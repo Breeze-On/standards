@@ -177,13 +177,13 @@ Autonomous local verification: prefer Dual-Host `dev-run` (EAC + product) when t
 
 Full matrix: [ai-agent-governance.md](ai-agent-governance.md).
 
-- Push commits, force push, create/delete branches
+- Push commits, force push, create/delete branches (except Dependabot merged-head hygiene — [ai-agent-governance.md](ai-agent-governance.md) § Standing exception)
 - Create, approve, merge, or close pull requests
 - Trigger GitHub Actions, Azure DevOps pipelines, deploy/release workflows, or modify release definitions
 - Deploy to any environment or modify Azure / cloud / infrastructure resources
 - Create, modify, delete, or rotate secrets, PATs, or permissions
-- Modify repository/organization settings, branch protections, CODEOWNERS, or access controls
-- Treat prior chats, docs, or inferred urgency as approval for the above
+- Modify repository/organization settings, branch protections, CODEOWNERS, or access controls (except enabling `delete_branch_on_merge` under that standing exception)
+- Treat prior chats, docs, or inferred urgency as approval for the above (standing Dependabot hygiene exception still applies)
 - Continue into publish/deploy after local debugging — diagnostics stay local; then **stop**
 
 ### Product / standards boundaries

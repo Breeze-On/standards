@@ -30,3 +30,4 @@ Adopt an organization-wide **AI Agent Governance Standard** ([docs/ai/ai-agent-g
 - Product repos stay thin: link to STANDARDS; optional copy of the Cursor rule template; no weakened local policy.
 - Agents may still commit locally when the current prompt explicitly asks — push and PR remain separately authorized.
 - Urgency during incidents does not expand agent authority; debugging stays local unless the current prompt explicitly authorizes restricted actions.
+- **Narrow standing exception** (documented in the governance SSOT): agents may enable `delete_branch_on_merge` and delete leftover merged/closed Dependabot head branches on Breeze-On repos without a per-prompt directive, so Dependabot hygiene does not depend on human memory.
