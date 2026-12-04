@@ -96,6 +96,10 @@ Single authority: [button.md § Corner radius](../controls/button.md#corner-radi
 
 All editable inputs (`BoTextField`, `BoDropDownList`, `BoNumberField`, `BoDateField`, `BoPeoplePicker`) share the same disabled visual contract.
 
+## Read-only empty values (locked)
+
+A read-only value that is empty, null, or whitespace-only displays **`-`** (ASCII hyphen-minus), not blank. Applies to `BoFieldReadOnly`, typed `ReadOnly` paths, and Process View Context Card values. Display-only — never stored or validated. SSOT: [forms.md § Read-only empty values](../controls/forms.md#read-only-empty-values-locked) · [process-view.md](process-view.md).
+
 ## Navigation / workspace state (locked)
 
 | Concern | Standard |

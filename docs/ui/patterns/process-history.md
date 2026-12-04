@@ -38,7 +38,26 @@ Process History tab
         Body: Table → BoProcessHistoryGrid  OR  Feed → BoProcessHistoryFeed
 ```
 
-**Do not** place Process Request under General Information on Process View. Initiation keeps Process Request on General Information; Process View keeps it on Process History — [process-request-section.md](process-request-section.md) · [process-view.md](process-view.md).
+**Do not** place Process Request under Request Details on Process View. Initiation keeps Process Request on the first tab (Request Details); Process View keeps it on Process History — [process-request-section.md](process-request-section.md) · [process-view.md](process-view.md).
+
+### Summary Mode (locked)
+
+`BoProcessHistory` supports a **Summary Mode** used **only** in the Process View **Summary** tab (`TAB-004`, bottom-right region) — [process-view.md § Summary tab](process-view.md#summary-tab-locked).
+
+| Concern | Summary Mode |
+| --- | --- |
+| Section Code | `SEC-SUMMARY-HISTORY` (platform-reserved) |
+| Comments | **Hidden** (Feed row shows `Role–Name` + Response Status only; no Comments column/slot) |
+| Keyword filter | **Hidden** |
+| Feed\|Table toggle | **Hidden** |
+| Display mode | **Feed locked** (Table not reachable) |
+| Status card width | **Full remaining Feed width** via `BoProcessHistoryFeed.FullWidthStatusCard=true` (collapses the Comments grid track). History tab keeps card∶Comments ≈ **1∶3** even when a row omits Comments |
+| Section title | **`Process History ({N})`** — **N** = count of already-loaded PE rows (`Items`); no separate count SP / round-trip. Same default title format when `Title` is not overridden (History tab included) |
+| Dataset / sort | Unchanged — same PE-projected list, newest-first |
+| Section collapse | **Non-collapsible** (`IsCollapsible=false`) when hosted on the Summary tab — [process-view.md § Summary tab exception](process-view.md#summary-tab-non-collapsible-exception-locked). The Process History tab keeps `IsCollapsible="true"` |
+| Layout | Fills the **full width** of the Summary **History card** (4px-gap card container; owns its internal scroll; takes **remaining** right-column height after content-sized Open Tasks) — [process-view.md § Summary layout exception](process-view.md#process-view-summary-only-layout-exception-locked) |
+| Where used | Summary tab only |
+| Default | **Off.** With Summary Mode off, behavior is unchanged: the **Process History tab** keeps Keyword filter, Feed\|Table toggle, and Comments exactly as documented below |
 
 ### Display modes (locked)
 
@@ -65,11 +84,11 @@ Process History tab
 - SHARED-UI maps to `BoProcessHistoryDisplayRow`. Preferred host: `BoProcessHistory` (Keyword + mode + Table|Feed). `BoProcessHistoryGrid` remains authoritative for Table columns.
 - Date: PE returns UTC `CompletedDate`; UI formats with `BoDateDisplay.FormatUtc` (Table) / locale time `HH:mm` as a compact primary-fill / white-bold **time stamp** (`.bo-process-history-feed__time-tag`) left of the Feed timeline. The time stamp layers upper-left **ambient** at **0.4×** nav intensity (same scale as selected `BoTabs` / `BoPanelNavigation`) — platform-owned Shared UI chrome; apps must not restyle — [navigation.md § Ambient material-depth philosophy](../shell/navigation.md#ambient-material-depth-philosophy-locked). Feed inserts **inline day labels** (`MMM-dd` uppercase, e.g. `NOV-29`; same typography as `BoSectionMain` title — 13px / bold / uppercase / normal letter-spacing; Light black / Dark white; left-aligned with Keyword) when the local calendar day changes (`IBoLocaleService` timezone) — not `BoSectionSub` day containers. One continuous vertical rail (soft mask fade at feed top/bottom) with per-event nodes. Newest day first; within a day, latest time first (PE order). Feed row layout: Time tag \| rail + node \| avatar \| fixed status card \| comments (same row, vertically centered).
 - Table pagination: **10** rows per page via `BoGrid` client pagination (`IsPagination`, `PaginationSize=10`). Feed is not paginated.
-- Comments (Table): **2-line clamp** via shared `BoClampedPlainText` (History keeps end-of-line overlay). **Read more** overlays the end of line 2. **Show less** follows the full value after expand. Expanding grows the row height (not BoGrid overlay expand). Short comments omit the toggle. Table columns: Flex; **Comments** `FlexWeight=2`, other columns default 1.
-- Comments (Feed): **same horizontal row** as the event, **outside** the status card (`Role–Name` + Response Status only). Card∶Comments ≈ **1∶3** of remaining width (identical card track every row). `BoClampedPlainText` **1-line** clamp with OverlayLastLine Read more / Show less — Comments use full column width before truncating. When Comments empty/whitespace: **omit** Comments (no label/placeholder); status card track width unchanged.
+- Comments (Table): **2-line clamp** via shared `BoClampedPlainText` (History keeps end-of-line overlay). **Read more** overlays the end of line 2. **Show less** follows the full value after expand. Expanding grows the row height in place with the same subtle vertical height slide as read-only `BoTextArea` ([motion.md](../foundations/motion.md); reduced-motion is instant) — not BoGrid overlay expand. Short comments omit the toggle. Table columns: Flex; **Comments** `FlexWeight=2`, other columns default 1.
+- Comments (Feed): **same horizontal row** as the event, **outside** the status card (`Role–Name` + Response Status only). Card∶Comments ≈ **1∶3** of remaining width (identical card track every row). `BoClampedPlainText` **1-line** clamp with OverlayLastLine Read more / Show less and the same height-slide motion — Comments use full column width before truncating. When Comments empty/whitespace: **omit** Comments (no label/placeholder); status card track width unchanged.
 - Empty: standard empty copy for the active mode.
 - Avatar (Feed only): hybrid — PE returns `UserGUID`; SHARED-UI `BoAvatar` resolves photo via `IBoUserProfilePhotoService` (scoped cache + in-flight coalescing; warm distinct UserGUIDs). Initials fallback from `Name`: **Tertiary** fill; Light **black** / Dark **white** initials (not Primary fill). Do **not** put photo bytes in the History projection. People Picker remains no-photos V1; History Feed is the documented avatar surface for process actors.
-- Host section: `BoProcessHistory` wraps content in `BoSectionMain` with `IsCollapsible="true"` (unbound `Expanded` defaults **true**) — Process View collapse rule ([process-view.md](process-view.md) · [sections.md](../layout/sections.md#process-view-collapse-locked)).
+- Host section: `BoProcessHistory` wraps content in `BoSectionMain` with `IsCollapsible="true"` (unbound `Expanded` defaults **true**); **Summary Mode on the Summary tab is non-collapsible** (see Summary Mode table) — Process View collapse rule ([process-view.md](process-view.md) · [sections.md](../layout/sections.md#process-view-collapse-locked)).
 
 ## Initiation conventions
 

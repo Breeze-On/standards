@@ -144,7 +144,8 @@ When a product application includes (or should include) Process View — **defau
 | Check | Finding if failed |
 | --- | --- |
 | Process View present (or explicit exclusion documented) | Missing mandatory Process View finding |
-| Header, Subtitle, Context Cards, General Information, Process History reviewed | Incomplete Process View review finding |
+| Header, Subtitle, Context Cards, Summary, Request Details, Process History reviewed | Incomplete Process View review finding |
+| Summary first/default; LEFT app slot + platform Open Tasks (`SEC-SUMMARY-TASKS`) + Process History Summary Mode (`SEC-SUMMARY-HISTORY`); Process View UI BD defines Summary composition | Missing/unapproved Summary deviation = platform compliance failure; BD without Summary = incomplete |
 | Context Cards **non-empty**; Status first (`Globe`); preferred Status + 3 | Context Cards compliance failure (zero cards is not stylistic) |
 | People / lookups use `BoFieldReadOnly` + shared resolve; lookups BD `displayFormat`; people DisplayName only via `BoPeopleDisplay` on fields + Context Cards (no email unless requirements explicitly deviate; no People Picker on Process View; no raw GUID as primary label) | Process View people/lookup display finding |
 | Numeric fields Left outside grids / Right inside grid columns | Number alignment finding |

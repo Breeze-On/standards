@@ -139,6 +139,7 @@ Process View standardizes **accent placement and usage** on `BoCardContext` (**3
 | Vibrancy | Context Card accents must be visually distinctive and intentionally vibrant. Avoid excessively muted palettes unless required for accessibility. Apps may ship unique families via SHARED-UI, but must follow the same placement / soft-tile / contrast principles. |
 | Branding / themes | Align Context Card accents through SHARED-UI families (extend tokens/enum when new approved families are needed). Apps must **not** fork card CSS. |
 | Default vs Neutral | Auto-assigned accents for mandatory card sets must **not** silently default everything to Neutral. Neutral is **opt-in**. |
+| Quality / score bands | Context Card accents that express quality or score bands may derive from the **semantic** `danger` / `warning` / `info` / `success` token families (no hard-coded hex). Band → family mapping is documented in [process-view.md § Context Card quality / score bands](../patterns/process-view.md#context-card-quality--score-bands). |
 | Reuse ban | Do **not** reuse `--bo-color-process-context-*` for unrelated badges, alerts, banners, pills, toasts, or buttons. |
 
 ## Non-color shell tokens (current)

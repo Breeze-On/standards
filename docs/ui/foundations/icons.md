@@ -50,15 +50,16 @@ Icons inherit `currentColor` from their control (nav: white / black-selected; bu
 
 | Surface | `Name` | `Variant` | Size | Notes |
 | --- | --- | --- | --- | --- |
-| General Information header tab | `Form` | **Regular** (outlined) | **16** | Default initiation / Process View General Information tab — [initiation-experience.md](../patterns/initiation-experience.md) · [process-view.md](../patterns/process-view.md) |
+| Summary header tab (Process View) | `TextBulletListSquare` | **Regular** (outlined) | **16** | **Org-wide** Process View Summary tab (`TAB-004`, first/default) — [process-view.md](../patterns/process-view.md#summary-tab-locked) |
+| Request Details header tab | `Form` | **Regular** (outlined) | **16** | Default initiation / Process View Request Details tab (`TAB-001`) — [initiation-experience.md](../patterns/initiation-experience.md) · [process-view.md](../patterns/process-view.md) |
 | Process History header tab | `Flowchart` | **Regular** (outlined) | **16** | **Org-wide** for all apps — constant `BoProcessViewRoute.ProcessHistoryIconName` — [process-view.md](../patterns/process-view.md) |
 | Page footer Save | `Save` | **Filled** | **20** (via `BoIconButton`) | Icon-only Save in `BoPageFooterActions` — [page-footer-actions.md](../patterns/page-footer-actions.md) |
 
-Resolver: Fluent Size16 Form may be missing — `BoIconResolver` aliases Form Size 16 → Size 20. `Flowchart` Regular is mapped at 16/20/24/32. Save Filled must be mapped at 16/20/24. Do **not** use `History` for Process History.
+Resolver: Fluent Size16 Form may be missing — `BoIconResolver` aliases Form Size 16 → Size 20. `TextBulletListSquare` Regular must resolve at Size 16 (alias to a mapped size if Fluent lacks 16). `Flowchart` Regular is mapped at 16/20/24/32. Save Filled must be mapped at 16/20/24. Do **not** use `History` for Process History.
 
 ## Process-View Context Card icons (Tier 2 — STANDARD)
 
-Context Cards use Fluent **Regular** glyphs via `BoIcon` at Size **24** (SHARED-UI `BoCardContext`). Product apps supply the `IconName` only — [process-view.md](../patterns/process-view.md). Suggested names below are examples (INV-oriented); accents/hues are app-selected and are **not** Process-View-required colors.
+Context Cards use Fluent **Filled** glyphs via `BoIcon` at Size **24** by default (SHARED-UI `BoCardContext`); Status = `Globe` Filled. Product apps supply the `IconName` only — [process-view.md](../patterns/process-view.md). Suggested names below are examples (INV-oriented); accents/hues are app-selected and are **not** Process-View-required colors.
 
 | Typical fact | Suggested `Name` | Fallback |
 | --- | --- | --- |
@@ -69,7 +70,13 @@ Context Cards use Fluent **Regular** glyphs via `BoIcon` at Size **24** (SHARED-
 | Invoice / total amount | `Money` | — |
 | Context Cards collapse | `ChevronUp` / `ChevronDown` | — |
 
-Resolver must map Size **24** (and **20** when used) for these names with nearest Fluent fallback when a size is missing.
+Resolver must map Size **24** Filled (and **20** when used) for these names with nearest Fluent fallback when a size is missing.
+
+## Process View Summary section icons (Tier 2 — STANDARD)
+
+| Surface | `Name` | `Variant` | Size | Notes |
+| --- | --- | --- | --- | --- |
+| Open Tasks section (`SEC-SUMMARY-TASKS`) | `AppsListDetail` | **Regular** | **16** (section header) | Same glyph as My Tasks on Home / navigation — [process-view.md § Open Tasks](../patterns/process-view.md#open-tasks-sec-summary-tasks) |
 
 ## Default new-application page icons (Tier 2 — STANDARD)
 

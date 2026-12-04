@@ -13,7 +13,7 @@ These are **platform defaults**. Applications may override only when a plan **ex
 | --- | --- |
 | Page | New Request (and later open-process Detail/Edit initiation) |
 | Header | Title + subtitle + **`BoAppHeader.TabsContent`** (`BoTabs`) |
-| First tab | **General Information** |
+| First tab | **Request Details** (`TAB-001`) — initiation only; Process View opens on **Summary** (`TAB-004`) instead — [process-view.md](process-view.md) |
 | Tab icon | Fluent **Form**, `BoIconVariant.Regular` (outlined), Size 16 |
 | First section | **Process Request** (Request Number left, Initiator, Requested Date) — SectionCode `SEC-001`; tab `TAB-001` — [process-request-section.md](process-request-section.md) · [business-definitions.md](../../business-definitions.md) |
 | Shell footer | **On** for initiation pages (`BoAppShell.ShowFooter`) |
@@ -42,10 +42,10 @@ Editable / Disabled person controls use **`DisplayName (Email)`** when the user 
 
 | May override when planned | Still required unless formally excepted |
 | --- | --- |
-| Extra tabs/sections; editable Initiator later | General Information first; Process Request first section |
+| Extra tabs/sections; editable Initiator later | Request Details first; Process Request first section |
 | Additional footer buttons after Submit | Save icon + Submit present unless workflow omits one with justification |
 | Actions area instead of footer | Document why initiation cannot use footer |
-| Alternate tab icon | Prefer Form Regular for General Information |
+| Alternate tab icon | Prefer Form Regular for Request Details |
 
 ## Implementation ownership
 

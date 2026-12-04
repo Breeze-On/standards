@@ -23,6 +23,7 @@ On **Process View** pages, collapse is **mandatory**, not optional:
 - Every `BoSectionMain` / `BoSectionSub` (including `BoGrid`-owned wrappers) **must** set `IsCollapsible="true"`
 - Default `Expanded` remains **true** (sections open on load)
 - Same mount / in-page-navigation rules as below
+- **Exception — Summary tab (`TAB-004`) only:** all Summary `BoSectionMain` / `BoSectionSub` are **non-collapsible** (`IsCollapsible=false`, content always visible). Request Details and Process History tabs remain mandatory-collapsible — [process-view.md § Summary tab exception](../patterns/process-view.md#summary-tab-non-collapsible-exception-locked)
 
 SSOT: [process-view.md](../patterns/process-view.md#body-sections--panel-workspaces-locked).
 

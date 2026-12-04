@@ -78,13 +78,13 @@ Authority: [application-theme-palette.md](ui/foundations/application-theme-palet
 
 Authority: [initiation-experience.md](ui/patterns/initiation-experience.md) · [page-footer-actions.md](ui/patterns/page-footer-actions.md) · [shell.md](ui/shell/shell.md)
 
-- [ ] **General Information** tab exists
-- [ ] General Information is the **first** tab
-- [ ] General Information uses Fluent **Form** Regular (outlined) icon, Size 16
+- [ ] **Request Details** tab (`TAB-001`) exists
+- [ ] Request Details is the **first** tab on initiation
+- [ ] Request Details uses Fluent **Form** Regular (outlined) icon, Size 16
 - [ ] Tabs live in header `BoAppHeader.TabsContent`; body uses matching `BoTabPanels`
 - [ ] **Process Request** section exists
-- [ ] Initiation: Process Request is the **first** section under General Information
-- [ ] Process View: Process Request is the **first** section under **Process History** (not under General Information)
+- [ ] Initiation: Process Request is the **first** section under Request Details
+- [ ] Process View: Process Request is the **first** section under **Process History** (not under Request Details)
 - [ ] Shell footer **enabled** on New Request (`BoAppShell.ShowFooter`)
 - [ ] **`BoPageFooterActions`** implemented in `BoAppFooter` (no Actions-area Save\|Discard on default initiation)
 - [ ] Save uses platform **Save** pattern (`BoButtonVariant.Save`, Filled Save icon, AriaLabel)
@@ -112,7 +112,13 @@ Authority: [process-request-section.md](ui/patterns/process-request-section.md) 
 - [ ] Process View **App Title = `[Request Number] - [Application Name]`**; stacked SubTitle; browser document title = Request Number only — [process-view.md](ui/patterns/process-view.md)
 - [ ] Process View Context Cards: **non-empty** (zero cards = fail); **Status first** (`Globe`); preferred Status + 3 business cards; accents via SHARED-UI palette derivation — [process-view.md](ui/patterns/process-view.md)
 - [ ] Process View people/lookup hydrate: lookups use BD `displayFormat` parity; people use **`BoPeopleDisplay` DisplayName only** (fields + Context Cards) into `BoFieldReadOnly` — not editable `DisplayText`
-- [ ] Architecture review covers Process View Header, Subtitle, Context Cards, General Information, Process History
+- [ ] Architecture review covers Process View Header, Subtitle, Context Cards, Summary, Request Details, Process History
+- [ ] Process View tab order **Summary (`TAB-004`) → Request Details (`TAB-001`) → Process History (`TAB-002`)**; Summary is **required, first, and the default landing tab**
+- [ ] Process View Summary: three-region layout (LEFT app slot; TOP RIGHT platform **Open Tasks** `SEC-SUMMARY-TASKS`; BOTTOM RIGHT Process History Summary Mode `SEC-SUMMARY-HISTORY`)
+- [ ] **Open Tasks is mandatory** and platform-owned — not removed, renamed, replaced, or repurposed (v1: empty ReadOnly grid, page size 2, fixed height, "No items to display", counter 0)
+- [ ] Reserved SECs `SEC-SUMMARY-TASKS` / `SEC-SUMMARY-HISTORY` not reused for app content; any deviation documented, justified, and approved before implementation
+- [ ] Process View UI BD is **incomplete without the Summary composition** (app content, key fields, KPI/score sections; empty regions declared) — [business-definitions.md](business-definitions.md#process-view-summary-composition-compliance)
+- [ ] Read-only empty/null/whitespace values display `-` — [forms.md](ui/controls/forms.md#read-only-empty-values-locked)
 - [ ] Process View sections: every `BoSectionMain` / `BoSectionSub` (including grids) is `IsCollapsible="true"` (default Expanded) — [process-view.md](ui/patterns/process-view.md)
 - [ ] Process View nested panel workspaces: outer Main + `Layout=Content` + Left `BoSectionSub` **Navigation** (ArrowSplit) + Fill topic Subs (EAC parity; not peer Mains; not bare nav; not ArrowSplit on outer Main) — [process-view.md](ui/patterns/process-view.md) · [panels.md](ui/layout/panels.md)
 

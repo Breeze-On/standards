@@ -148,6 +148,7 @@ SSOT: [navigation-motion.md](../shell/navigation-motion.md). Owned by `BoAppShel
 | `BoTabs` indicator | Shared selection travel | Tertiary fill; button corner radius — [shell.md](../shell/shell.md) |
 | Shell route / AE enter | `--bo-route-transition-*` (`150ms` / `ease-out` / `4px`) | [navigation-motion.md](../shell/navigation-motion.md) |
 | Disclosure / expandable | **Disclosure** (`240ms` height + `200ms` opacity) | [expandable-section.md](../layout/expandable-section.md) |
+| `BoClampedPlainText` Read more / Show less | **Disclosure** height timing (`240ms` `ease`); **no opacity** | Subtle vertical slide open/closed in place for both placements (`BlockBelow` read-only `BoTextArea`; `OverlayLastLine` Process History Comments). Reduced-motion: immediate expand/collapse. [forms.md](../controls/forms.md#text-area-botextarea) · [process-history.md](../patterns/process-history.md) |
 | Toast in/out | **Toast in** `220ms` / **Standard** `200ms` out | [overlays.md](../shell/overlays.md) |
 
 Reorder and selection travel share the same easing family so premium interactions feel like one platform.

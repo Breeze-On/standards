@@ -46,7 +46,9 @@ SSOT: [business-definitions.md](../business-definitions.md). **Completion Gating
 SSOT: [process-view.md](patterns/process-view.md).
 
 - [ ] Process View not silently omitted (explicit exclusion required to skip)
-- [ ] Header / Subtitle / Context Cards / General Information / Process History reviewed
+- [ ] Header / Subtitle / Context Cards / Summary / Request Details / Process History reviewed
+- [ ] Tab order Summary (`TAB-004`, first + default) → Request Details (`TAB-001`) → Process History (`TAB-002`); Summary has LEFT app slot + platform Open Tasks (`SEC-SUMMARY-TASKS`) + Process History Summary Mode (`SEC-SUMMARY-HISTORY`); no unapproved deviation or silent omission
+- [ ] Read-only empty/null/whitespace values display `-`
 - [ ] Context Cards **non-empty**; Status first (`Globe`); preferred Status + 3
 - [ ] People / lookups: `BoFieldReadOnly` + shared resolve; lookups BD `displayFormat`; people `BoPeopleDisplay` DisplayName only on fields + Context Cards (no email unless requirements explicitly deviate; no People Picker on Process View; no raw GUID as primary label)
 - [ ] Context Card accents via SHARED-UI (no app card CSS forks)

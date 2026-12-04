@@ -7,7 +7,7 @@ Mandatory baseline section for every BreezeOn product application that creates o
 
 Current reality: contract + naming + layout + field definitions. **Implementation is application-owned** — do **not** ship a SHARED-UI reusable Process Request package/component. Each app owns its Razor, typed model, and persistence so future apps may extend fields, visibility, or editability without breaking other applications.
 
-**Hierarchy identity (hard):** SectionCode `SEC-001` (`BoProcessRequestDefaults.SectionKey`); tab Codes `TAB-001` General Information / `TAB-002` Process History. Labels are presentation only — do **not** use label-shaped keys as identity.
+**Hierarchy identity (hard):** SectionCode `SEC-001` (`BoProcessRequestDefaults.SectionKey`); tab Codes `TAB-001` Request Details / `TAB-002` Process History. Labels are presentation only — do **not** use label-shaped keys as identity.
 
 ## Mandatory placement (Tier 2 — STANDARD)
 
@@ -15,12 +15,12 @@ Current reality: contract + naming + layout + field definitions. **Implementatio
 
 | Layer | Required value |
 | --- | --- |
-| First tab | **General Information** |
+| First tab | **Request Details** |
 | First section within that tab | **Process Request** |
 
-Future applications may add additional tabs and additional sections **below** Process Request inside General Information. They must not move Process Request out of this position on initiation.
+Future applications may add additional tabs and additional sections **below** Process Request inside Request Details. They must not move Process Request out of this position on initiation.
 
-Typical host: the product **New Request** page (and later open-process Detail/Edit). Composition follows the **default initiation experience**: header `BoTabs` (General Information, Form outlined icon) → `BoTabPanels` → sections → rows → fields; shell **footer** Save+Submit via `BoPageFooterActions` — [initiation-experience.md](initiation-experience.md) · [page-footer-actions.md](page-footer-actions.md). Do **not** place an Actions-area Save|Discard on default initiation.
+Typical host: the product **New Request** page (and later open-process Detail/Edit). Composition follows the **default initiation experience**: header `BoTabs` (Request Details, Form outlined icon) → `BoTabPanels` → sections → rows → fields; shell **footer** Save+Submit via `BoPageFooterActions` — [initiation-experience.md](initiation-experience.md) · [page-footer-actions.md](page-footer-actions.md). Do **not** place an Actions-area Save|Discard on default initiation.
 
 ### Process View (locked — do not deviate)
 
@@ -30,7 +30,7 @@ Typical host: the product **New Request** page (and later open-process Detail/Ed
 | First section within that tab | **Process Request** (Request Number, Initiator, Requested Date) |
 | Below Process Request | Process History grid — [process-history.md](process-history.md) |
 
-**Do not** place Process Request under the **General Information** tab on Process View. General Information mirrors initiation Request Details (and other business sections) only. SSOT: [process-view.md](process-view.md) · [process-history.md](process-history.md).
+**Do not** place Process Request under the **Request Details** tab or the **Summary** tab on Process View. Request Details mirrors initiation Request Details (and other business sections) only. SSOT: [process-view.md](process-view.md) · [process-history.md](process-history.md).
 
 ## Required layout
 

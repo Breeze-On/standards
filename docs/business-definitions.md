@@ -155,14 +155,28 @@ SHARED-UI owns these stable strings for cross-app process chrome (implementation
 
 | Code | Label (current) | Constant |
 | --- | --- | --- |
-| `TAB-001` | General Information | `BoProcessViewRoute.GeneralInformationTabKey` |
+| `TAB-001` | Request Details | `BoProcessViewRoute.RequestDetailsTabKey` (alias `GeneralInformationTabKey`) |
 | `TAB-002` | Process History | `BoProcessViewRoute.ProcessHistoryTabKey` |
 | `TAB-003` | Additional Information | `BoProcessHistoryCommentsDefaults.TabKey` |
+| `TAB-004` | Summary | `BoProcessViewRoute.SummaryTabKey` (first + default tab) |
 | `SEC-001` | Process Request | `BoProcessRequestDefaults.SectionKey` |
 | `SEC-002` | Additional Information (comments section) | `BoProcessHistoryCommentsDefaults.SectionKey` |
+| `SEC-SUMMARY-TASKS` | Open Tasks | `BoProcessViewSummaryDefaults.OpenTasksSectionKey` (platform-owned) |
+| `SEC-SUMMARY-HISTORY` | Process History (Summary Mode) | `BoProcessViewSummaryDefaults.ProcessHistorySectionKey` (platform-owned) |
 | `FIELD-PHC-001` | Comments (process history action comments) | `BoProcessHistoryCommentsDefaults.FieldKey` |
 
-Application panels assign further `SEC-*` / `ROW-*` / `FIELD-*` Codes within their UI BD without colliding with the reserved set above where those nodes are shared.
+Application panels assign further `SEC-*` / `ROW-*` / `FIELD-*` Codes within their UI BD without colliding with the reserved set above where those nodes are shared. Apps must not reuse `SEC-SUMMARY-TASKS` / `SEC-SUMMARY-HISTORY` for app content.
+
+### Process View Summary composition compliance
+
+Every application **Process View** UI BD **must define the Summary composition** (`TAB-004`) — [process-view.md § Summary tab](ui/patterns/process-view.md#summary-tab-locked). A Process View UI BD without it is **incomplete** (not Done).
+
+The Summary definition must:
+
+- Identify **app-specific content** in the LEFT slot (section Codes + labels), including **key fields** and any **KPI / score sections**.
+- Reference the platform-reserved regions `SEC-SUMMARY-TASKS` (Open Tasks) and `SEC-SUMMARY-HISTORY` (Process History, Summary Mode) without renaming or repurposing them.
+- **Declare empty regions intentionally** (e.g. an app slot with no content yet) — never omit them silently.
+- Keep mandatory tab order Summary (`TAB-004`) → Request Details (`TAB-001`) → Process History (`TAB-002`).
 
 ### Label mapping (hard standard)
 

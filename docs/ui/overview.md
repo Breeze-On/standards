@@ -81,7 +81,7 @@ Legacy words map onto tiers: "locked" / "hard standard" / **MUST** → Tier 1; "
 | [patterns/import-summary.md](patterns/import-summary.md) | Import Summary review dialog (`BoImportSummaryDialog`) — Changes Summary + Errors/Warnings; explicit confirm |
 | [patterns/validation-summary.md](patterns/validation-summary.md) | Validation Summary (`BoValidationSummary`) — live-editor collapsible errors above grids/Shuffle; Adoption Matrix; [ADR-021](../../decisions/ADR-021-validation-summary-experience.md) |
 | [patterns/ux-conventions.md](patterns/ux-conventions.md) | Cross-control UX conventions — placeholders, truncation, disabled/read-only, navigation state, Page Freeze summary, UX Compliance Review |
-| [patterns/process-request-section.md](patterns/process-request-section.md) | Mandatory **Process Request** section (General Information tab; Initiator + Requested Date); application-owned implementation |
+| [patterns/process-request-section.md](patterns/process-request-section.md) | Mandatory **Process Request** section (Request Details tab; Initiator + Requested Date); application-owned implementation |
 | [patterns/initiation-experience.md](patterns/initiation-experience.md) | Default New Request initiation chrome (Form icon, footer Save+Submit, Process Request) |
 | [patterns/page-footer-actions.md](patterns/page-footer-actions.md) | Shell footer **`BoPageFooterActions`** (Save Filled icon + Submit Primary) |
 | [patterns/process-persistence.md](patterns/process-persistence.md) | Save/Submit → PE `CreateProcessAsync` + extension + Process History; freeze ≥1500ms; redirect to Process View |

@@ -275,6 +275,10 @@ Success bar: routine saved-value / history suggestions stay off for admin text/n
 
 **Forbidden:** Ad-hoc `ToString("0")`, invariant raw decimals, dropping currency/grouping, raw `UserGUID` as the primary people label, or Description-only hydrate when BD `displayFormat` is `code-description`. If using `BoFieldReadOnly` for a number, the host **must** call `BoNumberDisplay.Format` with identical metadata — prefer the typed control instead.
 
+### Read-only empty values (locked)
+
+Read-only surfaces display **`-`** (ASCII hyphen-minus, U+002D) when the value is empty, null, or whitespace-only — **never blank**. Applies to `BoFieldReadOnly`, typed `ReadOnly` paths (`BoTextField`, `BoNumberField`, `BoDateField`, `BoDropDownList`, `BoPeoplePicker` read-only / people display), and Process View header Context Card values. `BoTextArea` `ReadOnly` follows the same rule for empty values. The placeholder is display-only (not stored, not part of `Value`, not a validation signal); no en/em dash, "N/A", or app-specific substitute. Overflow `title` is not emitted for the placeholder. Cross-links: [process-view.md](../patterns/process-view.md) · [ux-conventions.md § Read-only empty values](../patterns/ux-conventions.md#read-only-empty-values-locked).
+
 ## Read-Only Field (`BoFieldReadOnly`)
 
 **Display name:** Read-Only Field.  
@@ -285,7 +289,7 @@ Flat **display-only** companion for read views. Always shows **already-formatted
 | Parameter | Role |
 | --- | --- |
 | `Label` | Field label text — **same chrome as Text Field** (10px bold uppercase, field-label color) |
-| `Value` | Pre-formatted display string; null/whitespace → blank |
+| `Value` | Pre-formatted display string; null/whitespace → displays **`-`** ([Read-only empty values](#read-only-empty-values-locked)) |
 | `FieldKey` | Stable typed DTO / entity property identifier (mapping metadata only) |
 | `IsWrapping` | When **false** (default): single-line ellipsis; native `title` **only when truncated** (Shared UI `bo-popup.js` / `.bo-field__value--truncate`). When **true**: `pre-wrap` wrap, no truncation, no overflow title |
 | `IsHidden` | Chrome hidden; layout collapses by default |
@@ -436,9 +440,9 @@ When `ReadOnly`: flat multiline display (not a non-editable Fluent textarea) wit
 | --- | --- |
 | Max height | Same as editable **initial** height (6 visible rows / `BoTextAreaRules.InitialHeightCss`) — this is the read-only **ceiling**, not a forced box |
 | Shorter values | Height **adapts to content** (no empty 6-row hole) |
-| Longer values | Clamp to the max height; shared **Read more** / **Show less** (`BoClampedPlainText`) on a **new line below** the clamped body, **left-aligned** (not end-of-line overlay); expand grows in place |
+| Longer values | Clamp to the max height; shared **Read more** / **Show less** (`BoClampedPlainText`) on a **new line below** the clamped body, **left-aligned** (not end-of-line overlay); expand grows in place with a subtle vertical height slide ([motion.md](../foundations/motion.md)); `prefers-reduced-motion: reduce` changes state immediately |
 | Truncation tooltip | **No** native `title` / hover tooltip when truncated — the toggle is the only expand affordance |
-| Shared control | Same `BoClampedPlainText` as Process History Comments (not a product-local fork). Text Area uses `TogglePlacement=BlockBelow` and `ShowOverflowTitle=false`; History keeps end-of-line overlay + title defaults |
+| Shared control | Same `BoClampedPlainText` as Process History Comments (not a product-local fork). Text Area uses `TogglePlacement=BlockBelow` and `ShowOverflowTitle=false`; History keeps end-of-line overlay + title defaults. Both placements share the same height-slide motion |
 
 #### Read-only label divider (locked)
 
