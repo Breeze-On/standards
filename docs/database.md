@@ -392,9 +392,19 @@ Org rule for every schema owner (ADR-031):
 2. **`sql/current_model.sql` is the only rebuild artifact.** Regenerated from allowlisted sources with a **metadata-driven owned-schema cleanup prologue** ([templates/sql/owned-schema-cleanup.sql](../templates/sql/owned-schema-cleanup.sql)); never hand-edit; zero seed data.
 3. **Deploy through one consolidated script.** Local init / `dev-reset` applies each owner’s consolidated script (EAC, then PE, then app). Committed `sql/current_model.sql` is refreshed via export in the same change set as source/allowlist edits.
 4. **Ordering is explicit (first-class allowlist).** Maintain a deterministic CREATE-order list. A source file is not deployable until intentionally listed. Cleanup is metadata-driven (no hardcoded drop object lists). Cleanup also drops **inbound FKs from non-owned schemas** that still reference owned tables (heals obsolete cross-owner hard FKs so owned tables can drop).
-5. **Logging lists sources.** Generation must print (and embed in the consolidated header) cleanup schemas and included sources.
-6. **Local fail-fast.** Consolidation must **fail** on orphan/missing allowlist entries. CI must fail if `current_model.sql` drifts or idempotency fails (triple-apply harness).
+5. **Logging lists sources.** Generation must print (and embed in the consolidated header) cleanup schemas and included sources. Header metadata must be **deterministic** (no timestamps, machine/user-specific, or other volatile content).
+6. **Local fail-fast + Schema Rebuild governance.** Consolidation must **fail** on orphan/missing allowlist entries. Currency is enforced by export + mandatory pre-push; rebuildability/rerunnability by local `test-schema-rebuild` when schema rebuild behavior changes ([testing.md](testing.md)). **GitHub Actions are not part of schema rebuild governance.**
 7. **Hosted populated DBs** evolve via `migration_scripts/` only — never by replaying migrations to reconstruct, and never treat migrations as SSOT. See [Platform schema evolution (hosted)](#platform-schema-evolution-hosted).
+
+### Schema Rebuild governance (Layers 1–3)
+
+| Layer | Command / mechanism | Guarantee |
+| --- | --- | --- |
+| **1 Export (primary)** | `.\scripts\export-schema-rebuild.ps1` | `sql/current_model.sql` stays current and deterministic |
+| **2 Pre-push (mandatory)** | `.\scripts\install-schema-governance-hooks.ps1` → `.githooks/pre-push` | Stale rebuild script cannot be pushed |
+| **3 Local rebuild** | `.\scripts\test-schema-rebuild.ps1` | Clean multi-apply + smoke objects (when schema-affecting) |
+
+Shared harness: [templates/sql/](../templates/sql/README.md). Every schema-owning repository consumes the **same** STANDARDS implementation; EAC allowlist/manifest are **inputs**, not a separate governance product. Bootstrap/setup **must** run `install-schema-governance-hooks.ps1` by default.
 
 ### Definition of Done (schema change)
 
@@ -402,13 +412,15 @@ A database-object change is incomplete unless:
 
 1. The object is implemented under `sql/current_model/` (and `docs/db-model.md` updated).
 2. **Deployment allowlist / aggregation order is updated** (object absent from the allowlist = incomplete — not “if required”).
-3. **`sql/current_model.sql` is regenerated** from the allowlisted sources (never hand-patched) and included in the same change set.
-4. Seed aggregation is updated if required (see Seed Maintenance Standard).
-5. Product and STANDARDS documentation reflect current reality.
+3. **`sql/current_model.sql` is regenerated** via `export-schema-rebuild` (never hand-patched) and included in the same change set.
+4. **Layer 3** `test-schema-rebuild` has been run when the change affects schema rebuild behavior (see [testing.md](testing.md)).
+5. Seed aggregation is updated if required (see Seed Maintenance Standard).
+6. Product and STANDARDS documentation reflect current reality.
+7. Schema governance hooks are installed (platform standard; not optional).
 
 ## EAC Framework Synchronization
 
-Platform standard for EAC-owned `Identity` + `Security` + `System` (ADR-031). Enforced by local consolidator fail-fast + CI drift/idempotency gates ([testing.md](testing.md)).
+Platform standard for EAC-owned `Identity` + `Security` + `System` (ADR-031). Enforced by the same Schema Rebuild governance layers (export + pre-push + local rebuild) with EAC-specific allowlist and `sql/framework-required-objects.json` inputs ([testing.md](testing.md)).
 
 ### Deployment chain
 
@@ -449,7 +461,7 @@ After EAC framework DDL lands, consumer apps must run **`dev-reset`** (not `dev-
 
 - `sql/current_model/` holds editable per-object sources; **`sql/current_model.sql` is the only supported rebuild/execution SSOT artifact** (ADR-031).
 - One script per table or discrete object; **zero seed data** in model scripts.
-- Consolidated scripts begin with **metadata-driven owned-schema cleanup**, then create the latest model. Re-apply must be idempotent (validated by triple-apply CI).
+- Consolidated scripts begin with **metadata-driven owned-schema cleanup**, then create the latest model. Re-apply must be idempotent (validated by local `test-schema-rebuild` when schema rebuild behavior changes).
 - **Do not** DROP+CREATE re-apply `current_model` (platform Identity/Security or product) against a **populated** hosted / customer database that already has cross-schema application FKs — that is **not** safe and is **not** idempotent in multi-schema reality.
 - Include schema-creation scripts as needed (e.g. `00_schema_*.sql`).
 - Use Transact-SQL idioms appropriate for Azure SQL (`IF OBJECT_ID` / `sys.schemas`, `IDENTITY`, `GO` batches as needed).

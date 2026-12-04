@@ -3,20 +3,25 @@
 
 Owner: Documentation
 
-**Status:** Partially defined — EAC framework sync slice, mandatory validation progression / navigability (ADR-029), **and** business exclusion lifecycle (ADR-030). Broader org-wide testing standards remain otherwise not yet formalized.
+**Status:** Partially defined — Schema Rebuild governance (ADR-031), mandatory validation progression / navigability (ADR-029), **and** business exclusion lifecycle (ADR-030). Broader org-wide testing standards remain otherwise not yet formalized.
 
-## EAC framework deploy validation (current)
+## Schema Rebuild governance (current)
 
-For EAC framework SQL / allowlist synchronization ([database.md](database.md) § EAC Framework Synchronization):
+Authority: [database.md](database.md) § Schema Rebuild governance · [ADR-031](../decisions/ADR-031-schema-ownership-and-current-model-ssot.md) · [templates/sql/README.md](../templates/sql/README.md).
+
+Official three-layer model (**local-first**; GitHub Actions are **not** part of this governance):
 
 | Layer | Role |
 | --- | --- |
-| **Local consolidator fail-fast** | **Primary** — `dev-reset`, `export-current-model`, and consolidation generation fail when a `sql/current_model` source is not allowlisted or an allowlist entry is missing. |
-| **Post-reset required-object smoke** | Defense in depth — `OBJECT_ID` checks from `sql/framework-required-objects.json` before seed. |
-| **EAC CI (`framework-sync` workflow)** | Drift gate (allowlist ↔ folder ↔ committed `current_model.sql`, no `current-state.sql`) + SQL triple-apply idempotency for EAC `current_model.sql` (ADR-031). |
-| **Owner CI (`current-model` workflows)** | PE / INV / QCR: regenerate-diff drift gate + triple-apply idempotency against clean SQL. |
+| **1 — Export validation (primary)** | `export-schema-rebuild` — deterministic regeneration of `sql/current_model.sql`; fail-fast on allowlist / source / forbidden `current-state.sql` / missing framework inputs. |
+| **2 — Mandatory pre-push** | Platform hook via `install-schema-governance-hooks.ps1` — regenerates and compares; blocks push if the rebuild script is stale. No SQL Server / Docker / network / GitHub. |
+| **3 — Local rebuild validation** | `test-schema-rebuild` — multi-apply on local SQL + smoke objects when schema rebuild behavior changes. |
 
-CI does not replace local fail-fast. Consumer bootstrap must not be the first detector of missing framework objects.
+**Layer 3 required when:** DDL / table / view / procedure / function / ownership / allowlist / owned-schema cleanup / export or generation logic changes.
+
+**Layer 3 not required when:** README / docs-only / UI / unrelated app code / unrelated maintenance.
+
+EAC post-reset required-object smoke (`sql/framework-required-objects.json`) remains defense in depth before seed. Consumer bootstrap must not be the first detector of missing framework objects.
 
 ## Mandatory validation progression (current)
 

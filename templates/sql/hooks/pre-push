@@ -1,0 +1,19 @@
+#!/bin/sh
+# Schema Rebuild governance — Layer 2 (mandatory platform pre-push).
+# Installed via STANDARDS templates/sql/install-schema-governance-hooks.ps1
+set -e
+REPO_ROOT=$(git rev-parse --show-toplevel)
+ASSERT="$REPO_ROOT/scripts/assert-schema-rebuild-current.ps1"
+if [ ! -f "$ASSERT" ]; then
+  echo "Schema governance: missing $ASSERT" >&2
+  echo "Run: pwsh -File <STANDARDS>/templates/sql/install-schema-governance-hooks.ps1 -RepoRoot \"$REPO_ROOT\"" >&2
+  exit 1
+fi
+if command -v pwsh >/dev/null 2>&1; then
+  pwsh -NoProfile -ExecutionPolicy Bypass -File "$ASSERT"
+elif command -v powershell >/dev/null 2>&1; then
+  powershell -NoProfile -ExecutionPolicy Bypass -File "$ASSERT"
+else
+  echo "Schema governance: pwsh/powershell required for pre-push validation." >&2
+  exit 1
+fi

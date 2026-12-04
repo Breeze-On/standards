@@ -51,5 +51,10 @@ Each owner’s consolidated `sql/current_model.sql` begins with a **metadata-dri
 
 - Identity/Security DDL moves from SHARED-UI into EAC; Global container and `P_GET_ProcessTable` move fully into Process Engine.
 - App → `Global.Process` hard FKs are removed.
-- CI must triple-apply each owner’s `current_model.sql` and fail on drift when sources change without regenerating the consolidated script.
-- New applications scaffold `sql/current_model/` + `sql/current_model.sql` on day one.
+- **Schema Rebuild governance is local-first** (not GitHub Actions):
+  1. **Export validation** — deterministic `export-schema-rebuild` keeps `sql/current_model.sql` current.
+  2. **Mandatory pre-push validation** — platform hook via `install-schema-governance-hooks.ps1` blocks a stale rebuild script from leaving the workstation.
+  3. **Local rebuild validation** — `test-schema-rebuild` multi-applies against local SQL when schema rebuild behavior changes.
+- Generation of `sql/current_model.sql` must be **deterministic** (no timestamps or other volatile metadata).
+- New applications scaffold `sql/current_model/` + `sql/current_model.sql` on day one and install schema governance hooks during bootstrap/setup.
+- Hosted environments evolve through **migrations**, not by replaying `current_model.sql` on populated databases.
