@@ -50,12 +50,12 @@ Icons inherit `currentColor` from their control (nav: white / black-selected; bu
 
 | Surface | `Name` | `Variant` | Size | Notes |
 | --- | --- | --- | --- | --- |
-| Summary header tab (Process View) | `TextBulletListSquare` | **Regular** (outlined) | **16** | **Org-wide** Process View Summary tab (`TAB-004`, first/default) — [process-view.md](../patterns/process-view.md#summary-tab-locked) |
+| Summary header tab (Process View) | `SlideTextSparkle` | **Regular** (outlined) | **16** | **Org-wide** Process View Summary tab (`TAB-004`, first/default) — [process-view.md](../patterns/process-view.md#summary-tab-locked) |
 | Request Details header tab | `Form` | **Regular** (outlined) | **16** | Default initiation / Process View Request Details tab (`TAB-001`) — [initiation-experience.md](../patterns/initiation-experience.md) · [process-view.md](../patterns/process-view.md) |
 | Process History header tab | `Flowchart` | **Regular** (outlined) | **16** | **Org-wide** for all apps — constant `BoProcessViewRoute.ProcessHistoryIconName` — [process-view.md](../patterns/process-view.md) |
 | Page footer Save | `Save` | **Filled** | **20** (via `BoIconButton`) | Icon-only Save in `BoPageFooterActions` — [page-footer-actions.md](../patterns/page-footer-actions.md) |
 
-Resolver: Fluent Size16 Form may be missing — `BoIconResolver` aliases Form Size 16 → Size 20. `TextBulletListSquare` Regular must resolve at Size 16 (alias to a mapped size if Fluent lacks 16). `Flowchart` Regular is mapped at 16/20/24/32. Save Filled must be mapped at 16/20/24. Do **not** use `History` for Process History.
+Resolver: Fluent Size16 Form may be missing — `BoIconResolver` aliases Form Size 16 → Size 20. `SlideTextSparkle` Regular is mapped at 16/20/24. `Flowchart` Regular is mapped at 16/20/24/32. Save Filled must be mapped at 16/20/24. Do **not** use `History` for Process History.
 
 ## Process-View Context Card icons (Tier 2 — STANDARD)
 
