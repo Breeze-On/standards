@@ -14,8 +14,8 @@ BreezeOn product host for invoice approval. Consumes `BreezeOn.UI` (AuthN, AuthZ
 | Surface | Behavior |
 | --- | --- |
 | Home | `BoNavHub` with cards: New Request, Status Report, My Tasks (listed when AE resolved; entry still AttributeCode-gated); links preserve `AE` via `IBoApplicationContextNavigation` |
-| `/new-request` | Header tabs **General Information** + **Additional Information**; **Process Request** then **Request Details** then **Invoice Details** (`BoGrid` Inline Edit, DE `products`, historical `UnitCost` snapshot, UI-only Total Cost + `BoGrid` aggregate footer; currency ISO from process Budget `CurrencyCode`); shell footer **Save** / **Submit** → Process Engine `CreateProcessAsync` then `[BREEZEON-CORP-FIN-INV].[Process]` + meaningful `[InvoiceDetails]` rows → Process View ([process-persistence.md](../../docs/ui/patterns/process-persistence.md)); DE lookup via SHARED-UI `IBoDataEntityLookupQueries`; AttributeCode gate after AE |
-| `/process-view` | Terminal read-only Process View (`AE` + `PGUID`); App Title = `[Request Number] - [Application Name]`; stacked contextual SubTitle + Context Cards (**INV accent choice:** Blue / Turquoise / Purple / Green — application decision, not a Process-View color mandate); **General Information** = Request Details + Invoice Details `BoGrid` ReadOnly; **Process History** = Process Request (first) + history grid — [process-view.md](../../docs/ui/patterns/process-view.md) |
+| `/new-request` | Header tabs **Request Details** + **Additional Information**; **Process Request** then **Request Details** then **Invoice Details** (`BoGrid` Inline Edit, DE `products`, historical `UnitCost` snapshot, UI-only Total Cost + `BoGrid` aggregate footer; currency ISO from process Budget `CurrencyCode`); shell footer **Save** / **Submit** → Process Engine `CreateProcessAsync` then `[BREEZEON-CORP-FIN-INV].[Process]` + meaningful `[InvoiceDetails]` rows → Process View ([process-persistence.md](../../docs/ui/patterns/process-persistence.md)); DE lookup via SHARED-UI `IBoDataEntityLookupQueries`; AttributeCode gate after AE |
+| `/process-view` | Terminal read-only Process View (`AE` + `PGUID`); App Title = `[Request Number] - [Application Name]`; stacked contextual SubTitle + Context Cards (**INV accent choice:** Blue / Turquoise / Purple / Green — application decision, not a Process-View color mandate); tabs **Summary** (`TAB-004`, first/default; LEFT Invoice / Purpose of Service / Invoice Details + platform Open Tasks + History Summary Mode) → **Request Details** → **Process History** (Process Request first + full history) — [process-view.md](../../docs/ui/patterns/process-view.md) |
 | `/status-report`, `/my-tasks` | Empty `BoCard` (`MarginDensity=Content`); footer off; AttributeCode gates **after** AE establishment |
 | `/select-context` | Multi-visible-context picker (`BoContextSelection`): Home-style AppTitle + brand panel; informational header card; compact icon/label BE cards |
 | `/application-error` | Generic `BoApplicationError` — outside AE bootstrap chain; no title/message query transport |
@@ -26,7 +26,11 @@ BreezeOn product host for invoice approval. Consumes `BreezeOn.UI` (AuthN, AuthZ
 
 ## UI Business Definitions
 
-Panel structure / display / UI validation SSOT for New Request (`PanelInitiation`): product [`docs/business-definitions/INV.panel-PanelInitiation.ui-business-definition.json`](https://github.com/Breeze-On/breezeon-corp-fin-inv/blob/main/docs/business-definitions/INV.panel-PanelInitiation.ui-business-definition.json). Org standard: [`docs/business-definitions.md`](../../docs/business-definitions.md).
+Panel structure / display / UI validation SSOT:
+- New Request (`PanelInitiation`): product [`docs/business-definitions/INV.panel-PanelInitiation.ui-business-definition.json`](https://github.com/Breeze-On/breezeon-corp-fin-inv/blob/main/docs/business-definitions/INV.panel-PanelInitiation.ui-business-definition.json)
+- Process View (`PanelProcessView`, includes Summary composition): product [`docs/business-definitions/INV.panel-PanelProcessView.ui-business-definition.json`](https://github.com/Breeze-On/breezeon-corp-fin-inv/blob/main/docs/business-definitions/INV.panel-PanelProcessView.ui-business-definition.json)
+
+Org standard: [`docs/business-definitions.md`](../../docs/business-definitions.md).
 
 ## Related
 
