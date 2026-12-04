@@ -34,6 +34,7 @@ Shared UI owns platform scrollbar chrome exclusively via **`.bo-scroll`**. Metri
 | Consumer | Every primary scrollport must **directly use `.bo-scroll`** or **consume a Shared UI scroll host** that applies `.bo-scroll` |
 | Product ban | QCR, INV, EAC, Gallery, and future apps must not implement scrollbar CSS |
 | Card-edge placement | When the bar must sit at the floating-card edge, **padding lives on the scroll container** (same node as `overflow: auto`) — do not pad a parent while scrolling a child |
+| Stable gutter | `.bo-scroll` sets **`scrollbar-gutter: stable`** so classic vertical bars reserve width up front — overflow must not shrink `clientWidth` or horizontally shift fields/controls when the bar appears |
 
 **Secondary overflow** (DDL lists, dialogs, nav link lists, grid horizontal scroll, etc.) remains deferred until Shared UI promotes them to primary; products still must not invent chrome for them.
 
