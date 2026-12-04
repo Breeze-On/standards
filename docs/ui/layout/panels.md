@@ -73,7 +73,7 @@ Generic independently scrolling regions. **Not** owned by `BoAppBody` — reusab
 | `Layout` | `BoPanelHost` | `Workspace` (default) or `Content` — see [Content-sized host](#content-sized-host-locked) |
 | `Class` / `Style` | both | Escape hatches |
 
-**Scrolling (Workspace):** each panel scrolls in `.bo-panel__scroll`. Host does not scroll. When a **visible** Workspace host is under `BoAppBody`, body scroll is suppressed (same exception class as Home hub). Hosts inside **hidden** keep-alive tab panels must not disable body scroll for other tabs.
+**Scrolling (Workspace):** each panel scrolls in `.bo-panel__scroll`, a **primary scrollport** that applies Shared UI **`.bo-scroll`** (scrollbar chrome SSOT — same metrics as `BoAppBody` / New Request). Host does not scroll. Product apps must not style panel scrollbars. When a **visible** Workspace host is under `BoAppBody`, body scroll is suppressed (same exception class as Home hub). Hosts inside **hidden** keep-alive tab panels must not disable body scroll for other tabs. Scrollbar ownership: [shell.md § Scrollbar chrome](../shell/shell.md#scrollbar-chrome-locked--boscroll-ssot).
 
 ### Content-sized host (locked)
 

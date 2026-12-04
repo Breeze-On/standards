@@ -180,12 +180,12 @@ Applies **only** to the Process View Summary tab (not a general layout pattern):
 - The three regions are three peer **`BoShellCard`** containers (`MarginDensity.None`): **left** (app slot), **Open Tasks**, and **History** — same shell primitive as Main Layout floating cards, not nested CSS card clones.
 - Gaps between the shells are **4px** (horizontal and vertical) via the Summary grid — nested region shells keep **`margin: 0`** so they do not inherit the body-slot `.bo-app-shell__body .bo-shell-card` shell-margin rule (which would double gaps).
 - **Outside** spacing to shell chrome matches other pages: the transparent body host keeps `--bo-space-shell-margin` (**4px**), including the header↔body gap.
-- **Inside** padding on each region shell equals normal body-card content inset (`.bo-app-body` → `--bo-space-md`). Header card padding remains the documented Process View / header exception — [shell.md](../shell/shell.md#header-card-padding-locked).
-- **Left** shell stretches to the full available Summary height and owns internal scroll.
-- **Open Tasks** (top-right) is **content-sized** (`auto` row) — hug grid + pager; do not force equal half-height with History.
-- **History** (bottom-right) takes the **remaining** right-column height (`1fr`) and owns internal scroll (Feed).
+- **Inside** padding on each region equals normal body-card content inset (`.bo-app-body` → `--bo-space-md`) and lives on the **region scroll host** (same node as `overflow: auto` / `.bo-scroll`) so the scrollbar sits at the region card edge — [shell.md § Scrollbar chrome](../shell/shell.md#scrollbar-chrome-locked--boscroll-ssot). Header card padding remains the documented Process View / header exception — [shell.md](../shell/shell.md#header-card-padding-locked).
+- **Left** shell stretches to the full available Summary height; primary scrollport = left `__card-scroll` + `.bo-scroll`.
+- **Open Tasks** (top-right) is **content-sized** (`auto` row) — hug grid + pager; do not force equal half-height with History. Host still uses `.bo-scroll` when it overflows.
+- **History** (bottom-right) takes the **remaining** right-column height (`1fr`); primary scrollport = History `__card-scroll` + `.bo-scroll`.
 - While Summary is the **active** tab, the outer body `BoShellCard` is a **transparent height host only** (no competing border / background / shadow); the three region shells are the only visible card peers. Other Process View tabs keep the normal body shell chrome.
-- Prefer **no page-level scroll** on Summary; overflow is handled inside the shells.
+- Prefer **no page-level scroll** on Summary; overflow is handled inside the shells (primary scrollports).
 - The **History Summary shell** fills the **full width** of its (right/bottom) region.
 
 #### Summary tab non-collapsible exception (locked)

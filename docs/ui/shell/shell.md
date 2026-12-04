@@ -22,6 +22,23 @@ Route / Application Context page transitions are injected automatically through 
 
 `BoShellCard` provides floating card chrome (border, shadow, `card-container-background`); margin density Shell/Content/None. Token names: [tokens.md](../foundations/tokens.md). Shell floating cards use `--bo-space-shell-margin` (**4px**) for outer and inter-region gaps; nav right, header bottom, and footer top stay **0** so gaps are not doubled. When `ShowFooter` is false, the body card still keeps a full shell margin below it.
 
+### Scrollbar chrome (locked) — `.bo-scroll` SSOT
+
+Shared UI owns platform scrollbar chrome exclusively via **`.bo-scroll`**. Metrics match the lived `.bo-app-body` / New Request recipe (thin track, card-border thumb, full pill + padding-box clip, hover → text-muted). **No product redesign** and **no product-local** `::-webkit-scrollbar` / `scrollbar-width` / `scrollbar-color`.
+
+| Rule | Expectation |
+| --- | --- |
+| SSOT | `.bo-scroll` is the Single Source of Truth for scrollbar chrome — not an optional utility |
+| Primary scrollport | Any Shared UI–owned surface whose primary overflow scrollbar is part of shell/card/panel chrome |
+| Ownership | Shared UI **identifies and owns** primary scrollports; when a new surface becomes primary, it adopts `.bo-scroll` (directly or via a Shared UI host) in the **same change set** |
+| Consumer | Every primary scrollport must **directly use `.bo-scroll`** or **consume a Shared UI scroll host** that applies `.bo-scroll` |
+| Product ban | QCR, INV, EAC, Gallery, and future apps must not implement scrollbar CSS |
+| Card-edge placement | When the bar must sit at the floating-card edge, **padding lives on the scroll container** (same node as `overflow: auto`) — do not pad a parent while scrolling a child |
+
+**Secondary overflow** (DDL lists, dialogs, nav link lists, grid horizontal scroll, etc.) remains deferred until Shared UI promotes them to primary; products still must not invent chrome for them.
+
+Cross-links: [panels.md](../layout/panels.md) (`.bo-panel__scroll`) · [process-view.md](../patterns/process-view.md) (Summary region scroll hosts).
+
 **Left-nav card exception (locked):** the nav `BoShellCard` paints platform surface depth on a fixed expanded-width **artboard** (Primary→darkened Primary gradient, upper-left ambient shading, A1 wireframe SVG) behind nav content. Collapsed width **crops** that artboard (same artwork — never a second composition). Home hub uses a flat tertiary-tinted surface (no L→R gradient), the **same ambient origin** at **1.5×** left-nav strength (**locked**), and a quieter dot matrix — **no** architectural wireframe on the hub — [navigation.md](navigation.md) § Nav surface treatment · Home Background below.
 
 Public `Bo*` API / host-integration parameters: [breezeon-system-shared-ui `docs/public-component-api.md`](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md). UX/behavior SSOT remains this STANDARDS `docs/ui/` tree.
