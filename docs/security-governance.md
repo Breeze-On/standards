@@ -74,6 +74,25 @@ Coordinate version movement without extra governance:
 
 Optional later maturity (not required today): Central Package Management, `packages.lock.json`.
 
+### Framework Package Review
+
+Named procedure for clearing **NU1510** (framework-provided package already available; direct `PackageReference` is unnecessary) on .NET 10+.
+
+**Trigger:** `dotnet restore` / build reports **NU1510** for one or more direct `PackageReference` items.
+
+**Steps:**
+
+1. Note the project's **SDK** (`Microsoft.NET.Sdk.Web`, `Microsoft.NET.Sdk.Razor`, `Microsoft.NET.Sdk`, …) and any **direct** `FrameworkReference` (for example `Microsoft.AspNetCore.App`). Web SDK implies AspNetCore; Razor/class libraries that need AspNetCore APIs keep an explicit `FrameworkReference`.
+2. Treat each **NU1510** package id as proof that the assembly is supplied by the target framework / shared framework for that project. Remove **only** those direct `PackageReference` lines.
+3. Re-restore the owning project, then consumer apps in the [update-wave](#dependency-update-wave-convention) order (Shared UI first, then EAC / INV / QCR / ENGINE and other hosts).
+4. Confirm **zero NU1510** and that build still succeeds. No functional or version-bump changes belong in this procedure.
+
+**Do not:**
+
+- Remove packages that did **not** raise NU1510 (for example `Microsoft.AspNetCore.Authentication.OpenIdConnect`, EF Core, SqlClient, Fluent UI, Graph).
+- Add a `FrameworkReference` solely so console/tool projects can prune `Microsoft.Extensions.*` references.
+- Suppress NU1510 with `NoWarn` instead of removing the redundant reference.
+
 ---
 
 ## Repository expectations

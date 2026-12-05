@@ -43,6 +43,8 @@ Applications that own schema must keep `sql/current_model/` and `docs/db-model.m
 
 NuGet / Actions dependency hygiene, severity policy, remediation order, and Dependabot expectations: [security-governance.md](security-governance.md). Product repos keep thin pointers; do not duplicate the policy.
 
+When restore/build reports **NU1510** (redundant framework-provided `PackageReference`), follow **Framework Package Review** in [security-governance.md](security-governance.md#framework-package-review) — remove only NU1510-proven references; Shared UI first, then verify consumers.
+
 ## Documentation
 
 Engineering changes that affect how others run or understand the app must update that repo’s README / README_AI per [documentation standards](documentation.md). Cross-cutting or new implemented systems must update STANDARDS `architecture/` in the same change set when applicable. Architectural decision changes must update or supersede ADRs in the same change set.
