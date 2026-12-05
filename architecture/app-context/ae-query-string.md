@@ -25,6 +25,8 @@ Always preserve `AE` when navigating to Process View. `PGUID` alone is not a sub
 
 Product hosts must use SHARED-UI **`IBoApplicationContextNavigation`** to preserve `AE` on in-app links and programmatic navigation (hub cards, left nav, programmatic `NavigateTo`). Do not hand-append `AE` in each product.
 
+**Left nav (locked):** build each `BoNavLink.Href` with `WithAeFromCurrent` (or `WithAe`) when Application Context is registered. `BoNavLink` is a presentation control — it does **not** rewrite hrefs or auto-append `AE`. Canonical product sample: INV `MainLayout` (`ContextNavigation.WithAeFromCurrent(page.Route)`). Gallery and EAC left-nav bare hrefs are correct only for hosts **without** a product AE session — do not copy them into AE-enabled apps.
+
 `AE` in the URL is the source of truth for deep links, bookmarks, and multi-tab scenarios — do not rely on cookies as the primary Application Context store.
 
 ## Related

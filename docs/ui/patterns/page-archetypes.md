@@ -50,7 +50,7 @@ BoStack Gap="0"
 | Concern | Standard |
 | --- | --- |
 | Data surface | `BoGrid` section-level (ReadOnly default; RowEdit / InlineEdit for maintenance; NestedView for hierarchy). Not a `BoRow` child — [grids.md](../controls/grids.md) |
-| Filtering | Dedicated Filters section above the grid, **no Apply**; ~750 ms text debounce; Client pipeline Filter → Sort → Page, or Server `QueryMode` with one primary retrieval contract — [query-driven-retrieval.md](../controls/query-driven-retrieval.md) |
+| Filtering | Dedicated Filters section above the grid, **no Apply**; **300 ms** text debounce; Client pipeline Filter → Sort → Page, or Server `QueryMode` with one primary retrieval contract — [query-driven-retrieval.md](../controls/query-driven-retrieval.md) |
 | Row actions | `BoIconButton` / grid built-in actions; Add New at top + first-editable focus — [button.md](../controls/button.md) |
 | Selection | `EnableSelection` when bulk actions exist — [selection-and-navigation.md](../controls/selection-and-navigation.md#grid-selection-brief) |
 | Editable list with Save/Discard | [Actions area](actions-area.md) above the grid; grids set `ShowSave="false"`; Dirty State guards abandon points |
@@ -112,7 +112,7 @@ Do **not** use this Workspace tree as a nested host under stacked Process View s
 | Navigator | `BoPanelNavigation` — **not** header tabs; nav `Key` ≡ field `ValidationGroup` ≡ keep-alive `Key` — [panels.md](../layout/panels.md) |
 | Content | `BoKeepAlivePanels` (never `@if` unmount validated sections); Section → Row → Field inside each panel |
 | Scrolling | Each panel scrolls independently; body scroll suppressed while the **Workspace** host is visible; Actions pinned above the Fill scroll region ([panels.md § Pinned chrome](../layout/panels.md#pinned-chrome-inside-fill-eac-reference-composition)) |
-| Abandon guard | Panel Navigation has no intent callback today — guard via Dirty State in `SelectedItemChanged` (interim; FV-008) — [selection-and-navigation.md](../controls/selection-and-navigation.md#selection-authority-model-tier-1--locked) |
+| Abandon guard | Panel Navigation `PanelItemRequested` + Dirty State `Cancel` — [selection-and-navigation.md](../controls/selection-and-navigation.md#selection-authority-model-tier-1--locked) |
 | States | Page Freeze on cold hydration / panel activation that reloads data — [page-states.md](page-states.md) |
 
 Gallery: Components → Other (demo vehicle). EAC reference: App Configuration.

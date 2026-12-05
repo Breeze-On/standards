@@ -25,6 +25,11 @@ Reusable formal quality gate for application theme palettes. Elevates palette qu
 - [ ] Keyboard focus across representative forms, navigation, buttons, grids, and dialogs uses the generated focus token
 - [ ] FocusIndicator was **not** added as a Step 1 or `BoThemePaletteModeConfiguration` field
 
+## Primary / Secondary dual-mode
+
+- [ ] Primary is exact Light=Dark by default (only exact dual-mode brand identity color)
+- [ ] Secondary Dark uses role-specific derivation (not exact Light=Dark)
+
 ## Tertiary theme derivation
 
 - [ ] Step 1 `tertiaryColor` is retained as the authoritative **seed**; emitted Light/Dark `--bo-color-tertiary` are OKLCH theme-derived (not exact dual-mode seed hex)

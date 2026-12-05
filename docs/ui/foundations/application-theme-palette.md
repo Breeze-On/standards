@@ -73,7 +73,9 @@ Applications should **default to Platform Standard Roles** unless a documented n
 
 **Primary identity rule (locked):** the supplied Primary hex is authoritative in **both** Light and Dark by default. Do **not** modify Dark Primary merely because Dark mode is active. Emit a role-specific accessible runtime variant only when exact Primary fails a documented accessibility requirement for a specific role/background pair; retain the supplied hex as authoritative brand value.
 
-**Tertiary theme-derivation rule (locked):** Step 1 `tertiaryColor` is the authoritative **seed** only. Emitted Light and Dark `--bo-color-tertiary` are **Generated Runtime Roles** derived in **OKLCH** from that seed (not exact dual-mode hex; not simplistic HSL lighten/darken). Secondary may still use role-specific Dark derivation. Expanding exact-hex dual-mode preservation to Secondary remains a separate product decision; Tertiary is **intentionally** theme-derived.
+**Tertiary theme-derivation rule (locked):** Step 1 `tertiaryColor` is the authoritative **seed** only. Emitted Light and Dark `--bo-color-tertiary` are **Generated Runtime Roles** derived in **OKLCH** from that seed (not exact dual-mode hex; not simplistic HSL lighten/darken). Tertiary is **intentionally** theme-derived.
+
+**Secondary Dark rule (locked):** Secondary uses **role-specific Dark derivation** (not exact Light=Dark). **Primary** is the only exact dual-mode brand identity color. Do **not** expand exact-hex dual-mode preservation to Secondary.
 
 **Tertiary color-identity rule (locked):** Theme-derived Tertiary colors must remain recognizably part of the **same color family** as the configured tertiary seed. Preserve hue identity, visual character, and vibrancy. Reject muddy, grayish, desaturated, beige-washed, or brand-detached results. **Color identity takes precedence over reaching a theoretical lightness target.**
 

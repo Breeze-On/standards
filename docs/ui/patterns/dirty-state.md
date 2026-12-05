@@ -12,8 +12,8 @@ Centralized abandon-guard for working copies. Related: [toggle.md](../controls/t
 | **Concept and flow** (one guard, one `IsDirty`, Save / Discard / Cancel, abandon points call the same gate) | **Platform** standard — the Philosophy and Flow sections below |
 | **Implementation** | **EAC reference only**: `EacDirtyStateGuard`, the Dirty State dialog, and `EacSaveDiscardActions` live in breezeon-system-admin-eac. **There is no Dirty State service or `IBo*Dirty*` type in SHARED-UI.** A new application builds its own equivalent from this concept |
 | What is platform today | The **flow / dialog contract** (Save | Discard | Cancel behavior, failure = stay) and the intent hooks on controls (`ToggleRequested`, `TabRequested`) |
-| Promotion to a SHARED-UI service | **Future Validation (FV-001)** — only after application #2 validates the need and the shape |
-| Validation (`Future Validation`) at app #2 | Confirm: guard lifetime, multi-dirty workspaces, Panel Navigation intent hook (FV-008), whether the Actions area becomes a shared component |
+| Promotion to a SHARED-UI service | **Future Validation (FV-001)** — owner-locked (PHASE-05/06): remain EAC reference; revisit only when App #2 provides validation pressure. Do **not** promote Dirty State or Save/Discard Actions into Shared UI in the meantime |
+| Validation (`Future Validation`) at app #2 | Confirm: guard lifetime, multi-dirty workspaces, whether the Actions area becomes a shared component. Panel Navigation intent (`PanelItemRequested`) is **shipped** — use it for abandon guards |
 
 Sections below titled "EAC" describe the reference implementation, not a platform API.
 
@@ -57,7 +57,7 @@ Abandon requested (toggle, nav, tab, selectors, import, route leave, …)
        Cancel → stay
 ```
 
-`BoToggle` only raises `ToggleRequested`. The host calls `RequestAsync` and updates `SelectedToggleKey` only when allowed. `BoTabs` raises `TabRequested`; the host calls `RequestAsync` from that handler and sets `args.Cancel = true` when blocked. `BoPanelNavigation` has no intent callback yet (interim guard in `SelectedItemChanged`; FV-008) — see [selection-and-navigation.md § Selection Authority Model](../controls/selection-and-navigation.md#selection-authority-model-tier-1--locked). (`RequestAsync` is the **EAC reference** guard's method name.)
+`BoToggle` only raises `ToggleRequested`. The host calls `RequestAsync` and updates `SelectedToggleKey` only when allowed. `BoTabs` raises `TabRequested`; the host calls `RequestAsync` from that handler and sets `args.Cancel = true` when blocked. `BoPanelNavigation` raises `PanelItemRequested`; the host calls `RequestAsync` from that handler and sets `args.Cancel = true` when blocked — do **not** guard in `SelectedItemChanged` (no change-then-revert). See [selection-and-navigation.md § Selection Authority Model](../controls/selection-and-navigation.md#selection-authority-model-tier-1--locked). (`RequestAsync` is the **EAC reference** guard's method name.)
 
 ## Configuration Session interaction (EAC reference)
 

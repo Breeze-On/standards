@@ -49,7 +49,7 @@ Do not mix: do not nest header Tabs inside a Panel Navigation workspace to expre
 | --- | --- | --- | --- |
 | `BoToggle` | `ToggleRequested` (`EventCallback<string>`) | none — host assigns `SelectedToggleKey` | Do not update `SelectedToggleKey` |
 | `BoTabs` | `TabRequested` (`BoTabRequestedEventArgs`: `FromTab`, `ToTab`, `Source` Click/Keyboard) | `SelectedTabChanged` | Set `args.Cancel = true` (async handler allowed); nothing changes and `SelectedTabChanged` does not fire |
-| `BoPanelNavigation` | **Not shipped** | `SelectedItemChanged` | Interim only: guard in `SelectedItemChanged`, re-assert the previous `SelectedItem` from the host if blocked (change-then-revert). An intent callback for Panel Navigation is **Future Validation (FV-008)**; hosts must keep guard logic in one method so it can move to the intent event unchanged |
+| `BoPanelNavigation` | `PanelItemRequested` (`BoPanelItemRequestedEventArgs`: `FromItem`, `ToItem`, `Source` Click/Keyboard) | `SelectedItemChanged` | Set `args.Cancel = true` (async handler allowed); nothing changes and `SelectedItemChanged` does not fire. Not raised for automatic default-first-item or validation/host-driven `TryActivateGroupAsync`. Dirty State hosts must guard in `PanelItemRequested` — do **not** use change-then-revert |
 | `BoGrid` selection | none | `SelectedCacheRowIdsChanged` / `SelectedNodeKeysChanged` | n/a — selection is not an abandon point |
 | `BoDropDownList` | none | `ValueChanged` | n/a — value, not navigation |
 

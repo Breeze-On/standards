@@ -335,7 +335,7 @@ Apps bind values with `@bind-Value` to a **typed DTO / working-model property**.
 | `ShowCharacterCount` | When true **and not `Disabled`**, shows `current/max` inside the input. **Never shown when `Disabled`**. **Default false** |
 | `ShowClearButton` | When true, shows an inline Clear × while the field has a value (same family as Drop-Down / Date clear). **Hidden when `Disabled` or `ReadOnly`**. Clear commits **immediately** (cancels pending debounce). **Default false**. Grid Family filter fields set this true |
 | `Value` / `ValueChanged` | Two-way bind to the working model |
-| `DebounceMilliseconds` | When &gt; 0, defers `ValueChanged` until the user stops typing for that many ms, presses Enter, or leaves the field (whichever first). Default **0** (immediate). Query-driven Filters sections typically use **750**; Grid Family column filters and Process History Keyword (client-side) use **300** — see [Filter execution](#filter-execution-query-driven) / [grids.md § Filtering](grids.md#filtering-lightweight--locked) / [process-history.md](../patterns/process-history.md) |
+| `DebounceMilliseconds` | When &gt; 0, defers `ValueChanged` until the user stops typing for that many ms, presses Enter, or leaves the field (whichever first). Default **0** (immediate). Platform text-filter debounce is **300 ms** (query-driven Filters sections, Grid Family column filters, Process History Keyword) — see [Filter execution](#filter-execution-query-driven) / [grids.md § Filtering](grids.md#filtering-lightweight--locked) / [process-history.md](../patterns/process-history.md) · [ADR-008](../../../decisions/ADR-008-query-driven-data-retrieval.md) |
 | `Placeholder` | Optional override. When null/whitespace, uses resource **`Field_Placeholder_Default`** ("Enter text..."). **Do not** echo the field label or column header — [ux-conventions.md](../patterns/ux-conventions.md) § Placeholders. **Omitted when `Disabled`** unless Value is empty **and** an **explicit** `Placeholder` was supplied (pending computed fields such as Request Number — [process-request-section.md](../patterns/process-request-section.md)). Always omitted when `ReadOnly` |
 | `ValidationGroup` | Optional group for scoped Submit validation |
 | `Disabled` | Standard disabled chrome |
@@ -585,7 +585,7 @@ When Text Fields and Drop-Down Lists act as **filters** for a queryable dataset 
 
 | Control | Execution |
 | --- | --- |
-| Text Field | Runs the query after **750ms debounce**, on **Enter**, or on **blur**. **Skip** when the value is unchanged since the last executed query. |
+| Text Field | Runs the query after **300 ms debounce**, on **Enter**, or on **blur**. **Skip** when the value is unchanged since the last executed query. |
 | Drop-Down List | Applies **on change** (immediately) |
 | Apply button | **None** |
 | Concurrency | **Latest-wins:** a new execution cancels the in-flight one; a stale response never updates the UI |

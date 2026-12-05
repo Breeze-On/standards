@@ -122,14 +122,17 @@ When Fill content needs a stable [Actions area](../patterns/actions-area.md) / t
 ## `BoPanelNavigation` (navigator only)
 
 ```razor
-<BoPanelNavigation Items="_items" @bind-SelectedItem="_key" />
+<BoPanelNavigation Items="_items"
+                   @bind-SelectedItem="_key"
+                   PanelItemRequested="OnPanelItemRequested" />
 ```
 
 | Parameter | Notes |
 | --- | --- |
 | `Items` | `IEnumerable<BoPanelNavigationItem>` (`Key`, `Label`, optional `IconContent`) |
 | `AutoHideWhenSingleItem` | `bool` (default **true**) — when fewer than two items, hide navigator chrome; CSS collapses the owning Left/Right `BoPanel` (including Navigation section) so Fill is full-width. Selection still defaults to the sole item. Set `false` only when a single card must remain visible |
-| `SelectedItem` / `SelectedItemChanged` | Bindable key; defaults to first item; deep-link-ready |
+| `SelectedItem` / `SelectedItemChanged` | Bindable key; defaults to first item; deep-link-ready; commit event after selection is allowed |
+| `PanelItemRequested` | Intent before commit (`BoPanelItemRequestedEventArgs` + `Cancel`); required for Dirty State / permission guards |
 | `Class` / `Style` | Escape hatches |
 
 Does **not** render section content. Item DOM ids: `bo-panel-nav-{key}`.
@@ -156,7 +159,7 @@ Always: icon Fluent **ArrowSplit** Regular **16**, rotated −90° via `bo-icon-
 
 **A11y:** `role="tablist"` + `aria-orientation="vertical"`; items `role="tab"`; Arrow Up/Down / Home/End; `:focus-visible` primary outline. Full keyboard / ARIA contract: [selection-and-navigation.md](../controls/selection-and-navigation.md#panel-navigation-bopanelnavigation).
 
-**Selection authority:** `SelectedItem` / `SelectedItemChanged` only — no intent (`*Requested`) callback is shipped, so guarded hosts use the interim pattern in [selection-and-navigation.md § Shipped authority per control](../controls/selection-and-navigation.md#shipped-authority-per-control-current).
+**Selection authority:** `PanelItemRequested` (intent + `Cancel`) then `SelectedItemChanged` (commit) — same model as `BoTabs`. See [selection-and-navigation.md § Shipped authority per control](../controls/selection-and-navigation.md#shipped-authority-per-control-current).
 
 **Validation:** `Key` ≡ field `ValidationGroup`. After Submit (`Validate(null)`), failed groups show `BoValidationFailBadge` in the left icon slot (same contract as header tabs).
 

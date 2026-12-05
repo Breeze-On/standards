@@ -25,6 +25,8 @@ Architecture / planning review **must** cover:
 
 **Mandatory tab order:** Summary → Request Details → Process History.
 
+**Composition model (locked):** Process View pages are **permanently host-composed**. Shared UI ships primitives, route constants, Summary/History helpers, and non-blocking validation helpers — **not** a platform Process View composition host. Compliance is enforced through this standard, page-development / UX checklists, UI Business Definitions, Gallery examples, and reviews.
+
 **Enforcement:** any deviation from Summary-first, the mandatory Summary composition, the reserved Summary SECs (`SEC-SUMMARY-TASKS`, `SEC-SUMMARY-HISTORY`), or platform ownership of Open Tasks **must be explicitly documented, justified, and approved before implementation**. Silent omission of any mandatory capability is a **platform compliance failure**, not a stylistic choice.
 
 ## Route contract
@@ -42,9 +44,9 @@ Architecture / planning review **must** cover:
 | --- | --- |
 | Platform capability, shared pattern, route contract, loading/error/read-only rules | breezeon-system-shared-ui |
 | Process-View **header** framework — rendering, layout, interactions, responsive behavior, collapse, accessibility, visual styling | breezeon-system-shared-ui |
-| Context Card **presence** (non-empty, Status-first) — **mandatory platform compliance** | Product application (must satisfy) |
+| Context Card **presence** (non-empty, Status-first) — **mandatory platform compliance** | **Product application (host responsibility)** — Shared UI may offer non-blocking helpers (`BoProcessViewHeaderState.ValidateMandatoryContextCards`); Shared UI does **not** hard-block render for empty/invalid sets |
 | Which **non-Status** Context Cards appear; Icon / Label / Value; optional Accent override | Product application |
-| Accent **generation / families / tokens** (palette-derived + starter fallback) | breezeon-system-shared-ui |
+| Accent **generation / families / tokens** (auto-assign when omitted; Neutral opt-in; palette-derived + starter fallback) | breezeon-system-shared-ui |
 | Tabs / sections / fields / body layout composition for the application | Product application |
 
 Applications provide **configuration and data only**. Applications must **not** customize Context Card visuals (fonts, colors, borders, shadows, radii, templates, or card CSS). Branding-aligned accents are delivered through SHARED-UI accent families / theme tokens — not app-level style forks.
@@ -66,7 +68,7 @@ Applications provide **configuration and data only**. Applications must **not** 
 | Read-only empty values | Empty / null / whitespace-only read-only values display **`-`** (ASCII hyphen-minus), not blank — fields (`BoFieldReadOnly`, typed `ReadOnly`) and Context Card values. — [forms.md § Read-only empty values](../controls/forms.md#read-only-empty-values-locked) |
 | Tab placement | **Header only** — `BoAppHeader.TabsContent` → `BoTabs` / `BoTab`; body hosts **`BoTabPanels` only** (cascade selected key). Do **not** place `BoTabs` inside the shell body / main content card. Same rule as [shell.md](../shell/shell.md#header-tabs-optional-page-sections) · [initiation-experience.md](initiation-experience.md). Gallery copy-source: Golden Harnesses → Process View scenario. |
 | Process History | **Locked composition:** (1) **Process Request** first (Request Number, Initiator, Requested Date) — **`BoRow` with exactly three field children**, equal default `Weight = 1` — [process-request-section.md](process-request-section.md). Do **not** pad with `BoEmptyField`. Do **not** move Process Request to Request Details. (2) SHARED-UI `BoProcessHistory` (Keyword filter + Feed\|Table mode; Table = `BoProcessHistoryGrid`, Feed = `BoProcessHistoryFeed`) — [process-history.md](process-history.md). The **History tab is unchanged** by the Summary tab (full mode; Summary Mode is Summary-tab only). Display values come from Process Engine `P_GET_ProcessHistoryByProcessGUID` (SHARED-UI display models only; newest-first). |
-| AuthZ (v1) | All authenticated users may open Process View pages (future authorization out of scope). |
+| AuthZ (v1) | **Locked current posture:** all authenticated users may open Process View pages. AttributeCode / page-catalog Process View AuthZ is deferred until a concrete product requirement exists. |
 
 ## Process-View header (locked)
 
@@ -111,7 +113,7 @@ Context Cards are a **lightweight contextual layer** (process identification fac
 | People / ownership Values | When a card Value is a person, use **`BoPeopleDisplay`** (**DisplayName only** — no parenthetical email), same as Process View people fields. Do **not** bind editable `DisplayText`. Deviation only if requirements explicitly state it — [forms.md](../controls/forms.md#people-picker-bopeoplepicker) |
 | Visual ownership | **SHARED-UI exclusively.** Apps may set **Icon**, **Label**, **Value**, and optional **Accent** only. Forbidden: font sizes, colors, borders, shadows, radii, layout variations, custom templates, custom card CSS. |
 | Layout | Horizontal card: icon tile left; **LABEL** (all caps) + **Value** (bold, larger, primary focus) stacked right. Value uses standard theme text color. |
-| Accent | SHARED-UI derives vibrant families from the application theme triad/palette and auto-assigns when Accent is omitted. Apps may **override**. **Neutral** is opt-in only — not the silent default for generated card sets. Starter Blue / Turquoise / Purple / Green remain fallback when brand colors are insufficient. Branding-aligned families are added through SHARED-UI — [tokens.md](../foundations/tokens.md#context-card-accent-mechanism). |
+| Accent | SHARED-UI derives vibrant families from the application theme triad/palette and **auto-assigns by default** when Accent is omitted (`BoProcessViewHeaderState.SetCards` / `BoContextCards` + `BoCardContext`) — hosts must **not** be required to call the planner. Apps may **override**. Explicit **Neutral** is opt-in only — not the silent default for generated card sets. Starter Blue / Turquoise / Purple / Green remain fallback when brand colors are insufficient. Branding-aligned families are added through SHARED-UI — [tokens.md](../foundations/tokens.md#context-card-accent-mechanism). |
 | Order | **Configured order is stable.** Responsive wrap onto additional rows is allowed; **never** reorder cards by viewport, importance, or density. |
 | Collapse | SHARED-UI only. Chevron Up when expanded, Chevron Down when collapsed; control on the **tabs row** (far right, vertically centered with tabs). Expanded: titles + cards visible. Collapsed: titles visible, cards hidden. Do **not** collapse AppTitle or SubTitle. Keep children mounted (height/visibility only). Default expanded; bind survives in-page tab changes; resets on route remount (no session/cookie store in v1). |
 | Icons | Fluent **Filled** via `BoIcon` at Size **24** by default (Status = `Globe` Filled). Apps supply `IconName`; Regular only when a documented exception applies — [icons.md](../foundations/icons.md) |

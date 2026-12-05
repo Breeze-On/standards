@@ -116,3 +116,7 @@ Accent tokens: [tokens.md](../foundations/tokens.md). Shell regions: [shell.md](
 ## Route / URL (hard standard)
 
 Nav page URLs **must match the page name** (lowercase, hyphenated if multi-word). Example: **Components** → `/components`. Do not keep a mismatched demo slug after renaming a nav page.
+
+### AE on left nav (host-built)
+
+When the product registers Application Context, every left-nav `BoNavLink.Href` **must** be AE-preserving via SHARED-UI **`IBoApplicationContextNavigation`** (`WithAeFromCurrent` / `WithAe`). Do not hand-append `AE`. `BoNavLink` does **not** auto-propagate AE — [ae-query-string.md](../../../architecture/app-context/ae-query-string.md) § Propagation. Reference sample: INV `MainLayout`.

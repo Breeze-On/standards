@@ -55,7 +55,7 @@ Legacy words map onto tiers: "locked" / "hard standard" / **MUST** → Tier 1; "
 | [foundations/typography.md](foundations/typography.md) | Default typeface and type scale |
 | [foundations/icons.md](foundations/icons.md) | Icon technology and approved sizes (16 / 20 / 24 / 32 / 48) |
 | [foundations/accessibility.md](foundations/accessibility.md) | WCAG 2.2 AA target; keyboard / focus / contrast baseline |
-| [foundations/i18n.md](foundations/i18n.md) | Culture / timezone cookies; per-app resource libraries; no hardcoded labels |
+| [foundations/i18n.md](foundations/i18n.md) | Culture / timezone cookies; Shared UI platform chrome pack (`BoUi` / `IBoUiLocalizer`) + per-app glossary; no hardcoded labels |
 | **Shell** | |
 | [shell/shell.md](shell/shell.md) | App shell chrome, footer, header tabs |
 | [shell/application-branding.md](shell/application-branding.md) | Application Display Name (outside packages), Application Branding vs Customer Branding, Customer Logo asset model, Home subtitle rules, default page subtitles |

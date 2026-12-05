@@ -219,6 +219,6 @@ Implemented for:
 - [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) — `scripts/dev-reset.ps1` + `scripts/dev-run.ps1` (EAC-consuming product; Dual-Host ports `7271`/`5216`)  
 - [`breezeon-busops-const-qcr`](https://github.com/Breeze-On/breezeon-busops-const-qcr) — Dual-Host ports `7272`/`5217`  
 - [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) — `scripts/dev-reset.ps1` (+ `-SkipLaunch`) + `scripts/dev-run.ps1` (platform reset owner; ports `7261`/`5206`)  
-- [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) — `scripts/dev-reset.ps1` (Gallery; no SQL); **`dev-run.ps1` pending adoption**  
+- [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) — `scripts/dev-reset.ps1` + `scripts/dev-run.ps1` (Gallery; no SQL)  
 
 Future BreezeOn applications must ship **both** scripts, claim ports in the registry, and meet Dual-Host Runtime ([application-development-process.md](ai/application-development-process.md) New App Development checklist).

@@ -105,7 +105,7 @@ Active · Business-excluded · Reinitialized · Default initialization · User-e
 ## Consequences
 
 - STANDARDS document exclusion lifecycle beside ADR-029 validation participation; BD maps `displayRules.visible: false` to clear + default reinit (no new BD schema properties).
-- Shared UI Gallery demonstrates compliant host execution; fields do not auto-clear on `IsHidden`.
+- Shared UI fields do **not** auto-clear on `IsHidden` — hosts must clear working model / validation session state on exclude (STANDARDS + this ADR are SSOT). Gallery has **no** business-exclusion lifecycle demo today ([public-component-api.md](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md)).
 - Product apps adopt via bootstrap/audit gates; must clear working model on exclude, clear validation session state (chrome / ErrorText / anchors / badges), and prune excluded content from Save payloads.
 - ADR-029 remains the participation / navigability / navigate-to-first decision; this ADR owns exclusion **state** lifecycle (including validation session cleanup) and rehydration.
 

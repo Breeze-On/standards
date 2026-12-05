@@ -30,6 +30,7 @@ This is **not** a Tab control and **not** a navigation control. Exactly one item
 | `Items` | `IReadOnlyList<BoToggleItem>` — **minimum 2**, unlimited maximum |
 | `SelectedToggleKey` | Host-owned display of the active key (controlled; never mutated by BoToggle) |
 | `ToggleRequested` | `EventCallback<string>` — intent when the user chooses a **different** key |
+| `AriaLabel` | Optional radiogroup `aria-label` (omit when null/whitespace). **Not** mandatory — prefer setting when the group has no visible legend |
 | `FieldKey`, `Class`, `Style` | Optional a11y / chrome |
 
 ### `BoToggleItem`

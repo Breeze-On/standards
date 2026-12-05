@@ -29,6 +29,7 @@ Current reality only.
 | Reusable `Bo*` controls and layout primitives | Usage demos and composition samples |
 | Reusable services (`IBoPageFreezeService`, lookup queries, …) | Acceleration for developers and agents |
 | Library-scoped patterns expressed as components | **Not** architecture standards; **not** overrides of STANDARDS |
+| Shell fill / scrollbar / page-tab placement SSOT | Gallery-only CSS (e.g. Golden Harnesses `app.css`) and body-nested control demos (e.g. Button `TabRequested`) are **non-copy tooling/showcases** — never product host recipes |
 
 **Design order:** new applications and features are designed from **STANDARDS first**, then implemented by consuming SHARED-UI components and services. Gallery may accelerate composition **after** the normative SSOT is confirmed.
 

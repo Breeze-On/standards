@@ -19,7 +19,7 @@ Current reality only. Update this table in the same change set as any Gallery de
 | **Other → X** | Components → header tab **Other** → left `BoPanelNavigation` item **X**. Items (`Key`): Grid (`grid`), Page Freeze (`page-freeze`), Dialog (`dialog`), Toggle (`toggle`), Import Summary (`import-summary`), Validation Summary (`validation-summary`), Button (`button`) |
 | **Theme** | Route `/theme` (tabs per palette color) |
 | **Home** | Route `/` |
-| **Golden Harnesses** | Route `/golden-harnesses` — **developer tooling** (local harnesses for Home hub, Context Selection, Error Message, Process View; not normative product examples) |
+| **Golden Harnesses** | Route `/golden-harnesses` — **developer tooling** (local harnesses for Home hub, Context Selection, Error Message, Process View; not normative product examples). Local Gallery `app.css` `:has(.bo-golden-harnesses)` shell-card overrides are **non-normative / do not copy** — shell fill/scroll SSOT remains [shell.md](shell/shell.md) |
 
 > Grid is **not** a top-level header tab. Path: Components → **Other** → **Grid** (panel nav key `grid`).
 
@@ -33,7 +33,7 @@ Current reality only. Update this table in the same change set as any Gallery de
 | Read-Only Field | [forms.md](controls/forms.md) | Theme → Attributes; Components → Preview (read-only column) |
 | Drop-Down List (static `Items`, `AllowMultiple`, `DisplayCode`) | [forms.md](controls/forms.md) | Components → Drop-Down List |
 | Drop-Down List async `ItemsProvider` Top-N | [forms.md](controls/forms.md), [query-driven-retrieval.md](controls/query-driven-retrieval.md) | Components → Drop-Down List → ItemsProvider |
-| People Picker | [forms.md](controls/forms.md) | Components → People Picker |
+| People Picker | [forms.md](controls/forms.md) | Components → People Picker (control API Preview includes ReadOnly People Picker; Process View / read surfaces use `BoPeopleDisplay` → `BoFieldReadOnly` — do not copy People Picker ReadOnly there) |
 | Checkbox | [forms.md](controls/forms.md) | Components → Checkbox |
 | Radio Buttons | [forms.md](controls/forms.md#radio-buttons-boradiobuttons) | Components → Radio Buttons |
 | Date Field | [forms.md](controls/forms.md) | Components → Date Field |
@@ -42,15 +42,15 @@ Current reality only. Update this table in the same change set as any Gallery de
 | Design tokens, Light / Dark palettes | [tokens.md](foundations/tokens.md) | Theme |
 | Home hub (`BoNavHub`, `BoNavCardStyleHyperlink`) | [shell.md](shell/shell.md) | Home |
 | Context Selection (`BoNavHub` brand panel + `BoNavCardStyleStatic` info header + compact icon/label BE cards; Home-style AppTitle) | [context-selection.md](patterns/context-selection.md) | Golden Harnesses → Context Selection scenario |
-| Golden Harnesses (local developer tooling; Home hub DOM pass/fail + Error Message + Process View — not normative UX) | [shell.md](shell/shell.md) · [motion.md](foundations/motion.md) | Golden Harnesses (`/golden-harnesses`) |
+| Golden Harnesses (local developer tooling; Home hub DOM pass/fail + Error Message + Process View — not normative UX; Gallery-only shell CSS non-copy) | [shell.md](shell/shell.md) · [motion.md](foundations/motion.md) · [example-governance.md](example-governance.md) | Golden Harnesses (`/golden-harnesses`) |
 
 | App shell, left navigation, header actions (theme switch, Settings, profile) | [shell.md](shell/shell.md), [navigation.md](shell/navigation.md) | Every page (`MainLayout`) |
 | Platform page arrival (pathname / AE / refresh; compact AE press) | [navigation-motion.md](shell/navigation-motion.md) · [motion.md](foundations/motion.md) | Every `BoAppShell` page (subtle `0.98` settle on body + header card); Context Selection / Home use hub entrance; Process View success uses Workflow Success Arrival |
 | Header tabs (`BoTabs` / `BoTabPanels`), keep-alive panels | [shell.md](shell/shell.md#header-tabs-optional-page-sections) | Components, Theme; Golden Harnesses Error Message / Process View scenarios |
-| Tabs keyboard + `TabRequested` veto | [selection-and-navigation.md](controls/selection-and-navigation.md) | Components → Other → Button → Tabs keyboard |
+| Tabs keyboard + `TabRequested` veto (**control showcase only** — body-nested Tabs; not page composition) | [selection-and-navigation.md](controls/selection-and-navigation.md) · [shell.md](shell/shell.md#header-tabs-optional-page-sections) | Components → Other → Button → Tabs keyboard |
 | Toggle | [toggle.md](controls/toggle.md) | Components → Other → Toggle |
-| Panel Navigation + `BoKeepAlivePanels` + `BoPanelHost` | [panels.md](layout/panels.md) | Components → Other (the left navigator is the demo) |
-| Buttons: Primary / Secondary / Stealth / Danger, `BoIconButton` | [button.md](controls/button.md) | Components → Other → Button |
+| Panel Navigation + `BoKeepAlivePanels` + `BoPanelHost` | [panels.md](layout/panels.md) · [selection-and-navigation.md](controls/selection-and-navigation.md) | Components → Other (left navigator → KeepAlive demos); `PanelItemRequested` Cancel teaching: STANDARDS + EAC (not Gallery chrome) |
+| Buttons: Primary / Secondary / Stealth / Danger, `BoIconButton` (**control showcase**; nested Tabs demo is API-only) | [button.md](controls/button.md) | Components → Other → Button |
 | `BoGrid` modes (ReadOnly / RowEdit / InlineEdit / NestedView), sort, pagination, selection, filters | [grids.md](controls/grids.md) | Components → Other → Grid |
 | Server `QueryMode` + `BoLatestWinsQuery` | [grids.md](controls/grids.md#server-querymode), [query-driven-retrieval.md](controls/query-driven-retrieval.md) | Components → Other → Grid → Server QueryMode |
 | Nested View keyword filter (`BoNestedViewKeywordFilter`, `NestedExpandedSeedKeys`) | [grids.md](controls/grids.md#nested-view-keyword-filtering-org-standard) | Components → Other → Grid → Nested keyword |
@@ -61,7 +61,7 @@ Current reality only. Update this table in the same change set as any Gallery de
 | Import Summary | [import-summary.md](patterns/import-summary.md) | Components → Other → Import Summary |
 | Validation Summary | [validation-summary.md](patterns/validation-summary.md) | Components → Other → Validation Summary |
 | Error Message Page (`BoAccessDenied`, Access / Support Details) | [error-messages.md](shell/error-messages.md) | Golden Harnesses → Error Message scenario |
-| Process View (header tabs + read-only panels; footer off; default landing Summary) | [process-view.md](patterns/process-view.md) · [shell.md](shell/shell.md#header-tabs-optional-page-sections) · [motion.md](foundations/motion.md#workflow-success-arrival-process-view-only) | Golden Harnesses → Process View scenario — tabs in `BoAppHeader.TabsContent`; body `BoTabPanels` only; wraps `BoProcessViewArrival` (cold open = no armed intent); Process Request = two equal-`Weight` fields |
+| Process View (header tabs + read-only panels; footer off; default landing Summary) | [process-view.md](patterns/process-view.md) · [shell.md](shell/shell.md#header-tabs-optional-page-sections) · [motion.md](foundations/motion.md#workflow-success-arrival-process-view-only) · [sections.md](layout/sections.md) | Golden Harnesses → Process View scenario — tabs in `BoAppHeader.TabsContent`; body `BoTabPanels` only; wraps `BoProcessViewArrival` (cold open = no armed intent); Process Request `SEC-001` = three equal-`Weight` fields (Request Number, Initiator via `BoPeopleDisplay`, Requested Date via `BoDateField` ReadOnly); document title PageTitle = sample Request Number only; Summary sections non-collapsible; Request Details / History sections demo `IsCollapsible` / `Expanded` |
 
 ## Not covered (registered in DEV-002)
 
@@ -69,7 +69,6 @@ No Gallery working example exists yet for the patterns below. Each is an explici
 
 | Pattern | Standard | Exception id |
 | --- | --- | --- |
-| Section `IsCollapsible` / `Expanded` | [sections.md](layout/sections.md), [expandable-section.md](layout/expandable-section.md) | DEV-002-G01 |
 | Standalone `BoExpandableSection` | [expandable-section.md](layout/expandable-section.md) | DEV-002-G01 |
 | `BoCard` | [layout.md](layout/layout.md) | DEV-002-G02 |
 | `BoDateDisplay` (`Format` / `FormatUtc`) | [i18n.md](foundations/i18n.md) | DEV-002-G03 |
@@ -79,7 +78,6 @@ No Gallery working example exists yet for the patterns below. Each is an explici
 | Dirty State (flow + dialog) | [dirty-state.md](patterns/dirty-state.md) | DEV-002-G06 |
 | `BoPageHeader` | [layout.md](layout/layout.md) | DEV-002-G07 |
 | Page archetypes (List, Detail / Edit, Workspace) as composed pages | [page-archetypes.md](patterns/page-archetypes.md) | DEV-002-G08 |
-| Panel Navigation guarded selection (no intent API shipped) | [selection-and-navigation.md](controls/selection-and-navigation.md) | DEV-002-G09 |
 | Loading / empty / error state gallery | [page-states.md](patterns/page-states.md) | DEV-002-G10 |
 
 ## Maintenance

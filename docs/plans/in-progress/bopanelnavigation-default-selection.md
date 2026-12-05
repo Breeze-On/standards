@@ -13,8 +13,8 @@ Hosts that compose `BoPanelNavigation` + `BoKeepAlivePanels` can briefly or pers
 
 Partial mitigation already exists in Shared UI (`EnsureDefaultSelected` selects the first item once when `SelectedItem` is blank), but:
 
-- It does not re-coerce when the current selection becomes unavailable
-- `_defaultApplied` prevents re-defaulting if items arrive later after an empty first pass
+- It does not re-coerce when the current selection becomes unavailable (stale key still in `SelectedItem`)
+- When the first pass has no items, `_defaultApplied` stays false so a later non-empty pass can still default — the remaining gap is stale/unavailable selection, not empty-first lockout
 - Behavior is not documented as a platform contract in STANDARDS
 
 ## Required framework behavior (target)

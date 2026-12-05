@@ -80,7 +80,7 @@ Sortable columns are a **whitelist** owned by the host / procedure. An unknown c
 
 | Control | Behavior |
 | --- | --- |
-| Text filter | Executes after **debounce (~750ms)**, **Enter**, or **blur**. Skip when the value is unchanged. |
+| Text filter | Executes after **debounce (300 ms)**, **Enter**, or **blur**. Skip when the value is unchanged. |
 | Dropdown filter | Applies **immediately** on change |
 | Apply button | **None** — filters are live |
 

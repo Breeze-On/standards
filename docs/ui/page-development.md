@@ -63,6 +63,8 @@ This document does **not** replace detailed standards. It is the authoritative *
 
 Include **all eight** core `bo-*.js` scripts even if a page does not use every control. Paths: `_content/BreezeOn.UI/js/…`.
 
+**Component-imported modules are not host scripts.** Shared UI also ships JS under `wwwroot/js/` that components load on demand (for example `bo-nav-hub-fit.js`, `bo-nav-hub-validate.js`, `bo-workflow-success-arrival.js`, `bo-motion-prefs.js`, `bo-clamped-plain-text.js`). Completeness of shipped library JS ≠ this host inventory. Do **not** add those modules to App.razor `<head>`. Inventory: SHARED-UI [`public-component-api.md`](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md) (On-demand / component-imported).
+
 **Cache-busting:** Do **not** append `?v=` (or similar) query strings to Shared UI host scripts in product/Gallery `App.razor`. Script identity is the library file path; cache invalidation follows Shared UI package / ProjectReference updates. Remove any legacy `?v=` attributes when touching host markup.
 
 **Maintenance DoD (same change set):** any host script **addition, removal, or rename** must update:
@@ -80,6 +82,7 @@ Include **all eight** core `bo-*.js` scripts even if a page does not use every c
 | Registration | `AddBreezeOnAuthentication(configuration, …)` | [Identity & Authentication](../../architecture/identity-and-authentication/README.md) |
 | Config | `AUTHENTICATION__AUTHORITY` / `CLIENTID` / `CLIENTSECRET` (User Secrets local; App Service hosted) | [configuration-standard.md](../../architecture/identity-and-authentication/configuration-standard.md) |
 | Identity DB | Register `IBoIdentityConnectionFactory` (e.g. `AddBreezeOnSqlIdentityConnection`) against the shared customer database | [identity-schema-standard.md](../../architecture/identity-and-authentication/identity-schema-standard.md) |
+| Middleware | `UseAuthentication()` then `UseAuthorization()` in the host HTTP pipeline (required with Shared UI auth registration) | [authentication-standard.md](../../architecture/identity-and-authentication/authentication-standard.md) |
 | Endpoints | `MapBreezeOnAuthentication()` | [authentication-standard.md](../../architecture/identity-and-authentication/authentication-standard.md) |
 
 ### Authorization requirements
@@ -103,7 +106,7 @@ Include **all eight** core `bo-*.js` scripts even if a page does not use every c
 | Browser Favicon | Static `<link rel="icon" … data-bo-favicon="true">` (and optional `<meta name="bo-favicon" content="…">`) in host `App.razor` must use the same URL as `BoBrandingOptions.BrowserFaviconSrc` — do **not** default to `_content/BreezeOn.UI/brand/favicon.svg` unless that is the app’s brand. Include `_content/BreezeOn.UI/js/bo-branding.js` | [application-branding.md](shell/application-branding.md) |
 | Access Denied footer | Whenever `BoAccessDenied` is shown (route deny or in-page), **`BoAppShell.ShowFooter = false`** — MUST means implemented on the product host | [error-messages.md](shell/error-messages.md) |
 | Localization | Supported cultures `en` / `fr` + `UseRequestLocalization()` | [i18n.md](foundations/i18n.md) |
-| App-owned resources | Product `.resx` + locale-aware localizer; never use Gallery `BoUi` as the product glossary | [i18n.md](foundations/i18n.md) |
+| App-owned resources | Product `.resx` + locale-aware localizer for **business/glossary** copy; `BoUi` / `IBoUiLocalizer` is the Shared UI **platform chrome** pack (not Gallery-only) — do not duplicate platform chrome keys in the product glossary | [i18n.md](foundations/i18n.md) |
 
 Platform consumption summary: [application-model.md](../application-model.md). Theme-mode early paint: `bo-theme-mode.js` + `breezeon-ui.css` html dataset backgrounds; HTTP cookie restore in `BoThemeModeService` (see [tokens.md](foundations/tokens.md)).
 
@@ -161,9 +164,9 @@ Contract: [process-request-section.md](patterns/process-request-section.md) · [
 - [ ] Process View is in scope unless requirements explicitly exclude it; hydrate / terminal rules followed; host `BoProcessViewArrival` + `TryRevealAsync` under freeze for workflow-success arrival — [process-view.md](patterns/process-view.md) · [motion.md](foundations/motion.md#workflow-success-arrival-process-view-only).
 - [ ] Process View header: `TitleLayout=Stacked`; AppTitle = `[Request Number] - [Application Name]`; contextual SubTitle; **non-empty** Context Cards (Status first + preferred Status+3) via SHARED-UI (`BoContextCards` / `BoCardContext`); browser document title = Request Number only — [process-view.md](patterns/process-view.md) · [shell.md](shell/shell.md#header-titles-per-page).
 - [ ] Process View people/lookups use `BoFieldReadOnly` with shared resolve; lookups = BD `displayFormat` parity; people = `BoPeopleDisplay` DisplayName only (including Context Cards; no email unless requirements explicitly deviate; no People Picker on Process View) — [forms.md](controls/forms.md#read-only-formatting-parity-locked).
-- [ ] Process View tab order **Summary (`TAB-004`, `DataPie` Regular 16, first + default landing) → Request Details (`TAB-001`, `Form`) → Process History (`TAB-002`, `Flowchart`)**; Summary = LEFT app slot + platform Open Tasks (`SEC-SUMMARY-TASKS`, mandatory, not app-removable) + Process History Summary Mode (`SEC-SUMMARY-HISTORY`); deviations documented/justified/approved before implementation — [process-view.md § Summary tab](patterns/process-view.md#summary-tab-locked) · [process-history.md § Summary Mode](patterns/process-history.md#summary-mode-locked).
+- [ ] Process View tab order **Summary (`TAB-004`, `SlideTextSparkle` Regular 16, first + default landing) → Request Details (`TAB-001`, `Form`) → Process History (`TAB-002`, `Flowchart`)**; Summary = LEFT app slot + platform Open Tasks (`SEC-SUMMARY-TASKS`, mandatory, not app-removable) + Process History Summary Mode (`SEC-SUMMARY-HISTORY`); deviations documented/justified/approved before implementation — [process-view.md § Summary tab](patterns/process-view.md#summary-tab-locked) · [process-history.md § Summary Mode](patterns/process-history.md#summary-mode-locked).
 - [ ] Process View tabs live in **header** `BoAppHeader.TabsContent` (not body card); body has `BoTabPanels` only; Process History icon = **`Flowchart` Regular 16** (`BoProcessViewRoute.ProcessHistoryIconName`); Process Request is **three** equal-`Weight` fields (no `BoEmptyField` pad); History tab also hosts SHARED-UI `BoProcessHistory` (Table + Feed) — [process-view.md](patterns/process-view.md) · [process-history.md](patterns/process-history.md) · [icons.md](foundations/icons.md) · [process-request-section.md](patterns/process-request-section.md) · [shell.md](shell/shell.md#header-tabs-optional-page-sections).
-- [ ] Process View **every** `BoSectionMain` / `BoSectionSub` (including grid wrappers) is `IsCollapsible="true"` (default Expanded) — [process-view.md](patterns/process-view.md) · [sections.md](layout/sections.md#process-view-collapse-locked).
+- [ ] Process View **Request Details** and **Process History** `BoSectionMain` / `BoSectionSub` (including grid wrappers) are `IsCollapsible="true"` (default Expanded); **Summary** tab sections are `IsCollapsible="false"` — [process-view.md](patterns/process-view.md) · [sections.md](layout/sections.md#process-view-collapse-locked).
 - [ ] Process View nested panel nav: single outer Main (e.g. Topic Details, **no** ArrowSplit on Main) → `BoPanelHost Layout=Content` → Left `BoSectionSub` **Navigation** + ArrowSplit + `BoPanelNavigation` → Fill keep-alive topic `BoSectionSub`s (EAC parity) — **not** peer Mains; **not** bare nav without Navigation Sub; Fill must not clip — [process-view.md](patterns/process-view.md#nested-panel-navigation-topic-details--equivalent) · [panels.md](layout/panels.md#bopanelnavigation-navigator-only).
 
 ### Layout (forms and structured content)
@@ -184,7 +187,7 @@ Contract: [selection-and-navigation.md](controls/selection-and-navigation.md) (d
 
 - [ ] Control chosen with the **decision matrix** — Left nav (routes) vs Drop-Down (record value) vs Toggle (2–4 modes) vs Tabs (page sections) vs Panel Navigation (10–30 workspace sections). Do **not** use Toggle as navigation or Tabs for field values.
 - [ ] **Host owns selected state** (`SelectedToggleKey` / `SelectedTab` / `SelectedItem`); no optimistic UI.
-- [ ] Guarded abandon points (Dirty State, permissions) use the **intent event** — `ToggleRequested` / `TabRequested` (`Cancel`) — **not** change-then-revert. Panel Navigation has no intent callback yet: keep the guard in one method (interim; FV-008).
+- [ ] Guarded abandon points (Dirty State, permissions) use the **intent event** — `ToggleRequested` / `TabRequested` (`Cancel`) / `PanelItemRequested` (`Cancel`) — **not** change-then-revert.
 - [ ] Tabs: `SelectedTab` bound on `BoTabs` **and** `BoTabPanels`; `TabKey` ≡ `ValidationGroup`; optional `AriaLabel`; keep `RenderAriaControls` on when panels exist.
 - [ ] Toggle: **≥ 2** items, each with icon + label.
 - [ ] Keyboard and ARIA behavior is the platform default — do not re-implement key handling in product code ([accessibility.md](foundations/accessibility.md)).
@@ -266,7 +269,7 @@ Filters section → build `BoQueryRequest` → `BoLatestWinsQuery.RunAsync` → 
 - [ ] **Challenge secondary contracts** (especially a companion FilterOptions SP); require documented rationale; no generic schema/table/column distinct SPs.
 - [ ] Simple distinct catalogs use **EF / app services** (`*FilterCatalog`); large drop-downs use `ItemsProvider` Top-N + server search; small sets may preload `Items`.
 - [ ] Uses `BoQuery*` types (`BoQueryFilterOperator`: `In`, `Equals`, `Contains`); sort column **whitelist**; Filter → Sort → Pagination; `@FiltersJson` per [database.md](../database.md#filtersjson-schema).
-- [ ] Text filters: ~750ms debounce / Enter / blur (skip unchanged); dropdown filters apply on change — [forms.md](controls/forms.md#filter-execution-query-driven).
+- [ ] Text filters: **300 ms** debounce / Enter / blur (skip unchanged); dropdown filters apply on change — [forms.md](controls/forms.md#filter-execution-query-driven).
 - [ ] **`BoLatestWinsQuery`** (or equivalent) for grid queries **and** FilterCatalog loads; stale responses never update the UI.
 - [ ] Server query grids: Server `QueryMode`, cache = current page, `TotalCount` from the primary contract, select-all = current page only — [grids.md](controls/grids.md#server-querymode). Client mode remains the default.
 - [ ] Any exception (full-tree load, secondary contract) is documented.

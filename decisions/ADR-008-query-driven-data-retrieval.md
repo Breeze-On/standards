@@ -26,7 +26,7 @@ Adopt the **Query-Driven Data Retrieval Standard** ([docs/ui/controls/query-driv
 - **Pipeline:** every query applies **Filter → Sort → Pagination** in that order, on the server for server query grids.
 - **Typed filters:** filters are expressed as typed filter operators (`BoQueryFilterOperator`: `In`, `Equals`, `Contains`) — a typed contract, not ad-hoc strings per page.
 - **Sort governance:** sortable columns use a **whitelist**; unknown sort columns fall back to a safe default (never concatenated into SQL).
-- **Interaction rules:** text filters execute after **debounce (~750ms)**, **Enter**, or **blur**; dropdown filters apply **immediately** on change; **no Apply button**. Requests use **cancellation / latest-wins**; a stale response **never** updates the UI.
+- **Interaction rules:** text filters execute after **debounce (300 ms)**, **Enter**, or **blur**; dropdown filters apply **immediately** on change; **no Apply button**. Requests use **cancellation / latest-wins**; a stale response **never** updates the UI. Platform value is **300 ms** (including `BoGrid` column filters) — do not document competing debounce intervals.
 - **Top-N for large drop-down sources:** default recommendation **100**, **configurable**, not a hard constant; **small** sets may preload fully.
 - **Exceptions framework:** deviations are allowed only when justified, documented (product docs; ADR when it sets a pattern), and approved.
 - **Approved EAC full-load exceptions:**
