@@ -191,6 +191,7 @@ The complete **approved motion token system** (tokens, approved non-token durati
 | `--bo-reorder-flip-duration` / `-easing` | `260ms` / `cubic-bezier(0.2, 0.8, 0.2, 1)` | [Reorder motion tokens](#reorder-motion-tokens-current) |
 | `--bo-reorder-settle-duration` | `220ms` | [Reorder motion tokens](#reorder-motion-tokens-current) |
 | `--bo-route-transition-duration` / `-easing` / `-rise` | `150ms` / `ease-out` / `4px` | [Route transition tokens](#route-transition-tokens-current) |
+| `--bo-home-entrance-*` | logo `560ms` / cards `450ms` / `ease-out` / scales `0.7`·`0.8` / stagger `40ms` capped `120ms` | [Home entrance tokens](#home-entrance-tokens-current) |
 
 ### Corner radius tokens (current)
 
@@ -234,6 +235,21 @@ Shell-owned route / Application Context enter (`BoAppBody`). Defined on `.bo-the
 | `--bo-route-transition-duration` | `150ms` | Body content enter duration |
 | `--bo-route-transition-easing` | `ease-out` | Body content enter easing |
 | `--bo-route-transition-rise` | `4px` | Subtle upward rise on enter |
+
+### Home entrance tokens (current)
+
+Landing-only Home / Navigation Hub entrance (`BoNavHub` default card grid). Defined on `.bo-theme-root`. Full behavior: [motion.md](motion.md) § Home hub entrance · [shell.md](../shell/shell.md).
+
+| CSS variable | Value | Used for |
+| --- | --- | --- |
+| `--bo-home-entrance-logo-duration` | `560ms` | Application Logo / brand-surface scale + fade |
+| `--bo-home-entrance-card-duration` | `450ms` | Destination card scale + fade |
+| `--bo-home-entrance-easing` | `ease-out` | Entrance easing (no bounce / overshoot) |
+| `--bo-home-entrance-logo-from-scale` | `0.7` | Logo start scale |
+| `--bo-home-entrance-card-from-scale` | `0.8` | Card start scale |
+| `--bo-home-entrance-stagger` | `40ms` | Preferred per-card delay step |
+| `--bo-home-entrance-stagger-max` | `120ms` | Cap so last card starts ≤ 120ms after first |
+| `--bo-home-entrance-stagger-step` | computed (fit JS) | Effective step = `min(40ms, 120ms / max(n−1, 1))` |
 
 ### Layering and focus tokens (current)
 

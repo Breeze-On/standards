@@ -145,7 +145,7 @@ See also [navigation.md § Branding ownership](navigation.md#branding-ownership-
 - **New Request / initiation hydrate** — `CompleteHandoffOrRunAsync` around required init; **do not render** page content until ready (gate with a ready flag). Soft navigation keeps shell route-enter motion ([navigation-motion.md](navigation-motion.md)); freeze covers the hydrate gap.
 - **Application Context cold resolve** (`BoApplicationContextGate` when blanking `ChildContent`) — `RunHandoffAsync` so the body is not left empty without freeze; destination pages finish via `CompleteHandoffOrRunAsync`
 - **Workspace or configuration hydration** that performs one or more backend round-trips expected to be user-perceptible — including panel/tab **activation that reloads data** (not chrome-only flips)
-- **Home / Navigation Hub first fit** (`BoNavHub` default card grid) — platform holds freeze until the fit engine applies final columns/density/insets so users never see a temporary one-column layout jump to two-column / 50/50. Soft chrome-only route changes without hub fit remain exempt.
+- **Home / Navigation Hub first fit + entrance** (`BoNavHub`) — default card grid: hold freeze until fit settle + entrance arming; Context Selection / `MainContent`: hold freeze until entrance arming (no density fit). Release so the first visible frame is final geometry (or the premium entrance starting from that geometry). Soft chrome-only route changes without hub reveal remain exempt. Do not invent a second veil for entrance.
 
 Cross-control summary: [ux-conventions.md](../patterns/ux-conventions.md) § Page Freeze.
 

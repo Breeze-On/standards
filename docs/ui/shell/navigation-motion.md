@@ -22,7 +22,7 @@ Navigation motion is a **SHARED-UI shell capability**, owned by **`BoAppShell` /
 | Injection | Applied automatically when the host uses `BoAppShell` (`BoAppBody` wraps `BodyContent`) |
 | Inheritance | Product apps (EAC, INV, future) receive motion with **no** per-app wiring |
 | Forbidden | Product apps must **not** implement competing route-transition systems, custom page-transition CSS/JS, or parallel animation hosts |
-| Exceptions | Require documented justification in STANDARDS; none today |
+| Exceptions | **Home / Navigation Hub premium entrance** — default-grid `BoNavHub` owns logo/card scale+fade after fit settle; body route-enter is suppressed when `.bo-nav-hub` is present ([motion.md](../foundations/motion.md) § Home hub entrance · [shell.md](shell.md)). No other product/page forks. |
 
 ## When motion applies
 
@@ -80,7 +80,7 @@ Compact Context Selection cards (`BoNavCardStyleHyperlink` with `bo-nav-card--co
 | Reduced motion | Skip press delay; navigate immediately |
 | Loading | No loading screens, overlays, or spinners |
 
-Home hub (non-compact) cards navigate immediately; they still receive shell route enter via `BoAppBody`.
+Home hub (non-compact) cards navigate immediately. Navigating **to** Home uses the hub-owned premium entrance (not body route-enter). Navigating **from** Home to another page still uses shell route enter on the destination.
 
 ## Accessibility (locked)
 
@@ -100,11 +100,12 @@ Home hub (non-compact) cards navigate immediately; they still receive shell rout
 
 ## Anti-patterns (locked)
 
-- Slides, zooms, wipes, fly-ins
-- Full-page loading overlays or spinner-based navigation
+- Slides, zooms, wipes, fly-ins on ordinary pages (Home hub landing scale+fade is the documented exception above — do not copy elsewhere)
+- Full-page loading overlays or spinner-based navigation (Page Freeze for Home first-fit is required hydrate gating, not a navigation spinner)
 - Consumer-app / playful motion
 - Per-application route-transition forks
 - Animating non-navigation surfaces listed under “does not apply”
+- Stacking body route-enter with Home hub entrance on the same reveal
 
 ## Tokens
 

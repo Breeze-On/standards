@@ -12,10 +12,10 @@ When a product application has **multiple valid and visible** Application Enable
 | SHARED-UI | `BoContextSelection` |
 | Host route (INV) | `/select-context?returnUrl=` |
 | Page header | Same AppTitle behavior as Home (application display name; **no** page-specific title/subtitle) |
-| Host chrome | `BoNavHub` — left workflow + right Application Logo / gradient brand panel (same visual identity as Home) |
+| Host chrome | `BoNavHub` — left workflow + right Application Logo / gradient brand panel (same visual identity as Home); **same premium entrance** as Home (logo + main-slot cards) — [motion.md](../foundations/motion.md) § Home hub entrance |
 | Informational header | `BoNavCardStyleStatic` — supportive (≈75–80% of BE row width); **not** clickable; no icon |
 | Selection cards | Compact `BoNavCardStyleHyperlink` — **Business Entity icon + Description** only (no secondary description/code); nav-card hover/lift + short pressed confirmation (~90ms) then navigate; equal-width responsive grid |
-| After select | Shell route enter via `BoAppBody` (pathname and/or `AE` change) — [navigation-motion.md](../shell/navigation-motion.md) |
+| After select | Shell route enter via `BoAppBody` (pathname and/or `AE` change) — [navigation-motion.md](../shell/navigation-motion.md). Arriving **on** Context Selection uses hub entrance (body route-enter suppressed while hub present). |
 | Layout | Left column: content block centered in the working area (header above BE grid, clear Information → Selection spacing). Right: Application Logo + hub background treatment |
 | Selection | Navigate to sanitized return URL with `AE=` via `IBoApplicationContextNavigation` |
 

@@ -31,6 +31,12 @@ Platform motion language for BreezeOn shared UI. Current reality only. Implement
 | `--bo-route-transition-duration` | `150ms` | Shell route / AE enter ([navigation-motion.md](../shell/navigation-motion.md)) |
 | `--bo-route-transition-easing` | `ease-out` | Route enter easing |
 | `--bo-route-transition-rise` | `4px` | Route enter upward rise |
+| `--bo-home-entrance-logo-duration` | `560ms` | Home hub logo entrance ([Home hub entrance](#home-hub-entrance-landing-only)) |
+| `--bo-home-entrance-card-duration` | `450ms` | Home hub card entrance |
+| `--bo-home-entrance-easing` | `ease-out` | Home hub entrance easing (no bounce / overshoot) |
+| `--bo-home-entrance-logo-from-scale` | `0.7` | Logo start scale |
+| `--bo-home-entrance-card-from-scale` | `0.8` | Card start scale |
+| `--bo-home-entrance-stagger` / `-max` / `-step` | `40ms` / `120ms` / computed | Card stagger step (capped so last card ≤ 120ms) |
 
 Defaults for moving selection, reordering, and settle **must** consume these tokens (never a literal).
 
@@ -52,8 +58,8 @@ Token-izing the non-token durations (`--bo-motion-*`) and migrating legacy value
 
 ### Rules
 
-1. Selection movement → `--bo-selection-travel-*`. Reorder → `--bo-reorder-*`. Route / AE shell enter → `--bo-route-transition-*`. Everything else → an approved duration above.
-2. No bounce, overshoot, or elastic easing on navigation / selection motion (Home card icon exception above).
+1. Selection movement → `--bo-selection-travel-*`. Reorder → `--bo-reorder-*`. Route / AE shell enter → `--bo-route-transition-*`. Home hub landing entrance → `--bo-home-entrance-*`. Everything else → an approved duration above.
+2. No bounce, overshoot, or elastic easing on navigation / selection motion (Home card icon exception above). Home entrance uses `ease-out` only — never the Home icon spring.
 3. Every animation honors `prefers-reduced-motion: reduce` (instant / no animation).
 4. Animate `transform` and `opacity` (and the approved `grid-template-rows` for disclosure); do not animate `left` / `top` / `width` of content for polish.
 
@@ -138,7 +144,21 @@ Hosts load `_content/BreezeOn.UI/js/bo-sliding-selection.js` once (covers Toggle
 
 ## Route / Application Context navigation (shell)
 
-SSOT: [navigation-motion.md](../shell/navigation-motion.md). Owned by `BoAppShell` / `BoAppBody`. Enter-focused fade + **4px** rise (`150ms` `ease-out`) on pathname or `AE` query change. Compact AE cards use a ~90ms pressed state before `NavigateTo`. Product apps must not fork route transitions.
+SSOT: [navigation-motion.md](../shell/navigation-motion.md). Owned by `BoAppShell` / `BoAppBody`. Enter-focused fade + **4px** rise (`150ms` `ease-out`) on pathname or `AE` query change. Compact AE cards use a ~90ms pressed state before `NavigateTo`. Product apps must not fork route transitions. When the destination is default-grid `BoNavHub`, body route-enter is **suppressed** so the Home hub entrance owns the reveal.
+
+## Home hub entrance (landing-only)
+
+Owned by `BoNavHub` (Shared UI). Not a product-app animation host and not a replacement for shell route enter on ordinary pages.
+
+| Property | Standard |
+| --- | --- |
+| When | `BoNavHub` mount (Home default grid **and** Context Selection / `MainContent`, including `/select-context`), after page-freeze; Home also waits on fit settle |
+| Logo | Scale `--bo-home-entrance-logo-from-scale` → `1` + fade; `--bo-home-entrance-logo-duration` / `--bo-home-entrance-easing` |
+| Cards | Scale `--bo-home-entrance-card-from-scale` → `1` + fade; `--bo-home-entrance-card-duration`; stagger step capped so last card delay ≤ `--bo-home-entrance-stagger-max` (Home grid cards **or** Context Selection main-slot cards) |
+| Properties | `opacity` + `transform` only |
+| Not when | Resize / nav toggle / density re-fit |
+| Reduced motion | Instant final layout after freeze (no scale/fade/stagger) |
+| Shell compose | Suppress `.bo-app-body__transition--enter` while `.bo-nav-hub` is present |
 
 ## Related control motion (reference)
 
@@ -147,6 +167,7 @@ SSOT: [navigation-motion.md](../shell/navigation-motion.md). Owned by `BoAppShel
 | `BoToggle` thumb | Shared selection travel (`240ms` / shared easing) | Direct `boSlidingSelection` — [toggle.md](../controls/toggle.md) |
 | `BoTabs` indicator | Shared selection travel | Tertiary fill; button corner radius — [shell.md](../shell/shell.md) |
 | Shell route / AE enter | `--bo-route-transition-*` (`150ms` / `ease-out` / `4px`) | [navigation-motion.md](../shell/navigation-motion.md) |
+| Home hub entrance | `--bo-home-entrance-*` (logo 560ms / cards 450ms / ease-out) | Landing-only — [shell.md](../shell/shell.md) |
 | Disclosure / expandable | **Disclosure** (`240ms` height + `200ms` opacity) | [expandable-section.md](../layout/expandable-section.md) |
 | `BoClampedPlainText` Read more / Show less | **Disclosure** height timing (`240ms` `ease`); **no opacity** | Subtle vertical slide open/closed in place for both placements (`BlockBelow` read-only `BoTextArea`; `OverlayLastLine` Process History Comments). Reduced-motion: immediate expand/collapse. [forms.md](../controls/forms.md#text-area-botextarea) · [process-history.md](../patterns/process-history.md) |
 | Toast in/out | **Toast in** `220ms` / **Standard** `200ms` out | [overlays.md](../shell/overlays.md) |
