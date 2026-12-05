@@ -32,7 +32,7 @@ Rules:
 
 1. **Tabs, section headers, buttons with leading icon, grid / card row actions:** 16.
 2. **Left nav and default icon buttons:** 20.
-3. **Home cards:** apps pass Size **32** and **Filled**. Shared UI forces Filled for Home destination cards (`BoNavCardStyleHyperlink`, non-compact) even if markup says Regular — consumers inherit automatically. Platform-owned Home hub density may reduce the icon **tile** via hub CSS (Compact / Ultra Compact / Emergency) without product apps inventing off-scale `BoIcon.Size` values. **Error state badges:** 48.
+3. **Home cards:** apps pass Size **32** and **Filled**. Shared UI forces Filled for Home destination cards (`BoNavCardStyleHyperlink`, non-compact) even if markup says Regular — consumers inherit automatically. **Intent:** stronger landing/destination affordance than outlined left-nav chrome; forcing Filled prevents app drift — [shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern). Platform-owned Home hub density may reduce the icon **tile** via hub CSS (Compact / Ultra Compact / Emergency) without product apps inventing off-scale `BoIcon.Size` values. **Error state badges:** 48.
 4. Icon and label are **vertically center-aligned**; an empty icon slot collapses (no reserved gap).
 5. Do not resize icons with CSS to hit an off-scale size — change `Size` to a scale value. **Exception:** Home hub density tile scaling is platform-owned ([shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern)).
 6. Failed-validation badges replace the normal icon in the **left icon slot** ([forms.md](../controls/forms.md#fail-badges)).
@@ -43,7 +43,7 @@ Icons inherit `currentColor` from their control (nav: white / black-selected; bu
 
 ## Variants
 
-- Prefer `Regular` for most chrome. Use `Filled` for Home hub destination cards (locked platform standard), Context Cards, status glyphs where the Fluent filled form is the recognized symbol (for example Import Summary severity icons), and for selected / emphasized states defined by a control SSOT.
+- Prefer `Regular` for most chrome (including **left nav**). Use `Filled` for Home hub destination cards (locked platform standard — not Regular), Context Cards, status glyphs where the Fluent filled form is the recognized symbol (for example Import Summary severity icons), and for selected / emphasized states defined by a control SSOT.
 - Rotated glyphs use the shared modifier (`bo-icon--rotate-90`) rather than a different icon name (Panel Navigation title icon — [panels.md](../layout/panels.md)).
 
 ## Initiation chrome icons (Tier 2 — STANDARD)

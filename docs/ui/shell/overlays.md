@@ -142,10 +142,10 @@ See also [navigation.md § Branding ownership](navigation.md#branding-ownership-
 - User interaction should be prevented until completion
 - Loading lookups that hit the backend at a scale users can perceive (e.g. full hierarchy fetch before an edit dialog)
 - Process View hydrate ([process-view.md](../patterns/process-view.md))
-- **New Request / initiation hydrate** — `CompleteHandoffOrRunAsync` around required init; **do not render** page content until ready (gate with a ready flag). Soft navigation keeps shell route-enter motion ([navigation-motion.md](navigation-motion.md)); freeze covers the hydrate gap.
+- **New Request / initiation hydrate** — `CompleteHandoffOrRunAsync` around required init; **do not render** page content until ready (gate with a ready flag). Soft navigation keeps shell page-arrival motion ([navigation-motion.md](navigation-motion.md)); freeze covers the hydrate gap (generic arrival is **not** replayed on Hide).
 - **Application Context cold resolve** (`BoApplicationContextGate` when blanking `ChildContent`) — `RunHandoffAsync` so the body is not left empty without freeze; destination pages finish via `CompleteHandoffOrRunAsync`
 - **Workspace or configuration hydration** that performs one or more backend round-trips expected to be user-perceptible — including panel/tab **activation that reloads data** (not chrome-only flips)
-- **Home / Navigation Hub first fit + entrance** (`BoNavHub`) — default card grid: hold freeze until fit settle + entrance arming; Context Selection / `MainContent`: hold freeze until entrance arming (no density fit). Release so the first visible frame is final geometry (or the premium entrance starting from that geometry). Soft chrome-only route changes without hub reveal remain exempt. Do not invent a second veil for entrance.
+- **Home / Navigation Hub first fit + entrance** (`BoNavHub`) — **documented layout-readiness / hydrate gate** (not a navigation spinner): default card grid holds freeze until fit settle + entrance arming; Context Selection / `MainContent` holds freeze until entrance arming (no density fit). Release so the first visible frame is final geometry (or the premium entrance starting from that geometry). Soft chrome-only route changes without hub reveal remain exempt. Do **not** invent a second veil for entrance. Messaging: `Show(null)` → platform default `PageFreeze_PleaseWait` (“Processing...”) is acceptable; no product-specific Home freeze copy required. Ownership + sequencing: [shell.md § Home Ownership / First reveal](shell.md#home--navigation-hub-locked-platform-pattern) · body arrival suppress: [navigation-motion.md](navigation-motion.md) · [motion.md](../foundations/motion.md).
 
 Cross-control summary: [ux-conventions.md](../patterns/ux-conventions.md) § Page Freeze.
 
@@ -168,13 +168,14 @@ Cross-control summary: [ux-conventions.md](../patterns/ux-conventions.md) § Pag
 
 ### Principle
 
-Page freeze is for **meaningful backend work** or operations users perceive as “loading.” It improves confidence and prevents duplicate actions. It must **not** be used so aggressively that the application feels blocked during normal interaction. “Tab changes” in the MUST NOT list means chrome-only flips; tab/panel activation that reloads workspace data is a MUST.
+Page freeze is for **meaningful backend work**, operations users perceive as “loading,” **or documented Shared UI layout-readiness / hydrate gates** (Home / Navigation Hub first fit + entrance; Context Selection entrance arming — see MUST above). It improves confidence, prevents duplicate actions, and prevents flashing intermediate hub geometry. It must **not** be used so aggressively that the application feels blocked during normal chrome-only interaction. “Tab changes” in the MUST NOT list means chrome-only flips; tab/panel activation that reloads workspace data is a MUST.
 
 **Configuration Session Cache:** cold segment hydrate → MUST freeze; warm segment navigation (cache hit) → MUST NOT freeze. See [configuration-session-cache.md](../../../architecture/app-configuration/configuration-session-cache.md).
 
 ### Messaging
 
 - **Submission / completion (locked):** Save, Submit, Process persist, and similar completion work use the platform default `PageFreeze_PleaseWait` — **“Processing...”** (FR: “Traitement en cours...”). Pass `message: null` (or the resource) — do **not** invent app-specific “Saving…” copy for these ops.
+- **Home / Navigation Hub layout-readiness gate:** `Show(null)` → same platform default **“Processing...”** is acceptable; do **not** invent product-specific Home freeze copy.
 - **Optional specific gerunds** remain allowed for Import / Export / Delete / Sync when a more precise label helps (e.g. “Importing Applications...”).
 - Keep copy concise; one line under the minimized logo.
 
@@ -205,10 +206,18 @@ if (validationFailed)
     await Toasts.ShowAsync(...);
     return;
 }
-ContextNavigation.NavigateTo(BoProcessViewRoute.BuildPath(ae, processGuid));
-// Destination:
-await PageFreeze.CompleteHandoffOrRunAsync(message: null, LoadAsync);
+ContextNavigation.NavigateToProcessViewAfterWorkflowSuccess(
+    ae, processGuid, BoWorkflowSuccessActionKind.CreateProcess);
+// Destination (arm arrival under freeze before Hide when intent matches):
+await PageFreeze.CompleteHandoffOrRunAsync(message: null, async () =>
+{
+    await LoadAsync();
+    await InvokeAsync(StateHasChanged);
+    await WorkflowSuccessArrival.TryRevealAsync(processGuid, async () => await InvokeAsync(StateHasChanged));
+});
 ```
+
+Workflow-success arrival: do **not** invent a second veil. Arm card scale/opacity under the existing freeze, wait frames, then let `CompleteHandoffOrRunAsync` Hide so the arrival plays on reveal — [motion.md § Workflow success arrival](../foundations/motion.md#workflow-success-arrival-process-view-only).
 
 ### Anti-patterns
 
@@ -218,6 +227,7 @@ await PageFreeze.CompleteHandoffOrRunAsync(message: null, LoadAsync);
 - Do **not** use freeze for sub-second work or the “when not to use” cases above
 - Do **not** invent page-local loading overlays — use this shared service only
 - Do **not** `Hide` between successful Process persist and `NavigateTo` — that flashes an interactive initiation page before Process View
+- Do **not** Hide Process View freeze before workflow-success arrival is armed (when intent is present) — that flashes final layout then animates, or runs the animation invisibly
 
 ### Gallery
 

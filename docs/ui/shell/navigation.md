@@ -74,7 +74,7 @@ Platform material shading (not decoration):
 | Surface | Scale | Notes |
 | --- | --- | --- |
 | Left navigation | **1.0×** | Baseline platform chrome |
-| Home hub background | **1.5×** | Ambient only — **no** wireframe |
+| Home hub background | **1.5×** | Ambient only — **no** wireframe; locked Home material-depth strength (Intent: [shell.md § Home Background](shell.md#home--navigation-hub-locked-platform-pattern)) |
 | Selected tab fill (all `BoTabs`) | **0.4×** | Layered on Tertiary indicator |
 | Selected `BoPanelNavigation` card | **0.4×** | Layered on Tertiary selected fill — [panels.md](../layout/panels.md) |
 | Process History Feed time stamp | **0.4×** | Layered on Primary time tag — [process-history.md](../patterns/process-history.md) |

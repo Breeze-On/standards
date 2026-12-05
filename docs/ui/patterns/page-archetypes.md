@@ -32,6 +32,8 @@ Current reality only. Every archetype lives inside `BoAppShell` (Option B) with 
 
 ## Home
 
+Home is the cross-app **landing / destination IA** surface — not an ordinary form or workspace page. It differs from other archetypes: footer **must** be off, no body/panel/nested scroll within envelope **1–12**, platform-owned hub composition (distribution, density, equal-height, clamp, ambient, entrance, layout-readiness freeze), and apps supply destinations only. Purpose and locked-rule Intent: [shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern).
+
 `BoNavHub` with one `BoNavCardStyleHyperlink` per application destination; `ShowFooter = false`; no body / panel / nested scrollbar within the supported envelope (1–12 cards); platform-owned distribution (**≤4 → 1 column in centered ~22rem band with ~33/67 panels**, **5+ → true 50/50 hub panels with 2 equal card columns in the left half**), density cascade, equal-height cards, two-line description clamp; **no Home subtitle**; card **Description** = destination page **Subtitle** (still authored when density hides it; soft guidance to fit ~two lines); right-panel asset is **Application Logo** (independent of Navigation Logo). Not a form layout — never Section → Row → Field. Do not invent custom Home grids or scroll wrappers. Per-app only: card count, routes, labels, icons, Application Logo, Theme Palette. Rules: [shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern) · [application-branding.md](../shell/application-branding.md). Checklist: [page-development.md § Home pages](../page-development.md#home-pages).
 
 ## List

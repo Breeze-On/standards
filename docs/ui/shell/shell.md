@@ -18,7 +18,7 @@ App chrome standards for applications using `BreezeOn.UI`. Related: [navigation.
 
 ### Navigation motion (shell-owned)
 
-Route / Application Context page transitions are injected automatically through `BoAppShell` → `BoAppBody`. Product applications inherit them by consuming SHARED-UI; they must not create competing route-transition implementations. Full standard: [navigation-motion.md](navigation-motion.md).
+**Platform page arrival** (pathname / `AE` / initial attach — fade + scale `0.98`→`1`, `160ms` `ease-out`) is injected automatically through `BoAppShell` → `BoAppBody` on the body transition root **and** the header `BoShellCard` (same `bo-route-enter` tokens; header is not relocated into the body transition). Product applications inherit it by consuming SHARED-UI; they must not create competing route-transition implementations. Suppressed when Home Hub or Workflow Success Arrival owns reveal. Full standard: [navigation-motion.md](navigation-motion.md).
 
 `BoShellCard` provides floating card chrome (border, shadow, `card-container-background`); margin density Shell/Content/None. Token names: [tokens.md](../foundations/tokens.md). Shell floating cards use `--bo-space-shell-margin` (**4px**) for outer and inter-region gaps; nav right, header bottom, and footer top stay **0** so gaps are not doubled. When `ShowFooter` is false, the body card still keeps a full shell margin below it.
 
@@ -77,7 +77,7 @@ Slight **horizontal emphasis** vs equal scaling. Preserve flex title/actions ali
 | Concern | Standard |
 | --- | --- |
 | `AppTitle` | Required for normal pages; localized. On **Home**, use the **Application Display Name** — [application-branding.md](application-branding.md). On **Process View**, use `[Request Number] - [Application Name]` — [process-view.md](../patterns/process-view.md) |
-| `Subtitle` | Optional on most pages. On **Home**, subtitle is **omitted by default** (do not supply a Home subtitle) — [application-branding.md](application-branding.md). On **Process View**, subtitle is a **contextual** line stacked under AppTitle (no dash; regular weight; pipe fragments use `  |  `) — [process-view.md](../patterns/process-view.md) |
+| `Subtitle` | Optional on most pages. On **Home**, subtitle is **omitted** (**must not** supply a Home subtitle; null/whitespace so the dash hides) — [application-branding.md](application-branding.md). On **Process View**, subtitle is a **contextual** line stacked under AppTitle (no dash; regular weight; pipe fragments use `  |  `) — [process-view.md](../patterns/process-view.md) |
 | `TitleLayout` | `Inline` (default): single-line title + subtitle. `Stacked`: AppTitle above Subtitle with **no** separator — required on Process View |
 | Dash | **Inline layout only:** shown between a non-empty title and a non-empty subtitle. **Stacked layout:** never show the `  -  ` separator |
 | `ContextCardsContent` | Optional full-width region between the title/actions row and tabs. **Process View requires** non-empty `BoContextCards` here (Status-first); collapse chevron sits on the **tabs row** (`ShowContextCardsCollapse`). Accents: SHARED-UI palette-derived generation with starter fallback; apps may override — [process-view.md](../patterns/process-view.md) |
@@ -119,9 +119,46 @@ Authoritative detail: this section + [motion.md](../foundations/motion.md) § Se
 
 ## Home / navigation hub (locked platform pattern)
 
-Use for each product app’s **Home** (or equivalent landing hub). This is **not** a form layout — forms still use Section → Row → Field ([layout.md](../layout/layout.md)).
+### Purpose
 
-**Hard rule (mandatory BreezeOn Home-page standard):** every product app Home uses `BoNavHub` + one or more `BoNavCardStyleHyperlink` children. Do **not** invent alternate Home chrome (markdown dumps, ad-hoc card grids, Fluent types, custom density/scroll wrappers) unless an **approved deviation** exists. Platform behavior is automatic via Shared UI; apps supply destinations only.
+Home is the cross-app **landing / destination IA** surface: a stable, recognizably shared entry point where users choose where to go next. It is **not** a form or workspace page (never Section → Row → Field — those remain [layout.md](../layout/layout.md)). Platform Shared UI owns hub composition, density, fit, equal-height cards, ambient, entrance, and layout-readiness freeze so every product Home feels like the same pattern; apps supply destinations only (routes, labels, Description = destination Subtitle, icon names, Application Logo, palette). Within the supported envelope the hub stays **premium and no-scroll**, with fit-before-reveal and a dedicated landing entrance so Home feels intentional relative to ordinary shell page arrival.
+
+**Hard rule (mandatory BreezeOn Home-page standard):** every product app Home uses `BoNavHub` + one or more `BoNavCardStyleHyperlink` children. Do **not** invent alternate Home chrome (markdown dumps, ad-hoc card grids, Fluent types, custom density/scroll wrappers) unless an **approved deviation** exists.
+
+**Rationale maintenance:** Intent for locked Home rules is maintained in this section (STANDARDS). Do not leave Home WHY only in implementation plans.
+
+### Home documentation map
+
+| Topic | SSOT |
+| --- | --- |
+| Purpose, layout, distribution, density, envelope, ambient, cards, ownership | **This section** |
+| Archetype summary | [page-archetypes.md](../patterns/page-archetypes.md) § Home |
+| Build checklist | [page-development.md](../page-development.md#home-pages) |
+| Application Logo / Description = Subtitle / default icon **names** | [application-branding.md](application-branding.md) |
+| Home icon Filled Size 32 | [icons.md](../foundations/icons.md) |
+| Theme-Invariant icon tiles | [application-theme-palette.md](../foundations/application-theme-palette.md) |
+| Entrance tokens / remount | [motion.md](../foundations/motion.md) § Home hub entrance · [tokens.md](../foundations/tokens.md) |
+| Body page-arrival suppress vs hub entrance | [navigation-motion.md](navigation-motion.md) · [motion.md](../foundations/motion.md) |
+| Page Freeze layout-readiness gate | [overlays.md](overlays.md) § Page freeze · [ux-conventions.md](../patterns/ux-conventions.md) |
+| Ambient scale table | [navigation.md](navigation.md) § Ambient |
+| Gallery composition example | [gallery-index.md](../gallery-index.md) · [overview.md](../overview.md) |
+| Shared UI API | [public-component-api.md](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md) (`BoNavHub`) |
+
+### Ownership (locked)
+
+| Concern | Owner |
+| --- | --- |
+| Card count, routes, labels, Description (= destination Subtitle), icon **names**, Application Logo **asset**, theme palette | **Product app** |
+| Card distribution, density cascade, equal-height, margins/insets, viewport fit, first-reveal gate, premium entrance | **`BoNavHub`** (Shared UI) |
+| Destination card chrome (non-compact Home); Filled force; Theme-Invariant icon tile | **`BoNavCardStyleHyperlink`** (Shared UI) |
+| `ShowFooter = false`; body scroll suppress while `.bo-nav-hub` present | **`BoAppShell` / `BoAppBody`** (host wiring + Shared UI shell) |
+| Body page-arrival suppress while `.bo-nav-hub` present | **`BoAppBody`** |
+| Page Freeze veil host | **`IBoPageFreezeService`** / `BoProviders` |
+| Holding/releasing freeze for hub fit + entrance | **`BoNavHub`** (calls freeze; does not reimplement the veil) |
+| Application Logo **placement/sizing** (`min(80cqh, 80%)`) | **`BoNavHub`** |
+| Normative Home rules / Intent | **STANDARDS this section** — not Gallery, not in-progress plans |
+
+**Layout-readiness sequence (default card grid):** Page Freeze Show → sync fit + `data-bo-nav-fit="pending"` → entrance arming → `ready` + `data-bo-nav-enter="running"` → freeze Hide → first visible frame is final geometry (or entrance from that geometry). Context Selection / `MainContent`: freeze until entrance arming (no density fit). Do not invent a second veil. Policy: [overlays.md](overlays.md).
 
 ### Components
 
@@ -132,27 +169,27 @@ Use for each product app’s **Home** (or equivalent landing hub). This is **not
 
 ### Shell / body (Home)
 
-| Concern | Standard |
-| --- | --- |
-| Footer | `ShowFooter` = **false** on Home |
-| Body card | Fills the available shell viewport slot; **no** body scrollbar while `.bo-nav-hub` is present |
-| Scrolling | Within the supported envelope: **no** page scrolling, **no** nav-panel scrolling, **no** nested scrolling. Density degradation is the only fit strategy. Do **not** introduce scroll fallbacks. |
-| Body padding | Hub host clears default body padding; panel padding lives on hub columns |
-| Typeface | Org default (**Calibri**) — no per-component override |
+| Concern | Standard | Intent |
+| --- | --- | --- |
+| Footer | `ShowFooter` = **false** on Home (**must**) | Landing is destination IA, not an edit/submit workspace — no sticky Save/Submit |
+| Body card | Fills the available shell viewport slot; **no** body scrollbar while `.bo-nav-hub` is present | Hub owns the slot; ordinary body scroll would break the landing composition |
+| Scrolling | Within the supported envelope: **no** page scrolling, **no** nav-panel scrolling, **no** nested scrolling. Density degradation is the only fit strategy. Do **not** introduce scroll fallbacks. | Scroll fallbacks invite product wrappers and destroy landing stability; density step-down is the fit strategy |
+| Body padding | Hub host clears default body padding; panel padding lives on hub columns | |
+| Typeface | Org default (**Calibri**) — no per-component override | |
 
 ### Hub layout (locked)
 
-| Concern | Standard |
-| --- | --- |
-| Desktop panels | **n ≤ 4:** **~33% · ~67%** (`1fr` / `2fr`); **n > 4:** **true 50% · 50%** (`1fr` / `1fr`) — left cards, right brand |
-| Mobile (`≤768px`) | Single column: cards first, brand below; same card-distribution + density algorithm; hub `overflow: hidden` (no mobile scroll fallback) |
-| Left column | Transparent over hub background; navigation area **horizontally + vertically centered** in the column whenever possible |
-| Card distribution | Owned by `BoNavHub`: **n ≤ 4 → 1 column** (centered ~22rem band, ~33/67 panels); **n > 4 → hub panels true 50/50** with 2 equal card columns; **left card edge locked** to the 1-col inset (`(hub/3 − 22rem) / 2`) so 4→5 expands right only; left-region right margin 0 so center gap cards→logo equals right outer margin; fill L→R/T→B; partial final rows centered |
-| Outer margins | **Left** inset locked to the centered single-column rhythm (`(panel − 22rem) / 2`) for both 1-col and 2-col so the left margin does not jump at 4→5 |
-| Gap between cards | Density-dependent fluid `clamp`; thin horizontal rule between cards **only** in single-column layouts |
-| Panel padding | Shared fluid inset on **both** left (cards) and right (brand) panels so logo centering and left/right visual weight stay balanced |
-| Equal-height cards | All destination cards in the default hub grid share one height (fit engine equalizes after density); description length must not make one card taller |
-| Description display | **Max two visible lines** with ellipsis truncation; longer text may still be authored (no character-limit validation). Soft guidance: write descriptions to fit roughly two lines at standard card width |
+| Concern | Standard | Intent |
+| --- | --- | --- |
+| Desktop panels | **n ≤ 4:** **~33% · ~67%** (`1fr` / `2fr`); **n > 4:** **true 50% · 50%** (`1fr` / `1fr`) — left cards, right brand | Few destinations stay in a readable single-column band; at **5+** the hub splits so cards and brand share space without horizontal scroll |
+| Mobile (`≤768px`) | **n ≤ 4:** hub stacks to one column — cards first, brand below. **n > 4:** hub panels remain **true 50/50** (cards | brand) with the same 2 card-column grid as desktop; density cascade still applies; hub `overflow: hidden` (no mobile scroll fallback). Do **not** restate desktop ~33/67 ratios as a stacked layout. | Matches shipped hub CSS: mobile `1fr` stack applies when 1-col; 5+ column selectors keep side-by-side panels |
+| Left column | Transparent over hub background; navigation area **horizontally + vertically centered** in the column whenever possible | |
+| Card distribution | Owned by `BoNavHub`: **n ≤ 4 → 1 column** (centered ~22rem band, ~33/67 panels); **n > 4 → hub panels true 50/50** with 2 equal card columns; **left card edge locked** to the 1-col inset (`(hub/3 − 22rem) / 2`, nav-collapsed reference width) so 4→5 expands right only; left-region right margin 0 so center gap cards→logo equals right outer margin; fill L→R/T→B; partial final rows centered | Left-edge lock keeps the left margin from jumping at 4→5; center gap matches the right outer margin for visual balance |
+| Outer margins | **Left** inset uses the **same** Card distribution formula (`(hub/3 − 22rem) / 2`, nav-normalized) for both 1-col and 2-col — do not recompute from panel width | Same left-edge stability as card distribution |
+| Gap between cards | Density-dependent fluid `clamp`; thin horizontal rule between cards **only** in single-column layouts | |
+| Panel padding | Shared fluid inset on **both** left (cards) and right (brand) panels so logo centering and left/right visual weight stay balanced | |
+| Equal-height cards | All destination cards in the default hub grid share one height (fit engine equalizes after density); description length must not make one card taller | Scan rhythm / grid alignment — one card’s copy must not dominate height |
+| Description display | **Max two visible lines** with ellipsis truncation; longer text may still be authored (no character-limit validation). Soft guidance: write descriptions to fit roughly two lines at standard card width | Prefer **truncation + reserved two-line block** over variable-height cards; clamp preserves equal height at Comfortable while density step-down remains the viewport fit strategy |
 
 ### Density cascade (locked — platform-owned)
 
@@ -167,38 +204,40 @@ Use for each product app’s **Home** (or equivalent landing hub). This is **not
 
 Fit engine (`bo-nav-hub-fit.js`): first fit runs **synchronously on attach** (no post-paint 1-col flash); later cycles use debounced ResizeObserver. Monotonic Comfortable → Compact → Ultra Compact → Emergency per cycle when **height** or **card count** changes. **Nav expand/collapse** (width-only) updates nav-normalized left inset + frozen pad/gap px (cqi evaluated against the collapsed-nav reference width) — it must **not** re-cascade density, re-equalize card heights, or glide the card region horizontally/vertically. A later distinct cycle (true viewport height / content change) may re-evaluate density from Comfortable.
 
-**First reveal:** `BoNavHub` (default card grid) holds **page freeze** and `data-bo-nav-fit="pending"` (`visibility: hidden`) until sync first fit + pre-reveal settle complete, arms entrance initial scales, then promotes `ready` + `data-bo-nav-enter="running"` and releases freeze on the next frames so the first **visible** frame is final geometry (or entrance from that geometry). Observer-driven density refits stay queued until after reveal. CSS `:has(.bo-nav-card:nth-child(5))` also applies 50/50 panels before JS for 5+ cards. Users must not see an intermediate one-column structure that later becomes two-column.
+**First reveal:** `BoNavHub` (default card grid) holds **page freeze** and `data-bo-nav-fit="pending"` (`visibility: hidden`) until sync first fit + pre-reveal settle complete, arms entrance initial scales, then promotes `ready` + `data-bo-nav-enter="running"` and releases freeze on the next frames so the first **visible** frame is final geometry (or entrance from that geometry). Observer-driven density refits stay queued until after reveal. CSS `:has(.bo-nav-card:nth-child(5))` also applies 50/50 panels before JS for 5+ cards. Users must not see an intermediate one-column structure that later becomes two-column. **Intent:** layout-readiness / hydrate gating — not a navigation spinner and not a second visual veil. Policy SSOT: [overlays.md](overlays.md) § Page freeze · [navigation-motion.md](navigation-motion.md).
 
-**Premium entrance (landing-only):** Logo scales/fades ~70%→100% (`560ms` ease-out); cards ~80%→100% (`450ms` ease-out) with capped stagger (last card delay ≤ `120ms`). Tokens: `--bo-home-entrance-*` ([motion.md](../foundations/motion.md) · [tokens.md](../foundations/tokens.md)). Shell body route-enter is suppressed while a hub is present. Remount (including soft nav back to Home or `/select-context`) replays entrance; resize / nav toggle / density re-fit must not. `prefers-reduced-motion: reduce` → freeze then instant final layout. Context Selection (`MainContent` / `BoContextSelection`) skips the density fit engine but **uses the same entrance** (logo + main-slot cards).
+**Premium entrance (landing-only):** Logo scales/fades ~70%→100% (`560ms` ease-out); cards ~80%→100% (`450ms` ease-out) with capped stagger (last card delay ≤ `120ms`). Tokens: `--bo-home-entrance-*` ([motion.md](../foundations/motion.md) · [tokens.md](../foundations/tokens.md)). Shell body page arrival (route-enter) is **suppressed while `.bo-nav-hub` is present** — Home default grid **and** Context Selection / `MainContent`. Remount (including soft nav back to Home or `/select-context`) replays entrance; resize / nav toggle / density re-fit must not. `prefers-reduced-motion: reduce` → freeze then instant final layout. Context Selection skips the density fit engine but **uses the same entrance** (logo + main-slot cards). **Intent:** remount replay keeps return-to-Home intentional; resize/density refit must not re-animate.
 
 ### Supported envelope
 
 | Concern | Standard |
 | --- | --- |
-| Validated card counts | **1–12** (Gallery matrix). Algorithm may generalize; **1–12** is what the platform guarantees and validates. |
+| Supported card counts | **1–12**. Algorithm may generalize; **1–12** is the platform **design contract** (guaranteed). |
 | Within envelope | No page / nav-panel / nested scrolling. |
 | Outside envelope | Behavior is **not guaranteed** and must **not** drive Home standard design decisions. No scroll fallback for outside-envelope cases. |
 
+**Envelope authority:** The **1–12** contract is owned by this section — not by any Gallery route. Shared UI (`BoNavHub` + `bo-nav-hub-fit.js` + hub CSS) owns runtime behavior within the envelope. Gallery Home (`/`) is the **composition** working example ([example-governance.md](../example-governance.md)); it does **not** prove every count 1–12. Do not treat a Gallery density/count-matrix page as evidence SSOT.
+
 ### Background (locked — theme tokens only)
 
-| Layer | Standard |
-| --- | --- |
-| Base surface | Flat tertiary tint: `color-mix(tertiary 40%, card-container-background)` — **no** left→right multi-stop gradient |
-| Ambient material depth | Same upper-left origin / structure as left-nav ambient ([navigation.md](navigation.md) § Ambient material-depth philosophy); strength = nav ambient × **1.5** (**locked** Home hub scale). Material shading only — not spotlight, glow, bloom, wireframe, or decorative lighting |
-| Dot texture | 18px dot matrix; soft mask ramps visibility **0% → 40%** of hub width (peak from 40%); opacity **20% lower** than the prior hub (Light **0.36**, Dark **0.40**) |
-| Card bloom | Quiet radial behind the card stack (card-container + low tertiary) so cards stay the focal point |
-| Dark mode | Same structure; palette via `IBoThemeModeService` / dual tokens |
+| Layer | Standard | Intent |
+| --- | --- | --- |
+| Base surface | Flat tertiary tint: `color-mix(tertiary 40%, card-container-background)` — **no** left→right multi-stop gradient | Hub is not a second left-nav artboard; no L→R multi-stop gradient on Home |
+| Ambient material depth | Same upper-left origin / structure as left-nav ambient ([navigation.md](navigation.md) § Ambient material-depth philosophy); strength = nav ambient × **1.5** (**locked** Home hub scale). Material shading only — not spotlight, glow, bloom, wireframe, or decorative lighting | **1.5×** is the locked Home material-depth strength (richer than nav **1.0×**, not decoration); apps must not tune it |
+| Dot texture | 18px dot matrix; soft mask ramps visibility **0% → 40%** of hub width (peak from 40%); opacity Light **0.36**, Dark **0.40** | Current values only |
+| Card bloom | Quiet radial behind the card stack (card-container + low tertiary) so cards stay the focal point | |
+| Dark mode | Same structure; palette via `IBoThemeModeService` / dual tokens | |
 
 ### Brand / right panel (locked structure; **Application Logo**)
 
 | Concern | Standard |
 | --- | --- |
 | Concept | **Application Logo** — represents the **application**, not the customer/tenant — [application-branding.md](application-branding.md) |
-| Host | `BoNavHub` `LogoSrc` **or** `BrandContent` (custom fragment wins when set) |
+| Host | `BoNavHub` **`ApplicationLogoSrc`** (preferred) **or** `BrandContent` (custom fragment wins when set). `LogoSrc` is a **legacy alias** of Application Logo — when both are set, `ApplicationLogoSrc` wins. Binding path: [application-branding.md](application-branding.md) |
 | Logo cell | Square sized to **`min(80cqh, 80%)`** (height-led so nav width changes do not resize/recenter the logo); `object-fit: contain` |
-| Alt text | Required for `LogoSrc` via `LogoAlt` (localized) |
+| Alt text | `LogoAlt` required whenever an Application Logo src is set (localized) |
 | Asset | Per-app Application Logo (`app-logo.svg`) under that app’s `wwwroot` — Application Branding package; independently configured from Customer Logo |
-| Do not | Hardcode another app’s logo; invent a different right-panel layout; share a single config binding with Customer Logo |
+| Do not | Hardcode another app’s logo; invent a different right-panel layout; share a single config binding with Customer Logo; rely on branding options alone without passing `ApplicationLogoSrc` into `BoNavHub` |
 
 ### `BoNavCardStyleHyperlink` (locked chrome)
 
@@ -208,7 +247,7 @@ Fit engine (`bo-nav-hub-fit.js`): first fit runs **synchronously on attach** (no
 | `Description` | Yes | Supporting copy — localized; **must equal** the destination page header **Subtitle** (same string / resource key) — [application-branding.md](application-branding.md) |
 | `Hyperlink` | Yes | Internal route or absolute URL |
 | `IsExternal` | When external | Default `false` |
-| `IconContent` | Yes (Home) | Prefer `BoIcon` (~Size **32**, **Filled**); platform forces Filled for Home destination cards even if author passes Regular; never Fluent types from product apps |
+| `IconContent` | Yes (Home) | Prefer `BoIcon` (~Size **32**, **Filled**); platform forces Filled for Home destination cards even if author passes Regular; never Fluent types from product apps. **Intent:** stronger landing/destination affordance than outlined left-nav chrome; forcing Filled prevents app drift — variant SSOT [icons.md](../foundations/icons.md) |
 | `Badge` / `Category` / `Footer` | Optional | Extensibility only |
 
 | Concern | Standard |
@@ -219,9 +258,9 @@ Fit engine (`bo-nav-hub-fit.js`): first fit runs **synchronously on attach** (no
 | Header row | Icon tile + **large label** on one row, vertically centered |
 | Icon tile | **Theme-Invariant Brand Surface** (first implementation): centered **Filled** glyph; fluid size via `clamp`/`cqi`; **Primary background + OnPrimary foreground in Light and Dark (identical identity)**; resting Primary ambient shadow at **~35%** (`color-mix`); hover may emphasize with motion/deeper ambient but keeps Primary + OnPrimary — [application-theme-palette.md](../foundations/application-theme-palette.md). Product alias: BoNavigationHyperlinks → this component |
 | In-card rule | ~**90%** width horizontal rule under header |
-| Description | Same chrome as Text Field label: **10px**, bold, **uppercase**, `--bo-color-text-field-label`; **two-line clamp + ellipsis**; reserved two-line block for equal-height alignment |
+| Description | Same chrome as Text Field label: **10px**, bold, **uppercase**, `--bo-color-text-field-label`; **two-line clamp + ellipsis**; reserved two-line block for equal-height alignment (see Hub layout Intent) |
 | Description authoring | Soft recommendation only: keep copy within roughly two lines at standard Home card width — **no** character-count rule, **no** validation, **no** authoring enforcement |
-| Equal height | Platform standard for Home hub destination cards (same height across the hub grid) |
+| Equal height | Platform standard for Home hub destination cards (same height across the hub grid) — see Hub layout Intent |
 | Fluid type | Label / icon / padding use `clamp` + container `cqi` so zoom/narrow columns stay inside the card |
 | Focus | Visible primary focus ring |
 
@@ -230,10 +269,10 @@ Fit engine (`bo-nav-hub-fit.js`): first fit runs **synchronously on attach** (no
 | Locked (all apps) | Per-app only |
 | --- | --- |
 | `BoNavHub` + `BoNavCardStyleHyperlink` composition | **Number of cards** and destination routes |
-| ~33/67 split, full-height body, no Home footer | **Card labels**; descriptions **= destination page subtitles** (still required when Ultra Compact/Emergency hide them visually) |
+| ≤4 ~33/67 / 5+ 50/50, full-height body, no Home footer | **Card labels**; descriptions **= destination page subtitles** (still required when Ultra Compact/Emergency hide them visually) |
 | 1-col ≤4 (~33/67) / true 50/50 hub panels + 2-col cards (5+) + density cascade + no-scroll fit + equal-height cards + 2-line description clamp | **Application Logo** asset + alt text (independent of Customer Logo) |
-| Home header: **no subtitle** | **Card icons** (`BoIcon` Name/Variant; apps pass Size **32**) |
-| Gradient stops + dot texture + card bloom | **Application Display Name** as Home `AppTitle` |
+| Home header: **no subtitle** | **Card icons** (`BoIcon` Name; apps pass Size **32** **Filled**) |
+| Flat tertiary hub surface + **1.5×** ambient + dot texture + card bloom | **Application Display Name** as Home `AppTitle` |
 | Card chrome, header/rule/description styles | Customer Branding brand colors → derived Theme Palette ([application-theme-palette.md](../foundations/application-theme-palette.md)) |
 | Internal SPA vs external new-tab rules | Left-nav page set + Customer Logo / Customer Name |
 | Dual Light/Dark via theme mode | |
@@ -242,7 +281,7 @@ Fit engine (`bo-nav-hub-fit.js`): first fit runs **synchronously on attach** (no
 
 ### Gallery reference
 
-breezeon-system-shared-ui Gallery Home (`/`): five cards (Components, Theme, Error Message Page, Context Selection, Google external); `ApplicationLogoSrc="brand/app-logo.svg"`; `ShowFooter` false. Density/count matrix: Gallery **Home Hub Density** (`/home-hub-density`) — counts 1–9 and 12 across Desktop / Tablet / Mobile portrait / Mobile landscape / short viewports. Implementation SSOT: `breezeon-ui.css` (`.bo-nav-hub*`, `.bo-nav-card*`) + `bo-nav-hub-fit.js`.
+breezeon-system-shared-ui Gallery Home (`/`): five cards (Components, Theme, Error Message Page, Context Selection, Google external); `ApplicationLogoSrc="brand/app-logo.svg"`; `ShowFooter` false. **Composition working example only** — not proof of every envelope count 1–12. Implementation SSOT: `breezeon-ui.css` (`.bo-nav-hub*`, `.bo-nav-card*`) + `bo-nav-hub-fit.js`.
 
 ## Error Message Pages
 

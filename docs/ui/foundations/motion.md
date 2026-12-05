@@ -28,15 +28,19 @@ Platform motion language for BreezeOn shared UI. Current reality only. Implement
 | `--bo-reorder-flip-easing` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Reorder FLIP + settle easing (same family) |
 | `--bo-reorder-settle-duration` | `220ms` | Dragged-item shadow settle |
 | `--bo-toggle-thumb-duration` / `--bo-toggle-thumb-easing` | alias of the selection-travel tokens | Toggle thumb (kept for compatibility; do not set independently) |
-| `--bo-route-transition-duration` | `150ms` | Shell route / AE enter ([navigation-motion.md](../shell/navigation-motion.md)) |
-| `--bo-route-transition-easing` | `ease-out` | Route enter easing |
-| `--bo-route-transition-rise` | `4px` | Route enter upward rise |
+| `--bo-route-transition-duration` | `160ms` | Shell page arrival / AE enter ([navigation-motion.md](../shell/navigation-motion.md)) |
+| `--bo-route-transition-easing` | `ease-out` | Page arrival easing |
+| `--bo-route-transition-from-scale` | `0.98` | Body + header-card start scale (subtle settle) |
 | `--bo-home-entrance-logo-duration` | `560ms` | Home hub logo entrance ([Home hub entrance](#home-hub-entrance-landing-only)) |
 | `--bo-home-entrance-card-duration` | `450ms` | Home hub card entrance |
 | `--bo-home-entrance-easing` | `ease-out` | Home hub entrance easing (no bounce / overshoot) |
 | `--bo-home-entrance-logo-from-scale` | `0.7` | Logo start scale |
 | `--bo-home-entrance-card-from-scale` | `0.8` | Card start scale |
 | `--bo-home-entrance-stagger` / `-max` / `-step` | `40ms` / `120ms` / computed | Card stagger step (capped so last card ≤ 120ms) |
+| `--bo-workflow-arrival-duration` | `400ms` | Process View workflow-success card scale + fade ([Workflow success arrival](#workflow-success-arrival-process-view-only)) |
+| `--bo-workflow-arrival-easing` | `ease-out` | Workflow-success arrival easing |
+| `--bo-workflow-arrival-from-scale` | `0.85` | Card start scale |
+| `--bo-workflow-arrival-stagger` / `-max` / `-step` | `40ms` / `120ms` / step | Light capped stagger across participating cards |
 
 Defaults for moving selection, reordering, and settle **must** consume these tokens (never a literal).
 
@@ -58,8 +62,8 @@ Token-izing the non-token durations (`--bo-motion-*`) and migrating legacy value
 
 ### Rules
 
-1. Selection movement → `--bo-selection-travel-*`. Reorder → `--bo-reorder-*`. Route / AE shell enter → `--bo-route-transition-*`. Home hub landing entrance → `--bo-home-entrance-*`. Everything else → an approved duration above.
-2. No bounce, overshoot, or elastic easing on navigation / selection motion (Home card icon exception above). Home entrance uses `ease-out` only — never the Home icon spring.
+1. Selection movement → `--bo-selection-travel-*`. Reorder → `--bo-reorder-*`. Route / AE shell enter → `--bo-route-transition-*`. Home hub landing entrance → `--bo-home-entrance-*`. Process View workflow-success arrival → `--bo-workflow-arrival-*`. Everything else → an approved duration above.
+2. No bounce, overshoot, or elastic easing on navigation / selection motion (Home card icon exception above). Shell page arrival, Home entrance, and workflow-success arrival use `ease-out` only — never the Home icon spring.
 3. Every animation honors `prefers-reduced-motion: reduce` (instant / no animation).
 4. Animate `transform` and `opacity` (and the approved `grid-template-rows` for disclosure); do not animate `left` / `top` / `width` of content for polish.
 
@@ -144,7 +148,9 @@ Hosts load `_content/BreezeOn.UI/js/bo-sliding-selection.js` once (covers Toggle
 
 ## Route / Application Context navigation (shell)
 
-SSOT: [navigation-motion.md](../shell/navigation-motion.md). Owned by `BoAppShell` / `BoAppBody`. Enter-focused fade + **4px** rise (`150ms` `ease-out`) on pathname or `AE` query change. Compact AE cards use a ~90ms pressed state before `NavigateTo`. Product apps must not fork route transitions. When the destination is default-grid `BoNavHub`, body route-enter is **suppressed** so the Home hub entrance owns the reveal.
+SSOT: [navigation-motion.md](../shell/navigation-motion.md). Owned by `BoAppShell` / `BoAppBody`. **Platform page arrival:** enter-focused fade + scale `--bo-route-transition-from-scale` (`0.98`) → `1` (`160ms` `ease-out`, no stagger) on pathname / `AE` change, initial attach / hard refresh, applying the same `bo-route-enter` animation to `.bo-app-body__transition` and the header `.bo-app-shell-header-card` (shell `:has` — header stays outside the body transition node). Compact AE cards use a ~90ms pressed state before `NavigateTo`. Product apps must not fork route transitions.
+
+**Hierarchy (only one owns reveal):** Workflow Success Arrival (suppress body enter and generic header enter while `pending`/`running`) → Home Hub entrance (suppress while `.bo-nav-hub` present) → standard page arrival. Generic page arrival may complete under Page Freeze and is **not** replayed on freeze Hide.
 
 ## Home hub entrance (landing-only)
 
@@ -159,6 +165,30 @@ Owned by `BoNavHub` (Shared UI). Not a product-app animation host and not a repl
 | Not when | Resize / nav toggle / density re-fit |
 | Reduced motion | Instant final layout after freeze (no scale/fade/stagger) |
 | Shell compose | Suppress `.bo-app-body__transition--enter` while `.bo-nav-hub` is present |
+| Remount replay | Soft nav back to Home / Context Selection remounts the hub and **replays** entrance so the landing stays intentional; resize/density must not — Intent SSOT [shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern) |
+
+## Workflow success arrival (Process View only)
+
+Owned by Shared UI (`IBoWorkflowSuccessArrivalService`, `BoProcessViewArrival`, `--bo-workflow-arrival-*`). Stronger specialized layer above standard shell page arrival (`0.98` body + header settle) and distinct from Home hub — **not** a Home hub fork and **not** a second body route-enter.
+
+Reinforces **workflow completed successfully** after a qualifying redirect into Process View. Enterprise / premium — no bounce, elastic, overshoot, or marketing splash.
+
+| Property | Standard |
+| --- | --- |
+| When | One-shot circuit intent armed **after full persistence/workflow commit**, immediately before Process View navigation (`NavigateToProcessViewAfterWorkflowSuccess`); destination `TryRevealAsync` under Page Freeze |
+| Qualifies today | CreateProcess Save **and** Submit handoffs (INV, QCR, future apps via the same helper) |
+| Qualifies later | CompleteTask / other workflow-success redirects into Process View (same `Arm` API) |
+| Never | Search, grid row, bookmark, deep link, direct URL, refresh, Back/Forward without a fresh `Arm`; do **not** infer from pathname, `PGUID`, or `PageFreeze.Depth` |
+| Transport | Circuit-scoped `Arm` / `TryConsume` only — **not** query string, **not** `HistoryEntryState` |
+| Participants | Visible Process View `BoShellCard`s: header `.bo-app-shell-header-card`; Summary peer region cards; non-Summary body shell card when Summary is not present. **Exclude** transparent Summary outer body host, left-nav card, footer card |
+| Motion | Scale `--bo-workflow-arrival-from-scale` (`0.85`) → `1` + fade; `--bo-workflow-arrival-duration` / `--bo-workflow-arrival-easing`; light capped stagger |
+| Properties | `opacity` + `transform` only |
+| Sequence | Page Freeze → hydrate → arm pending (under freeze) → 2 rAF → running → freeze Hide → settle |
+| Reduced motion | Instant final layout; intent still consumed |
+| Shell compose | Suppress `.bo-app-body__transition--enter` while arrival `pending` / `running`; never stack with Home hub entrance |
+| Forbidden | Product CSS forks; coupling animation into Engine/persistence services |
+
+SSOT cross-links: [navigation-motion.md](../shell/navigation-motion.md) · [process-view.md](../patterns/process-view.md) · [process-persistence.md](../patterns/process-persistence.md) · [overlays.md](../shell/overlays.md).
 
 ## Related control motion (reference)
 
@@ -166,8 +196,9 @@ Owned by `BoNavHub` (Shared UI). Not a product-app animation host and not a repl
 | --- | --- | --- |
 | `BoToggle` thumb | Shared selection travel (`240ms` / shared easing) | Direct `boSlidingSelection` — [toggle.md](../controls/toggle.md) |
 | `BoTabs` indicator | Shared selection travel | Tertiary fill; button corner radius — [shell.md](../shell/shell.md) |
-| Shell route / AE enter | `--bo-route-transition-*` (`150ms` / `ease-out` / `4px`) | [navigation-motion.md](../shell/navigation-motion.md) |
+| Shell page arrival / AE enter | `--bo-route-transition-*` (`160ms` / `ease-out` / scale `0.98`) | [navigation-motion.md](../shell/navigation-motion.md) |
 | Home hub entrance | `--bo-home-entrance-*` (logo 560ms / cards 450ms / ease-out) | Landing-only — [shell.md](../shell/shell.md) |
+| Workflow-success arrival | `--bo-workflow-arrival-*` (400ms / ease-out / scale 0.85) | Process View success redirects only — [process-view.md](../patterns/process-view.md) |
 | Disclosure / expandable | **Disclosure** (`240ms` height + `200ms` opacity) | [expandable-section.md](../layout/expandable-section.md) |
 | `BoClampedPlainText` Read more / Show less | **Disclosure** height timing (`240ms` `ease`); **no opacity** | Subtle vertical slide open/closed in place for both placements (`BlockBelow` read-only `BoTextArea`; `OverlayLastLine` Process History Comments). Reduced-motion: immediate expand/collapse. [forms.md](../controls/forms.md#text-area-botextarea) · [process-history.md](../patterns/process-history.md) |
 | Toast in/out | **Toast in** `220ms` / **Standard** `200ms` out | [overlays.md](../shell/overlays.md) |

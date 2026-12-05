@@ -96,10 +96,10 @@ Page freeze consumes the **minimized** nav logo only — never an expanded wordm
 | Represents | The **application** (EAC, INV, future products) | The **customer / tenant** |
 | Canonical file | `app-logo.svg` | `customer-logo.svg` (generates `nav-logo.svg` + `favicon.svg`) |
 | Primary placement | Home hub right panel | Left navigation + favicon |
-| Configuration | `BoBrandingOptions.ApplicationLogoSrc` | Customer source → derived nav/favicon bindings |
+| Configuration | Options may hold `BoBrandingOptions.ApplicationLogoSrc`, but the **host must pass** the URL into `BoNavHub.ApplicationLogoSrc` (or `BrandContent`). `BoNavHub` does **not** auto-bind from branding options alone. `LogoSrc` is a legacy parameter alias. | Customer source → derived nav/favicon bindings |
 | Replacement path | Replace without changing Customer Logo | Replace source; regenerate nav + favicon |
 
-**Do not** treat Home logo and customer/nav logos as one shared “brand logo” setting.
+**Do not** treat Home logo and customer/nav logos as one shared “brand logo” setting. Placement/sizing SSOT: [shell.md § Brand / right panel](shell.md#home--navigation-hub-locked-platform-pattern).
 
 ---
 
@@ -134,7 +134,7 @@ Do **not** hardcode application names into `PageTitle` resource strings.
 | Concern | Standard |
 | --- | --- |
 | Home `AppTitle` | Application Display Name (localized) |
-| Home `Subtitle` | **Omit** — Home pages **must not** display a subtitle by default (`Subtitle` null/whitespace so `BoAppHeader` hides the dash) |
+| Home `Subtitle` | **Omit** — Home pages **must not** supply a subtitle (`Subtitle` null/whitespace so `BoAppHeader` hides the dash) |
 
 ---
 
@@ -142,7 +142,7 @@ Do **not** hardcode application names into `PageTitle` resource strings.
 
 Unless a plan overrides IA, every new BreezeOn application includes:
 
-| Page | Route | Standard subtitle (reusable; not product-specific) | Default icon (`BoIcon` Name, Regular / outlined) |
+| Page | Route | Standard subtitle (reusable; not product-specific) | Default icon (`BoIcon` Name) |
 | --- | --- | --- | --- |
 | New Request | `/new-request` | Start a new request and capture the information needed for review and processing. | `AddSquareMultiple` |
 | Status Report | `/status-report` | Review the current status of requests and track progress toward completion. | `Dashboard` |
@@ -152,10 +152,14 @@ Subtitles **must not** name a specific application, UniqueCode, or business work
 
 ### Default page icons (locked unless overridden)
 
-- Variant: **`Regular`** (Fluent outlined).
-- Catalog `IconName` values above are the **default generated** icons for new applications (nav + Home cards).
-- Home cards use Size **32**; left nav uses Size **20** — [icons.md](../foundations/icons.md). `BoIconResolver` must map each default name at both sizes (Fluent often lacks Size 32; fall back to the nearest shipped size).
-- Plans may override a page icon only with an explicit justification.
+Catalog `IconName` values above are the **default generated** names for new applications (left nav **and** Home cards). **Variant and size are surface-specific** — variant SSOT: [icons.md](../foundations/icons.md).
+
+| Surface | Variant | Size |
+| --- | --- | --- |
+| Left nav | **`Regular`** (outlined) | **20** |
+| Home destination cards (`BoNavCardStyleHyperlink`, non-compact) | **`Filled`** (platform forces Filled even if markup says Regular) | **32** |
+
+`BoIconResolver` must map each default name at both sizes (Fluent often lacks Size 32; fall back to the nearest shipped size). Plans may override a page icon **name** only with an explicit justification — do not override Home to Regular.
 
 ### Navigation card description = page subtitle (locked)
 

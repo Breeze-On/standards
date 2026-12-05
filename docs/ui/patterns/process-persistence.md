@@ -48,8 +48,9 @@ On Save or Submit:
 - `RunHandoffAsync` paints the overlay **before** mandatory/domain validation and persistence (no intentional delay). Validation may run under the freeze; on validation failure **Hide immediately** and show the Alert toast (do **not** enforce the 1500ms minimum on failed validation).
 - Prevent all interaction and duplicate actions.
 - On **successful** persistence, keep the page frozen for a **minimum of 1500ms**, then **navigate while the freeze remains visible**. Do **not** Hide between persist completion and `NavigateTo` — that creates a brief interactive flash before Process View.
-- Process View completes the same freeze via `CompleteHandoffOrRunAsync` after hydrate (shell route-enter motion may run under the overlay). Outcome toasts only **after** Hide — [overlays.md](../shell/overlays.md).
+- After the full transaction commits, navigate with `IBoApplicationContextNavigation.NavigateToProcessViewAfterWorkflowSuccess(ae, processGuid, CreateProcess)` so Shared UI arms the one-shot workflow-success arrival intent. Do **not** arm inside Engine `CreateProcessAsync` (too early — extension/history/sequence/commit can still fail).
+- Process View completes the same freeze via `CompleteHandoffOrRunAsync` after hydrate, then `TryRevealAsync` under freeze before Hide when intent matches — [process-view.md](process-view.md) · [motion.md](../foundations/motion.md#workflow-success-arrival-process-view-only). Outcome toasts only **after** Hide — [overlays.md](../shell/overlays.md).
 
 ## Post-persist
 
-Navigate to `/process-view?AE=…&PGUID=…`. Process View is terminal in v1 — see [process-view.md](process-view.md).
+Navigate to `/process-view?AE=…&PGUID=…` via **`NavigateToProcessViewAfterWorkflowSuccess`** (arms arrival + preserves `AE`). Process View is terminal in v1 — see [process-view.md](process-view.md).

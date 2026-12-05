@@ -22,7 +22,7 @@ Navigation motion is a **SHARED-UI shell capability**, owned by **`BoAppShell` /
 | Injection | Applied automatically when the host uses `BoAppShell` (`BoAppBody` wraps `BodyContent`) |
 | Inheritance | Product apps (EAC, INV, future) receive motion with **no** per-app wiring |
 | Forbidden | Product apps must **not** implement competing route-transition systems, custom page-transition CSS/JS, or parallel animation hosts |
-| Exceptions | **Home / Navigation Hub premium entrance** — default-grid `BoNavHub` owns logo/card scale+fade after fit settle; body route-enter is suppressed when `.bo-nav-hub` is present ([motion.md](../foundations/motion.md) § Home hub entrance · [shell.md](shell.md)). No other product/page forks. |
+| Exceptions | **Home / Navigation Hub premium entrance** — `BoNavHub` owns logo/card scale+fade (Home default grid after fit settle; Context Selection / `MainContent` shares the same entrance without density fit); body page arrival is **suppressed while `.bo-nav-hub` is present** ([motion.md](../foundations/motion.md) § Home hub entrance · [shell.md](shell.md)). **Workflow-success Process View arrival** — Shared UI owns card scale+fade after a one-shot success intent; body page arrival is suppressed while arrival is `pending` / `running` ([motion.md](../foundations/motion.md) § Workflow success arrival). No other product/page forks. |
 
 ## When motion applies
 
@@ -45,16 +45,22 @@ Do **not** animate:
 
 ## Route transition behavior (locked)
 
-Enter-focused transition on the shell body content (chrome — nav, header, footer — stays put):
+**Platform page arrival** — enter-focused transition on body content (`.bo-app-body__transition`) **and** the header `BoShellCard` (`.bo-app-shell-header-card`), using the same `bo-route-enter` keyframes / `--bo-route-transition-*` tokens. Nav and footer chrome stay put. Header is **not** moved under the body transition node; shell `:has(.bo-app-body__transition--enter)` targets the header card (Workflow-style card targeting).
 
 | Property | Value |
 | --- | --- |
-| Effect | Fade-in + subtle upward rise |
-| Rise | `4px` (`--bo-route-transition-rise`) |
-| Duration | `150ms` (`--bo-route-transition-duration`) — Micro band (120–180ms) |
+| Effect | Fade-in + subtle scale settle |
+| From scale | `0.98` (`--bo-route-transition-from-scale`) → `1` |
+| Duration | `160ms` (`--bo-route-transition-duration`) — Micro band (120–180ms) |
 | Easing | `ease-out` (`--bo-route-transition-easing`) |
+| Stagger | **None** |
+| Transform origin | `center center` |
 | Properties | `opacity` + `transform` only |
 | Navigation delay | **None** — do not hold `NavigateTo` for the page transition |
+| Class cleanup | `BoAppBody` clears the enter class ~210ms after start (buffer past CSS duration) |
+| Surfaces | Body transition root + header `.bo-app-shell-header-card` (same animation) |
+
+**Reveal hierarchy (only one owns reveal):** Workflow Success Arrival (suppress body enter **and** generic header enter while arrival `pending`/`running`) → Home Hub entrance (suppress while `.bo-nav-hub` present) → standard page arrival. Generic page arrival may complete under Page Freeze and is **not** replayed on freeze Hide.
 
 ### Motion trigger logic
 
@@ -65,7 +71,7 @@ Enter-focused transition on the shell body content (chrome — nav, header, foot
 | Pathname differs | **Yes** |
 | Pathname same; query param **`AE`** value differs (add / remove / change). Param name = `BoApplicationContextResolver.AeQueryParameter` (`"AE"`) | **Yes** |
 | Pathname same; only non-`AE` query and/or fragment differ | **No** |
-| Initial circuit attach / first paint | **No** (avoid load flash) |
+| Initial circuit attach / hard refresh | **Yes** — same page-arrival system (`BoAppBody` arms `--enter` before first paint; Home / Workflow suppressions still apply) |
 
 `AE` is compared as a single query key (case-insensitive value). Other query keys are ignored for the trigger decision.
 
@@ -75,18 +81,18 @@ Compact Context Selection cards (`BoNavCardStyleHyperlink` with `bo-nav-card--co
 
 | Step | Behavior |
 | --- | --- |
-| Flow | Hover → click → short pressed state (~**90ms**) → `NavigateTo` → route enter |
+| Flow | Hover → click → short pressed state (~**90ms**) → `NavigateTo` → destination page arrival / hub entrance |
 | Purpose | Confirm BE / AE selection was accepted before navigation |
 | Reduced motion | Skip press delay; navigate immediately |
-| Loading | No loading screens, overlays, or spinners |
+| Loading | The **press step** adds no loading UI, overlays, or spinners. Destination **Application Context cold resolve** / hydrate Page Freeze (when required) follows [overlays.md](overlays.md) — not this row |
 
-Home hub (non-compact) cards navigate immediately. Navigating **to** Home uses the hub-owned premium entrance (not body route-enter). Navigating **from** Home to another page still uses shell route enter on the destination.
+Home hub (non-compact) cards navigate immediately. Navigating **to** Home or Context Selection (`BoNavHub` present) uses the hub-owned premium entrance; body page arrival is **suppressed while `.bo-nav-hub` is present**. Navigating **from** a hub page to an ordinary page still uses standard shell page arrival on the destination.
 
 ## Accessibility (locked)
 
 | Concern | Standard |
 | --- | --- |
-| `prefers-reduced-motion: reduce` | No route enter animation (no fade / rise); no compact-card press delay or press transform |
+| `prefers-reduced-motion: reduce` | No page arrival animation (no fade / scale); no compact-card press delay or press transform |
 | Usability | Motion must not block or slow task completion |
 | Precedence | Accessibility takes precedence over visual effects |
 
@@ -100,12 +106,16 @@ Home hub (non-compact) cards navigate immediately. Navigating **to** Home uses t
 
 ## Anti-patterns (locked)
 
-- Slides, zooms, wipes, fly-ins on ordinary pages (Home hub landing scale+fade is the documented exception above — do not copy elsewhere)
-- Full-page loading overlays or spinner-based navigation (Page Freeze for Home first-fit is required hydrate gating, not a navigation spinner)
+- Dramatic zooms, slides, wipes, fly-ins, or marketing splash on ordinary pages (standard page arrival is the locked Micro-band `0.98` settle only — do not invent stronger body scales)
+- Moving the header into `.bo-app-body__transition` or inventing a second header-only keyframe family for generic page arrival
+- Full-page loading overlays or spinner-based navigation (Home / Navigation Hub layout-readiness Page Freeze is required hydrate gating, not a navigation spinner — [overlays.md](overlays.md) · [shell.md § Home](shell.md#home--navigation-hub-locked-platform-pattern))
 - Consumer-app / playful motion
-- Per-application route-transition forks
+- Per-application route-transition forks or parallel page-arrival hosts
 - Animating non-navigation surfaces listed under “does not apply”
-- Stacking body route-enter with Home hub entrance on the same reveal
+- Stacking body page arrival with Home hub entrance on the same reveal
+- Stacking body page arrival with Process View workflow-success arrival on the same reveal
+- Inferring Process View success arrival from pathname, `PGUID`, freeze depth, or ordinary opens (search / grid / bookmark / deep link / refresh)
+- Wrapping page content for arrival (breaks Process View Summary fill child combinators)
 
 ## Tokens
 
@@ -113,9 +123,9 @@ Defined on `.bo-theme-root` in `breezeon-ui.css`. Index: [tokens.md](../foundati
 
 | CSS variable | Value |
 | --- | --- |
-| `--bo-route-transition-duration` | `150ms` |
+| `--bo-route-transition-duration` | `160ms` |
 | `--bo-route-transition-easing` | `ease-out` |
-| `--bo-route-transition-rise` | `4px` |
+| `--bo-route-transition-from-scale` | `0.98` |
 
 ## Guidance for future BreezeOn applications
 

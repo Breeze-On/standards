@@ -41,10 +41,9 @@ Current reality only. Update this table in the same change set as any Gallery de
 | Deferred validation, Submit, fail badges | [forms.md](controls/forms.md) | Components → footer Submit (all field tabs) |
 | Design tokens, Light / Dark palettes | [tokens.md](foundations/tokens.md) | Theme |
 | Home hub (`BoNavHub`, `BoNavCardStyleHyperlink`) | [shell.md](shell/shell.md) | Home |
-| Home hub density / count matrix (1–9, 12; no-scroll fit) | [shell.md](shell/shell.md#home--navigation-hub-locked-platform-pattern) | Home Hub Density |
 | Context Selection (`BoNavHub` brand panel + `BoNavCardStyleStatic` info header + compact icon/label BE cards; Home-style AppTitle) | [context-selection.md](patterns/context-selection.md) | Context Selection Page |
 | App shell, left navigation, header actions (theme switch, Settings, profile) | [shell.md](shell/shell.md), [navigation.md](shell/navigation.md) | Every page (`MainLayout`) |
-| Navigation motion (route / AE enter; compact AE press) | [navigation-motion.md](shell/navigation-motion.md) | Every `BoAppShell` page; Context Selection showcase |
+| Platform page arrival (pathname / AE / refresh; compact AE press) | [navigation-motion.md](shell/navigation-motion.md) · [motion.md](foundations/motion.md) | Every `BoAppShell` page (subtle `0.98` settle on body + header card); Context Selection / Home use hub entrance; Process View success uses Workflow Success Arrival |
 | Header tabs (`BoTabs` / `BoTabPanels`), keep-alive panels | [shell.md](shell/shell.md#header-tabs-optional-page-sections) | Components, Theme, Error Message Page, Process View Page |
 | Tabs keyboard + `TabRequested` veto | [selection-and-navigation.md](controls/selection-and-navigation.md) | Components → Other → Button → Tabs keyboard |
 | Toggle | [toggle.md](controls/toggle.md) | Components → Other → Toggle |
@@ -60,7 +59,7 @@ Current reality only. Update this table in the same change set as any Gallery de
 | Import Summary | [import-summary.md](patterns/import-summary.md) | Components → Other → Import Summary |
 | Validation Summary | [validation-summary.md](patterns/validation-summary.md) | Components → Other → Validation Summary |
 | Error Message Page (`BoAccessDenied`, Access / Support Details) | [error-messages.md](shell/error-messages.md) | Error Message Page |
-| Process View (header tabs + read-only panels; footer off) | [process-view.md](patterns/process-view.md) · [shell.md](shell/shell.md#header-tabs-optional-page-sections) | `/process-view-page` — tabs in `BoAppHeader.TabsContent`; body `BoTabPanels` only; Process Request = two equal-`Weight` fields |
+| Process View (header tabs + read-only panels; footer off) | [process-view.md](patterns/process-view.md) · [shell.md](shell/shell.md#header-tabs-optional-page-sections) · [motion.md](foundations/motion.md#workflow-success-arrival-process-view-only) | `/process-view-page` — tabs in `BoAppHeader.TabsContent`; body `BoTabPanels` only; wraps `BoProcessViewArrival` (cold open = no armed intent); Process Request = two equal-`Weight` fields |
 
 ## Not covered (registered in DEV-002)
 

@@ -286,3 +286,17 @@ Process View is **terminal**. Out of scope: Edit, Resume, Reopen, Withdraw, Dele
 ## Page Freeze
 
 Hydrate under `IBoPageFreezeService` (platform consistency). Prefer `CompleteHandoffOrRunAsync` so an initiation Save/Submit handoff stays frozen continuously through route enter, while cold Process View opens still get a fresh `RunAsync`-equivalent freeze. See [overlays.md](../shell/overlays.md) · [process-persistence.md](process-persistence.md).
+
+## Workflow-success arrival (locked)
+
+Platform premium arrival when Process View is reached from a **qualifying workflow-success** redirect (CreateProcess Save/Submit today; CompleteTask later). Owned by Shared UI — [motion.md § Workflow success arrival](../foundations/motion.md#workflow-success-arrival-process-view-only) · [navigation-motion.md](../shell/navigation-motion.md).
+
+| Rule | Contract |
+| --- | --- |
+| Trigger | Circuit-scoped one-shot intent via `IBoWorkflowSuccessArrivalService.Arm` + `NavigateToProcessViewAfterWorkflowSuccess` after **full commit**; destination `TryRevealAsync` under freeze |
+| Host | Product Process View pages wrap content in `BoProcessViewArrival` and call `TryRevealAsync` inside `CompleteHandoffOrRunAsync` after hydrate + render flush |
+| Participants | Header shell card; Summary peer `BoShellCard`s; non-Summary body shell card when Summary is absent. Exclude transparent Summary outer host, nav, footer |
+| Ordinary opens | Search / grid / bookmark / deep link / refresh / direct URL — **no** arrival (no Arm) |
+| Compose | Body route-enter suppressed while arrival `pending` / `running`; Home hub entrance unchanged |
+| Reduced motion | Instant final layout; intent still consumed |
+| Forbidden | Product CSS; query/`HistoryEntryState` flags; inferring success from route or freeze depth |

@@ -108,7 +108,8 @@ A read-only value that is empty, null, or whitespace-only displays **`-`** (ASCI
 | Sub-state inheritance | Do **not** inherit prior tab, panel, toggle, or filter sub-state across major workspace / context changes unless the page **explicitly documents** keep-alive intent. Grid Family column-filter visibility and terms are **component-instance only** (cleared on leave) |
 | In-page chrome | Tab / panel / toggle changes within the same workspace follow existing section expand rules — [sections.md](../layout/sections.md#default-expand-vs-in-page-navigation-locked) |
 | Route remount | Navigating away and back remounts the page and restores documented defaults |
-| Shell navigation motion | Pathname or `AE` query changes receive shell-owned enter motion via `BoAppBody`; other query-only updates stay silent — [navigation-motion.md](../shell/navigation-motion.md). Product apps must not fork route transitions |
+| Shell page arrival | Pathname / `AE` / initial attach receive shell-owned page arrival via `BoAppBody` (fade + scale `0.98`→`1`, `160ms`) on body content **and** header `BoShellCard`; other query-only updates stay silent — [navigation-motion.md](../shell/navigation-motion.md). Product apps must not fork. May complete under Page Freeze; **not** replayed on Hide. Suppressed when Home Hub or Workflow Success owns reveal |
+| Workflow-success arrival | CreateProcess (and future CompleteTask) → Process View uses Shared UI one-shot arrival (`NavigateToProcessViewAfterWorkflowSuccess` + `TryRevealAsync`); ordinary Process View opens use standard page arrival only — [motion.md](../foundations/motion.md#workflow-success-arrival-process-view-only) · [process-view.md](process-view.md) |
 | In-page Configuration Session | Allowed for EAC Application Configuration: circuit-scoped baselines keyed by Application + Business Entity while the page stays mounted; cross-route remount still rebuilds ([configuration-session-cache.md](../../../architecture/app-configuration/configuration-session-cache.md)) |
 | Product docs | Each workspace documents its primary view and any intentional keep-alive exceptions |
 
@@ -122,6 +123,7 @@ Full rules: [overlays.md](../shell/overlays.md) § Page freeze.
 | Process Save / Submit: freeze immediately (“Processing...”), paint before validation, **≥1500ms only on success**, navigate **while still frozen** (`RunHandoffAsync` → `CompleteHandoffOrRunAsync`) | Leaving initiation editable after successful Save/Submit; Hide between persist and NavigateTo; holding 1500ms after validation failure |
 | Workspace or configuration hydration with perceptible backend work (including panel/tab **activation that reloads data**) | Chrome-only tab / accordion / dialog open without backend work |
 | Perceptible lookup loads before edit dialogs | Validation-only / local UI / sub-second work |
+| **Home / Navigation Hub** first fit + entrance (`BoNavHub`) — layout-readiness / hydrate gate; Context Selection entrance arming — [overlays.md](../shell/overlays.md) · [shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern) | Second/local entrance veil; treating Home freeze as optional or “polish only” |
 | | Ordinary route navigation that paints chrome before optional secondary fetches |
 
 Prefer `IBoPageFreezeService.RunAsync`. Do **not** invent page-local loading overlays.

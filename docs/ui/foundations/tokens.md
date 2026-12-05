@@ -190,8 +190,9 @@ The complete **approved motion token system** (tokens, approved non-token durati
 | `--bo-selection-travel-duration` / `-easing` | `240ms` / `cubic-bezier(0.2, 0.8, 0.2, 1)` | [Selection travel tokens](#selection-travel-tokens-current) |
 | `--bo-reorder-flip-duration` / `-easing` | `260ms` / `cubic-bezier(0.2, 0.8, 0.2, 1)` | [Reorder motion tokens](#reorder-motion-tokens-current) |
 | `--bo-reorder-settle-duration` | `220ms` | [Reorder motion tokens](#reorder-motion-tokens-current) |
-| `--bo-route-transition-duration` / `-easing` / `-rise` | `150ms` / `ease-out` / `4px` | [Route transition tokens](#route-transition-tokens-current) |
+| `--bo-route-transition-duration` / `-easing` / `-from-scale` | `160ms` / `ease-out` / `0.98` | [Route transition tokens](#route-transition-tokens-current) |
 | `--bo-home-entrance-*` | logo `560ms` / cards `450ms` / `ease-out` / scales `0.7`·`0.8` / stagger `40ms` capped `120ms` | [Home entrance tokens](#home-entrance-tokens-current) |
+| `--bo-workflow-arrival-*` | `400ms` / `ease-out` / scale `0.85` / stagger `40ms` capped `120ms` | [Workflow arrival tokens](#workflow-arrival-tokens-current) |
 
 ### Corner radius tokens (current)
 
@@ -228,17 +229,17 @@ Shared by `BoToggle` / `BoTabs` (and future segmented controls). Defined on `.bo
 
 ### Route transition tokens (current)
 
-Shell-owned route / Application Context enter (`BoAppBody`). Defined on `.bo-theme-root`. Full behavior: [navigation-motion.md](../shell/navigation-motion.md) · [motion.md](motion.md).
+Shell-owned **platform page arrival** / Application Context enter (`BoAppBody`). Defined on `.bo-theme-root`. Full behavior: [navigation-motion.md](../shell/navigation-motion.md) · [motion.md](motion.md). Subordinate to Home Hub entrance and Workflow Success Arrival when those own reveal.
 
 | CSS variable | Value | Used for |
 | --- | --- | --- |
-| `--bo-route-transition-duration` | `150ms` | Body content enter duration |
-| `--bo-route-transition-easing` | `ease-out` | Body content enter easing |
-| `--bo-route-transition-rise` | `4px` | Subtle upward rise on enter |
+| `--bo-route-transition-duration` | `160ms` | Body content page-arrival duration |
+| `--bo-route-transition-easing` | `ease-out` | Body content page-arrival easing |
+| `--bo-route-transition-from-scale` | `0.98` | Subtle body + header-card start scale (settle to `1`) |
 
 ### Home entrance tokens (current)
 
-Landing-only Home / Navigation Hub entrance (`BoNavHub` default card grid). Defined on `.bo-theme-root`. Full behavior: [motion.md](motion.md) § Home hub entrance · [shell.md](../shell/shell.md).
+Landing-only Home / Navigation Hub entrance token values (`BoNavHub` — Home default card grid **and** Context Selection / `MainContent`). Defined on `.bo-theme-root`. **Behavior SSOT:** [motion.md](motion.md) § Home hub entrance · [shell.md](../shell/shell.md) (this table owns numeric values only).
 
 | CSS variable | Value | Used for |
 | --- | --- | --- |
@@ -250,6 +251,20 @@ Landing-only Home / Navigation Hub entrance (`BoNavHub` default card grid). Defi
 | `--bo-home-entrance-stagger` | `40ms` | Preferred per-card delay step |
 | `--bo-home-entrance-stagger-max` | `120ms` | Cap so last card starts ≤ 120ms after first |
 | `--bo-home-entrance-stagger-step` | computed (fit JS) | Effective step = `min(40ms, 120ms / max(n−1, 1))` |
+
+### Workflow arrival tokens (current)
+
+Process View workflow-success arrival only (`IBoWorkflowSuccessArrivalService` / `BoProcessViewArrival`). Defined on `.bo-theme-root`. Full behavior: [motion.md](motion.md) § Workflow success arrival · [process-view.md](../patterns/process-view.md). Do **not** reuse Home entrance tokens.
+
+| CSS variable | Value | Used for |
+| --- | --- | --- |
+| `--bo-workflow-arrival-duration` | `400ms` | Participating `BoShellCard` scale + fade |
+| `--bo-workflow-arrival-easing` | `ease-out` | Arrival easing (no bounce / overshoot) |
+| `--bo-workflow-arrival-from-scale` | `0.85` | Card start scale |
+| `--bo-workflow-arrival-stagger` | `40ms` | Preferred per-card delay step |
+| `--bo-workflow-arrival-stagger-max` | `120ms` | Cap so last card starts ≤ 120ms after first |
+| `--bo-workflow-arrival-stagger-step` | `var(--bo-workflow-arrival-stagger)` | Effective stagger step |
+| `--bo-workflow-arrival-card-index` | JS-written | Per-card stagger index |
 
 ### Layering and focus tokens (current)
 
