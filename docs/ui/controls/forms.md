@@ -7,7 +7,7 @@ Form control standards. Related: [layout.md](../layout/layout.md) (Row + page co
 
 **Parameters:** complete parameter lists for every form control live in SHARED-UI [`public-component-api.md` § Form fields](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md#form-fields); parameter mentions below explain behavior and may be incomplete ([parameter-reference.md](parameter-reference.md)). Buttons: [button.md](button.md). Choosing Drop-Down vs Tabs / Toggle / Panel Navigation: [selection-and-navigation.md](selection-and-navigation.md).
 
-**Hard standard:** every Text Field, Text Area, Drop-Down List, Checkbox, Date Field, Number Field, Read-Only Field, Empty Field, and future form controls **must** be a direct child of a [`BoRow`](../layout/layout.md#row-borow), and that Row **must** sit inside a Section. See [layout.md — Page composition](../layout/layout.md#page-composition-locked--hard-standard).
+**Hard standard:** every Text Field, Text Area, Drop-Down List, Checkbox, Radio Buttons, Date Field, Number Field, Read-Only Field, Empty Field, and future form controls **must** be a direct child of a [`BoRow`](../layout/layout.md#row-borow), and that Row **must** sit inside a Section. See [layout.md — Page composition](../layout/layout.md#page-composition-locked--hard-standard).
 
 ## Reserved / empty row slots (locked)
 
@@ -159,6 +159,8 @@ After a failed page/process Submit validation attempt, call `IBoValidationNaviga
 2. Activate owning tab/panel; expand owning collapsible sections (presentation surfaces required by the current navigator contract).
 3. Subtle smooth scroll (`behavior: smooth`, `block: center`; `auto` when `prefers-reduced-motion`) then focus field or validation anchor (`boGrid.focusFieldByKey` / `focusAnchorByKey` with `preventScroll` so focus does not jump again).
 
+**Multi-tab Submit hosts (recommended):** pass `ActiveValidationGroup` = current tab key with `PreferActiveValidationGroup = true` so navigation stays on the current tab when it has failures (Priority 1), and only switches to another tab when the current tab is clean (Priority 2). Without the prefer flag, `ActiveValidationGroup` remains a hard filter (no fallback).
+
 **Phase 1 (current bar):** no cross-context navigation requirement beyond today’s navigator contract.
 
 **Future Considerations (non-normative):** nested navigation regions, multi-panel workspaces, and deeper validation hierarchies may eventually expand first-failure resolution — not Must-consume until STANDARDS promote them. See [ADR-029](../../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md).
@@ -277,7 +279,7 @@ Success bar: routine saved-value / history suggestions stay off for admin text/n
 
 ### Read-only empty values (locked)
 
-Read-only surfaces display **`-`** (ASCII hyphen-minus, U+002D) when the value is empty, null, or whitespace-only — **never blank**. Applies to `BoFieldReadOnly`, typed `ReadOnly` paths (`BoTextField`, `BoNumberField`, `BoDateField`, `BoDropDownList`, `BoPeoplePicker` read-only / people display), and Process View header Context Card values. `BoTextArea` `ReadOnly` follows the same rule for empty values. The placeholder is display-only (not stored, not part of `Value`, not a validation signal); no en/em dash, "N/A", or app-specific substitute. Overflow `title` is not emitted for the placeholder. Cross-links: [process-view.md](../patterns/process-view.md) · [ux-conventions.md § Read-only empty values](../patterns/ux-conventions.md#read-only-empty-values-locked).
+Read-only surfaces display **`-`** (ASCII hyphen-minus, U+002D) when the value is empty, null, or whitespace-only — **never blank**. Applies to `BoFieldReadOnly`, typed `ReadOnly` paths (`BoTextField`, `BoNumberField`, `BoDateField`, `BoDropDownList`, `BoPeoplePicker` read-only / people display), **`BoRadioButtons` ReadOnly** (null / whitespace / Unknown Code), and Process View header Context Card values. `BoTextArea` `ReadOnly` follows the same rule for empty values. **`BoCheckbox` is exempt** (typed `bool` always displays Yes or No). The placeholder is display-only (not stored, not part of `Value`, not a validation signal); no en/em dash, "N/A", or app-specific substitute. Overflow `title` is not emitted for the placeholder. Cross-links: [process-view.md](../patterns/process-view.md) · [ux-conventions.md § Read-only empty values](../patterns/ux-conventions.md#read-only-empty-values-locked).
 
 ## Read-Only Field (`BoFieldReadOnly`)
 
@@ -618,7 +620,7 @@ Boolean control: `Label` + `FieldKey` + `@bind-Value` (`bool`). Place as a direc
 | `Required` | **Mandatory** when editable — red asterisk after the beside-checkbox label; after Submit attempt, fails when **unchecked** (`Value == false`). Suppressed when `Disabled` or `ReadOnly` |
 | `ValidationGroup` | Optional group for Submit validation |
 | `Disabled` | Standard disabled chrome (editable mode only) |
-| `ReadOnly` | Dual Yes/No display (exception to flat `BoFieldReadOnly`) |
+| `ReadOnly` | Single selected-value display with semantic icon (exception to flat `BoFieldReadOnly`) |
 | `ErrorText` | Host-supplied error: invalid outline on the checkbox control + error text; fails validation (same rule as other fields) |
 
 ### Editable
@@ -627,18 +629,86 @@ Control box is compact (~12px) with the label immediately to its **right** (not 
 
 ### Read-only (`ReadOnly`)
 
-Same spacer + control-row structure. Always shows **two** options: localized **Yes** / **No** (`Field_Boolean_Yes` / `Field_Boolean_No`; FR Oui/Non). Exactly one option is checked to match `Value`. Not a plain text `BoFieldReadOnly`.
+Same spacer + control-row structure. Shows **only** the selected value (not dual Yes/No boxes). Localized **Yes** / **No** (`Field_Boolean_Yes` / `Field_Boolean_No`; FR Oui/Non). Not a plain text `BoFieldReadOnly`.
+
+| Value | Icon (`BoIcon` Filled 16) | Icon color | Label |
+| --- | --- | --- | --- |
+| `true` | **`CheckmarkCircle`** | Success (`--bo-color-success`) | Yes — Semibold 600 |
+| `false` | **`DismissCircle`** | Danger (`--bo-color-danger`) | No — Semibold 600 |
+
+Non-interactive (`cursor: default`; no hover). Icon is decorative (`aria-hidden`); label carries the accessible name. Typed `bool` has no empty `-` path.
+
+**Gallery:** Components Checkbox tab — Parameters (Mandatory/Disabled/Hide Editable) padded to **6** slots (`BoEmptyField`) + Preview (editable \| `ReadOnly` semantic Yes/No \| Backend Value `true`/`false`).
+
+These Checkbox rules are **org standards** for every `BoCheckbox` usage.
+
+## Radio Buttons (`BoRadioButtons`)
+
+**Display name:** Radio Buttons.  
+**Component:** `BoRadioButtons` in [breezeon-system-shared-ui](https://github.com/Breeze-On/breezeon-system-shared-ui).
+
+Single-selection radio group for a persisted **Code** (`string?`). Place as a direct child of `BoRow`. Prefer this control when a small exclusive Code set must stay **always visible** on one row. Prefer **Checkbox** for typed `bool` consent/flags. Prefer **Drop-Down List** for searchable/clearable or large catalogs. Prefer **Toggle** only for mode/view presentation (not record data) — [selection-and-navigation.md](selection-and-navigation.md).
+
+| Parameter | Role |
+| --- | --- |
+| `Label` | Field-label row (10px bold uppercase), same chrome family as Text Field |
+| `FieldKey` | Stable typed DTO / entity property identifier (mapping metadata) |
+| `Value` / `ValueChanged` | Bound **Code** (`string?`). Null/whitespace = empty (allowed). No UI clear to null after the user selects; host may set null programmatically |
+| `Options` | `BoRadioButtonOption` list (`Code` + `Label`). Null/empty → platform Yes/No (`yes` / `no` with `Field_Boolean_Yes` / `Field_Boolean_No`). Custom catalogs prefer stable generic Codes (`extraValue1`…`extraValueN`) or domain Codes. Codes unique and non-whitespace within the instance. Dedicated option type (not `BoDropDownListItem`) |
+| `Required` | Mandatory when editable — asterisk + deferred universal required message. Empty = null/whitespace **or Unknown Code**. Suppressed when `Disabled`, `ReadOnly`, or hidden |
+| `Disabled` | Entire field only (no per-option Disabled); `bo-field--disabled` like Text Field |
+| `ReadOnly` | Selected value only with semantic icon (exception to flat `BoFieldReadOnly`; Process View uses this path). Empty → `-` |
+| `ErrorText` / `ValidationGroup` / `Weight` / `IsHidden` / `PreserveLayoutWhenHidden` | Same field chrome contracts as other editable `Bo*` fields |
+
+### Editable selected state chrome (locked)
 
 | Concern | Standard |
 | --- | --- |
-| Box size | Fixed **14×14** outer size for both checked and unchecked (`box-sizing: border-box`) |
-| Tick | Horizontally and vertically **centered** in the box (flex); rotate only — no off-center translate |
-| Chrome | Soft / non-interactive: `cursor: default`; muted unchecked fill; checked = muted primary wash + primary border + primary tick (not solid interactive fill); no hover lift |
-| Text | Muted body color |
+| Indicator | Fixed **16×16** circle (identical selected/unselected footprint — no layout shift) |
+| Unselected | **2px** border `--bo-color-card-container-border`; transparent fill; hover → stronger border `--bo-color-text-muted` (no fill/glow/motion) |
+| Selected (Light) | **2px** Primary border + solid Primary inner disk **~8px** |
+| Selected (Dark) | **2px** white border + solid white inner disk (`--bo-color-semantic-white`) — intentional Dark contrast refinement; Light unchanged |
+| Label | All options **14px Regular (400)**; `--bo-color-text` |
+| Forbidden | Size changes on select; chips/badges/pills; Semibold labels in Editable |
 
-**Gallery:** Components Checkbox tab — Parameters (Mandatory/Disabled/Hide Editable) padded to **6** slots (`BoEmptyField`) + Preview (editable \| `ReadOnly` Yes-No \| Backend Value `true`/`false`).
+### ReadOnly selected value chrome (locked)
 
-These Checkbox rules are **org standards** for every `BoCheckbox` usage.
+Shows **only** the selected option (no catalog strip). Icon chrome keys off the **selected Code** (not whether the catalog is exactly the platform Yes/No pair). Platform default catalog = exactly Codes `yes` + `no` (order-independent); Gallery triad may add custom Codes.
+
+| Case | Icon (`BoIcon` Filled 16) | Icon color | Label |
+| --- | --- | --- | --- |
+| Selected Code `yes` | **`CheckmarkCircle`** | Success (`--bo-color-success`) | Option Label — Semibold 600 |
+| Selected Code `no` | **`DismissCircle`** | Danger (`--bo-color-danger`) | Option Label — Semibold 600 |
+| Any other selected Code (e.g. `extraValue1`, TBD, Monthly) | **`ErrorCircle`** | Information blue (`--bo-color-info`) — color override, not danger | Selected Label — Semibold 600 |
+| Null / empty / Unknown→null | *(none)* | — | **`-`** only |
+
+Do **not** use the `Info` glyph for custom catalogs — the name is **`ErrorCircle`** with info-blue tint. Non-interactive; no hover.
+
+### Unknown Code (Editable and ReadOnly — locked)
+
+When `Value` is non-whitespace but **not** in the resolved option Codes:
+
+- Treat **exactly as null** for UI and validation.
+- **Editable:** no option selected (empty radio group).
+- **No ghost/fallback option**; **no raw Code** shown in the control.
+- **ReadOnly:** display **`-`** (no icon), same as null/empty.
+- Required validation treats Unknown Code as empty.
+
+### Layout / truncation (locked — primary visual-risk scenario)
+
+- Editable: single horizontal row; **never wrap**; **never** horizontal scrollbar; **never** overflow outside the field boundary.
+- Editable labels **shrink/truncate with ellipsis**; conditional native `title` only when truncated (`bo-popup.js` → `.bo-radio__option-label`).
+- Selected state must **not** change option sizing or cause layout shifts.
+- ReadOnly choice label truncates with ellipsis on the single-value line.
+- Narrow multi-long-label Editable rows require Gallery proof before Done.
+
+### Code ↔ Label documentation
+
+Persist Codes only. Maintain Code↔Label maps in source control (product BD + matching `.resx` same change set). Platform defaults: `yes` / `no` ↔ Yes/No resources (immutable semantics). Host custom catalogs should prefer stable generic Codes (`extraValue1`…`extraValueN`) unless domain Codes already exist.
+
+**Gallery:** Components Radio Buttons tab — Parameters (Mandatory / Disabled / Hide) + single Preview triad (Editable Weight 3 \| ReadOnly Weight 3 \| Backend Value Weight 1) with fixed Yes/No/long-label options.
+
+These Radio Buttons rules are **org standards** for every `BoRadioButtons` usage.
 
 ## Date Field (`BoDateField`)
 

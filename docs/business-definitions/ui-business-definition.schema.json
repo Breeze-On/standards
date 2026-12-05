@@ -146,7 +146,7 @@
         "label": { "$ref": "#/definitions/label" },
         "controlIntent": {
           "type": "string",
-          "enum": ["text", "textarea", "dropdown", "number", "number-currency", "number-percent", "date", "people", "checkbox", "grid-column", "readonly-text"],
+          "enum": ["text", "textarea", "dropdown", "number", "number-currency", "number-percent", "date", "people", "checkbox", "radio", "grid-column", "readonly-text"],
           "description": "number-percent: BoNumberField IsPercent. BD/defaultValue use UI percent (20 = 20%); never fractional (0.20). Implementation binds defaultValue/100."
         },
         "lookup": { "$ref": "#/definitions/lookup" },

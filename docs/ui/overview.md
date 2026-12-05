@@ -152,8 +152,8 @@ Inventory with UX pointers only. **Parameters, events, and types** for every com
 | `BoPeoplePicker` | Platform user selector (composes Drop-Down List; Value = `UserGUID` / `;`-joined; active users only; Top-N 100) | [forms.md](controls/forms.md) |
 | `BoLatestWinsQuery` | Host latest-wins / cancel / optional signature skip for queries and FilterCatalog loads | [query-driven-retrieval.md](controls/query-driven-retrieval.md) |
 | `BoNestedViewKeywordFilter` | Client Nested View keyword Rules 1–3 (filtered tree + path-minimal expand keys) | [grids.md](controls/grids.md#nested-view-keyword-filtering-org-standard) |
-| `BoCheckbox` | Boolean (`Required` / `ReadOnly` Yes-No) | [forms.md](controls/forms.md) |
-| `BoRadioButtons` | Single-select Code radio group (`string?`; default Codes `yes`/`no`; `ReadOnly` keeps circular options; Unknown Code ≡ null) | [forms.md](controls/forms.md#radio-buttons-boradiobuttons) |
+| `BoCheckbox` | Boolean (`Required` / `ReadOnly` = CheckmarkCircle or DismissCircle + Semibold Yes/No) | [forms.md](controls/forms.md) |
+| `BoRadioButtons` | Single-select Code radio group (`string?`; default Codes `yes`/`no`; Editable = radios (Dark selected = white); `ReadOnly` = semantic icon + Semibold label or `-`; Unknown Code ≡ null) | [forms.md](controls/forms.md#radio-buttons-boradiobuttons) |
 | `BoDateField` | Date / DateTime UI; bound type always `DateTime?` (never `DateOnly`); `ReadOnly`; locale (`FormatCulture`) + fixed calendar popover | [forms.md](controls/forms.md) |
 | `BoDateDisplay` | Format culture for wall-clock values (`Format`); UTC→user timezone + culture for instants (`FormatUtc`) — standard for grids / read-only datetime text | [i18n.md](foundations/i18n.md) |
 | `BoNumberField` | Number UI; bound type always `decimal?`; integer/decimals; currency/% (mutex); focus raw / blur formatted; `ReadOnly` flat display uses same `BoNumberDisplay.Format`; alignment default Left outside grids / Right in grid columns; needs host `bo-number-field.js` when editable | [forms.md](controls/forms.md) |

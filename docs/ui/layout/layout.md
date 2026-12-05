@@ -160,7 +160,7 @@ Older SHARED-UI treated every `IsHidden` as a reserved slot. That legacy behavio
 
 | In scope (v1) | Out of scope (describe in prose per [page-archetypes.md](../patterns/page-archetypes.md)) |
 | --- | --- |
-| `BoSectionMain` / `BoSectionSub`, `BoRow`, and the field controls in the `control` enum (`TextField`, `TextArea`, `ReadOnlyField`, `EmptyField`, `DateField`, `NumberField`, `DropDownList`, `PeoplePicker`, `Checkbox`) | `BoGrid`, `BoShuffleCardGrid`, `BoToggle`, `BoTabs` / `BoTabPanels`, `BoPanelNavigation` / panels, `BoButton` / `BoIconButton`, Actions area, dialogs, Home hub |
+| `BoSectionMain` / `BoSectionSub`, `BoRow`, and the field controls in the `control` enum (`TextField`, `TextArea`, `ReadOnlyField`, `EmptyField`, `DateField`, `NumberField`, `DropDownList`, `PeoplePicker`, `Checkbox`, `RadioButtons`) | `BoGrid`, `BoShuffleCardGrid`, `BoToggle`, `BoTabs` / `BoTabPanels`, `BoPanelNavigation` / panels, `BoButton` / `BoIconButton`, Actions area, dialogs, Home hub |
 | Per-field `weight`, `hidden`, `preserveLayoutWhenHidden`, `required`, type-specific flags | Page archetype, shell / footer settings, validation groups, data retrieval, Drop-Down item catalogs (host-supplied) |
 
 Planning agents **must not** invent additional `control` values. For List and Workspace pages, state the archetype and grid / panel intent in prose, and emit JSON only for the form sections (for example the Filters section of a List page).
@@ -202,7 +202,7 @@ Planning agents **must not** invent additional `control` values. For List and Wo
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `control` | string | Yes | `"TextField"` → `BoTextField`; `"TextArea"` → `BoTextArea`; `"ReadOnlyField"` → `BoFieldReadOnly`; `"EmptyField"` → `BoEmptyField`; `"DateField"` → `BoDateField`; `"NumberField"` → `BoNumberField`; `"DropDownList"` → `BoDropDownList`; `"PeoplePicker"` → `BoPeoplePicker`; `"Checkbox"` → `BoCheckbox` |
+| `control` | string | Yes | `"TextField"` → `BoTextField`; `"TextArea"` → `BoTextArea`; `"ReadOnlyField"` → `BoFieldReadOnly`; `"EmptyField"` → `BoEmptyField`; `"DateField"` → `BoDateField`; `"NumberField"` → `BoNumberField`; `"DropDownList"` → `BoDropDownList`; `"PeoplePicker"` → `BoPeoplePicker`; `"Checkbox"` → `BoCheckbox`; `"RadioButtons"` → `BoRadioButtons` |
 | `label` | string | Yes* | Field label (*omit / unused for `EmptyField`) |
 | `fieldKey` | string | Yes* | Stable DTO / working-model property id (*omit for `EmptyField`) |
 | `required` | boolean | No | Default false → `Required` / Mandatory asterisk |
@@ -240,6 +240,7 @@ Planning agents **must not** invent additional `control` values. For List and Wo
 | `control: "PeoplePicker"` | `BoPeoplePicker` with `Label`, `FieldKey`, `Required`, optional `AllowMultiple` + `@bind-Value` (**UserGUID** `string?` / `;`-joined) |
 | `control: "DropDownList"` | `BoDropDownList` with `Label`, `FieldKey`, `Required`, optional `AllowMultiple` + `@bind-Value` (**Code** `string?` / `;`-joined). Items (`Items` or `ItemsProvider`) are **host-supplied** — not expressible in the JSON |
 | `control: "Checkbox"` | `BoCheckbox` with `Label`, `FieldKey`, `Required` + `@bind-Value` (`bool`) |
+| `control: "RadioButtons"` | `BoRadioButtons` with `Label`, `FieldKey`, `Required` + `@bind-Value` (**Code** `string?`). Options (`Options`) are **host-supplied** — not expressible in the JSON (null/empty → platform Yes/No Codes) |
 | `sections[].kind: "sub"` | `BoSectionSub` inside the nearest preceding `"main"` section's body |
 | `weight` (when ≠ 1) | `Weight="N"` on the field |
 | `hidden: true` | `IsHidden="true"` (collapses unless preserve) |

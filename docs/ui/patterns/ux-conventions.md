@@ -98,7 +98,7 @@ All editable inputs (`BoTextField`, `BoDropDownList`, `BoNumberField`, `BoDateFi
 
 ## Read-only empty values (locked)
 
-A read-only value that is empty, null, or whitespace-only displays **`-`** (ASCII hyphen-minus), not blank. Applies to `BoFieldReadOnly`, typed `ReadOnly` paths, and Process View Context Card values. Display-only — never stored or validated. SSOT: [forms.md § Read-only empty values](../controls/forms.md#read-only-empty-values-locked) · [process-view.md](process-view.md).
+A read-only value that is empty, null, or whitespace-only displays **`-`** (ASCII hyphen-minus), not blank. Applies to `BoFieldReadOnly`, typed `ReadOnly` paths, `BoRadioButtons` ReadOnly (including Unknown Code), and Process View Context Card values. **`BoCheckbox` is exempt** (typed `bool` always Yes/No). Display-only — never stored or validated. SSOT: [forms.md § Read-only empty values](../controls/forms.md#read-only-empty-values-locked) · [process-view.md](process-view.md).
 
 ## Navigation / workspace state (locked)
 

@@ -14,7 +14,7 @@ Current reality only.
 Answer in order; stop at the first match.
 
 1. **Is it an application route** (changes URL / page)? → **Left navigation** (`BoNavPane` / `BoNavLink`) — [navigation.md](../shell/navigation.md). Not a selection control for page content.
-2. **Is the selected thing a data value** that is saved on the record (a Code, a status, a type)? → **Drop-Down List** (or Checkbox for boolean) — [forms.md](forms.md). Do **not** use Tabs / Toggle / Panel Navigation to capture field values.
+2. **Is the selected thing a data value** that is saved on the record (a Code, a status, a type)? → **Drop-Down List** (searchable/clearable/large catalogs), **Radio Buttons** (small exclusive Code set that must stay always visible on one row), or **Checkbox** (typed boolean) — [forms.md](forms.md). Do **not** use Tabs / Toggle / Panel Navigation to capture field values.
 3. **Is it a mode or view of the same data** (e.g. Values / Settings; Grid / Chart) with 2–4 compact options, and the host does not need per-option validation badges? → **Toggle**.
 4. **Is it a set of page sections** with their own content, short enough to sit in the header? → **Tabs** (header).
 5. **Is it a large workspace / configuration** with many sections that stay validated and long-lived? → **Panel Navigation** + keep-alive panels.
