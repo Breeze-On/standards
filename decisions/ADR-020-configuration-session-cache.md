@@ -13,15 +13,17 @@ Dirty State already matured from “do we need a guard?” to “what is the Dir
 
 ### EAC-owned Configuration Session
 
-Introduce a circuit-scoped **`EacConfigurationSession`** in breezeon-system-admin-eac (not SHARED-UI, not Redis / `IMemoryCache`). Session key = `(ApplicationGUID, ApplicationEnabledGUID)`. Host opens / rebuilds / closes the session; modules lazy-fill **baseline** segments and keep **working copies** locally.
+Introduce a circuit-scoped **`EacConfigurationSession`** in breezeon-system-admin-eac (not SHARED-UI, not Redis / `IMemoryCache`). Session key = `(ApplicationGUID, ApplicationEnabledGUID)`. Host opens / rebuilds / closes the session; modules fill **baseline** segments via `GetOrLoadAsync` and keep **working copies** locally.
 
-### Lazy segments; never eager full hydrate
+### Selection-time warm; `GetOrLoadAsync` remains the fill primitive
 
-Segments fill on first need. Data Entity Values pages, Security Group member lists, and import/export envelopes are **Never Cache**. Process Framework entity catalogs, metadata columns, Security Group definitions, Data Entity definitions, and Settings column baselines are **Cache Always** (Settings per visited entity).
+After a **new-key** `Open` (and after `Rebuild`), DI-discovered **`IEacConfigurationSessionWarmer`** implementations sequentially warm **Cache Always** baselines required for Configuration tab readiness, plus Process Framework DDL option maps (**Cache Conditionally**) when that module ships a warmer. Warmers call `GetOrLoadAsync` only — they are not a second cache. Same-key `Open` is a no-op and **must not** re-warm.
+
+Data Entity Values pages, Security Group member lists, import/export envelopes, and Translations grid rows remain **Never Cache**. Per-visited Data Entity Settings columns (`de-settings:{guid}`) stay lazy until Settings is opened. Tabs retain `GetOrLoadAsync` as a cold fallback when a segment is missing.
 
 ### Dirty State and Page Freeze
 
-Session owns baselines; the active workspace owns the working copy; `EacDirtyStateGuard` remains single-registration. Save updates the baseline from the server response; Discard restores from the baseline when warm. Page Freeze applies to cold segment fills and writes; **warm navigation must not freeze**.
+Session owns baselines; the active workspace owns the working copy; `EacDirtyStateGuard` remains single-registration. Save updates the baseline from the server response; Discard restores from the baseline when warm. Page Freeze applies to host selection/rebuild warm, residual cold segment fills, and writes; **warm navigation must not freeze**.
 
 ### Mandatory Configuration Session Review
 
@@ -29,8 +31,9 @@ Future configuration-heavy BreezeOn applications and modules **must** complete a
 
 ## Consequences
 
-- Roles / Steps / Options load once per session key; subsequent card/tab navigation is session-backed without reload or freeze when warm.
-- Import sync and selection changes rebuild the session (full invalidation).
+- Selecting Application + Business Entity warms Configuration tab baselines once under a single host Page Freeze; subsequent card/tab navigation is session-backed without reload or freeze when warm.
+- Future Configuration modules participate by registering an `IEacConfigurationSessionWarmer` in their DI extension — the host must not hardcode a tab list for preload.
+- Import sync and selection key changes rebuild the session (full invalidation); rebuild re-runs warmers before mounted working-copy refresh.
 - SHARED-UI remains domain-free; promote a generic primitive only if a second product needs it.
 - Planning and Development agents treat Configuration Session Review as a peer gate to Dirty State and Page Freeze.
 

@@ -170,7 +170,7 @@ Cross-control summary: [ux-conventions.md](../patterns/ux-conventions.md) § Pag
 
 Page freeze is for **meaningful backend work**, operations users perceive as “loading,” **or documented Shared UI layout-readiness / hydrate gates** (Home / Navigation Hub first fit + entrance; Context Selection entrance arming — see MUST above). It improves confidence, prevents duplicate actions, and prevents flashing intermediate hub geometry. It must **not** be used so aggressively that the application feels blocked during normal chrome-only interaction. “Tab changes” in the MUST NOT list means chrome-only flips; tab/panel activation that reloads workspace data is a MUST.
 
-**Configuration Session Cache:** cold segment hydrate → MUST freeze; warm segment navigation (cache hit) → MUST NOT freeze. See [configuration-session-cache.md](../../../architecture/app-configuration/configuration-session-cache.md).
+**Configuration Session Cache:** host selection / rebuild warmer pass (new key) → MUST freeze once; residual cold segment hydrate → MUST freeze; warm segment navigation (cache hit) → MUST NOT freeze. See [configuration-session-cache.md](../../../architecture/app-configuration/configuration-session-cache.md).
 
 ### Messaging
 
