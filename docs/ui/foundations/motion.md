@@ -166,6 +166,7 @@ Owned by `BoNavHub` (Shared UI). Not a product-app animation host and not a repl
 | Reduced motion | Instant final layout after freeze (no scale/fade/stagger) |
 | Shell compose | Suppress `.bo-app-body__transition--enter` while `.bo-nav-hub` is present |
 | Remount replay | Soft nav back to Home / Context Selection remounts the hub and **replays** entrance so the landing stays intentional; resize/density must not — Intent SSOT [shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern) |
+| Phase settle | `running` → `settled` wait derives from `--bo-home-entrance-logo-duration` + `--bo-home-entrance-stagger-max` (Shared UI `getEntranceSettleMs`; same 700ms contract) |
 
 ## Workflow success arrival (Process View only)
 

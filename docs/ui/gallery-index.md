@@ -21,6 +21,7 @@ Current reality only. Update this table in the same change set as any Gallery de
 | **Home** | Route `/` |
 | **Error Message Page** | Route `/error-message-page` |
 | **Context Selection Page** | Route `/context-selection-page` |
+| **Home Validation** | Route `/home-validation` — **developer tooling** (local harness; not a normative Home example) |
 
 > Grid is **not** a top-level header tab. Path: Components → **Other** → **Grid** (panel nav key `grid`).
 
@@ -42,6 +43,8 @@ Current reality only. Update this table in the same change set as any Gallery de
 | Design tokens, Light / Dark palettes | [tokens.md](foundations/tokens.md) | Theme |
 | Home hub (`BoNavHub`, `BoNavCardStyleHyperlink`) | [shell.md](shell/shell.md) | Home |
 | Context Selection (`BoNavHub` brand panel + `BoNavCardStyleStatic` info header + compact icon/label BE cards; Home-style AppTitle) | [context-selection.md](patterns/context-selection.md) | Context Selection Page |
+| Home Validation Harness (local developer tooling; DOM pass/fail — not normative UX) | [shell.md](shell/shell.md) · [motion.md](foundations/motion.md) | Home Validation (`/home-validation`) |
+
 | App shell, left navigation, header actions (theme switch, Settings, profile) | [shell.md](shell/shell.md), [navigation.md](shell/navigation.md) | Every page (`MainLayout`) |
 | Platform page arrival (pathname / AE / refresh; compact AE press) | [navigation-motion.md](shell/navigation-motion.md) · [motion.md](foundations/motion.md) | Every `BoAppShell` page (subtle `0.98` settle on body + header card); Context Selection / Home use hub entrance; Process View success uses Workflow Success Arrival |
 | Header tabs (`BoTabs` / `BoTabPanels`), keep-alive panels | [shell.md](shell/shell.md#header-tabs-optional-page-sections) | Components, Theme, Error Message Page, Process View Page |
