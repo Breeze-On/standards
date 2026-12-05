@@ -123,7 +123,7 @@ Standardized failure state using the Error Message framework ([error-messages.md
 
 ## Access Denied
 
-`BoAccessDenied` hosted by `BoAuthorizeRouteView` (route deny) or in-page; Access Details and Support Details in `BoExpandableSection`; `ShowFooter = false` on the product host. Gallery: Error Message Page (`/error-message-page`).
+`BoAccessDenied` hosted by `BoAuthorizeRouteView` (route deny) or in-page; Access Details and Support Details in `BoExpandableSection`; `ShowFooter = false` on the product host. Gallery: Golden Harnesses → Error Message scenario.
 
 ## Planning JSON scope
 

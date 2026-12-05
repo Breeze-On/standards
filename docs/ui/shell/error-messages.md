@@ -3,7 +3,7 @@
 
 Owner: UI / Architecture
 
-**Implementation SSOT:** [Breeze-On/breezeon-system-shared-ui](https://github.com/Breeze-On/breezeon-system-shared-ui) — `BoAccessDenied`, `BoApplicationError`, `BoErrorMessageContext`, `BoErrorMessageOptions`, `.bo-error-message*` in `breezeon-ui.css`, Gallery `/error-message-page`.
+**Implementation SSOT:** [Breeze-On/breezeon-system-shared-ui](https://github.com/Breeze-On/breezeon-system-shared-ui) — `BoAccessDenied`, `BoApplicationError`, `BoErrorMessageContext`, `BoErrorMessageOptions`, `.bo-error-message*` in `breezeon-ui.css`, Gallery Golden Harnesses → Error Message scenario.
 
 Error Message Pages are a **first-class BreezeOn UI pattern**. SHARED-UI owns shared components and the authoritative gallery showcase. Product apps consume them; they do not invent one-off error pages.
 
@@ -212,8 +212,8 @@ Same expandable panel chrome as Access Details; **collapsed by default**. Phase 
 
 ## Gallery showcase
 
-- Route: `/error-message-page` (nav URL matches page name)
-- Uses the same tab architecture as Components / Theme **even when only one tab exists** (Access Denied today). Intentional: future error scenarios are added as tabs on this page, not as separate showcase pages.
+- Path: Golden Harnesses (`/golden-harnesses`) → Error Message scenario
+- Uses the same tab architecture as Components / Theme **even when only one tab exists** (Access Denied today). Intentional: future error scenarios are added as tabs in this harness scenario, not as separate showcase pages.
 - Footer off; header and left nav unchanged
 - Sample `Context` may populate demo Access/Support Details for design review — still the same `BoAccessDenied` component
 
@@ -221,7 +221,7 @@ Same expandable panel chrome as Access Details; **collapsed by default**. Phase 
 
 1. Add a sibling `Bo*` component consuming `.bo-error-message*` (application-agnostic).
 2. Follow the same visual hierarchy and details rules.
-3. Add a Gallery tab on `/error-message-page`.
+3. Add a Gallery tab in the Golden Harnesses Error Message scenario.
 4. Update this document + SHARED-UI README / README_AI / AGENTS in the **same change set**.
 5. Product apps consume the shared component only; host-only remediation if needed.
 

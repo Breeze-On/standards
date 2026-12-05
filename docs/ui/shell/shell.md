@@ -84,7 +84,7 @@ Slight **horizontal emphasis** vs equal scaling. Preserve flex title/actions ali
 
 ## App shell footer (optional per page)
 
-Footer is **optional per page** via `BoAppShell.ShowFooter` (default `true`). When `ShowFooter` is true, use the fixed bottom footer shell region (`BoAppFooter` / `FooterContent`) — same floating-card chrome family as the header. When false, omit the footer region (gallery: Home and Error Message Page have no footer; Components / Theme keep it).
+Footer is **optional per page** via `BoAppShell.ShowFooter` (default `true`). When `ShowFooter` is true, use the fixed bottom footer shell region (`BoAppFooter` / `FooterContent`) — same floating-card chrome family as the header. When false, omit the footer region (gallery: Home, Theme, and Golden Harnesses have no footer; Components keeps it).
 
 **Error Message Pages** (Access Denied and future standardized error states) **must** use `ShowFooter = false` to keep focus on the error experience. Product hosts that render `BoAccessDenied` (via `BoAuthorizeRouteView` or in-page) **must** suppress the footer — EAC implements this as the product host reference ([page-development.md](../page-development.md#product-host-contract-required)).
 
@@ -96,7 +96,7 @@ Pages **may omit** tabs. When present, use `BoAppHeader.TabsContent` with `BoTab
 
 **Section-hosted tabs:** When `BoTabs` is placed inside a `BoSectionMain` / `BoSectionSub` body (e.g. EAC Application Configuration area segmentation), Shared UI applies `margin-bottom: var(--bo-space-md)` (~16px) under `.bo-section .bo-tabs` so content is not flush with the strip. Header `TabsContent` is unaffected. Selection chrome: exactly one `bo-tab--selected` at a time — `BoTabs` notifies all registered `BoTab` instances on change (fixed cascading owner + click re-render only the clicked tab otherwise).
 
-**Gallery Error Message Page:** uses the same tab architecture as Components / Theme **even when only one tab exists** (Access Denied today). This is intentional so future error scenarios are added as tabs on `/error-message-page`, not as separate showcase pages.
+**Gallery Error Message (Golden Harnesses):** uses the same tab architecture as Components / Theme **even when only one tab exists** (Access Denied today). This is intentional so future error scenarios are added as tabs in the Golden Harnesses Error Message scenario, not as separate showcase pages.
 
 | Concern | Standard |
 | --- | --- |
@@ -142,7 +142,7 @@ Home is the cross-app **landing / destination IA** surface: a stable, recognizab
 | Page Freeze layout-readiness gate | [overlays.md](overlays.md) § Page freeze · [ux-conventions.md](../patterns/ux-conventions.md) |
 | Ambient scale table | [navigation.md](navigation.md) § Ambient |
 | Gallery composition example | [gallery-index.md](../gallery-index.md) · [overview.md](../overview.md) · route `/` |
-| Local Home validation (developer tooling; not normative) | Gallery `/home-validation` · Shared UI README |
+| Local Golden Harnesses (developer tooling; not normative) | Gallery `/golden-harnesses` · Shared UI README |
 | Shared UI API | [public-component-api.md](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md) (`BoNavHub`) |
 
 ### Ownership (locked)
@@ -283,13 +283,13 @@ Fit engine (`bo-nav-hub-fit.js`): first fit runs **synchronously on attach** (no
 
 ### Gallery reference
 
-breezeon-system-shared-ui Gallery Home (`/`): five cards (Components, Theme, Error Message Page, Context Selection, Google external); `ApplicationLogoSrc="brand/app-logo.svg"`; `ShowFooter` false. **Composition working example only** — not proof of every envelope count 1–12. Implementation SSOT: `breezeon-ui.css` (`.bo-nav-hub*`, `.bo-nav-card*`) + `bo-nav-hub-fit.js`.
+breezeon-system-shared-ui Gallery Home (`/`): four cards (Components, Theme, Golden Harnesses, Google external); `ApplicationLogoSrc="brand/app-logo.svg"`; `ShowFooter` false. **Composition working example only** — not proof of every envelope count 1–12. Implementation SSOT: `breezeon-ui.css` (`.bo-nav-hub*`, `.bo-nav-card*`) + `bo-nav-hub-fit.js`.
 
 ## Error Message Pages
 
 **SSOT:** [error-messages.md](error-messages.md) — framework purpose, enforceable rules (best-effort route metadata, minimal Support Details, application-agnostic shared components, footer off, showcase ≡ production), Access Denied content standard, Access/Support Details, lifecycle for new error types.
 
-SHARED-UI owns `BoAccessDenied` + `.bo-error-message*` foundation; Gallery `/error-message-page` is the authoritative showcase. Do not invent speculative shared base components until a second scenario needs a shared Blazor API.
+SHARED-UI owns `BoAccessDenied` + `.bo-error-message*` foundation; Gallery Golden Harnesses → Error Message scenario is the authoritative showcase. Do not invent speculative shared base components until a second scenario needs a shared Blazor API.
 
 ## Overlays
 

@@ -36,7 +36,7 @@ When a product application has **multiple valid and visible** Application Enable
 
 ## Gallery
 
-SHARED-UI Gallery `/context-selection-page` shows the layout pattern (static showcase; not live AE resolution).
+SHARED-UI Gallery Golden Harnesses → Context Selection scenario shows the layout pattern (static showcase; not live AE resolution).
 
 Same-path Application Context changes (e.g. `?AE=A` → `?AE=B`) receive the same shell navigation motion as pathname changes.
 

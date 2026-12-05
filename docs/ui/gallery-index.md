@@ -15,13 +15,11 @@ Current reality only. Update this table in the same change set as any Gallery de
 
 | Notation | Meaning |
 | --- | --- |
-| **Components** | Route `/components`. Header tabs (`BoTabs`, `TabKey`): Text Field (`text-field`), Text Area (`text-area`), Drop-Down List (`drop-down-list`), People Picker (`people-picker`), Checkbox (`checkbox`), Date Field (`date-field`), Number Field (`number-field`), **Other** (`other`) |
+| **Components** | Route `/components`. Header tabs (`BoTabs`, `TabKey`): Text Field (`text-field`), Text Area (`text-area`), Drop-Down List (`drop-down-list`), People Picker (`people-picker`), Checkbox (`checkbox`), Radio Buttons (`radio-buttons`), Date Field (`date-field`), Number Field (`number-field`), **Other** (`other`) |
 | **Other → X** | Components → header tab **Other** → left `BoPanelNavigation` item **X**. Items (`Key`): Grid (`grid`), Page Freeze (`page-freeze`), Dialog (`dialog`), Toggle (`toggle`), Import Summary (`import-summary`), Validation Summary (`validation-summary`), Button (`button`) |
 | **Theme** | Route `/theme` (tabs per palette color) |
 | **Home** | Route `/` |
-| **Error Message Page** | Route `/error-message-page` |
-| **Context Selection Page** | Route `/context-selection-page` |
-| **Home Validation** | Route `/home-validation` — **developer tooling** (local harness; not a normative Home example) |
+| **Golden Harnesses** | Route `/golden-harnesses` — **developer tooling** (local harnesses for Home hub, Context Selection, Error Message, Process View; not normative product examples) |
 
 > Grid is **not** a top-level header tab. Path: Components → **Other** → **Grid** (panel nav key `grid`).
 
@@ -37,17 +35,18 @@ Current reality only. Update this table in the same change set as any Gallery de
 | Drop-Down List async `ItemsProvider` Top-N | [forms.md](controls/forms.md), [query-driven-retrieval.md](controls/query-driven-retrieval.md) | Components → Drop-Down List → ItemsProvider |
 | People Picker | [forms.md](controls/forms.md) | Components → People Picker |
 | Checkbox | [forms.md](controls/forms.md) | Components → Checkbox |
+| Radio Buttons | [forms.md](controls/forms.md#radio-buttons-boradiobuttons) | Components → Radio Buttons |
 | Date Field | [forms.md](controls/forms.md) | Components → Date Field |
 | Number Field | [forms.md](controls/forms.md) · [percentage-standard.md](controls/percentage-standard.md) | Components → Number Field |
 | Deferred validation, Submit, fail badges | [forms.md](controls/forms.md) | Components → footer Submit (all field tabs) |
 | Design tokens, Light / Dark palettes | [tokens.md](foundations/tokens.md) | Theme |
 | Home hub (`BoNavHub`, `BoNavCardStyleHyperlink`) | [shell.md](shell/shell.md) | Home |
-| Context Selection (`BoNavHub` brand panel + `BoNavCardStyleStatic` info header + compact icon/label BE cards; Home-style AppTitle) | [context-selection.md](patterns/context-selection.md) | Context Selection Page |
-| Home Validation Harness (local developer tooling; DOM pass/fail — not normative UX) | [shell.md](shell/shell.md) · [motion.md](foundations/motion.md) | Home Validation (`/home-validation`) |
+| Context Selection (`BoNavHub` brand panel + `BoNavCardStyleStatic` info header + compact icon/label BE cards; Home-style AppTitle) | [context-selection.md](patterns/context-selection.md) | Golden Harnesses → Context Selection scenario |
+| Golden Harnesses (local developer tooling; Home hub DOM pass/fail + Error Message + Process View — not normative UX) | [shell.md](shell/shell.md) · [motion.md](foundations/motion.md) | Golden Harnesses (`/golden-harnesses`) |
 
 | App shell, left navigation, header actions (theme switch, Settings, profile) | [shell.md](shell/shell.md), [navigation.md](shell/navigation.md) | Every page (`MainLayout`) |
 | Platform page arrival (pathname / AE / refresh; compact AE press) | [navigation-motion.md](shell/navigation-motion.md) · [motion.md](foundations/motion.md) | Every `BoAppShell` page (subtle `0.98` settle on body + header card); Context Selection / Home use hub entrance; Process View success uses Workflow Success Arrival |
-| Header tabs (`BoTabs` / `BoTabPanels`), keep-alive panels | [shell.md](shell/shell.md#header-tabs-optional-page-sections) | Components, Theme, Error Message Page, Process View Page |
+| Header tabs (`BoTabs` / `BoTabPanels`), keep-alive panels | [shell.md](shell/shell.md#header-tabs-optional-page-sections) | Components, Theme; Golden Harnesses Error Message / Process View scenarios |
 | Tabs keyboard + `TabRequested` veto | [selection-and-navigation.md](controls/selection-and-navigation.md) | Components → Other → Button → Tabs keyboard |
 | Toggle | [toggle.md](controls/toggle.md) | Components → Other → Toggle |
 | Panel Navigation + `BoKeepAlivePanels` + `BoPanelHost` | [panels.md](layout/panels.md) | Components → Other (the left navigator is the demo) |
@@ -61,8 +60,8 @@ Current reality only. Update this table in the same change set as any Gallery de
 | Toasts | [page-states.md](patterns/page-states.md) | Components → Other → Page Freeze / Dialog; Components Submit (Alert) |
 | Import Summary | [import-summary.md](patterns/import-summary.md) | Components → Other → Import Summary |
 | Validation Summary | [validation-summary.md](patterns/validation-summary.md) | Components → Other → Validation Summary |
-| Error Message Page (`BoAccessDenied`, Access / Support Details) | [error-messages.md](shell/error-messages.md) | Error Message Page |
-| Process View (header tabs + read-only panels; footer off) | [process-view.md](patterns/process-view.md) · [shell.md](shell/shell.md#header-tabs-optional-page-sections) · [motion.md](foundations/motion.md#workflow-success-arrival-process-view-only) | `/process-view-page` — tabs in `BoAppHeader.TabsContent`; body `BoTabPanels` only; wraps `BoProcessViewArrival` (cold open = no armed intent); Process Request = two equal-`Weight` fields |
+| Error Message Page (`BoAccessDenied`, Access / Support Details) | [error-messages.md](shell/error-messages.md) | Golden Harnesses → Error Message scenario |
+| Process View (header tabs + read-only panels; footer off; default landing Summary) | [process-view.md](patterns/process-view.md) · [shell.md](shell/shell.md#header-tabs-optional-page-sections) · [motion.md](foundations/motion.md#workflow-success-arrival-process-view-only) | Golden Harnesses → Process View scenario — tabs in `BoAppHeader.TabsContent`; body `BoTabPanels` only; wraps `BoProcessViewArrival` (cold open = no armed intent); Process Request = two equal-`Weight` fields |
 
 ## Not covered (registered in DEV-002)
 

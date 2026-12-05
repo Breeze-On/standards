@@ -67,4 +67,4 @@ When expanded content exceeds the body card, **`BoAppBody` scrolls** (`overflow:
 
 ## Gallery
 
-Error Message Page (`/error-message-page`) is the primary showcase (Access Denied uses `BoExpandableSection`).
+Golden Harnesses → Error Message scenario is the primary Gallery showcase (Access Denied uses `BoExpandableSection`).
