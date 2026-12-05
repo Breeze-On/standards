@@ -411,6 +411,7 @@ Future requirements involving rich content, formatting, mentions, embedded media
 | Chrome | Same Concept A outline as Text Field (equal 1px rest border, hover, full-border focus, field-background fill including Dark) |
 | Intended usage | Sole field in its `BoRow` (full width). May live in its own Section **or** as an additional row inside a multi-field section (e.g. Request Details Row 4 — Purpose of Service) |
 | Soft wrap | Editable and read-only wrap; single-line ellipsis does **not** apply. Read-only may clamp to the 6-row max with shared **Read more** (new left-aligned line below) when content exceeds that height ([Read-only height and Read more](#read-only-height-and-read-more-locked)) |
+| Editable overflow scrollbar | When content exceeds the visible control height, scroll stays **inside** the Text Area. Appearance **consumes** the shared scrollbar metric SSOT that backs `.bo-scroll` (Fluent `::part(control)` selectors in Shared UI) — **not** a second hard-coded look. No `scrollbar-gutter: stable` on the control. Read-only does not own a scrollbar (clamp + Read more). SSOT: [shell.md § Scrollbar chrome](../shell/shell.md#scrollbar-chrome-locked--boscroll-ssot) |
 | Tall row | `BoRow` keeps `align-items: start` for tall Text Area siblings ([layout.md](../layout/layout.md#row-borow)) |
 
 ### Value fidelity

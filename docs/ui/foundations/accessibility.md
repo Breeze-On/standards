@@ -58,7 +58,7 @@ Single-line editable controls are ~32px tall; keep pointer targets at least that
 
 ## Responsive baseline (Tier 3 — recorded reality)
 
-Two shipped breakpoints: **≤ 768px** (Home hub stacks cards then brand — [shell.md](../shell/shell.md#home--navigation-hub-locked-platform-pattern)) and **< 48rem** (workspace `BoPanelHost` stacks Left → Fill → Right — [panels.md](../layout/panels.md)). There is no general mobile layout standard beyond these; the platform is an admin / workspace UI optimized for desktop.
+Two shipped breakpoints: **≤ 768px** (Home hub stacks cards then brand; same max-4-row distribution + density cascade; no scroll fallback — [shell.md](../shell/shell.md#home--navigation-hub-locked-platform-pattern)) and **< 48rem** (workspace `BoPanelHost` stacks Left → Fill → Right — [panels.md](../layout/panels.md)). Home hub supported envelope: card counts **1–12** with no page/panel/nested scrolling; outside that envelope behavior is not guaranteed. There is no general mobile layout standard beyond these; the platform is an admin / workspace UI optimized for desktop.
 
 ## Validation and errors (Tier 1)
 

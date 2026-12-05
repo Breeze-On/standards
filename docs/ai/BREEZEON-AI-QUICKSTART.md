@@ -129,7 +129,7 @@ SHARED-UI does not own EAC business domains or business databases; it owns platf
 | Why | Prove a product app can adopt Shared UI for shell + nav without Fluent or custom chrome |
 | Integration | Sibling `ProjectReference` to `BreezeOn.UI`; `AddBreezeOnUI()`; Fluent + `breezeon-ui.css` + early theme/locale JS in host `App.razor` |
 | Layout | `MainLayout` = `BoThemeProvider` → `BoAppShell` → `BoProviders`; per-route `BoAppHeader` titles; footer optional (`ShowFooter`) |
-| Home | Locked `BoNavHub` + `BoNavCardStyleHyperlink` (not Section→Row→Field) |
+| Home | Locked `BoNavHub` + `BoNavCardStyleHyperlink` (≤4 one-col / 5+ 50/50; equal-height; 2-line desc; density cascade; no custom Home grids/scroll) |
 | Localization | App-owned resources (EAC: `EacResources` + `IEacLocalizer`); subscribe to `IBoLocaleService.Changed` |
 | Navigation | Left `BoNavPane` / `BoNavLink` + `BoIcon`; URLs match page name (lowercase, hyphenated) |
 | Branding | Library logos `_content/BreezeOn.UI/brand/*` (`app-logo.svg`, `customer-logo.svg` → generated `nav-logo.svg` / `favicon.svg`); per-app Home hero under `wwwroot/brand/` |
@@ -150,7 +150,7 @@ End-user auth / platform Identity: **[architecture/identity-and-authentication/]
 | `BoAppHeader` | Per-page `AppTitle` / `Subtitle` + standard header actions |
 | `BoThemeSwitch` | Light/Dark toggle (part of locked `BoHeaderActions` order) |
 | `BoProfileMenu` | Profile / sign-out chrome (wired through platform authentication framework) |
-| `BoNavHub` | Locked Home landing: cards + brand panel |
+| `BoNavHub` | Locked Home landing: cards + brand panel; owns distribution/density/fit |
 
 Default header actions order: Theme → Settings → Profile. Details: [`docs/ui/shell/shell.md`](../ui/shell/shell.md).
 

@@ -25,16 +25,16 @@ Current reality only.
 | **16** | In-control and inline icons: header / section tabs, section header icons, dense row actions, Import Summary severity glyphs, buttons with a leading icon | **13px** label (tabs) / field and body text |
 | **20** | **`BoIcon` default**; left-nav page icons; `BoIconButton` default (`IconSize` 20) | Nav label |
 | **24** | Larger standalone actions where 20 is too small (rare; `BoIconButton.IconSize` allows 16 / 20 / 24) | — |
-| **32** | Home hub destination cards (`BoNavCardStyleHyperlink.IconContent`) | Large card label |
+| **32** | Home hub destination cards (`BoNavCardStyleHyperlink.IconContent`) — apps always pass Size **32** + **Filled** (platform forces Filled on Home destination cards); hub density may scale the platform icon **tile** | Large card label (Comfortable / Compact) |
 | **48** | Error Message Page state badge ([error-messages.md](../shell/error-messages.md)) | Page-level message |
 
 Rules:
 
 1. **Tabs, section headers, buttons with leading icon, grid / card row actions:** 16.
 2. **Left nav and default icon buttons:** 20.
-3. **Home cards:** 32. **Error state badges:** 48.
+3. **Home cards:** apps pass Size **32** and **Filled**. Shared UI forces Filled for Home destination cards (`BoNavCardStyleHyperlink`, non-compact) even if markup says Regular — consumers inherit automatically. Platform-owned Home hub density may reduce the icon **tile** via hub CSS (Compact / Ultra Compact / Emergency) without product apps inventing off-scale `BoIcon.Size` values. **Error state badges:** 48.
 4. Icon and label are **vertically center-aligned**; an empty icon slot collapses (no reserved gap).
-5. Do not resize icons with CSS to hit an off-scale size — change `Size` to a scale value.
+5. Do not resize icons with CSS to hit an off-scale size — change `Size` to a scale value. **Exception:** Home hub density tile scaling is platform-owned ([shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern)).
 6. Failed-validation badges replace the normal icon in the **left icon slot** ([forms.md](../controls/forms.md#fail-badges)).
 
 ## Color
@@ -43,7 +43,7 @@ Icons inherit `currentColor` from their control (nav: white / black-selected; bu
 
 ## Variants
 
-- Prefer `Regular`. Use `Filled` for status glyphs where the Fluent filled form is the recognized symbol (for example Import Summary severity icons) and for selected / emphasized states defined by a control SSOT.
+- Prefer `Regular` for most chrome. Use `Filled` for Home hub destination cards (locked platform standard), Context Cards, status glyphs where the Fluent filled form is the recognized symbol (for example Import Summary severity icons), and for selected / emphasized states defined by a control SSOT.
 - Rotated glyphs use the shared modifier (`bo-icon--rotate-90`) rather than a different icon name (Panel Navigation title icon — [panels.md](../layout/panels.md)).
 
 ## Initiation chrome icons (Tier 2 — STANDARD)

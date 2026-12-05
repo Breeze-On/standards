@@ -41,6 +41,7 @@ Current reality only. Update this table in the same change set as any Gallery de
 | Deferred validation, Submit, fail badges | [forms.md](controls/forms.md) | Components → footer Submit (all field tabs) |
 | Design tokens, Light / Dark palettes | [tokens.md](foundations/tokens.md) | Theme |
 | Home hub (`BoNavHub`, `BoNavCardStyleHyperlink`) | [shell.md](shell/shell.md) | Home |
+| Home hub density / count matrix (1–9, 12; no-scroll fit) | [shell.md](shell/shell.md#home--navigation-hub-locked-platform-pattern) | Home Hub Density |
 | Context Selection (`BoNavHub` brand panel + `BoNavCardStyleStatic` info header + compact icon/label BE cards; Home-style AppTitle) | [context-selection.md](patterns/context-selection.md) | Context Selection Page |
 | App shell, left navigation, header actions (theme switch, Settings, profile) | [shell.md](shell/shell.md), [navigation.md](shell/navigation.md) | Every page (`MainLayout`) |
 | Navigation motion (route / AE enter; compact AE press) | [navigation-motion.md](shell/navigation-motion.md) | Every `BoAppShell` page; Context Selection showcase |

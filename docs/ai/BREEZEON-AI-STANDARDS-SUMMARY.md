@@ -85,7 +85,7 @@ Before new patterns: read relevant ADRs ([adr.md](../adr.md), [decisions/README.
 | New/changed page | Page-construction checklist | [ui/page-development.md](../ui/page-development.md) |
 | Shell | `BoAppShell` required; locked header actions | [ui/shell/shell.md](../ui/shell/shell.md) |
 | Navigation | Left nav locked; URL = page name | [ui/shell/navigation.md](../ui/shell/navigation.md) |
-| Home | `BoNavHub` + `BoNavCardStyleHyperlink` only | Shell Home section |
+| Home | `BoNavHub` + `BoNavCardStyleHyperlink` only (≤4/5+ 50/50; equal-height; 2-line desc; density/fit) | Shell Home section |
 | Forms layout | Section → Row → Field; `BoStack Gap="0"`; `Weight` (default 1); `IsHidden` collapses unless `PreserveLayoutWhenHidden` | [ui/layout/](../ui/layout/) |
 | Preserve* | `PreserveLayoutWhenHidden` = field layout; `PreserveNestedExpansionOnCacheReset` = Nested View expand — **unrelated** | [layout.md](../ui/layout/layout.md), [grids.md](../ui/controls/grids.md) |
 | Query-driven retrieval | One primary contract per dataset; Filter → Sort → Page; `BoLatestWinsQuery`; FilterCatalog (not FilterOptions SP) | [query-driven-retrieval.md](../ui/controls/query-driven-retrieval.md) · [ADR-008](../../decisions/ADR-008-query-driven-data-retrieval.md) |

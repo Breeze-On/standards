@@ -187,6 +187,7 @@ Applies **only** to the Process View Summary tab (not a general layout pattern):
 - While Summary is the **active** tab, the outer body `BoShellCard` is a **transparent height host only** (no competing border / background / shadow); the three region shells are the only visible card peers. Other Process View tabs keep the normal body shell chrome.
 - Prefer **no page-level scroll** on Summary; overflow is handled inside the shells (primary scrollports).
 - The **History Summary shell** fills the **full width** of its (right/bottom) region.
+- **Body-fill migration lock:** the normal-page body-card fill-available-slot default must **not** change Summary peer-card sizing, Open Tasks content-sized height, left/Process Details stretch, History remaining height, region-internal `.bo-scroll` ownership, 4px gaps / padding-on-scroll spacing, or the `@media (max-width: 960px)` stack/overflow fallback. Summary remains an explicit shell exception — [shell.md](../shell/shell.md).
 
 #### Summary tab non-collapsible exception (locked)
 

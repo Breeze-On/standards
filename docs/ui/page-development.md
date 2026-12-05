@@ -134,17 +134,17 @@ Every new or changed Breeze On page should validate the following.
 
 When the page is a **Home** (or equivalent landing hub):
 
-- [ ] Uses **`BoNavHub`**.
+- [ ] Uses **`BoNavHub`** (mandatory platform Home standard — consume Shared UI behavior; no app-level layout/density/scroll workarounds).
 - [ ] Uses **`BoNavCardStyleHyperlink`** for destinations.
 - [ ] One card per application destination (internal SPA or external as required).
 - [ ] Home **`AppTitle`** = Application Display Name; Home **`Subtitle` omitted**.
-- [ ] Each card **Description** equals that destination page’s header **Subtitle** (same resource key / string).
+- [ ] Each card **Description** equals that destination page’s header **Subtitle** (same resource key / string) — still authored when Ultra Compact / Emergency hide it visually; platform displays max **two lines** (ellipsis); soft guidance: write to fit roughly two lines (no character-count validation).
 - [ ] Right-panel asset is **Application Logo** (independent of Customer Logo configuration).
-- [ ] Follows the locked Home / navigation hub pattern — [shell.md § Home](shell/shell.md#home--navigation-hub-locked-platform-pattern) · [application-branding.md](shell/application-branding.md).
-- [ ] Does **not** invent custom dashboard / markdown / Fluent card layouts.
+- [ ] Follows the locked Home / navigation hub pattern (≤4 single column ~33/67 panels / 5+ true 50/50 hub panels with 2 card columns, equal-height cards, density cascade, no page/panel/nested scrolling within envelope 1–12) — [shell.md § Home](shell/shell.md#home--navigation-hub-locked-platform-pattern) · [application-branding.md](shell/application-branding.md).
+- [ ] Does **not** invent custom dashboard / markdown / Fluent / ad-hoc grid / scroll-wrapper Home layouts unless an approved deviation exists.
 - [ ] Does **not** use Section → Row → Field as the Home layout (that composition is for forms).
 
-**Per-app only on Home:** card count/routes, localized labels (descriptions tied to page subtitles), card icons (defaults: New Request `AddSquareMultiple`, Status Report `Dashboard`, My Tasks `AppsListDetail` — [application-branding.md](shell/application-branding.md)), Application Logo asset, Customer Branding brand colors (derived Theme Palette).
+**Per-app only on Home:** card count/routes, localized labels (descriptions tied to page subtitles), card icons (apps pass `BoIcon` Size **32** **Filled**; platform forces Filled if Regular is passed; defaults: New Request `AddSquareMultiple`, Status Report `Dashboard`, My Tasks `AppsListDetail` — [application-branding.md](shell/application-branding.md) · [icons.md](foundations/icons.md)), Application Logo asset, Customer Branding brand colors (derived Theme Palette).
 
 ### Process Request / initiation (mandatory on New Request / process Detail-Edit)
 

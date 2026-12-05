@@ -13,7 +13,7 @@ App chrome standards for applications using `BreezeOn.UI`. Related: [navigation.
 | --- | --- | --- |
 | Left nav | `BoNavPane` / `BoNavLink` | Platform navigation chrome on the `BoAppShell` nav card (Primary surface + locked architectural wireframe + ambient material depth; true-crop collapse) — see [navigation.md](navigation.md) § Nav surface treatment |
 | Header | `BoAppHeader` | Top header card; **per-page** `AppTitle` / `Subtitle` (host-localized); trailing actions; optional `TabsContent`; Process View may use `TitleLayout=Stacked` + `ContextCardsContent` — [process-view.md](../patterns/process-view.md) |
-| Body | `BoAppBody` | Body region inside a floating card; card **hugs content height** by default (capped to the shell body slot) so short pages keep bottom inset equal to body top pad — no tall empty region inside the card. When content exceeds the slot, scroll **inside** the body (`overflow: auto` on `BoAppBody`). **Platform rule:** containers must provide scrollbars when content exceeds their bounds — do not use `overflow: hidden` on `BoAppBody` except intentional exceptions (e.g. Home / nav hub; **visible** workspace `BoPanelHost` — see [panels.md](../layout/panels.md)). Home / nav hub / visible panel host: card **fills** the slot with **no** body scrollbar (panels scroll independently). Hosts inside **hidden** keep-alive tab panels must not disable body scroll for other tabs. **Owns shell navigation motion** (pathname / `AE` enter) — [navigation-motion.md](navigation-motion.md); product apps must not fork route transitions |
+| Body | `BoAppBody` | Body region inside a floating card; card **fills the available shell body slot** by default (capped to the slot with shell margins). Minimal validated Shared UI recipe: `flex: 1 1 auto` + `min-height: 0` on `.bo-app-shell__body .bo-shell-card` — **no** default `height: 100%` (unnecessary `height: 100%` in nested flex can regress Process View Summary, Workspace panel host, keep-alive tabs, or responsive layouts). When `ShowFooter` is true, the card fills down to the footer with the standard shell-margin gap; when false, it fills to the bottom shell margin / viewport inset. When content exceeds the slot, scroll **inside** the body (`overflow: auto` on `BoAppBody`). **Platform rule:** containers must provide scrollbars when content exceeds their bounds — do not use `overflow: hidden` on `BoAppBody` except intentional exceptions (e.g. Home / nav hub; **visible** workspace `BoPanelHost` — see [panels.md](../layout/panels.md); Process View Summary — see [process-view.md](../patterns/process-view.md)). Those exceptions keep fill + **no** body scrollbar (panels / region shells scroll independently). Hosts inside **hidden** keep-alive tab panels must not disable body scroll for other tabs. **Owns shell navigation motion** (pathname / `AE` enter) — [navigation-motion.md](navigation-motion.md); product apps must not fork route transitions |
 | Footer | `BoAppFooter` | Optional per page (`ShowFooter`); when shown, fixed bottom footer card |
 
 ### Navigation motion (shell-owned)
@@ -24,21 +24,22 @@ Route / Application Context page transitions are injected automatically through 
 
 ### Scrollbar chrome (locked) — `.bo-scroll` SSOT
 
-Shared UI owns platform scrollbar chrome exclusively via **`.bo-scroll`**. Metrics match the lived `.bo-app-body` / New Request recipe (thin track, card-border thumb, full pill + padding-box clip, hover → text-muted). **No product redesign** and **no product-local** `::-webkit-scrollbar` / `scrollbar-width` / `scrollbar-color`.
+Shared UI owns platform scrollbar chrome exclusively. **Shared metric custom properties** on **`.bo-theme-root`** (same host as theme color tokens) backing **`.bo-scroll`** are the sole visual SSOT (size, thumb, thumb-hover, track, radius / theme behavior — thin track, card-border thumb, full pill + padding-box clip, hover → text-muted). Metrics must resolve against theme tokens per Light/Dark — do **not** bake Light fallbacks on `:root`. **No product redesign**, **no product-local** `::-webkit-scrollbar` / `scrollbar-width` / `scrollbar-color`, and **no second hard-coded visual recipe** beside those metrics. Future appearance changes update the shared metric source only; all consumers inherit automatically.
 
 | Rule | Expectation |
 | --- | --- |
-| SSOT | `.bo-scroll` is the Single Source of Truth for scrollbar chrome — not an optional utility |
+| SSOT | Shared scrollbar metrics + `.bo-scroll` are the Single Source of Truth for scrollbar **appearance** — not an optional utility |
 | Primary scrollport | Any Shared UI–owned surface whose primary overflow scrollbar is part of shell/card/panel chrome |
 | Ownership | Shared UI **identifies and owns** primary scrollports; when a new surface becomes primary, it adopts `.bo-scroll` (directly or via a Shared UI host) in the **same change set** |
 | Consumer | Every primary scrollport must **directly use `.bo-scroll`** or **consume a Shared UI scroll host** that applies `.bo-scroll` |
+| Control-internal consumer | When a Shared UI control scrolls inside engine shadow DOM (editable **`BoTextArea`** → Fluent `::part(control)`), Shared UI applies the **same shared metrics** via scoped selectors — **consumer of the SSOT**, not a second implementation. Do **not** duplicate hard-coded scrollbar pixel/color/radius values |
 | Product ban | QCR, INV, EAC, Gallery, and future apps must not implement scrollbar CSS |
 | Card-edge placement | When the bar must sit at the floating-card edge, **padding lives on the scroll container** (same node as `overflow: auto`) — do not pad a parent while scrolling a child |
-| Stable gutter | `.bo-scroll` sets **`scrollbar-gutter: stable`** so classic vertical bars reserve width up front — overflow must not shrink `clientWidth` or horizontally shift fields/controls when the bar appears |
+| Stable gutter | `.bo-scroll` sets **`scrollbar-gutter: stable`** so classic vertical bars reserve width up front — overflow must not shrink `clientWidth` or horizontally shift fields/controls when the bar appears. **Omit** stable gutter on control-internal scrollports (e.g. editable Text Area) so typed text does not shift |
 
 **Secondary overflow** (DDL lists, dialogs, nav link lists, grid horizontal scroll, etc.) remains deferred until Shared UI promotes them to primary; products still must not invent chrome for them.
 
-Cross-links: [panels.md](../layout/panels.md) (`.bo-panel__scroll`) · [process-view.md](../patterns/process-view.md) (Summary region scroll hosts).
+Cross-links: [panels.md](../layout/panels.md) (`.bo-panel__scroll`) · [process-view.md](../patterns/process-view.md) (Summary region scroll hosts) · [forms.md](../controls/forms.md) (editable `BoTextArea` control-internal consumer).
 
 **Left-nav card exception (locked):** the nav `BoShellCard` paints platform surface depth on a fixed expanded-width **artboard** (Primary→darkened Primary gradient, upper-left ambient shading, A1 wireframe SVG) behind nav content. Collapsed width **crops** that artboard (same artwork — never a second composition). Home hub uses a flat tertiary-tinted surface (no L→R gradient), the **same ambient origin** at **1.5×** left-nav strength (**locked**), and a quieter dot matrix — **no** architectural wireframe on the hub — [navigation.md](navigation.md) § Nav surface treatment · Home Background below.
 
@@ -120,13 +121,13 @@ Authoritative detail: this section + [motion.md](../foundations/motion.md) § Se
 
 Use for each product app’s **Home** (or equivalent landing hub). This is **not** a form layout — forms still use Section → Row → Field ([layout.md](../layout/layout.md)).
 
-**Hard rule:** every product app Home uses `BoNavHub` + one or more `BoNavCardStyleHyperlink` children. Do not invent alternate Home chrome (markdown dumps, ad-hoc card grids, Fluent types in product apps).
+**Hard rule (mandatory BreezeOn Home-page standard):** every product app Home uses `BoNavHub` + one or more `BoNavCardStyleHyperlink` children. Do **not** invent alternate Home chrome (markdown dumps, ad-hoc card grids, Fluent types, custom density/scroll wrappers) unless an **approved deviation** exists. Platform behavior is automatic via Shared UI; apps supply destinations only.
 
 ### Components
 
 | Component | Role |
 | --- | --- |
-| `BoNavHub` | Full-height two-panel host: left cards + right brand logo |
+| `BoNavHub` | Full-height two-panel host: left cards + right brand logo; owns card distribution, density, viewport fit, centering |
 | `BoNavCardStyleHyperlink` | Destination card (internal SPA or external URL) |
 
 ### Shell / body (Home)
@@ -135,6 +136,7 @@ Use for each product app’s **Home** (or equivalent landing hub). This is **not
 | --- | --- |
 | Footer | `ShowFooter` = **false** on Home |
 | Body card | Fills the available shell viewport slot; **no** body scrollbar while `.bo-nav-hub` is present |
+| Scrolling | Within the supported envelope: **no** page scrolling, **no** nav-panel scrolling, **no** nested scrolling. Density degradation is the only fit strategy. Do **not** introduce scroll fallbacks. |
 | Body padding | Hub host clears default body padding; panel padding lives on hub columns |
 | Typeface | Org default (**Calibri**) — no per-component override |
 
@@ -142,12 +144,38 @@ Use for each product app’s **Home** (or equivalent landing hub). This is **not
 
 | Concern | Standard |
 | --- | --- |
-| Desktop columns | **~33% · ~67%** (`1fr` / `2fr`) — left cards, right brand |
-| Mobile (`≤768px`) | Single column: cards first, brand below (`minmax(12rem, ~42%)` brand row) |
-| Left column | Transparent over hub background; cards **horizontally + vertically centered** in the column |
-| Card stack width | `min(100%, 22rem)`, centered in the left column |
-| Gap between cards | Fluid `clamp(~0.75rem … ~2rem)`; thin horizontal rule between cards uses `--bo-color-card-container-border` (~76% of card width, centered in the gap) |
-| Left column padding | Fluid `clamp` (vertical ~0.75–2rem, horizontal ~0.5–1rem) |
+| Desktop panels | **n ≤ 4:** **~33% · ~67%** (`1fr` / `2fr`); **n > 4:** **true 50% · 50%** (`1fr` / `1fr`) — left cards, right brand |
+| Mobile (`≤768px`) | Single column: cards first, brand below; same card-distribution + density algorithm; hub `overflow: hidden` (no mobile scroll fallback) |
+| Left column | Transparent over hub background; navigation area **horizontally + vertically centered** in the column whenever possible |
+| Card distribution | Owned by `BoNavHub`: **n ≤ 4 → 1 column** (centered ~22rem band, ~33/67 panels); **n > 4 → hub panels true 50/50** with 2 equal card columns; **left card edge locked** to the 1-col inset (`(hub/3 − 22rem) / 2`) so 4→5 expands right only; left-region right margin 0 so center gap cards→logo equals right outer margin; fill L→R/T→B; partial final rows centered |
+| Outer margins | **Left** inset locked to the centered single-column rhythm (`(panel − 22rem) / 2`) for both 1-col and 2-col so the left margin does not jump at 4→5 |
+| Gap between cards | Density-dependent fluid `clamp`; thin horizontal rule between cards **only** in single-column layouts |
+| Panel padding | Shared fluid inset on **both** left (cards) and right (brand) panels so logo centering and left/right visual weight stay balanced |
+| Equal-height cards | All destination cards in the default hub grid share one height (fit engine equalizes after density); description length must not make one card taller |
+| Description display | **Max two visible lines** with ellipsis truncation; longer text may still be authored (no character-limit validation). Soft guidance: write descriptions to fit roughly two lines at standard card width |
+
+### Density cascade (locked — platform-owned)
+
+`BoNavHub` automatically selects density from available space. Evaluation order is **strictly downward** within a fitting cycle (no mid-pass oscillation):
+
+| Mode | Content | Notes |
+| --- | --- | --- |
+| Comfortable | Icon + title + description | Baseline padding/gap |
+| Compact | Icon + title + description | Reduced spacing/type |
+| Ultra Compact | Icon + title | Description + in-card rule hidden |
+| Emergency | Icon only | Tightest spacing; may further scale within Emergency; accessible name remains `Label` (and Description when authored) |
+
+Fit engine (`bo-nav-hub-fit.js`): first fit runs **synchronously on attach** (no post-paint 1-col flash); later cycles use debounced ResizeObserver. Monotonic Comfortable → Compact → Ultra Compact → Emergency per cycle when **height** or **card count** changes. **Nav expand/collapse** (width-only) updates nav-normalized left inset + frozen pad/gap px (cqi evaluated against the collapsed-nav reference width) — it must **not** re-cascade density, re-equalize card heights, or glide the card region horizontally/vertically. A later distinct cycle (true viewport height / content change) may re-evaluate density from Comfortable.
+
+**First reveal:** `BoNavHub` (default card grid) holds **page freeze** and `data-bo-nav-fit="pending"` (`visibility: hidden`) until the first fit cycle completes, then reveals the final layout. CSS `:has(.bo-nav-card:nth-child(5))` also applies 50/50 panels before JS for 5+ cards. Users must not see an intermediate one-column structure that later becomes two-column.
+
+### Supported envelope
+
+| Concern | Standard |
+| --- | --- |
+| Validated card counts | **1–12** (Gallery matrix). Algorithm may generalize; **1–12** is what the platform guarantees and validates. |
+| Within envelope | No page / nav-panel / nested scrolling. |
+| Outside envelope | Behavior is **not guaranteed** and must **not** drive Home standard design decisions. No scroll fallback for outside-envelope cases. |
 
 ### Background (locked — theme tokens only)
 
@@ -165,7 +193,7 @@ Use for each product app’s **Home** (or equivalent landing hub). This is **not
 | --- | --- |
 | Concept | **Application Logo** — represents the **application**, not the customer/tenant — [application-branding.md](application-branding.md) |
 | Host | `BoNavHub` `LogoSrc` **or** `BrandContent` (custom fragment wins when set) |
-| Logo cell | Square sized to **`80cqmin`** (80% of the smaller brand-panel side); `object-fit: contain` |
+| Logo cell | Square sized to **`min(80cqh, 80%)`** (height-led so nav width changes do not resize/recenter the logo); `object-fit: contain` |
 | Alt text | Required for `LogoSrc` via `LogoAlt` (localized) |
 | Asset | Per-app Application Logo (`app-logo.svg`) under that app’s `wwwroot` — Application Branding package; independently configured from Customer Logo |
 | Do not | Hardcode another app’s logo; invent a different right-panel layout; share a single config binding with Customer Logo |
@@ -178,7 +206,7 @@ Use for each product app’s **Home** (or equivalent landing hub). This is **not
 | `Description` | Yes | Supporting copy — localized; **must equal** the destination page header **Subtitle** (same string / resource key) — [application-branding.md](application-branding.md) |
 | `Hyperlink` | Yes | Internal route or absolute URL |
 | `IsExternal` | When external | Default `false` |
-| `IconContent` | Yes (Home) | Prefer `BoIcon` (~Size **32**); never Fluent types from product apps |
+| `IconContent` | Yes (Home) | Prefer `BoIcon` (~Size **32**, **Filled**); platform forces Filled for Home destination cards even if author passes Regular; never Fluent types from product apps |
 | `Badge` / `Category` / `Footer` | Optional | Extensibility only |
 
 | Concern | Standard |
@@ -187,9 +215,11 @@ Use for each product app’s **Home** (or equivalent landing hub). This is **not
 | **External** (`IsExternal` true) | New tab; `rel="noopener noreferrer"` |
 | Card chrome | `--bo-color-card-container-*` fill/border/shadow; hover lift ~200ms + light tertiary wash |
 | Header row | Icon tile + **large label** on one row, vertically centered |
-| Icon tile | **Theme-Invariant Brand Surface** (first implementation): centered glyph; fluid size via `clamp`/`cqi`; **Primary background + OnPrimary foreground in Light and Dark (identical identity)**; hover may emphasize with motion but keeps Primary + OnPrimary — [application-theme-palette.md](../foundations/application-theme-palette.md). Product alias: BoNavigationHyperlinks → this component |
+| Icon tile | **Theme-Invariant Brand Surface** (first implementation): centered **Filled** glyph; fluid size via `clamp`/`cqi`; **Primary background + OnPrimary foreground in Light and Dark (identical identity)**; resting Primary ambient shadow at **~35%** (`color-mix`); hover may emphasize with motion/deeper ambient but keeps Primary + OnPrimary — [application-theme-palette.md](../foundations/application-theme-palette.md). Product alias: BoNavigationHyperlinks → this component |
 | In-card rule | ~**90%** width horizontal rule under header |
-| Description | Same chrome as Text Field label: **10px**, bold, **uppercase**, `--bo-color-text-field-label` |
+| Description | Same chrome as Text Field label: **10px**, bold, **uppercase**, `--bo-color-text-field-label`; **two-line clamp + ellipsis**; reserved two-line block for equal-height alignment |
+| Description authoring | Soft recommendation only: keep copy within roughly two lines at standard Home card width — **no** character-count rule, **no** validation, **no** authoring enforcement |
+| Equal height | Platform standard for Home hub destination cards (same height across the hub grid) |
 | Fluid type | Label / icon / padding use `clamp` + container `cqi` so zoom/narrow columns stay inside the card |
 | Focus | Visible primary focus ring |
 
@@ -198,18 +228,19 @@ Use for each product app’s **Home** (or equivalent landing hub). This is **not
 | Locked (all apps) | Per-app only |
 | --- | --- |
 | `BoNavHub` + `BoNavCardStyleHyperlink` composition | **Number of cards** and destination routes |
-| ~33/67 split, full-height body, no Home footer | **Card labels**; descriptions **= destination page subtitles** |
-| Home header: **no subtitle** | **Application Logo** asset + alt text (independent of Customer Logo) |
-| Gradient stops + dot texture + card bloom | **Card icons** (`BoIcon` Name/Variant) |
-| Card chrome, header/rule/description styles | **Application Display Name** as Home `AppTitle` |
-| Internal SPA vs external new-tab rules | Customer Branding brand colors → derived Theme Palette ([application-theme-palette.md](../foundations/application-theme-palette.md)) |
-| Dual Light/Dark via theme mode | Left-nav page set + Customer Logo / Customer Name |
+| ~33/67 split, full-height body, no Home footer | **Card labels**; descriptions **= destination page subtitles** (still required when Ultra Compact/Emergency hide them visually) |
+| 1-col ≤4 (~33/67) / true 50/50 hub panels + 2-col cards (5+) + density cascade + no-scroll fit + equal-height cards + 2-line description clamp | **Application Logo** asset + alt text (independent of Customer Logo) |
+| Home header: **no subtitle** | **Card icons** (`BoIcon` Name/Variant; apps pass Size **32**) |
+| Gradient stops + dot texture + card bloom | **Application Display Name** as Home `AppTitle` |
+| Card chrome, header/rule/description styles | Customer Branding brand colors → derived Theme Palette ([application-theme-palette.md](../foundations/application-theme-palette.md)) |
+| Internal SPA vs external new-tab rules | Left-nav page set + Customer Logo / Customer Name |
+| Dual Light/Dark via theme mode | |
 
-**Not per-app:** inventing a different Home layout, using Fluent UI types in product pages, hardcoding user-visible strings, or putting form Section→Row on Home instead of the hub.
+**Not per-app:** inventing a different Home layout, custom Home grids/density/scroll wrappers, using Fluent UI types in product pages, hardcoding user-visible strings, or putting form Section→Row on Home instead of the hub.
 
 ### Gallery reference
 
-breezeon-system-shared-ui Gallery Home (`/`): four cards (Components, Theme, Error Message Page, Google external — excludes Home itself); `ApplicationLogoSrc="brand/app-logo.svg"`; `ShowFooter` false. Implementation SSOT for CSS: `breezeon-ui.css` (`.bo-nav-hub*`, `.bo-nav-card*`).
+breezeon-system-shared-ui Gallery Home (`/`): five cards (Components, Theme, Error Message Page, Context Selection, Google external); `ApplicationLogoSrc="brand/app-logo.svg"`; `ShowFooter` false. Density/count matrix: Gallery **Home Hub Density** (`/home-hub-density`) — counts 1–9 and 12 across Desktop / Tablet / Mobile portrait / Mobile landscape / short viewports. Implementation SSOT: `breezeon-ui.css` (`.bo-nav-hub*`, `.bo-nav-card*`) + `bo-nav-hub-fit.js`.
 
 ## Error Message Pages
 
