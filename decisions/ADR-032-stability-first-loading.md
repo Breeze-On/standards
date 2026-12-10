@@ -15,16 +15,16 @@ Earlier interpretations (immediacy-first / skeleton-first) conflicted with produ
 
 Canonical sequence:
 
-1. Prepare until **stable enough** for reveal  
-2. Reveal stable composition  
-3. Enhance when non-disruptive  
-4. Optional motion after stability  
+1. Prepare until **stable enough** for reveal (page-defined)  
+2. Platform arms selected reveal profile **while withheld** (when motion applies)  
+3. Reveal (Freeze Hide) — first visible frame is meaningful content already animating or final  
+4. Enhance when non-disruptive; settle decorative  
 
-**Stable enough** (not fully complete): theme/shell/major layout correct; no appear→disappear→reappear; no visible instability. Secondary/non-disruptive work must not keep the page hidden.
+**Stable enough** (not fully complete): theme/shell/major layout correct; no appear→disappear→reappear; no visible instability. Secondary/non-disruptive work must not keep the page hidden. **The product page defines stable-enough**; the platform does not infer it.
 
 **Honest waiting:** Page Freeze for meaningful work and stable-enough withhold — not artificial presentation pads after work is complete.
 
-**Motion is decorative:** must not own, delay, or gate readiness/reveal.
+**Motion is decorative:** must not own readiness or hold freeze for motion **duration**. Motion **arm** (promote to `running` + frame commits) happens **before** Hide so users never observe pending/pre-motion after reveal. Platform owns sequencing/profiles; pages own stability only.
 
 ### Page Freeze responsibilities
 
@@ -50,8 +50,9 @@ Skeleton-first platform primitives (rejected). INV hydrate waterfall optimizatio
 
 - STANDARDS overlays / page-states / process-persistence / process-view / motion / shell / UX checklists adopt Stability-First as current AA.
 - Shared-UI retires `BoPageFreezeMinimums.ProcessPersist`; keeps `minimumDuration` overloads.
-- Product Save/Submit handoffs await persist only; workflow-success `TryRevealAsync` runs after freeze Hide.
-- Home geometry settle is the freeze gate; entrance settle remains decorative after reveal.
+- Product Save/Submit handoffs await persist only; destination uses platform reveal (`CompleteHandoffOrRunAsync` + `BoRevealRequest`) — arm-before-Hide; no product post-Hide reveal sequencing.
+- Home geometry settle is the page/host stable-enough gate; `HomeEntrance` consumes platform reveal release; entrance settle remains decorative after reveal.
+- **Platform reveal infrastructure** is org-wide (not Process View–specific): one lifecycle; profiles vary intensity; page-local reveal engines forbidden.
 
 ## Links
 

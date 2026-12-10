@@ -79,22 +79,23 @@ Top-right toast stack (`BoToastHost`). Full rules: [shell.md § Toasts](shell.md
 
 ## Stability-First Loading
 
-Platform loading philosophy (SSOT). Canonical sequence:
+Platform loading philosophy (SSOT). Canonical sequence (aligned with [platform reveal lifecycle](../foundations/motion.md#platform-reveal-lifecycle-locked)):
 
 ```text
-Prepare until stable enough for reveal
-  → Reveal stable composition
-  → Enhance when non-disruptive
-  → Optional motion after stability
+Prepare until page-defined stable enough
+  → Platform arms selected reveal profile while withheld (when motion applies)
+  → Reveal (Freeze Hide) — first visible frame meaningful + animating or final
+  → Enhance when non-disruptive; settle decorative
 ```
 
 | Rule | Meaning |
 | --- | --- |
-| Stable enough (not fully complete) | Theme, shell, major layout geometry correct; no appear→disappear→reappear; no visible instability. Secondary/non-disruptive enrichment must **not** keep the page hidden |
+| Stable enough (not fully complete) | Theme, shell, major layout geometry correct; no appear→disappear→reappear; no visible instability. Secondary/non-disruptive enrichment must **not** keep the page hidden. **Page** defines stable-enough; platform does not infer it |
 | Honest waiting | Freeze for meaningful work (writes, import/export, sync, critical handoffs) and stable-enough withhold — **not** artificial presentation pads after work is complete |
-| Motion decorative | Motion must not own, delay, or gate readiness/reveal; play after the user-facing state is visually stable |
+| Motion decorative | Motion must not own readiness or hold freeze for motion **duration**; **arm** (running + frame commits) happens **before** Hide so pending/pre-motion is never user-visible after reveal |
 | Duration-invariant personality | ~100ms and ~5000ms differ in preparation time, not ceremony stack |
 | Capability vs policy | Shared-UI may expose optional `minimumDuration`; STANDARDS must **not** mandate Process Persist presentation floors |
+| Reveal ownership | Platform owns sequencing / freeze–reveal coordination / profiles; products must not invent page-local reveal engines |
 
 Not goals: immediacy-first, skeleton-first.
 
@@ -117,7 +118,8 @@ Full-viewport busy overlay for meaningful work and stable-enough withhold (impor
 | `RunAsync` / `RunAsync<T>` with `minimumDuration` | Optional framework capability to keep freeze visible at least that long. **Not** a Process Persist presentation floor — do not use to pad after meaningful work is already complete ([Stability-First Loading](#stability-first-loading)) |
 | `RunAsync<T>(...)` | Same with result |
 | `RunHandoffAsync` / `RunHandoffAsync<T>` | Same Show + paint flush; **leaves freeze visible on success** (Hide on exception). Use for persist→navigate so the user never regains interaction before the destination page |
-| `CompleteHandoffOrRunAsync` | If already frozen, run work then Hide (no nested Show); otherwise equivalent to `RunAsync`. Destination **stable-enough** hydrate after a handoff — **not** for nested long-ops; decorative motion runs **after** Hide |
+| `CompleteHandoffOrRunAsync(message, stabilizeAsync)` | If already frozen, run page stable-enough then Hide (no nested Show); otherwise equivalent to `RunAsync`. Implicit reveal profile `None` |
+| `CompleteHandoffOrRunAsync(message, stabilizeAsync, reveal)` | Platform reveal completion: page `stabilizeAsync` = stable-enough only; platform arms `BoRevealRequest` **before** Hide (arm-while-withheld). **Not** for nested long-ops |
 
 Nesting is **reference-counted**: nested Import→Save keeps the overlay until `Depth` returns to zero.
 
@@ -232,18 +234,19 @@ if (validationFailed)
 }
 ContextNavigation.NavigateToProcessViewAfterWorkflowSuccess(
     ae, processGuid, BoWorkflowSuccessActionKind.CreateProcess);
-// Destination: stable-enough hydrate under handoff; decorative arrival after Hide
-// once meaningful loaded composition has painted (not empty shells).
-await PageFreeze.CompleteHandoffOrRunAsync(message: null, async () =>
-{
-    await LoadAsync();
-    await InvokeAsync(StateHasChanged);
-});
-// await paint of loaded AppTitle / Summary composition, then:
-await WorkflowSuccessArrival.TryRevealAsync(processGuid, async () => await InvokeAsync(StateHasChanged));
+// Destination: page owns stable-enough; platform arms WorkflowSuccess before Hide.
+await PageFreeze.CompleteHandoffOrRunAsync(
+    message: null,
+    stabilizeAsync: async () =>
+    {
+        await LoadAsync();
+        await InvokeAsync(StateHasChanged);
+        // paint waits for meaningful composition stay under freeze (page stability)
+    },
+    reveal: BoRevealRequest.ForWorkflowSuccess(processGuid));
 ```
 
-Workflow-success arrival: do **not** invent a second veil. `Arm` may leave arrival `pending` before navigate; run `TryRevealAsync` **after** freeze Hide **and** after meaningful content paint so motion does not own readiness and does not animate empty shells — [motion.md § Workflow success arrival](../foundations/motion.md#workflow-success-arrival-process-view-only).
+Platform reveal: do **not** invent a second veil or post-Hide reveal call. `Arm` may leave arrival `pending` before navigate; freeze completion arms via `ArmWhileWithheldAsync` **before** Hide after page stable-enough — [motion.md § Platform reveal lifecycle](../foundations/motion.md#platform-reveal-lifecycle-locked) · [Workflow success arrival](../foundations/motion.md#workflow-success-arrival-process-view-only).
 
 ### Anti-patterns
 
@@ -253,7 +256,9 @@ Workflow-success arrival: do **not** invent a second veil. `Arm` may leave arriv
 - Do **not** use freeze for sub-second work or the “when not to use” cases above
 - Do **not** invent page-local loading overlays — use this shared service only
 - Do **not** `Hide` between successful Process persist and `NavigateTo` — that flashes an interactive initiation page before Process View
-- Do **not** Hide Process View freeze before workflow-success arrival is armed (when intent is present) — that flashes final layout then animates, or runs the animation invisibly
+- Do **not** Hide freeze before the platform has armed the selected reveal profile (when motion is intended) — that flashes pending/pre-state or final layout then animates
+- Do **not** call product post-Hide reveal APIs or invent page-local reveal/arrival engines — use `BoRevealRequest` / platform-approved profiles only
+- Do **not** ask the platform to decide page stable-enough — that remains the page’s `stabilizeAsync`
 
 ### Gallery
 

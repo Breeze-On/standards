@@ -111,15 +111,15 @@ Add **Stability-First Loading** as the loading philosophy SSOT section in [overl
 
 | File | Changes |
 | --- | --- |
-| [overlays.md](../../ui/shell/overlays.md) | Retire normative ≥1500ms / `Task.Delay(ProcessPersist)` **policy** pattern (not a ban on framework `minimumDuration`); redefine ready = stable-enough; Home MUST = geometry gate only (not entrance arming); rewrite Workflow-success / TryReveal sequencing to post-Hide decorative motion; split freeze responsibilities in Principle |
+| [overlays.md](../../ui/shell/overlays.md) | Retire normative ≥1500ms / `Task.Delay(ProcessPersist)` **policy** pattern (not a ban on framework `minimumDuration`); redefine ready = stable-enough; Home MUST = geometry gate; reveal sequencing locked to arm-before-Hide ([platform-reveal-lifecycle.md](platform-reveal-lifecycle.md)); split freeze responsibilities in Principle |
 | [process-persistence.md](../../ui/patterns/process-persistence.md) | Retire success **presentation** minimum; keep immediate `RunHandoffAsync`, navigate while frozen, destination completes handoff at stable-enough |
 | [page-states.md](../../ui/patterns/page-states.md) | Loading rows: stable-enough not “init completes”; Process Save/Submit row drop ≥1500ms **policy**; reframe FV-010 (freeze not sole metaphor for all loading UX; no skeleton-first mandate) |
-| [process-view.md](../../ui/patterns/process-view.md) | Hydrate under handoff to stable-enough; `TryRevealAsync` after reveal/Hide (decorative); allow non-disruptive enhance after reveal |
+| [process-view.md](../../ui/patterns/process-view.md) | Hydrate under handoff to stable-enough; platform `BoRevealRequest.ForWorkflowSuccess` arm-before-Hide (B3 superseded); allow non-disruptive enhance after reveal |
 | [motion.md](../../ui/foundations/motion.md) | Workflow Success + Home entrance: motion after stable reveal; update sequence diagrams/tables |
-| [shell.md](../../ui/shell/shell.md) | Home layout-readiness: fit-before-reveal under withhold; entrance after Hide |
+| [shell.md](../../ui/shell/shell.md) | Home layout-readiness: fit-before-reveal under withhold; entrance armed while withheld (platform reveal) |
 | [navigation-motion.md](../../ui/shell/navigation-motion.md) | Reveal hierarchy stays; motion does not own loading |
 | [ux-conventions.md](../../ui/patterns/ux-conventions.md) | Page Freeze summary + UX Compliance Review field: stable-enough / honest wait; remove 1500ms |
-| [page-development.md](../../ui/page-development.md) | Checklists: drop ≥1500ms; Home fit vs entrance; TryReveal post-reveal |
+| [page-development.md](../../ui/page-development.md) | Checklists: drop ≥1500ms; Home fit vs entrance; platform `BoRevealRequest` arm-before-Hide |
 | [ux-pr-review-checklist.md](../../ui/ux-pr-review-checklist.md) / [example-governance.md](../../ui/example-governance.md) | Compliance language → stability-first criteria |
 | [overview.md](../../ui/overview.md) | Index/blurb if it states freeze-only / min duration |
 
@@ -157,14 +157,16 @@ Run `scripts/docs/Generate-AiCatalog.ps1` after markdown adds/moves.
 
 ### B3. Workflow Success arrival — motion after Hide
 
+> **SUPERSEDED (reveal sequencing):** Hide-then-`TryRevealAsync` is **rejected**. Authoritative lifecycle is arm-while-withheld → Hide — [platform-reveal-lifecycle.md](platform-reveal-lifecycle.md) · [motion.md § Platform reveal lifecycle](../../ui/foundations/motion.md#platform-reveal-lifecycle-locked). Stability-First still applies: freeze gates page stable-enough, not motion **duration**.
+
 | Item | Action |
 | --- | --- |
-| `IBoWorkflowSuccessArrivalService` / `BoWorkflowSuccessArrivalService` | `TryRevealAsync` (or renamed post-reveal API) runs **after** freeze Hide / stable reveal — frame waits must not extend freeze |
-| `BoProcessViewArrival.razor` | Update contract comments + call guidance |
-| CSS / `bo-workflow-success-arrival.js` | Preserve visual polish; pending opacity/scale must not create appear→disappear→reappear relative to stable content already shown |
-| Tests | `BoWorkflowSuccessArrivalServiceTests`, `BoWorkflowSuccessArrivalAssetsTests` |
+| ~~`TryRevealAsync` after Hide~~ | **Superseded** — `ArmWhileWithheldAsync` via `CompleteHandoffOrRunAsync(..., BoRevealRequest)` **before** Hide |
+| `BoProcessViewArrival.razor` | Marker only; platform freeze owns arm |
+| CSS / `bo-workflow-success-arrival.js` | Pending under freeze only; never user-visible after Hide |
+| Tests | `BoPageFreezeRevealTests` + arrival adapter tests |
 
-**Keep:** Arm intent before navigate; single reveal owner; suppress competing body/header enters while workflow arrival owns motion **after** reveal.
+**Keep:** Arm intent before navigate; single reveal owner; suppress competing body/header enters while WorkflowSuccess profile owns motion; page owns stable-enough.
 
 ### B4. Handoff APIs (behavior preserve, semantics clarify)
 
@@ -187,7 +189,7 @@ Retiring `BoPageFreezeMinimums.ProcessPersist` requires product callers to drop 
 | App | File | Action |
 | --- | --- | --- |
 | INV | `NewRequest.razor` | Remove `Task.WhenAll(persist, Delay(ProcessPersist))` (and equivalent presentation pads) — await persist only; keep `RunHandoffAsync` + navigate while frozen |
-| INV | `ProcessView.razor` | End `CompleteHandoffOrRunAsync` at stable-enough hydrate + paint; invoke workflow arrival **after** Hide (per B3); avoid full-waterfall-as-threshold if a clear stable-enough surface already exists without layout thrash (do **not** force skeleton; do **not** expand F10 parallelization unless needed for stable-enough) |
+| INV | `ProcessView.razor` | End `CompleteHandoffOrRunAsync` at stable-enough hydrate + paint; pass `BoRevealRequest.ForWorkflowSuccess` so platform arms **before** Hide ([platform-reveal-lifecycle.md](platform-reveal-lifecycle.md); B3 superseded); avoid full-waterfall-as-threshold if a clear stable-enough surface already exists without layout thrash (do **not** force skeleton; do **not** expand F10 parallelization unless needed for stable-enough) |
 | INV | `README_AI.md` | Drop ≥1500ms **policy** documentation |
 | QCR | `NewRequest.razor` | Same ProcessPersist Delay removal as INV |
 | QCR | Process View / README if mirrored | Align sequencing + docs |
@@ -248,7 +250,7 @@ N/A — no business panel hierarchy, labels, displayRules, or validation message
 - [x] This plan approved by owner
 - [x] Process Persist presentation-floor **policy** retired (STANDARDS + `BoPageFreezeMinimums.ProcessPersist` + INV/QCR Delay pads); Shared-UI `minimumDuration` **capability** preserved
 - [x] Home: geometry settle under freeze; entrance armed while withheld; settle decorative after reveal (no post-reveal scale snap)
-- [x] Workflow Success: `TryRevealAsync` after `CompleteHandoffOrRunAsync` / Hide
+- [x] Workflow Success: ~~`TryRevealAsync` after Hide~~ → **superseded** by platform reveal arm-before-Hide ([platform-reveal-lifecycle.md](platform-reveal-lifecycle.md))
 - [x] Handoff continuity + fit-before-reveal + single reveal owner preserved
 - [x] STANDARDS AA + ADR-032 describe Stability-First as current reality matching code (including capability vs policy)
 - [x] Shared-UI related unit tests passed; INV/QCR build succeeded

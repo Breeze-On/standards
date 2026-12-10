@@ -159,7 +159,7 @@ Home is the cross-app **landing / destination IA** surface: a stable, recognizab
 | Application Logo **placement/sizing** (`min(80cqh, 80%)`) | **`BoNavHub`** |
 | Normative Home rules / Intent | **STANDARDS this section** — not Gallery, not in-progress plans |
 
-**Layout-readiness sequence (default card grid):** Page Freeze Show → sync fit + `data-bo-nav-fit="pending"` → geometry settle → entrance arming while withheld → `ready` + `data-bo-nav-enter="running"` → freeze Hide → first visible frame is final geometry (or entrance from that geometry); entrance settle is decorative after reveal. Context Selection / `MainContent`: freeze until first entrance frame can paint (no density fit). Do not invent a second veil. Policy: [overlays.md § Stability-First Loading](overlays.md#stability-first-loading).
+**Layout-readiness sequence (default card grid):** Conforms to [platform reveal lifecycle](../foundations/motion.md#platform-reveal-lifecycle-locked) with hub-owned stable-enough (fit) + `HomeEntrance` profile: Page Freeze Show → sync fit + `data-bo-nav-fit="pending"` → geometry settle → entrance arming while withheld → `ready` + `data-bo-nav-enter="running"` → freeze Hide → first visible frame is final geometry (or entrance from that geometry); entrance settle is decorative after reveal. Context Selection / `MainContent`: freeze until first entrance frame can paint (no density fit). Do not invent a second veil. Policy: [overlays.md § Stability-First Loading](overlays.md#stability-first-loading).
 
 ### Components
 

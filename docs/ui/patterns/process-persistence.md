@@ -49,7 +49,7 @@ On Save or Submit ([Stability-First Loading](../shell/overlays.md#stability-firs
 - Prevent all interaction and duplicate actions.
 - On **successful** persistence, keep the page frozen for **honest persist work only** (no presentation floor), then **navigate while the freeze remains visible**. Do **not** Hide between persist completion and `NavigateTo` — that creates a brief interactive flash before Process View.
 - After the full transaction commits, navigate with `IBoApplicationContextNavigation.NavigateToProcessViewAfterWorkflowSuccess(ae, processGuid, CreateProcess)` so Shared UI arms the one-shot workflow-success arrival intent. Do **not** arm inside Engine `CreateProcessAsync` (too early — extension/history/sequence/commit can still fail).
-- Process View completes the same freeze via `CompleteHandoffOrRunAsync` at **stable-enough** hydrate, then runs `TryRevealAsync` **after** Hide when intent matches (decorative motion) — [process-view.md](process-view.md) · [motion.md](../foundations/motion.md#workflow-success-arrival-process-view-only). Outcome toasts only **after** Hide — [overlays.md](../shell/overlays.md).
+- Process View completes the same freeze via `CompleteHandoffOrRunAsync(..., BoRevealRequest.ForWorkflowSuccess)` — page **stable-enough** hydrate/paint, platform arms WorkflowSuccess **before** Hide — [process-view.md](process-view.md) · [motion.md § Platform reveal lifecycle](../foundations/motion.md#platform-reveal-lifecycle-locked). Outcome toasts only **after** Hide — [overlays.md](../shell/overlays.md).
 
 ## Post-persist
 

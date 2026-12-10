@@ -287,16 +287,16 @@ Process View is **terminal**. Out of scope: Edit, Resume, Reopen, Withdraw, Dele
 
 ## Page Freeze
 
-Hydrate under `IBoPageFreezeService` to **stable enough** (platform consistency; [Stability-First Loading](../shell/overlays.md#stability-first-loading)). Prefer `CompleteHandoffOrRunAsync` so an initiation Save/Submit handoff stays frozen continuously through route enter, while cold Process View opens still get a fresh `RunAsync`-equivalent freeze. See [overlays.md](../shell/overlays.md) · [process-persistence.md](process-persistence.md).
+Hydrate under `IBoPageFreezeService` to **stable enough** (page-defined; [Stability-First Loading](../shell/overlays.md#stability-first-loading) · [Platform reveal lifecycle](../foundations/motion.md#platform-reveal-lifecycle-locked)). Prefer `CompleteHandoffOrRunAsync` so an initiation Save/Submit handoff stays frozen continuously through route enter, while cold Process View opens still get a fresh freeze. Pass `BoRevealRequest.ForWorkflowSuccess` when arrival intent may match; otherwise profile `None`. See [overlays.md](../shell/overlays.md) · [process-persistence.md](process-persistence.md).
 
 ## Workflow-success arrival (locked)
 
-Platform premium arrival when Process View is reached from a **qualifying workflow-success** redirect (CreateProcess Save/Submit today; CompleteTask later). Owned by Shared UI — [motion.md § Workflow success arrival](../foundations/motion.md#workflow-success-arrival-process-view-only) · [navigation-motion.md](../shell/navigation-motion.md). Decorative only — must not own freeze Hide.
+Platform **`WorkflowSuccess` profile** when Process View is reached from a **qualifying workflow-success** redirect (CreateProcess Save/Submit today; CompleteTask later). Profile adapter on platform reveal infrastructure — [motion.md § Platform reveal lifecycle](../foundations/motion.md#platform-reveal-lifecycle-locked) · [Workflow success arrival](../foundations/motion.md#workflow-success-arrival-process-view-only) · [navigation-motion.md](../shell/navigation-motion.md). Decorative motion must not own freeze Hide timing beyond arm-before-Hide frame commits.
 
 | Rule | Contract |
 | --- | --- |
-| Trigger | Circuit-scoped one-shot intent via `IBoWorkflowSuccessArrivalService.Arm` + `NavigateToProcessViewAfterWorkflowSuccess` after **full commit**; destination `TryRevealAsync` **after** freeze Hide **and** after meaningful loaded composition has painted |
-| Host | Product Process View pages wrap content in `BoProcessViewArrival`; call `CompleteHandoffOrRunAsync` for stable-enough hydrate, wait for loaded paint, then `TryRevealAsync` after Hide (never animate empty shells) |
+| Trigger | Circuit-scoped one-shot intent via `IBoWorkflowSuccessArrivalService.Arm` + `NavigateToProcessViewAfterWorkflowSuccess` after **full commit**; destination `CompleteHandoffOrRunAsync(..., BoRevealRequest.ForWorkflowSuccess)` arms **before** Hide after page stable-enough |
+| Host | Product Process View pages wrap content in `BoProcessViewArrival` (profile marker); page owns stable-enough hydrate/paint under freeze; platform owns reveal sequencing (never animate empty shells; never Hide-before-arm) |
 | Participants | Header shell card; Summary peer `BoShellCard`s; non-Summary body shell card when Summary is absent. Exclude transparent Summary outer host, nav, footer |
 | Ordinary opens | Search / grid / bookmark / deep link / refresh / direct URL — **no** arrival (no Arm) |
 | Compose | Body route-enter suppressed while arrival `pending` / `running`; Home hub entrance unchanged |

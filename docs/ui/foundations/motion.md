@@ -152,9 +152,35 @@ SSOT: [navigation-motion.md](../shell/navigation-motion.md). Owned by `BoAppShel
 
 **Hierarchy (only one owns reveal):** Workflow Success Arrival (suppress body enter and generic header enter while `pending`/`running`) → Home Hub entrance (suppress while `.bo-nav-hub` present) → standard page arrival. Generic page arrival may complete under Page Freeze and is **not** replayed on freeze Hide.
 
+## Platform reveal lifecycle (locked)
+
+**Platform reveal infrastructure** — not Process View–specific and not Home-specific. One sequencing model for every freeze-gated destination. Profiles vary **intensity** only; products must not invent page-local reveal engines, arrival services, or sequencing forks.
+
+**Canonical sequence:** Freeze → page-defined stable-enough composition → arm reveal/motion while withheld → Freeze Hide → first visible frame is meaningful content already animating (or final layout when profile is `None`) → Settled.
+
+| Owner | Owns | Does not own |
+| --- | --- | --- |
+| **Product page** | Definition of **stable enough** for that surface (`stabilizeAsync`) | Reveal sequencing; freeze Hide vs motion order; motion lifecycle; profile execution |
+| **Platform (SHARED-UI)** | Reveal sequencing; freeze/reveal coordination; motion lifecycle; profile execution (`BoRevealProfile` / `BoRevealRequest`) | Inferring when a page is stable enough |
+
+**Rule:** Pages determine stability. Platform determines reveal behavior.
+
+| Profile | Role |
+| --- | --- |
+| `None` | No decorative motion |
+| `ShellSubtle` | Shell-owned route enter (not product-sequenced) |
+| `HomeEntrance` | Home hub tokens — `BoNavHub` consumes platform release |
+| `WorkflowSuccess` | Process View success tokens — profile **adapter**, not a general reveal engine |
+
+**API:** `IBoPageFreezeService.CompleteHandoffOrRunAsync(message, stabilizeAsync, reveal)` arms the request **before** Hide. Freeze must not wait for motion **duration** (frame waits only).
+
+**Forbidden:** Hide-before-arm; product post-Hide reveal calls; visible pending/pre-motion after Hide; empty arriving shells; appear→disappear→reappear from reveal prep; platform heuristics that decide page stability; copying WorkflowSuccess into a page-local reveal engine.
+
+Policy: [overlays.md](../shell/overlays.md) · Stability-First [ADR-032](../../../decisions/ADR-032-stability-first-loading.md).
+
 ## Home hub entrance (landing-only)
 
-Owned by `BoNavHub` (Shared UI). Not a product-app animation host and not a replacement for shell route enter on ordinary pages.
+Owned by `BoNavHub` (Shared UI) as a **conforming consumer** of the platform reveal lifecycle (`HomeEntrance` profile + hub fit as that surface’s stable-enough). Not a product-app animation host and not a replacement for shell route enter on ordinary pages.
 
 | Property | Standard |
 | --- | --- |
@@ -170,13 +196,13 @@ Owned by `BoNavHub` (Shared UI). Not a product-app animation host and not a repl
 
 ## Workflow success arrival (Process View only)
 
-Owned by Shared UI (`IBoWorkflowSuccessArrivalService`, `BoProcessViewArrival`, `--bo-workflow-arrival-*`). Stronger specialized layer above standard shell page arrival (`0.98` body + header settle) and distinct from Home hub — **not** a Home hub fork and **not** a second body route-enter.
+**`WorkflowSuccess` profile adapter** on platform reveal infrastructure (`IBoWorkflowSuccessArrivalService`, `BoProcessViewArrival`, `--bo-workflow-arrival-*`). Stronger specialized motion above standard shell page arrival (`0.98` body + header settle) and distinct from Home hub — **not** a Home hub fork, **not** a second body route-enter, and **not** a general page reveal engine for other surfaces to copy.
 
 Reinforces **workflow completed successfully** after a qualifying redirect into Process View. Enterprise / premium — no bounce, elastic, overshoot, or marketing splash.
 
 | Property | Standard |
 | --- | --- |
-| When | One-shot circuit intent armed **after full persistence/workflow commit**, immediately before Process View navigation (`NavigateToProcessViewAfterWorkflowSuccess`); destination `TryRevealAsync` **after** Page Freeze Hide (decorative) |
+| When | One-shot circuit intent armed **after full persistence/workflow commit**, immediately before Process View navigation (`NavigateToProcessViewAfterWorkflowSuccess`); destination `CompleteHandoffOrRunAsync(..., BoRevealRequest.ForWorkflowSuccess)` arms via `ArmWhileWithheldAsync` **before** Hide |
 | Qualifies today | CreateProcess Save **and** Submit handoffs (INV, QCR, future apps via the same helper) |
 | Qualifies later | CompleteTask / other workflow-success redirects into Process View (same `Arm` API) |
 | Never | Search, grid row, bookmark, deep link, direct URL, refresh, Back/Forward without a fresh `Arm`; do **not** infer from pathname, `PGUID`, or `PageFreeze.Depth` |
@@ -184,10 +210,10 @@ Reinforces **workflow completed successfully** after a qualifying redirect into 
 | Participants | Visible Process View `BoShellCard`s: header `.bo-app-shell-header-card`; Summary peer region cards; non-Summary body shell card when Summary is not present. **Exclude** transparent Summary outer body host, left-nav card, footer card |
 | Motion | Scale `--bo-workflow-arrival-from-scale` (`0.85`) → `1` + fade; `--bo-workflow-arrival-duration` / `--bo-workflow-arrival-easing`; light capped stagger |
 | Properties | `opacity` + `transform` only |
-| Sequence | Page Freeze → stable-enough hydrate → freeze Hide → paint meaningful loaded composition (AppTitle / Summary) → `TryRevealAsync` (pending→running + rAF) → settle. Do **not** start `running` on empty shells |
+| Sequence | Page Freeze → page stable-enough hydrate/paint → platform arm (`pending`→`running` + rAF) **while withheld** → freeze Hide → first visible frame already animating → settle. Do **not** start `running` on empty shells; do **not** Hide before arm |
 | Reduced motion | Instant final layout; intent still consumed |
 | Shell compose | Suppress `.bo-app-body__transition--enter` while arrival `pending` / `running`; never stack with Home hub entrance |
-| Forbidden | Product CSS forks; coupling animation into Engine/persistence services |
+| Forbidden | Product CSS forks; coupling animation into Engine/persistence services; product post-Hide reveal sequencing; page-local reveal engines |
 
 SSOT cross-links: [navigation-motion.md](../shell/navigation-motion.md) · [process-view.md](../patterns/process-view.md) · [process-persistence.md](../patterns/process-persistence.md) · [overlays.md](../shell/overlays.md).
 

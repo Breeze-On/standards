@@ -97,6 +97,7 @@ Before new patterns: read relevant ADRs ([adr.md](../adr.md), [decisions/README.
 | Example Governance | Normative + AI + **STANDARDS-compliant** Gallery; **STANDARDS win** on conflict; Gallery illustrative only | [example-governance.md](../ui/example-governance.md) |
 | UX conventions | Placeholders, truncation, disabled/read-only, nav state, freeze summary, Compliance Review | [ux-conventions.md](../ui/patterns/ux-conventions.md) |
 | Page Freeze | MUST for saves/bulk/perceptible workspace hydrate (incl. tab reload); MUST NOT for filter/sort/chrome-only | [overlays.md](../ui/shell/overlays.md) |
+| Platform reveal | One lifecycle: page stable-enough → arm-while-withheld → Hide; profiles vary intensity only; no page-local reveal engines | [motion.md § Platform reveal lifecycle](../ui/foundations/motion.md#platform-reveal-lifecycle-locked) |
 | Placeholders | Platform defaults only; no label/header echo; omit when Disabled | [ux-conventions.md](../ui/patterns/ux-conventions.md) |
 | Controls | Shipped `Bo*` field types only | [ui/controls/forms.md](../ui/controls/forms.md) |
 | Shuffle Card Grid | Grid-family specialized renderer (`BoShuffleCardGrid`); Gallery Grid Type; header-only required `*`; page-first; host-owned Add | [shuffle-card-grid.md](../ui/controls/shuffle-card-grid.md) |
