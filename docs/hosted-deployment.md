@@ -89,14 +89,29 @@ Approved platform for hosted Blazor Interactive Server apps and the Shared UI Ga
 | Platform | **Azure App Service** |
 | OS | **Linux** |
 | Runtime stack | **.NET 10** — `DOTNETCORE\|10.0` |
+| DEV plan SKU | **Basic B1** (or higher Basic) — Always On requires Basic+ |
+| Always On | **Enabled** — BreezeOn DEV baseline; Azure App Service setting (not code) |
 | Publish path (today) | **Publish Profile** via `azure/webapps-deploy` |
 | SCM / Basic auth | **Enabled** so a publish profile can be downloaded from the App Service |
+| Health checks | **Future consideration** — no implementation or detailed standard yet |
 
 Operators must set the App Service stack to **.NET 10** before expecting a successful hosted run. A mismatched stack (older .NET) breaks runtime even if zip deploy succeeds.
 
 **SCM Basic authentication / publish-profile access** must remain enabled for the current credential model. Disable only after this standard is updated to a replacement auth strategy (see [Governance](#governance)).
 
-Product-specific App Service names and resource groups are listed in product READMEs and [architecture/landscape.md](../architecture/landscape.md) — not repeated as procedure here.
+### DEV hosting baseline (B1)
+
+Minimum operational baseline for healthy single-developer Azure **B1** DEV hosts while the platform remains under active construction:
+
+| Requirement | Practice |
+| --- | --- |
+| Plan | **Basic B1** (Always On is unavailable on Free) |
+| Always On | Enable **immediately after initial App Service creation**, before first deploy / smoke |
+| How | Manual Azure Portal or `az` configuration — **not** an application/code setting |
+
+**Rationale for Always On:** prevents idle unloads, reduces cold starts, improves development experience, and improves first-request responsiveness.
+
+Applies to **all new** BreezeOn Azure App Services on the DEV baseline. Product-specific App Service names and resource groups are listed in product READMEs and [architecture/landscape.md](../architecture/landscape.md) — not repeated as procedure here.
 
 ---
 
@@ -107,10 +122,10 @@ Product-specific App Service names and resource groups are listed in product REA
 | **`AZURE_WEBAPP_PUBLISH_PROFILE`** | GitHub Environment (`DEV` today; `UAT` / `PRD` when used) | Full Azure App Service **publish profile** XML |
 | **`SHARED_UI_CHECKOUT_TOKEN`** | GitHub Environment (same as above), **when** the workflow checks out private `breezeon-system-shared-ui` | Fine-grained PAT (or GitHub App installation token) with **Contents: Read** on `Breeze-On/breezeon-system-shared-ui`. Pass as `token:` on that `actions/checkout` step. Default `GITHUB_TOKEN` cannot read other private repos (API returns **Not Found**). |
 
-### Obtaining the publish profile (manual, once per App Service / Environment)
+### App Service create / setup checklist (manual, once per App Service)
 
-1. In Azure Portal, open the target App Service.
-2. Confirm **Linux** and stack **.NET 10** (`DOTNETCORE|10.0`).
+1. Create the App Service on a **Basic B1** (or higher Basic) plan — Linux, stack **.NET 10** (`DOTNETCORE|10.0`).
+2. **Immediately enable Always On** (Configuration / General settings, or equivalent `az` command). Do not defer this to later hardening.
 3. Ensure **SCM / Basic auth** (publish profile) access is enabled for that app.
 4. Download the **Publish profile**.
 5. In GitHub → repository → **Settings** → **Environments** → **`DEV`** (or UAT/PRD), create or update secret **`AZURE_WEBAPP_PUBLISH_PROFILE`** with the full XML contents.
@@ -151,6 +166,7 @@ Bump breezeon-system-shared-ui first, then consumer applications, in the **same 
 | Trigger | **`workflow_dispatch` only** — not on push/PR by default |
 | Environment | `environment: DEV` (exact match to GitHub Environment) |
 | Deploy action | `azure/webapps-deploy` (or current org-approved equivalent) using `publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}` |
+| DEV post-deploy restart | Required after successful publish — Kudu `POST /api/app/restart` using the same publish-profile SCM credentials (job fails if restart fails). No extra Azure secrets. |
 | Display name | Workflow `name:` should read clearly as **Deploy DEV** (or Deploy UAT / Deploy PRD) |
 
 Product workflows may include app-specific steps (e.g. checkout a sibling Shared UI repo for `ProjectReference` restore). Which repos/paths to check out are **product metadata**; the **`SHARED_UI_CHECKOUT_TOKEN`** secret name and private-repo token requirement above are part of this standard when that checkout is used.
@@ -182,7 +198,8 @@ After Azure App Service, GitHub Environment, secrets, MI SQL access, and workflo
    - Select **Deploy DEV** (workflow from `deploy-dev.yml`; same pattern for UAT/PRD when those Environments exist).
    - **Run workflow** on the intended branch (usually `main`).
    - Confirm the job uses the matching GitHub Environment (e.g. **`DEV`**) and completes publish + deploy.
-6. **Execute smoke testing** — hit the App Service public URL; confirm sign-in / critical routes as applicable.
+6. **Restart App Service (DEV only)** — after a successful DEV publish, the Deploy DEV workflow **must** restart the App Service via Kudu (`POST https://{app}.scm.azurewebsites.net/api/app/restart`) authenticated with the existing **`AZURE_WEBAPP_PUBLISH_PROFILE`** SCM credentials. Restart failure fails the deployment job. Do **not** apply this convention to UAT/PRD until those environments are standardized. Manual Portal / `az webapp restart` remains acceptable only as an operator recovery path outside the workflow.
+7. **Execute smoke testing** — hit the App Service public URL; confirm sign-in / critical routes as applicable.
 
 ### Ordered migration checklist (minimal)
 
@@ -192,7 +209,7 @@ After Azure App Service, GitHub Environment, secrets, MI SQL access, and workflo
 | 2 | Process Engine `sql/migration_scripts/` | Global deltas when present (non-SSOT) |
 | 3 | Product `sql/migration_scripts/` | UniqueCode schema deltas only |
 
-Apps **without** a business / customer database skip steps 1–4 and publish + smoke only (Gallery pattern).
+Apps **without** a business / customer database skip steps 1–4 and follow publish → DEV restart → smoke (Gallery pattern).
 
 Failures such as **“No credentials found”** usually mean the workflow’s `environment:` name does not match a GitHub Environment that holds `AZURE_WEBAPP_PUBLISH_PROFILE`, or the secret is missing/empty.
 
@@ -244,6 +261,12 @@ Do not update only a product README or a one-off workflow comment and leave this
 - **Publish credential scaling (Future Validation):** today’s model is one `AZURE_WEBAPP_PUBLISH_PROFILE` per GitHub Environment bound to a single hard-coded App Service per product repo. Do **not** choose OIDC vs parameterized secrets vs Environment naming changes until **customer-environment #2** exists **or** a **second App Service target** is required under the same Environment Label. Trigger an ADR / this-document update at that time.
 - Operational incident runbooks may appear under [`runbooks/`](../runbooks/README.md); they link here for the deploy standard rather than forking procedure.
 
+### Deployment strategy
+
+**Status: Deferred.**
+
+Deployment reliability matters. Broader deployment standards (beyond today’s publish-profile DEV path, Always On, and DEV restart hygiene) will be formalized in a future operational maturity phase. No redesign in this document until that phase.
+
 ---
 
 ## References
@@ -258,5 +281,6 @@ Do not update only a product README or a one-off workflow comment and leave this
 | [engineering.md](engineering.md) | Runtime stack (.NET 10) |
 | [architecture/landscape.md](../architecture/landscape.md) | Implemented hosted topology |
 | [architecture/applications/eac.md](../architecture/applications/eac.md) | EAC DEV App Service / SQL names |
+| [observability.md](observability.md) | Deferred logging / telemetry / monitoring placeholders |
 | [ADR-002](../decisions/ADR-002-blazor-interactive-server.md) | Interactive Server hosting model |
 | [documentation.md](documentation.md) | Current-reality and same-change-set rules |

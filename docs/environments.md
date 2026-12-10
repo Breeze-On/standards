@@ -69,8 +69,8 @@ Org pattern: [local-database.md](local-database.md) · Dual-Host: [local-develop
 | **Name** | DEV (hosted development **Environment Label**) |
 | **Purpose** | Hosted development stage for BreezeOn products |
 | **Current inventory role** | See [Current DEV inventory](#current-dev-inventory) — BreezeOn-operated shared DEV **and** first implemented customer-environment |
-| **Hosting model (EAC)** | Azure App Service Linux Free F1 (`breezeon-system-admin-eac-dev`), resource group `RG-BREEZEON-DEV`, stack `DOTNETCORE\|10.0` |
-| **Hosting model (Shared UI Gallery)** | Azure App Service Linux (`breezeon-system-shared-ui-dev`), resource group `RG-BREEZEON-DEV`, stack .NET 10 |
+| **Hosting model (EAC)** | Azure App Service Linux Basic B1 with Always On (`breezeon-system-admin-eac-dev`), resource group `RG-BREEZEON-DEV`, stack `DOTNETCORE\|10.0` |
+| **Hosting model (Shared UI Gallery)** | Azure App Service Linux Basic B1 with Always On (`breezeon-system-shared-ui-dev`), resource group `RG-BREEZEON-DEV`, stack .NET 10 |
 | **Authentication model (EAC)** | End-user Entra OIDC + cookies via shared platform ([Identity & Authentication](../architecture/identity-and-authentication/README.md)); App Service `AUTHENTICATION__*` settings; App Service → Azure SQL via **system-assigned Managed Identity**; operators may use Entra Default for scripts |
 | **Database model (EAC)** | Azure SQL `sql-breezeon-dev.database.windows.net` / database `BreezeOnDV` (legacy physical name; new DBs should use `{Logical}Dev` / `Uat` / `Prd` per [naming.md](naming.md)); customer catalog holds platform `Identity.*` + business schema under `System` (future products share this customer DB); no `AspNet*` tables |
 | **GitHub Environment** | Product deploy workflows bind to GitHub Environment **`DEV`** |

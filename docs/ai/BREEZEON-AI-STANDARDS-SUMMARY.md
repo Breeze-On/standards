@@ -19,7 +19,7 @@ Concise map of org standards for AI agents. **SSOT remains the linked documents*
 | Process runtime | Two-tier: `Global.Process` (PE) + `{UniqueCode}.Process` extension; `Global.ProcessHistory` decision ledger (PE display-ready GET); create via `CreateProcessAsync`; no app-minted `ProcessGUID`; Save/Submit → history + Process View | [process-runtime](../../architecture/process-runtime/README.md) · [ADR-024](../../decisions/ADR-024-platform-process-root.md) · [ADR-025](../../decisions/ADR-025-process-history.md) · [ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [process-view.md](../ui/patterns/process-view.md) · [process-history.md](../ui/patterns/process-history.md) · [process-persistence.md](../ui/patterns/process-persistence.md) |
 | App shape | Expected application repo contents | [application-model.md](../application-model.md) |
 | Environments | Org environment vocabulary | [environments.md](../environments.md) |
-| Hosted deployment | App Service / publish profile / GitHub Environment deploy standard | [hosted-deployment.md](../hosted-deployment.md) |
+| Hosted deployment | App Service DEV baseline (Basic B1, Always On post-create, DEV restart hygiene) / publish profile / GitHub Environment deploy | [hosted-deployment.md](../hosted-deployment.md) |
 | Hosted SQL MI (SqlClient 7+) | **MUST** add `Microsoft.Data.SqlClient.Extensions.Azure` + register `ActiveDirectoryAuthenticationProvider` before SQL open — not optional if using Managed Identity | [hosted-deployment.md](../hosted-deployment.md), [architecture/security.md](../../architecture/security.md) |
 
 Before new patterns: read relevant ADRs ([adr.md](../adr.md), [decisions/README.md](../../decisions/README.md)).
@@ -37,7 +37,7 @@ Before new patterns: read relevant ADRs ([adr.md](../adr.md), [decisions/README.
 | Local scripts | Every runnable host: `scripts/dev-reset.ps1` (fresh/destructive) + `scripts/dev-run.ps1` (day-to-day); script config via `.env`, OIDC via User Secrets; keep scripts + README aligned when local needs change | [local-development-scripts.md](../local-development-scripts.md), [application-model.md](../application-model.md) |
 | Dual-Host Runtime | **Mandatory:** concurrent EAC + product on distinct registered localhost URLs against shared `BreezeOnLocal`; permanent port registry; no mutual exclusion / separate local DBs | [local-development-scripts.md](../local-development-scripts.md) § Dual-Host Runtime, [local-database.md](../local-database.md) |
 | Dependencies / vulns | NuGet audit, Dependabot, severity policy, remediation order — Phase 1 gates | [security-governance.md](../security-governance.md) |
-| Placeholders | testing / observability / versioning / domain-modeling — **not formally defined**; do not invent | Placeholder files under `docs/` |
+| Placeholders | testing / observability (deferred logging/telemetry/monitoring) / versioning / domain-modeling — **not formally defined**; do not invent | Placeholder files under `docs/` |
 | Review findings | Owner-oriented finding shape; severity; Closed reports → `docs/plans/implemented/` (H) | [review-governance.md](../review-governance.md) |
 | Runbooks / Templates | OPS procedures index; operator/agent/SQL/Dependabot starters | [runbooks/README.md](../../runbooks/README.md) · [templates/](../../templates/) |
 | Construct selection (**EAC-scoped**, not platform-promoted) | Variable vs DE vs PF vs BE vs SG; envelope `[]` hazards | [construct-selection.md](../../architecture/app-configuration/construct-selection.md) |

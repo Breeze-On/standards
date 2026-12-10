@@ -7,6 +7,19 @@ Platform cookie authentication and application session policy for BreezeOn produ
 
 Related: [authentication-standard.md](authentication-standard.md), [ADR-012](../../decisions/ADR-012-cookie-session-management.md), [ADR-009](../../decisions/ADR-009-entra-oidc-cookie-authentication.md).
 
+## Operational experience direction
+
+High-level direction only. Does **not** change cookie timeouts, authentication wiring, or require implementation work in this document.
+
+| Concern | Direction |
+| --- | --- |
+| Security | Remains **fail-closed** |
+| Session recovery | Prefer a **friendly** user experience when the session can be restored or the user can continue safely |
+| Session invalidation | Guide the user through **re-authentication** clearly |
+| Dependency failures (SQL / Managed Identity) | Surface a **controlled application error** experience — not a raw host failure |
+
+Do not redesign authentication here. Concrete UX and error-type work remains with the error-message / product hosts standards when those surfaces ship.
+
 ## Cookie policy (application session)
 
 | Setting | Platform value | Notes |

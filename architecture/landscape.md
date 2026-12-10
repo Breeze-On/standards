@@ -85,7 +85,7 @@ Hosted **DEV** infrastructure documented today (GitHub Environment name: **`DEV`
            |
            +---> EAC App Service
            |     breezeon-system-admin-eac-dev
-           |     (Linux, Free F1, .NET 10)
+           |     (Linux, Basic B1, Always On, .NET 10)
            |     plan: asp-breezeon-dev
            |     RG: RG-BREEZEON-DEV
            |            |
@@ -95,7 +95,7 @@ Hosted **DEV** infrastructure documented today (GitHub Environment name: **`DEV`
            |
            +---> INV App Service
            |     breezeon-corp-fin-inv-dev
-           |     (Linux, .NET 10)
+           |     (Linux, Basic B1, Always On, .NET 10)
            |     RG: RG-BREEZEON-DEV
            |            |
            |            | Managed Identity (grant when SQL quota allows)
@@ -104,16 +104,16 @@ Hosted **DEV** infrastructure documented today (GitHub Environment name: **`DEV`
            |
            +---> Shared UI Gallery App Service
                  breezeon-system-shared-ui-dev
-                 (Linux, .NET 10; no database)
+                 (Linux, Basic B1, Always On, .NET 10; no database)
 ```
 
 | Resource | Value |
 | --- | --- |
 | Resource group | `RG-BREEZEON-DEV` |
-| EAC App Service | `breezeon-system-admin-eac-dev` |
-| INV App Service | `breezeon-corp-fin-inv-dev` |
-| Gallery App Service | `breezeon-system-shared-ui-dev` |
-| App Service plan (EAC) | `asp-breezeon-dev` |
+| EAC App Service | `breezeon-system-admin-eac-dev` (Basic B1, Always On) |
+| INV App Service | `breezeon-corp-fin-inv-dev` (Basic B1, Always On) |
+| Gallery App Service | `breezeon-system-shared-ui-dev` (Basic B1, Always On) |
+| App Service plan (EAC) | `asp-breezeon-dev` (Basic B1) |
 | Azure SQL server | `sql-breezeon-dev.database.windows.net` |
 | Azure SQL database (shared DEV catalog) | `BreezeOnDV` |
 | EAC / INV App DB auth | System-assigned Managed Identity |
