@@ -20,7 +20,7 @@ Planning Agents must document a **UX Standards Compliance** subsection in every 
 | Shared UI reuse | Which `Bo*` components are reused |
 | Gallery | Which Gallery examples were reviewed **against STANDARDS** (STANDARDS win on conflict) |
 | Applicable standards | Links to `page-development.md`, this file, and control SSOTs |
-| Page Freeze | When freeze is used / not used; Process Save/Submit **minimum 1500ms** then redirect ([process-persistence.md](process-persistence.md)) |
+| Page Freeze | When freeze is used / not used; Process Save/Submit honest handoff (no presentation floor) then redirect; Stability-First / stable-enough ([process-persistence.md](process-persistence.md) · [overlays.md](../shell/overlays.md#stability-first-loading)) |
 | Placeholders | Default resources vs documented semantic exceptions |
 | Navigation state | Reset vs keep-alive intent |
 | Truncation | How long values stay stable (ellipsis + hover title) |
@@ -120,10 +120,10 @@ Full rules: [overlays.md](../shell/overlays.md) § Page freeze.
 | MUST | MUST NOT |
 | --- | --- |
 | Saves / deletes / imports / exports / sync / bulk ops | Grid filter / sort / page / search |
-| Process Save / Submit: freeze immediately (“Processing...”), paint before validation, **≥1500ms only on success**, navigate **while still frozen** (`RunHandoffAsync` → `CompleteHandoffOrRunAsync`) | Leaving initiation editable after successful Save/Submit; Hide between persist and NavigateTo; holding 1500ms after validation failure |
+| Process Save / Submit: freeze immediately (“Processing...”), paint before validation, honest wait for persist (no presentation floor), navigate **while still frozen** (`RunHandoffAsync` → `CompleteHandoffOrRunAsync` at stable-enough; `TryRevealAsync` after Hide) | Leaving initiation editable after successful Save/Submit; Hide between persist and NavigateTo; artificial presentation pads after work complete |
 | Workspace or configuration hydration with perceptible backend work (including panel/tab **activation that reloads data**) | Chrome-only tab / accordion / dialog open without backend work |
 | Perceptible lookup loads before edit dialogs | Validation-only / local UI / sub-second work |
-| **Home / Navigation Hub** first fit + entrance (`BoNavHub`) — layout-readiness / hydrate gate; Context Selection entrance arming — [overlays.md](../shell/overlays.md) · [shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern) | Second/local entrance veil; treating Home freeze as optional or “polish only” |
+| **Home / Navigation Hub** first fit (`BoNavHub`) — geometry / stable-enough gate; entrance settle decorative after reveal — [overlays.md](../shell/overlays.md) · [shell.md § Home](../shell/shell.md#home--navigation-hub-locked-platform-pattern) | Second/local entrance veil; treating Home freeze as optional or “polish only”; holding freeze for entrance duration |
 | | Ordinary route navigation that paints chrome before optional secondary fetches |
 
 Prefer `IBoPageFreezeService.RunAsync`. Do **not** invent page-local loading overlays.

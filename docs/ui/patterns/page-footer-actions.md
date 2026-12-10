@@ -33,7 +33,7 @@ Submit is the Primary workflow command; Save persists progress beside it. A cont
 
 1. `BoAppShell.ShowFooter="true"` on pages that use this pattern (Home / Error / Access Denied / Process View remain footer off).
 2. `FooterContent`: `<BoAppFooter><BoPageFooterActions … /></BoAppFooter>`.
-3. Bind `OnSave` / `OnSubmit` to real persistence — same path for both; Submit validates; then freeze ≥1500ms and redirect to Process View. Semantics: **[process-persistence.md](process-persistence.md)** (not Actions-area Save\|Discard).
+3. Bind `OnSave` / `OnSubmit` to real persistence — same path for both; Submit validates; then honest handoff freeze (no presentation floor) and redirect to Process View. Semantics: **[process-persistence.md](process-persistence.md)** (not Actions-area Save\|Discard).
 
 ## Override guidance
 

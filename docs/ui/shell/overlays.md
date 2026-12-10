@@ -77,9 +77,32 @@ Centered Language / Timezone dialog opened from header Settings — hosted via `
 
 Top-right toast stack (`BoToastHost`). Full rules: [shell.md § Toasts](shell.md#toasts-ibotoastservice).
 
-## Page freeze (`IBoPageFreezeService`)
+## Stability-First Loading
 
-Full-viewport busy overlay for multi-second operations (import/export, bulk save, hierarchy processing). **Not** page-local and **not** embedded in `BoButton`.
+Platform loading philosophy (SSOT). Canonical sequence:
+
+```text
+Prepare until stable enough for reveal
+  → Reveal stable composition
+  → Enhance when non-disruptive
+  → Optional motion after stability
+```
+
+| Rule | Meaning |
+| --- | --- |
+| Stable enough (not fully complete) | Theme, shell, major layout geometry correct; no appear→disappear→reappear; no visible instability. Secondary/non-disruptive enrichment must **not** keep the page hidden |
+| Honest waiting | Freeze for meaningful work (writes, import/export, sync, critical handoffs) and stable-enough withhold — **not** artificial presentation pads after work is complete |
+| Motion decorative | Motion must not own, delay, or gate readiness/reveal; play after the user-facing state is visually stable |
+| Duration-invariant personality | ~100ms and ~5000ms differ in preparation time, not ceremony stack |
+| Capability vs policy | Shared-UI may expose optional `minimumDuration`; STANDARDS must **not** mandate Process Persist presentation floors |
+
+Not goals: immediacy-first, skeleton-first.
+
+Decision record: [ADR-032](../../../decisions/ADR-032-stability-first-loading.md).
+
+### Page freeze (`IBoPageFreezeService`)
+
+Full-viewport busy overlay for meaningful work and stable-enough withhold (import/export, bulk save, hydrate gates). **Not** page-local and **not** embedded in `BoButton`.
 
 ### API
 
@@ -91,9 +114,10 @@ Full-viewport busy overlay for multi-second operations (import/export, bulk save
 | `IsVisible` / `CurrentMessage` / `Depth` | Observable state |
 | `Changed` | `event Action?` — host re-renders |
 | `RunAsync(message, operation)` | `Show` → **await paint flush** → try/finally `Hide` (preferred for same-page work). Ensures the overlay paints before work/validation — **no** intentional delay token |
+| `RunAsync` / `RunAsync<T>` with `minimumDuration` | Optional framework capability to keep freeze visible at least that long. **Not** a Process Persist presentation floor — do not use to pad after meaningful work is already complete ([Stability-First Loading](#stability-first-loading)) |
 | `RunAsync<T>(...)` | Same with result |
 | `RunHandoffAsync` / `RunHandoffAsync<T>` | Same Show + paint flush; **leaves freeze visible on success** (Hide on exception). Use for persist→navigate so the user never regains interaction before the destination page |
-| `CompleteHandoffOrRunAsync` | If already frozen, run work then Hide (no nested Show); otherwise equivalent to `RunAsync`. Destination hydrate after a handoff — **not** for nested long-ops |
+| `CompleteHandoffOrRunAsync` | If already frozen, run work then Hide (no nested Show); otherwise equivalent to `RunAsync`. Destination **stable-enough** hydrate after a handoff — **not** for nested long-ops; decorative motion runs **after** Hide |
 
 Nesting is **reference-counted**: nested Import→Save keeps the overlay until `Depth` returns to zero.
 
@@ -134,7 +158,7 @@ See also [navigation.md § Branding ownership](navigation.md#branding-ownership-
 `IBoPageFreezeService` **MUST** be used when:
 
 - Database writes occur (create, update, delete)
-- **Process Save / Submit persistence** ([process-persistence.md](../patterns/process-persistence.md)) — freeze immediately (`RunHandoffAsync`), prevent duplicate actions, keep frozen for a **minimum of 1500ms**, navigate **while still frozen**, Process View completes via `CompleteHandoffOrRunAsync`
+- **Process Save / Submit persistence** ([process-persistence.md](../patterns/process-persistence.md)) — freeze immediately (`RunHandoffAsync`), prevent duplicate actions, keep frozen for **honest persist work only** (no presentation floor), navigate **while still frozen**, Process View completes via `CompleteHandoffOrRunAsync` at stable-enough
 - Import or export operations occur
 - Bulk operations occur
 - Synchronization or other background processing is expected to take noticeable time
@@ -142,10 +166,10 @@ See also [navigation.md § Branding ownership](navigation.md#branding-ownership-
 - User interaction should be prevented until completion
 - Loading lookups that hit the backend at a scale users can perceive (e.g. full hierarchy fetch before an edit dialog)
 - Process View hydrate ([process-view.md](../patterns/process-view.md))
-- **New Request / initiation hydrate** — `CompleteHandoffOrRunAsync` around required init; **do not render** page content until ready (gate with a ready flag). Soft navigation keeps shell page-arrival motion ([navigation-motion.md](navigation-motion.md)); freeze covers the hydrate gap (generic arrival is **not** replayed on Hide).
-- **Application Context cold resolve** (`BoApplicationContextGate` when blanking `ChildContent`) — `RunHandoffAsync` so the body is not left empty without freeze; destination pages finish via `CompleteHandoffOrRunAsync`
+- **New Request / initiation hydrate** — `CompleteHandoffOrRunAsync` around required init; **do not render** required page content until **stable enough** (gate with a ready flag — not “every secondary concern finished”). Soft navigation keeps shell page-arrival motion ([navigation-motion.md](navigation-motion.md)); freeze covers the hydrate gap (generic arrival is **not** replayed on Hide).
+- **Application Context cold resolve** (`BoApplicationContextGate` when blanking `ChildContent`) — `RunHandoffAsync` so the body is not left empty without freeze; destination pages finish via `CompleteHandoffOrRunAsync` at stable-enough
 - **Workspace or configuration hydration** that performs one or more backend round-trips expected to be user-perceptible — including panel/tab **activation that reloads data** (not chrome-only flips)
-- **Home / Navigation Hub first fit + entrance** (`BoNavHub`) — **documented layout-readiness / hydrate gate** (not a navigation spinner): default card grid holds freeze until fit settle + entrance arming; Context Selection / `MainContent` holds freeze until entrance arming (no density fit). Release so the first visible frame is final geometry (or the premium entrance starting from that geometry). Soft chrome-only route changes without hub reveal remain exempt. Do **not** invent a second veil for entrance. Messaging: `Show(null)` → platform default `PageFreeze_PleaseWait` (“Processing...”) is acceptable; no product-specific Home freeze copy required. Ownership + sequencing: [shell.md § Home Ownership / First reveal](shell.md#home--navigation-hub-locked-platform-pattern) · body arrival suppress: [navigation-motion.md](navigation-motion.md) · [motion.md](../foundations/motion.md).
+- **Home / Navigation Hub first fit** (`BoNavHub`) — **documented layout-readiness / geometry gate** (not a navigation spinner): default card grid holds freeze until fit geometry is stable enough; entrance may be armed while withheld so the first visible frame is final geometry (or entrance-from on that geometry) without a post-reveal snap. Entrance **settle** is decorative after reveal — freeze must not wait on entrance duration. Context Selection / `MainContent`: withhold until first entrance frame can paint (no density fit). Soft chrome-only route changes without hub reveal remain exempt. Do **not** invent a second veil for entrance. Messaging: `Show(null)` → platform default `PageFreeze_PleaseWait` (“Processing...”) is acceptable; no product-specific Home freeze copy required. Ownership + sequencing: [shell.md § Home Ownership / First reveal](shell.md#home--navigation-hub-locked-platform-pattern) · body arrival suppress: [navigation-motion.md](navigation-motion.md) · [motion.md](../foundations/motion.md).
 
 Cross-control summary: [ux-conventions.md](../patterns/ux-conventions.md) § Page Freeze.
 
@@ -168,7 +192,7 @@ Cross-control summary: [ux-conventions.md](../patterns/ux-conventions.md) § Pag
 
 ### Principle
 
-Page freeze is for **meaningful backend work**, operations users perceive as “loading,” **or documented Shared UI layout-readiness / hydrate gates** (Home / Navigation Hub first fit + entrance; Context Selection entrance arming — see MUST above). It improves confidence, prevents duplicate actions, and prevents flashing intermediate hub geometry. It must **not** be used so aggressively that the application feels blocked during normal chrome-only interaction. “Tab changes” in the MUST NOT list means chrome-only flips; tab/panel activation that reloads workspace data is a MUST.
+Page freeze is for **meaningful backend work**, interaction denial, **or documented Shared UI stable-enough / geometry gates** (Home / Navigation Hub fit; Context Selection first-frame prep — see MUST above). It improves confidence, prevents duplicate actions, and prevents flashing intermediate hub geometry. It must **not** pad presentation after work is complete, own decorative motion, or hold for secondary non-disruptive enhancement. It must **not** be used so aggressively that the application feels blocked during normal chrome-only interaction. “Tab changes” in the MUST NOT list means chrome-only flips; tab/panel activation that reloads workspace data is a MUST.
 
 **Configuration Session Cache:** host selection / rebuild warmer pass (new key) → MUST freeze once; residual cold segment hydrate → MUST freeze; warm segment navigation (cache hit) → MUST NOT freeze. See [configuration-session-cache.md](../../../architecture/app-configuration/configuration-session-cache.md).
 
@@ -196,8 +220,8 @@ Prefer `RunAsync` so `Hide` always runs in `finally` for same-page work. Nesting
 ```csharp
 var processGuid = await PageFreeze.RunHandoffAsync(message: null, async () =>
 {
-    // validate (on soft fail: return; caller Hide + toast — no 1500ms floor)
-    // persist + await Task.WhenAll(persist, Task.Delay(BoPageFreezeMinimums.ProcessPersist))
+    // validate (on soft fail: return; caller Hide + toast — no presentation floor)
+    // await persist only (honest wait)
     return guid;
 });
 if (validationFailed)
@@ -208,16 +232,16 @@ if (validationFailed)
 }
 ContextNavigation.NavigateToProcessViewAfterWorkflowSuccess(
     ae, processGuid, BoWorkflowSuccessActionKind.CreateProcess);
-// Destination (arm arrival under freeze before Hide when intent matches):
+// Destination: stable-enough hydrate under handoff, then decorative arrival after Hide
 await PageFreeze.CompleteHandoffOrRunAsync(message: null, async () =>
 {
     await LoadAsync();
     await InvokeAsync(StateHasChanged);
-    await WorkflowSuccessArrival.TryRevealAsync(processGuid, async () => await InvokeAsync(StateHasChanged));
 });
+await WorkflowSuccessArrival.TryRevealAsync(processGuid, async () => await InvokeAsync(StateHasChanged));
 ```
 
-Workflow-success arrival: do **not** invent a second veil. Arm card scale/opacity under the existing freeze, wait frames, then let `CompleteHandoffOrRunAsync` Hide so the arrival plays on reveal — [motion.md § Workflow success arrival](../foundations/motion.md#workflow-success-arrival-process-view-only).
+Workflow-success arrival: do **not** invent a second veil. `Arm` may leave arrival `pending` before navigate; run `TryRevealAsync` **after** freeze Hide so motion does not own readiness — [motion.md § Workflow success arrival](../foundations/motion.md#workflow-success-arrival-process-view-only).
 
 ### Anti-patterns
 

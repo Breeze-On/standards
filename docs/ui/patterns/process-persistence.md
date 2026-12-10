@@ -42,14 +42,14 @@ Application repositories **must not** mint `ProcessGUID` values, **must not** `I
 
 ## Page Freeze
 
-On Save or Submit:
+On Save or Submit ([Stability-First Loading](../shell/overlays.md#stability-first-loading)):
 
 - Freeze the page **immediately** (`IBoPageFreezeService.RunHandoffAsync`) with message **“Processing...”** (`PageFreeze_PleaseWait` / `message: null`) — [overlays.md](../shell/overlays.md).
-- `RunHandoffAsync` paints the overlay **before** mandatory/domain validation and persistence (no intentional delay). Validation may run under the freeze; on validation failure **Hide immediately** and show the Alert toast (do **not** enforce the 1500ms minimum on failed validation).
+- `RunHandoffAsync` paints the overlay **before** mandatory/domain validation and persistence (no intentional delay). Validation may run under the freeze; on validation failure **Hide immediately** and show the Alert toast.
 - Prevent all interaction and duplicate actions.
-- On **successful** persistence, keep the page frozen for a **minimum of 1500ms**, then **navigate while the freeze remains visible**. Do **not** Hide between persist completion and `NavigateTo` — that creates a brief interactive flash before Process View.
+- On **successful** persistence, keep the page frozen for **honest persist work only** (no presentation floor), then **navigate while the freeze remains visible**. Do **not** Hide between persist completion and `NavigateTo` — that creates a brief interactive flash before Process View.
 - After the full transaction commits, navigate with `IBoApplicationContextNavigation.NavigateToProcessViewAfterWorkflowSuccess(ae, processGuid, CreateProcess)` so Shared UI arms the one-shot workflow-success arrival intent. Do **not** arm inside Engine `CreateProcessAsync` (too early — extension/history/sequence/commit can still fail).
-- Process View completes the same freeze via `CompleteHandoffOrRunAsync` after hydrate, then `TryRevealAsync` under freeze before Hide when intent matches — [process-view.md](process-view.md) · [motion.md](../foundations/motion.md#workflow-success-arrival-process-view-only). Outcome toasts only **after** Hide — [overlays.md](../shell/overlays.md).
+- Process View completes the same freeze via `CompleteHandoffOrRunAsync` at **stable-enough** hydrate, then runs `TryRevealAsync` **after** Hide when intent matches (decorative motion) — [process-view.md](process-view.md) · [motion.md](../foundations/motion.md#workflow-success-arrival-process-view-only). Outcome toasts only **after** Hide — [overlays.md](../shell/overlays.md).
 
 ## Post-persist
 

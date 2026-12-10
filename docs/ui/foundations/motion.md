@@ -176,7 +176,7 @@ Reinforces **workflow completed successfully** after a qualifying redirect into 
 
 | Property | Standard |
 | --- | --- |
-| When | One-shot circuit intent armed **after full persistence/workflow commit**, immediately before Process View navigation (`NavigateToProcessViewAfterWorkflowSuccess`); destination `TryRevealAsync` under Page Freeze |
+| When | One-shot circuit intent armed **after full persistence/workflow commit**, immediately before Process View navigation (`NavigateToProcessViewAfterWorkflowSuccess`); destination `TryRevealAsync` **after** Page Freeze Hide (decorative) |
 | Qualifies today | CreateProcess Save **and** Submit handoffs (INV, QCR, future apps via the same helper) |
 | Qualifies later | CompleteTask / other workflow-success redirects into Process View (same `Arm` API) |
 | Never | Search, grid row, bookmark, deep link, direct URL, refresh, Back/Forward without a fresh `Arm`; do **not** infer from pathname, `PGUID`, or `PageFreeze.Depth` |
@@ -184,7 +184,7 @@ Reinforces **workflow completed successfully** after a qualifying redirect into 
 | Participants | Visible Process View `BoShellCard`s: header `.bo-app-shell-header-card`; Summary peer region cards; non-Summary body shell card when Summary is not present. **Exclude** transparent Summary outer body host, left-nav card, footer card |
 | Motion | Scale `--bo-workflow-arrival-from-scale` (`0.85`) → `1` + fade; `--bo-workflow-arrival-duration` / `--bo-workflow-arrival-easing`; light capped stagger |
 | Properties | `opacity` + `transform` only |
-| Sequence | Page Freeze → hydrate → arm pending (under freeze) → 2 rAF → running → freeze Hide → settle |
+| Sequence | Page Freeze → stable-enough hydrate → freeze Hide → `TryRevealAsync` (pending→running + rAF) → settle |
 | Reduced motion | Instant final layout; intent still consumed |
 | Shell compose | Suppress `.bo-app-body__transition--enter` while arrival `pending` / `running`; never stack with Home hub entrance |
 | Forbidden | Product CSS forks; coupling animation into Engine/persistence services |

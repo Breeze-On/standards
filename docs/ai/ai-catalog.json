@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-10T01:48:52.9206370Z",
+    "generatedAt":  "2026-12-10T02:27:41.5110149Z",
     "generator":  "scripts/docs/Generate-AiCatalog.ps1",
     "repositories":  [
                          "standards",
@@ -106,7 +106,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-09T20:58:41-05:00"
                       },
                       {
                           "id":  "standards:README_AI.md",
@@ -2490,6 +2490,38 @@
                           "lastUpdated":  "2026-12-03T20:43:22-05:00"
                       },
                       {
+                          "id":  "standards:decisions/ADR-032-stability-first-loading.md",
+                          "repository":  "standards",
+                          "path":  "decisions/ADR-032-stability-first-loading.md",
+                          "domain":  "Engineering",
+                          "capability":  "AdrProcess",
+                          "documentType":  "DEC",
+                          "kind":  "Decision",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:decisions/ADR-001-multi-repository-model.md",
+                                          "standards:decisions/ADR-002-blazor-interactive-server.md",
+                                          "standards:decisions/ADR-003-azure-sql-with-local-docker-sql.md",
+                                          "standards:decisions/ADR-004-breezeon-ui-abstraction-layer.md",
+                                          "standards:decisions/ADR-005-mandatory-transactional-audit-columns.md",
+                                          "standards:decisions/ADR-006-application-context-ownership.md",
+                                          "standards:decisions/ADR-007-ai-agent-operational-boundaries.md",
+                                          "standards:decisions/ADR-008-query-driven-data-retrieval.md",
+                                          "standards:decisions/ADR-009-entra-oidc-cookie-authentication.md",
+                                          "standards:decisions/ADR-010-platform-identity-schema.md",
+                                          "standards:decisions/ADR-011-app-registration-per-customer-environment.md",
+                                          "standards:decisions/ADR-012-cookie-session-management.md"
+                                      ],
+                          "relatedAdrs":  [
+                                              "standards:decisions/ADR-032-stability-first-loading.md"
+                                          ],
+                          "lastUpdated":  "2026-12-09T21:27:29.8575548-05:00"
+                      },
+                      {
                           "id":  "standards:decisions/README.md",
                           "repository":  "standards",
                           "path":  "decisions/README.md",
@@ -2692,7 +2724,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-09T20:58:41-05:00"
                       },
                       {
                           "id":  "standards:docs/domain-modeling.md",
@@ -2931,7 +2963,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-
+                                          "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -3397,6 +3429,27 @@
                           "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
+                          "id":  "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/in-progress/platform-loading-philosophy-assessment.md",
+                          "domain":  "Engineering",
+                          "capability":  "ReviewGovernance",
+                          "documentType":  "P",
+                          "kind":  "Standard",
+                          "owner":  "Architecture · UI · Shared-UI · product apps (INV, QCR)",
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/review-governance.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-09T21:27:32.5809002-05:00"
+                      },
+                      {
                           "id":  "standards:docs/troubleshooting/README.md",
                           "repository":  "standards",
                           "path":  "docs/troubleshooting/README.md",
@@ -3418,7 +3471,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T20:48:41.9934026-05:00"
+                          "lastUpdated":  "2026-12-09T20:58:41-05:00"
                       },
                       {
                           "id":  "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
@@ -3442,7 +3495,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T20:48:42.1230292-05:00"
+                          "lastUpdated":  "2026-12-09T20:58:41-05:00"
                       },
                       {
                           "id":  "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
@@ -3466,7 +3519,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T20:48:42.2390998-05:00"
+                          "lastUpdated":  "2026-12-09T20:58:41-05:00"
                       },
                       {
                           "id":  "standards:docs/troubleshooting/templates/root-cause-template.md",
@@ -3490,7 +3543,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T20:48:42.3520102-05:00"
+                          "lastUpdated":  "2026-12-09T20:58:41-05:00"
                       },
                       {
                           "id":  "standards:docs/troubleshooting/templates/symptom-template.md",
@@ -3514,7 +3567,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T20:48:42.4929468-05:00"
+                          "lastUpdated":  "2026-12-09T20:58:41-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/example-governance.md",
@@ -5252,7 +5305,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-09T20:58:41-05:00"
                       },
                       {
                           "id":  "standards:templates/azure-sql/README.md",
@@ -6399,6 +6452,7 @@
                                                          "standards:decisions/ADR-021-validation-summary-experience.md",
                                                          "standards:decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md",
                                                          "standards:decisions/ADR-030-business-exclusion-state-lifecycle.md",
+                                                         "standards:decisions/ADR-032-stability-first-loading.md",
                                                          "standards:decisions/README.md",
                                                          "standards:docs/adr.md",
                                                          "standards:docs/application-bootstrap-checklist.md",
@@ -6427,6 +6481,7 @@
                                                          "standards:docs/plans/README.md",
                                                          "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                                         "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md",
                                                          "standards:templates/azure-sql/README.md",
                                                          "standards:templates/cursor-rules/README.md",
                                                          "standards:templates/dependabot/README.md",
@@ -6701,7 +6756,8 @@
                                                                         "standards:docs/deviations/TEMPLATE.md"
                                                                     ],
                                          "Engineering/ReviewGovernance":  [
-                                                                              "standards:docs/review-governance.md"
+                                                                              "standards:docs/review-governance.md",
+                                                                              "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md"
                                                                           ],
                                          "Engineering/AdrProcess":  [
                                                                         "standards:decisions/ADR-001-multi-repository-model.md",
@@ -6724,6 +6780,7 @@
                                                                         "standards:decisions/ADR-021-validation-summary-experience.md",
                                                                         "standards:decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md",
                                                                         "standards:decisions/ADR-030-business-exclusion-state-lifecycle.md",
+                                                                        "standards:decisions/ADR-032-stability-first-loading.md",
                                                                         "standards:decisions/README.md",
                                                                         "standards:docs/adr.md"
                                                                     ],
@@ -6856,6 +6913,7 @@
                                                            "standards:decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md",
                                                            "standards:decisions/ADR-030-business-exclusion-state-lifecycle.md",
                                                            "standards:decisions/ADR-031-schema-ownership-and-current-model-ssot.md",
+                                                           "standards:decisions/ADR-032-stability-first-loading.md",
                                                            "standards:decisions/README.md",
                                                            "standards:docs/adr.md",
                                                            "standards:docs/application-bootstrap-checklist.md",
@@ -6893,6 +6951,7 @@
                                                            "standards:docs/plans/README.md",
                                                            "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                                                            "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                                           "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md",
                                                            "standards:docs/troubleshooting/README.md",
                                                            "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
                                                            "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
