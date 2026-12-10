@@ -186,7 +186,7 @@ For every **UI-bearing** plan, Planning Agents **must** complete a **UX Standard
 - Shared UI (`Bo*`) components / services reused
 - Gallery examples reviewed **against STANDARDS** (STANDARDS win on conflict — [example-governance.md](../ui/example-governance.md))
 - Applicable UX standards ([page-development.md](../ui/page-development.md), [ux-conventions.md](../ui/patterns/ux-conventions.md), control SSOTs)
-- Page Freeze expectations
+- Page Freeze / page lifecycle expectations (`IBoPageLifecycle` profile + binary `MarkStableEnough` ownership; Freeze visibility guarantee; no page Show/Hide/`TryRevealAsync` or “Hide then animate” designs)
 - Placeholder strategy
 - Navigation-state behavior
 - Truncation strategy (prefer default non-wrapping read-only scalars / `IsWrapping=false`; set `IsWrapping=true` only when intentional wrap is required)
