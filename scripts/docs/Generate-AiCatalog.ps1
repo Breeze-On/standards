@@ -68,6 +68,7 @@ $entryPoints = @{
   'STANDARDS|docs/documentation.md'                              = @{ Domain = 'Engineering'; Priority = 10 }
   'STANDARDS|docs/ai/README.md'                                  = @{ Domain = 'Engineering'; Priority = 20 }
   'STANDARDS|runbooks/README.md'                                 = @{ Domain = 'Operations'; Priority = 10 }
+  'STANDARDS|docs/troubleshooting/README.md'                     = @{ Domain = 'Operations'; Priority = 20 }
   '.github|profile/README.md'                                    = @{ Domain = 'Org'; Priority = 10 }
 }
 
@@ -89,6 +90,7 @@ function Resolve-DomainCapability([string]$repo, [string]$rel) {
     }
     if ($rel -eq 'architecture/authorization/README.md') { $cap = 'Authorization' }
     if ($rel -eq 'architecture/landscape.md') { $cap = 'Applications' }
+    if ($rel -eq 'docs/troubleshooting/README.md') { $cap = 'Troubleshooting' }
     return @{ Domain = $ep.Domain; Capability = $cap }
   }
 
@@ -162,6 +164,9 @@ function Resolve-DomainCapability([string]$repo, [string]$rel) {
   }
   if ($p -match 'docs/plans/') { return @{ Domain = 'Engineering'; Capability = 'PlanningDevelopmentAgents' } }
 
+  if ($p -match 'docs/troubleshooting/') {
+    return @{ Domain = 'Operations'; Capability = 'Troubleshooting' }
+  }
   if ($p -match 'runbooks/.*onboarding|customer-onboarding') {
     return @{ Domain = 'Operations'; Capability = 'CustomerOnboarding' }
   }

@@ -20,6 +20,7 @@ This repository is the single source of truth for how Breeze On builds and docum
 | Approved exceptions? | [`docs/deviations/`](docs/deviations/README.md) |
 | Why was this decided? | [`decisions/`](decisions/) |
 | Operational procedures? | [`runbooks/README.md`](runbooks/README.md) |
+| Symptom / failure diagnosis? | [`docs/troubleshooting/README.md`](docs/troubleshooting/README.md) |
 | UI behavioral standards? | [`docs/ui/overview.md`](docs/ui/overview.md) |
 
 ## Repository structure
@@ -32,6 +33,7 @@ STANDARDS/
 │  ├─ ai/                       # AI onboarding + AI process SSOT
 │  ├─ deviations/               # First-class approved exceptions
 │  ├─ plans/                    # in-progress / implemented (temporary / historical)
+│  ├─ troubleshooting/          # Symptom / root-cause diagnostic KB
 │  └─ ui/                       # UI behavioral standards
 ├─ architecture/                # What exists (platform)
 │  └─ applications/             # Mature app references (not platform definitions)

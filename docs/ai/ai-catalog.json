@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-02T12:24:09.0009299Z",
+    "generatedAt":  "2026-12-10T01:48:52.9206370Z",
     "generator":  "scripts/docs/Generate-AiCatalog.ps1",
     "repositories":  [
                          "standards",
@@ -71,7 +71,8 @@
                                                           ],
                                           "Operations":  [
                                                              "CustomerOnboarding",
-                                                             "ConfigPromote"
+                                                             "ConfigPromote",
+                                                             "Troubleshooting"
                                                          ],
                                           "Org":  [
                                                       "OrgProfile"
@@ -221,7 +222,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T21:19:29-05:00"
+                          "lastUpdated":  "2026-12-02T21:17:32-05:00"
                       },
                       {
                           "id":  "standards:architecture/security.md",
@@ -266,7 +267,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-02T21:59:39-05:00"
                       },
                       {
                           "id":  "standards:architecture/app-configuration/configuration-session-cache.md",
@@ -290,7 +291,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-05T14:33:09-05:00"
                       },
                       {
                           "id":  "standards:architecture/app-configuration/construct-selection.md",
@@ -402,7 +403,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-26T21:47:35-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:architecture/app-context/bootstrap-and-cache.md",
@@ -558,7 +559,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:architecture/applications/inv.md",
@@ -590,7 +591,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T12:47:26-05:00"
+                          "lastUpdated":  "2026-12-04T00:26:26-05:00"
                       },
                       {
                           "id":  "standards:architecture/applications/qcr.md",
@@ -699,7 +700,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:architecture/authorization/README.md",
@@ -755,7 +756,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
                       },
                       {
                           "id":  "standards:architecture/data-entities/ai-authoring-contract.md",
@@ -1161,7 +1162,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T19:20:48-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
                       },
                       {
                           "id":  "standards:architecture/identity-and-authentication/local-development-standard.md",
@@ -1275,6 +1276,33 @@
                           "lastUpdated":  "2026-11-27T21:19:29-05:00"
                       },
                       {
+                          "id":  "standards:architecture/process-framework/ai-analysis-contract.md",
+                          "repository":  "standards",
+                          "path":  "architecture/process-framework/ai-analysis-contract.md",
+                          "domain":  "Platform",
+                          "capability":  "ProcessFramework",
+                          "documentType":  "AA",
+                          "kind":  "Architecture",
+                          "owner":  "Architecture (EAC)",
+                          "scope":  "application:eac",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/process-framework/ai-authoring-contract.md",
+                                          "standards:architecture/process-framework/authoring-guide.md",
+                                          "standards:architecture/process-framework/README.md",
+                                          "standards:architecture/process-framework/worked-examples.md",
+                                          "standards:decisions/ADR-019-process-framework-metadata.md",
+                                          "standards:docs/deviations/DEV-001-process-framework-future-engine-vision.md",
+                                          "breezeon-system-admin-eac:docs/process-framework.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-02T21:17:32-05:00"
+                      },
+                      {
                           "id":  "standards:architecture/process-framework/ai-authoring-contract.md",
                           "repository":  "standards",
                           "path":  "architecture/process-framework/ai-authoring-contract.md",
@@ -1288,6 +1316,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:architecture/process-framework/ai-analysis-contract.md",
                                           "standards:architecture/process-framework/authoring-guide.md",
                                           "standards:architecture/process-framework/README.md",
                                           "standards:architecture/process-framework/worked-examples.md",
@@ -1298,7 +1327,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-26T23:34:20-05:00"
+                          "lastUpdated":  "2026-12-02T21:17:32-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-framework/authoring-guide.md",
@@ -1314,6 +1343,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:architecture/process-framework/ai-analysis-contract.md",
                                           "standards:architecture/process-framework/ai-authoring-contract.md",
                                           "standards:architecture/process-framework/README.md",
                                           "standards:architecture/process-framework/worked-examples.md",
@@ -1324,7 +1354,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-26T23:34:20-05:00"
+                          "lastUpdated":  "2026-12-02T21:17:32-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-framework/README.md",
@@ -1340,6 +1370,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:architecture/process-framework/ai-analysis-contract.md",
                                           "standards:architecture/process-framework/ai-authoring-contract.md",
                                           "standards:architecture/process-framework/authoring-guide.md",
                                           "standards:architecture/process-framework/worked-examples.md",
@@ -1350,7 +1381,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T21:19:29-05:00"
+                          "lastUpdated":  "2026-12-02T21:17:32-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-framework/worked-examples.md",
@@ -1366,6 +1397,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:architecture/process-framework/ai-analysis-contract.md",
                                           "standards:architecture/process-framework/ai-authoring-contract.md",
                                           "standards:architecture/process-framework/authoring-guide.md",
                                           "standards:architecture/process-framework/README.md",
@@ -1376,7 +1408,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-02T21:17:32-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-metadata/README.md",
@@ -1672,7 +1704,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-004-breezeon-ui-abstraction-layer.md"
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-005-mandatory-transactional-audit-columns.md",
@@ -1768,7 +1800,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-007-ai-agent-operational-boundaries.md"
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-04T00:26:21-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-008-query-driven-data-retrieval.md",
@@ -1800,7 +1832,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-008-query-driven-data-retrieval.md"
                                           ],
-                          "lastUpdated":  "2026-11-22T12:32:58-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-009-entra-oidc-cookie-authentication.md",
@@ -1864,7 +1896,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-010-platform-identity-schema.md"
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-011-app-registration-per-customer-environment.md",
@@ -1988,7 +2020,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-014-platform-authorization.md"
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-015-object-owned-administrator-groups.md",
@@ -2084,7 +2116,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-017-application-configuration-deployment.md"
                                           ],
-                          "lastUpdated":  "2026-11-24T17:26:34-05:00"
+                          "lastUpdated":  "2026-12-02T21:17:42-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-018-data-entity-values-excel-portability.md",
@@ -2132,6 +2164,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:architecture/process-framework/ai-analysis-contract.md",
                                           "standards:architecture/process-framework/ai-authoring-contract.md",
                                           "standards:architecture/process-framework/authoring-guide.md",
                                           "standards:architecture/process-framework/README.md",
@@ -2166,7 +2199,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-020-configuration-session-cache.md"
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-05T14:33:09-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-021-validation-summary-experience.md",
@@ -2297,7 +2330,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-025-process-history.md"
                                           ],
-                          "lastUpdated":  "2026-11-29T15:27:51-05:00"
+                          "lastUpdated":  "2026-12-02T21:17:32-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-026-process-engine-and-metadata-framework.md",
@@ -2361,7 +2394,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-028-process-runtime-ownership-process-engine.md"
                                           ],
-                          "lastUpdated":  "2026-11-27T21:19:29-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md",
@@ -2425,7 +2458,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-030-business-exclusion-state-lifecycle.md"
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-031-schema-ownership-and-current-model-ssot.md",
@@ -2444,6 +2477,7 @@
                                           "standards:docs/database.md",
                                           "standards:docs/local-database.md",
                                           "standards:templates/seed-eac/README.md",
+                                          "standards:templates/sql/README.md",
                                           "breezeon-system-admin-eac:docs/db-model.md",
                                           "breezeon-system-admin-eac:sql/seed/README.md",
                                           "breezeon-system-shared-ui:sql/identity/README.md",
@@ -2453,7 +2487,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-031-schema-ownership-and-current-model-ssot.md"
                                           ],
-                          "lastUpdated":  "2026-12-02T07:23:55.1684674-05:00"
+                          "lastUpdated":  "2026-12-03T20:43:22-05:00"
                       },
                       {
                           "id":  "standards:decisions/README.md",
@@ -2485,7 +2519,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/README.md"
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
                       },
                       {
                           "id":  "standards:docs/adr.md",
@@ -2538,7 +2572,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-04T00:43:42-05:00"
                       },
                       {
                           "id":  "standards:docs/application-model.md",
@@ -2580,7 +2614,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-03T22:52:36-05:00"
                       },
                       {
                           "id":  "standards:docs/data-portability.md",
@@ -2601,7 +2635,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:55:09-05:00"
+                          "lastUpdated":  "2026-12-02T21:59:39-05:00"
                       },
                       {
                           "id":  "standards:docs/database.md",
@@ -2620,6 +2654,7 @@
                                           "standards:decisions/ADR-031-schema-ownership-and-current-model-ssot.md",
                                           "standards:docs/local-database.md",
                                           "standards:templates/seed-eac/README.md",
+                                          "standards:templates/sql/README.md",
                                           "breezeon-system-admin-eac:docs/db-model.md",
                                           "breezeon-system-admin-eac:sql/seed/README.md",
                                           "breezeon-system-shared-ui:sql/identity/README.md",
@@ -2629,7 +2664,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T19:20:48-05:00"
+                          "lastUpdated":  "2026-12-03T20:43:22-05:00"
                       },
                       {
                           "id":  "standards:docs/documentation.md",
@@ -2712,7 +2747,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-04T19:57:40-05:00"
                       },
                       {
                           "id":  "standards:docs/environments.md",
@@ -2754,7 +2789,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-02T21:17:32-05:00"
                       },
                       {
                           "id":  "standards:docs/hosted-deployment.md",
@@ -2775,7 +2810,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
                       },
                       {
                           "id":  "standards:docs/local-database.md",
@@ -2794,6 +2829,7 @@
                                           "standards:decisions/ADR-031-schema-ownership-and-current-model-ssot.md",
                                           "standards:docs/database.md",
                                           "standards:templates/seed-eac/README.md",
+                                          "standards:templates/sql/README.md",
                                           "breezeon-system-admin-eac:docs/db-model.md",
                                           "breezeon-system-admin-eac:sql/seed/README.md",
                                           "breezeon-system-shared-ui:sql/identity/README.md",
@@ -2803,7 +2839,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-02T21:59:39-05:00"
                       },
                       {
                           "id":  "standards:docs/local-development-scripts.md",
@@ -2830,7 +2866,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/naming.md",
@@ -2900,7 +2936,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-03T22:52:36-05:00"
                       },
                       {
                           "id":  "standards:docs/security-governance.md",
@@ -2921,7 +2957,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-04T19:57:40-05:00"
                       },
                       {
                           "id":  "standards:docs/testing.md",
@@ -2949,7 +2985,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-03T20:43:22-05:00"
                       },
                       {
                           "id":  "standards:docs/ui-components.md",
@@ -3028,7 +3064,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-24T14:28:51-05:00"
+                          "lastUpdated":  "2026-12-04T00:26:21-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/application-development-process.md",
@@ -3052,7 +3088,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:15:20-05:00"
+                          "lastUpdated":  "2026-12-04T00:43:42-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/BREEZEON-AI-APPLICATION-ADOPTION.md",
@@ -3076,7 +3112,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-04T00:26:21-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/BREEZEON-AI-QUICKSTART.md",
@@ -3100,7 +3136,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-04T19:37:30-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/BREEZEON-AI-STANDARDS-SUMMARY.md",
@@ -3124,7 +3160,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T19:20:48-05:00"
+                          "lastUpdated":  "2026-12-04T19:37:30-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/planning-and-development-agents.md",
@@ -3147,7 +3183,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-03T22:52:36-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/README.md",
@@ -3208,6 +3244,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:architecture/process-framework/ai-analysis-contract.md",
                                           "standards:architecture/process-framework/ai-authoring-contract.md",
                                           "standards:architecture/process-framework/authoring-guide.md",
                                           "standards:architecture/process-framework/README.md",
@@ -3250,7 +3287,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/deviations/README.md",
@@ -3336,28 +3373,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
-                      },
-                      {
-                          "id":  "standards:docs/plans/in-progress/breezeon-busops-const-qcr-kickoff.md",
-                          "repository":  "standards",
-                          "path":  "docs/plans/in-progress/breezeon-busops-const-qcr-kickoff.md",
-                          "domain":  "Engineering",
-                          "capability":  "ApplicationKickoff",
-                          "documentType":  "P",
-                          "kind":  "Standard",
-                          "owner":  null,
-                          "scope":  "application",
-                          "status":  "plan",
-                          "isEntryPoint":  false,
-                          "entryPointPriority":  null,
-                          "related":  [
-
-                                      ],
-                          "relatedAdrs":  [
-
-                                          ],
-                          "lastUpdated":  "2026-12-01T19:20:48-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/plans/in-progress/local-dual-host-runtime.md",
@@ -3378,35 +3394,127 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
-                          "id":  "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
+                          "id":  "standards:docs/troubleshooting/README.md",
                           "repository":  "standards",
-                          "path":  "docs/plans/in-progress/percentage-field-platform-audit-report.md",
-                          "domain":  "UI",
-                          "capability":  "Controls",
-                          "documentType":  "AA",
-                          "kind":  "Standard",
-                          "owner":  null,
+                          "path":  "docs/troubleshooting/README.md",
+                          "domain":  "Operations",
+                          "capability":  "Troubleshooting",
+                          "documentType":  "OPS",
+                          "kind":  "Runbook",
+                          "owner":  "Operations",
                           "scope":  "platform",
-                          "status":  "plan",
-                          "isEntryPoint":  false,
-                          "entryPointPriority":  null,
+                          "status":  "active",
+                          "isEntryPoint":  true,
+                          "entryPointPriority":  20,
                           "related":  [
-                                          "standards:docs/ui/controls/button.md",
-                                          "standards:docs/ui/controls/forms.md",
-                                          "standards:docs/ui/controls/grids.md",
-                                          "standards:docs/ui/controls/parameter-reference.md",
-                                          "standards:docs/ui/controls/percentage-standard.md",
-                                          "standards:docs/ui/controls/query-driven-retrieval.md",
-                                          "standards:docs/ui/controls/shuffle-card-grid.md",
-                                          "standards:docs/ui/controls/toggle.md"
+                                          "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                          "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                                          "standards:docs/troubleshooting/templates/root-cause-template.md",
+                                          "standards:docs/troubleshooting/templates/symptom-template.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:55:09-05:00"
+                          "lastUpdated":  "2026-12-09T20:48:41.9934026-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                          "repository":  "standards",
+                          "path":  "docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                          "domain":  "Operations",
+                          "capability":  "Troubleshooting",
+                          "documentType":  "OPS",
+                          "kind":  "Runbook",
+                          "owner":  "Operations",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/troubleshooting/README.md",
+                                          "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                                          "standards:docs/troubleshooting/templates/root-cause-template.md",
+                                          "standards:docs/troubleshooting/templates/symptom-template.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-09T20:48:42.1230292-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                          "repository":  "standards",
+                          "path":  "docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                          "domain":  "Operations",
+                          "capability":  "Troubleshooting",
+                          "documentType":  "OPS",
+                          "kind":  "Runbook",
+                          "owner":  "Operations",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/troubleshooting/README.md",
+                                          "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                          "standards:docs/troubleshooting/templates/root-cause-template.md",
+                                          "standards:docs/troubleshooting/templates/symptom-template.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-09T20:48:42.2390998-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/troubleshooting/templates/root-cause-template.md",
+                          "repository":  "standards",
+                          "path":  "docs/troubleshooting/templates/root-cause-template.md",
+                          "domain":  "Operations",
+                          "capability":  "Troubleshooting",
+                          "documentType":  "TPL",
+                          "kind":  "Template",
+                          "owner":  "Operations",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/troubleshooting/README.md",
+                                          "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                          "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                                          "standards:docs/troubleshooting/templates/symptom-template.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-09T20:48:42.3520102-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/troubleshooting/templates/symptom-template.md",
+                          "repository":  "standards",
+                          "path":  "docs/troubleshooting/templates/symptom-template.md",
+                          "domain":  "Operations",
+                          "capability":  "Troubleshooting",
+                          "documentType":  "TPL",
+                          "kind":  "Template",
+                          "owner":  "Operations",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/troubleshooting/README.md",
+                                          "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                          "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                                          "standards:docs/troubleshooting/templates/root-cause-template.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-09T20:48:42.4929468-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/example-governance.md",
@@ -3438,7 +3546,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/forms.md",
@@ -3500,7 +3608,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:55:09-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/grids.md",
@@ -3700,7 +3808,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:46:23-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/page-development.md",
@@ -3730,7 +3838,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/sections.md",
@@ -3878,7 +3986,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-03T22:52:36-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/controls/button.md",
@@ -3894,7 +4002,6 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-                                          "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
                                           "standards:docs/ui/controls/forms.md",
                                           "standards:docs/ui/controls/grids.md",
                                           "standards:docs/ui/controls/parameter-reference.md",
@@ -3922,7 +4029,6 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-                                          "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
                                           "standards:docs/ui/controls/button.md",
                                           "standards:docs/ui/controls/grids.md",
                                           "standards:docs/ui/controls/parameter-reference.md",
@@ -3934,7 +4040,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:46:23-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/controls/grids.md",
@@ -3950,7 +4056,6 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-                                          "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
                                           "standards:docs/ui/controls/button.md",
                                           "standards:docs/ui/controls/forms.md",
                                           "standards:docs/ui/controls/parameter-reference.md",
@@ -3962,7 +4067,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:46:23-05:00"
+                          "lastUpdated":  "2026-12-03T22:52:36-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/controls/parameter-reference.md",
@@ -3978,7 +4083,6 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-                                          "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
                                           "standards:docs/ui/controls/button.md",
                                           "standards:docs/ui/controls/forms.md",
                                           "standards:docs/ui/controls/grids.md",
@@ -3990,7 +4094,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/controls/percentage-standard.md",
@@ -4006,7 +4110,6 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-                                          "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
                                           "standards:docs/ui/controls/button.md",
                                           "standards:docs/ui/controls/forms.md",
                                           "standards:docs/ui/controls/grids.md",
@@ -4034,7 +4137,6 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-                                          "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
                                           "standards:docs/ui/controls/button.md",
                                           "standards:docs/ui/controls/forms.md",
                                           "standards:docs/ui/controls/grids.md",
@@ -4046,7 +4148,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T12:32:58-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/controls/selection-and-navigation.md",
@@ -4072,7 +4174,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:15:20-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/controls/shuffle-card-grid.md",
@@ -4088,7 +4190,6 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-                                          "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
                                           "standards:docs/ui/controls/button.md",
                                           "standards:docs/ui/controls/forms.md",
                                           "standards:docs/ui/controls/grids.md",
@@ -4116,7 +4217,6 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-                                          "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
                                           "standards:docs/ui/controls/button.md",
                                           "standards:docs/ui/controls/forms.md",
                                           "standards:docs/ui/controls/grids.md",
@@ -4128,7 +4228,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T15:27:51-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/accessibility.md",
@@ -4156,7 +4256,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:15:20-05:00"
+                          "lastUpdated":  "2026-12-04T20:44:57-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/application-theme-palette-governance-checklist.md",
@@ -4184,7 +4284,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:25:18-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/application-theme-palette.md",
@@ -4212,7 +4312,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:25:18-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/i18n.md",
@@ -4240,7 +4340,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/icons.md",
@@ -4268,7 +4368,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-30T20:23:27-05:00"
+                          "lastUpdated":  "2026-12-04T20:44:57-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/motion.md",
@@ -4296,7 +4396,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-04T21:51:32-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/normative-tiers.md",
@@ -4352,7 +4452,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:25:18-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/typography.md",
@@ -4380,7 +4480,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:13:31-05:00"
+                          "lastUpdated":  "2026-12-02T23:51:43-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/layout/expandable-section.md",
@@ -4404,7 +4504,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-05T15:08:18-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/layout/layout.md",
@@ -4428,7 +4528,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T19:20:48-05:00"
+                          "lastUpdated":  "2026-12-05T16:24:20-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/layout/panels.md",
@@ -4452,7 +4552,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:22:04-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/layout/sections.md",
@@ -4476,7 +4576,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:46:23-05:00"
+                          "lastUpdated":  "2026-12-03T22:52:36-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/actions-area.md",
@@ -4540,7 +4640,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-24T20:20:19-05:00"
+                          "lastUpdated":  "2026-12-05T15:08:18-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/dirty-state.md",
@@ -4572,7 +4672,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/import-summary.md",
@@ -4636,7 +4736,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T19:20:48-05:00"
+                          "lastUpdated":  "2026-12-03T22:52:36-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/page-archetypes.md",
@@ -4668,7 +4768,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/page-footer-actions.md",
@@ -4732,7 +4832,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T19:20:48-05:00"
+                          "lastUpdated":  "2026-12-04T20:44:57-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/process-history.md",
@@ -4753,7 +4853,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:15:20-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/process-persistence.md",
@@ -4774,7 +4874,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-04T20:44:57-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/process-request-section.md",
@@ -4806,7 +4906,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T19:20:48-05:00"
+                          "lastUpdated":  "2026-12-03T22:52:36-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/process-view.md",
@@ -4827,7 +4927,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:25:18-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/ux-conventions.md",
@@ -4859,7 +4959,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T20:30:30-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/validation-summary.md",
@@ -4912,7 +5012,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:15:20-05:00"
+                          "lastUpdated":  "2026-12-04T20:44:57-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/shell/error-messages.md",
@@ -4938,7 +5038,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-05T15:08:18-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/shell/navigation-motion.md",
@@ -4959,7 +5059,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-04T20:44:57-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/shell/navigation.md",
@@ -4985,7 +5085,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-30T20:23:27-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/shell/overlays.md",
@@ -5011,7 +5111,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T19:20:48-05:00"
+                          "lastUpdated":  "2026-12-05T14:33:09-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/shell/shell.md",
@@ -5037,7 +5137,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:15:20-05:00"
+                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
                           "id":  "standards:runbooks/customer-onboarding-authentication.md",
@@ -5130,7 +5230,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-24T17:26:34-05:00"
+                          "lastUpdated":  "2026-12-02T21:59:39-05:00"
                       },
                       {
                           "id":  "standards:runbooks/README.md",
@@ -5233,7 +5333,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-04T00:26:21-05:00"
                       },
                       {
                           "id":  "standards:templates/docs-plans/README.md",
@@ -5333,6 +5433,7 @@
                                           "standards:decisions/ADR-031-schema-ownership-and-current-model-ssot.md",
                                           "standards:docs/database.md",
                                           "standards:docs/local-database.md",
+                                          "standards:templates/sql/README.md",
                                           "breezeon-system-admin-eac:docs/db-model.md",
                                           "breezeon-system-admin-eac:sql/seed/README.md",
                                           "breezeon-system-shared-ui:sql/identity/README.md",
@@ -5342,7 +5443,36 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-02T21:59:39-05:00"
+                      },
+                      {
+                          "id":  "standards:templates/sql/README.md",
+                          "repository":  "standards",
+                          "path":  "templates/sql/README.md",
+                          "domain":  "Platform",
+                          "capability":  "Database",
+                          "documentType":  "AA",
+                          "kind":  "Standard",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:decisions/ADR-031-schema-ownership-and-current-model-ssot.md",
+                                          "standards:docs/database.md",
+                                          "standards:docs/local-database.md",
+                                          "standards:templates/seed-eac/README.md",
+                                          "breezeon-system-admin-eac:docs/db-model.md",
+                                          "breezeon-system-admin-eac:sql/seed/README.md",
+                                          "breezeon-system-shared-ui:sql/identity/README.md",
+                                          "breezeon-system-shared-ui:sql/platform/README.md",
+                                          "breezeon-system-shared-ui:sql/security/README.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-03T20:43:22-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:AGENTS.md",
@@ -5406,7 +5536,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:06:14-05:00"
+                          "lastUpdated":  "2026-12-03T20:43:54-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:README_AI.md",
@@ -5438,7 +5568,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:06:14-05:00"
+                          "lastUpdated":  "2026-12-05T14:29:45-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:docs/data-entities.md",
@@ -5486,6 +5616,7 @@
                                           "standards:docs/database.md",
                                           "standards:docs/local-database.md",
                                           "standards:templates/seed-eac/README.md",
+                                          "standards:templates/sql/README.md",
                                           "breezeon-system-admin-eac:sql/seed/README.md",
                                           "breezeon-system-shared-ui:sql/identity/README.md",
                                           "breezeon-system-shared-ui:sql/platform/README.md",
@@ -5494,7 +5625,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T16:52:33-05:00"
+                          "lastUpdated":  "2026-12-03T20:43:54-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:docs/process-framework.md",
@@ -5510,6 +5641,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:architecture/process-framework/ai-analysis-contract.md",
                                           "standards:architecture/process-framework/ai-authoring-contract.md",
                                           "standards:architecture/process-framework/authoring-guide.md",
                                           "standards:architecture/process-framework/README.md",
@@ -5520,7 +5652,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-26T23:47:43-05:00"
+                          "lastUpdated":  "2026-12-02T21:17:43-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:docs/variables.md",
@@ -5545,7 +5677,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-02T21:17:43-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:docs/plans/README.md",
@@ -5600,7 +5732,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:06:14-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:05-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:sql/seed/README.md",
@@ -5620,6 +5752,7 @@
                                           "standards:docs/database.md",
                                           "standards:docs/local-database.md",
                                           "standards:templates/seed-eac/README.md",
+                                          "standards:templates/sql/README.md",
                                           "breezeon-system-admin-eac:docs/db-model.md",
                                           "breezeon-system-shared-ui:sql/identity/README.md",
                                           "breezeon-system-shared-ui:sql/platform/README.md",
@@ -5628,7 +5761,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T16:52:33-05:00"
+                          "lastUpdated":  "2026-12-02T21:59:33-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:AGENTS.md",
@@ -5682,7 +5815,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:06:16-05:00"
+                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:README_AI.md",
@@ -5709,7 +5842,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:06:16-05:00"
+                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:assets/brand/README.md",
@@ -5736,7 +5869,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-24T21:58:24-05:00"
+                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/application-branding-host-contract.md",
@@ -5757,7 +5890,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:15:19-05:00"
+                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/identity-model.md",
@@ -5787,7 +5920,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T19:24:39-05:00"
+                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/public-component-api.md",
@@ -5814,7 +5947,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T21:15:19-05:00"
+                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/security-model.md",
@@ -5842,7 +5975,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-01T19:05:39-05:00"
+                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/plans/README.md",
@@ -5866,6 +5999,27 @@
 
                                           ],
                           "lastUpdated":  "2026-11-22T10:28:30-05:00"
+                      },
+                      {
+                          "id":  "breezeon-system-shared-ui:docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md",
+                          "repository":  "breezeon-system-shared-ui",
+                          "path":  "docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md",
+                          "domain":  "UI",
+                          "capability":  "ReviewGovernance",
+                          "documentType":  "P",
+                          "kind":  "Standard",
+                          "owner":  null,
+                          "scope":  "shared-ui",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:scripts/README.md",
@@ -5892,7 +6046,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:30-05:00"
+                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:sql/identity/README.md",
@@ -5912,6 +6066,7 @@
                                           "standards:docs/database.md",
                                           "standards:docs/local-database.md",
                                           "standards:templates/seed-eac/README.md",
+                                          "standards:templates/sql/README.md",
                                           "breezeon-system-admin-eac:docs/db-model.md",
                                           "breezeon-system-admin-eac:sql/seed/README.md",
                                           "breezeon-system-shared-ui:sql/platform/README.md",
@@ -5920,7 +6075,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-02T07:24:08.0510732-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:06-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:sql/identity/seed/README.md",
@@ -5967,6 +6122,7 @@
                                           "standards:docs/database.md",
                                           "standards:docs/local-database.md",
                                           "standards:templates/seed-eac/README.md",
+                                          "standards:templates/sql/README.md",
                                           "breezeon-system-admin-eac:docs/db-model.md",
                                           "breezeon-system-admin-eac:sql/seed/README.md",
                                           "breezeon-system-shared-ui:sql/identity/README.md",
@@ -5975,7 +6131,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:30-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:06-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:sql/security/README.md",
@@ -5995,6 +6151,7 @@
                                           "standards:docs/database.md",
                                           "standards:docs/local-database.md",
                                           "standards:templates/seed-eac/README.md",
+                                          "standards:templates/sql/README.md",
                                           "breezeon-system-admin-eac:docs/db-model.md",
                                           "breezeon-system-admin-eac:sql/seed/README.md",
                                           "breezeon-system-shared-ui:sql/identity/README.md",
@@ -6003,7 +6160,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-02T07:24:08.3512349-05:00"
+                          "lastUpdated":  "2026-12-02T17:20:06-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:sql/security/seed/README.md",
@@ -6102,6 +6259,7 @@
                                                       "standards:architecture/data-entities/using-data-entities.md",
                                                       "standards:architecture/data-entities/worked-examples.md",
                                                       "standards:architecture/process-engine/README.md",
+                                                      "standards:architecture/process-framework/ai-analysis-contract.md",
                                                       "standards:architecture/process-framework/ai-authoring-contract.md",
                                                       "standards:architecture/process-framework/authoring-guide.md",
                                                       "standards:architecture/process-framework/README.md",
@@ -6129,6 +6287,7 @@
                                                       "standards:docs/local-database.md",
                                                       "standards:docs/deviations/DEV-001-process-framework-future-engine-vision.md",
                                                       "standards:templates/seed-eac/README.md",
+                                                      "standards:templates/sql/README.md",
                                                       "breezeon-system-admin-eac:AGENTS.md",
                                                       "breezeon-system-admin-eac:README.md",
                                                       "breezeon-system-admin-eac:README_AI.md",
@@ -6145,7 +6304,6 @@
                                      "UI":  [
                                                 "standards:docs/ui-components.md",
                                                 "standards:docs/deviations/DEV-002-example-governance-approved-exceptions.md",
-                                                "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
                                                 "standards:docs/ui/example-governance.md",
                                                 "standards:docs/ui/forms.md",
                                                 "standards:docs/ui/gallery-index.md",
@@ -6210,6 +6368,7 @@
                                                 "breezeon-system-shared-ui:assets/brand/README.md",
                                                 "breezeon-system-shared-ui:docs/application-branding-host-contract.md",
                                                 "breezeon-system-shared-ui:docs/public-component-api.md",
+                                                "breezeon-system-shared-ui:docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md",
                                                 "breezeon-system-shared-ui:scripts/README.md",
                                                 "breezeon-system-shared-ui:sql/identity/seed/README.md",
                                                 "breezeon-system-shared-ui:sql/security/seed/README.md"
@@ -6267,7 +6426,6 @@
                                                          "standards:docs/deviations/TEMPLATE.md",
                                                          "standards:docs/plans/README.md",
                                                          "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
-                                                         "standards:docs/plans/in-progress/breezeon-busops-const-qcr-kickoff.md",
                                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
                                                          "standards:templates/azure-sql/README.md",
                                                          "standards:templates/cursor-rules/README.md",
@@ -6279,6 +6437,11 @@
                                                          "breezeon-system-shared-ui:docs/plans/README.md"
                                                      ],
                                      "Operations":  [
+                                                        "standards:docs/troubleshooting/README.md",
+                                                        "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                                        "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                                                        "standards:docs/troubleshooting/templates/root-cause-template.md",
+                                                        "standards:docs/troubleshooting/templates/symptom-template.md",
                                                         "standards:runbooks/customer-onboarding-authentication.md",
                                                         "standards:runbooks/customer-onboarding-master-flow.md",
                                                         "standards:runbooks/eac-application-configuration-deployment.md",
@@ -6352,6 +6515,7 @@
                                                                    "standards:docs/database.md",
                                                                    "standards:docs/local-database.md",
                                                                    "standards:templates/seed-eac/README.md",
+                                                                   "standards:templates/sql/README.md",
                                                                    "breezeon-system-admin-eac:docs/db-model.md",
                                                                    "breezeon-system-admin-eac:sql/seed/README.md",
                                                                    "breezeon-system-shared-ui:sql/identity/README.md",
@@ -6373,6 +6537,7 @@
                                                                        "breezeon-system-admin-eac:docs/data-entities.md"
                                                                    ],
                                          "Platform/ProcessFramework":  [
+                                                                           "standards:architecture/process-framework/ai-analysis-contract.md",
                                                                            "standards:architecture/process-framework/ai-authoring-contract.md",
                                                                            "standards:architecture/process-framework/authoring-guide.md",
                                                                            "standards:architecture/process-framework/README.md",
@@ -6439,7 +6604,6 @@
                                                            "standards:docs/ui/layout/sections.md"
                                                        ],
                                          "UI/Controls":  [
-                                                             "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
                                                              "standards:docs/ui/controls/button.md",
                                                              "standards:docs/ui/controls/forms.md",
                                                              "standards:docs/ui/controls/grids.md",
@@ -6594,6 +6758,13 @@
                                          "Operations/ConfigPromote":  [
                                                                           "standards:runbooks/eac-application-configuration-deployment.md"
                                                                       ],
+                                         "Operations/Troubleshooting":  [
+                                                                            "standards:docs/troubleshooting/README.md",
+                                                                            "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                                                            "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                                                                            "standards:docs/troubleshooting/templates/root-cause-template.md",
+                                                                            "standards:docs/troubleshooting/templates/symptom-template.md"
+                                                                        ],
                                          "Org/OrgProfile":  [
                                                                 ".github:profile/README.md"
                                                             ]
@@ -6642,6 +6813,7 @@
                                                            "standards:architecture/identity-and-authentication/README.md",
                                                            "standards:architecture/identity-and-authentication/session-management-standard.md",
                                                            "standards:architecture/process-engine/README.md",
+                                                           "standards:architecture/process-framework/ai-analysis-contract.md",
                                                            "standards:architecture/process-framework/ai-authoring-contract.md",
                                                            "standards:architecture/process-framework/authoring-guide.md",
                                                            "standards:architecture/process-framework/README.md",
@@ -6720,9 +6892,12 @@
                                                            "standards:docs/deviations/TEMPLATE.md",
                                                            "standards:docs/plans/README.md",
                                                            "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
-                                                           "standards:docs/plans/in-progress/breezeon-busops-const-qcr-kickoff.md",
                                                            "standards:docs/plans/in-progress/local-dual-host-runtime.md",
-                                                           "standards:docs/plans/in-progress/percentage-field-platform-audit-report.md",
+                                                           "standards:docs/troubleshooting/README.md",
+                                                           "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                                           "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                                                           "standards:docs/troubleshooting/templates/root-cause-template.md",
+                                                           "standards:docs/troubleshooting/templates/symptom-template.md",
                                                            "standards:docs/ui/example-governance.md",
                                                            "standards:docs/ui/forms.md",
                                                            "standards:docs/ui/gallery-index.md",
@@ -6792,7 +6967,8 @@
                                                            "standards:templates/docs-plans/README.md",
                                                            "standards:templates/local-sql/README.md",
                                                            "standards:templates/onboarding/README.md",
-                                                           "standards:templates/seed-eac/README.md"
+                                                           "standards:templates/seed-eac/README.md",
+                                                           "standards:templates/sql/README.md"
                                                        ],
                                          "breezeon-system-admin-eac":  [
                                                                            "breezeon-system-admin-eac:AGENTS.md",
@@ -6816,6 +6992,7 @@
                                                                            "breezeon-system-shared-ui:docs/public-component-api.md",
                                                                            "breezeon-system-shared-ui:docs/security-model.md",
                                                                            "breezeon-system-shared-ui:docs/plans/README.md",
+                                                                           "breezeon-system-shared-ui:docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md",
                                                                            "breezeon-system-shared-ui:scripts/README.md",
                                                                            "breezeon-system-shared-ui:sql/identity/README.md",
                                                                            "breezeon-system-shared-ui:sql/identity/seed/README.md",
@@ -6843,7 +7020,8 @@
                                                                     "standards:docs/ai/README.md"
                                                                 ],
                                                 "Operations":  [
-                                                                   "standards:runbooks/README.md"
+                                                                   "standards:runbooks/README.md",
+                                                                   "standards:docs/troubleshooting/README.md"
                                                                ],
                                                 "Org":  [
                                                             ".github:profile/README.md"

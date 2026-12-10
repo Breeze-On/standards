@@ -30,12 +30,13 @@ Operational runbooks document repeatable procedures for deploying, recovering, t
 
 **Hosted deployment standard** (App Service stack, publish profile, GitHub Environment secrets, workflow convention): [`docs/hosted-deployment.md`](../docs/hosted-deployment.md). Do not fork that procedure into product repos or into ad-hoc runbooks without updating the standard first.
 
+**Symptom / failure diagnosis** (not ordered runbooks): [`docs/troubleshooting/README.md`](../docs/troubleshooting/README.md) — symptom → Diagnostic Workflow → root cause → recovery/prevention links.
+
 ## Future runbooks
 
 As operational practices are documented from current reality, this area may include runbooks for:
 
 - Environment recovery / incident response (link to hosted-deployment for the deploy standard)
-- Troubleshooting
 - Secret rotation
 - Operational maintenance
 

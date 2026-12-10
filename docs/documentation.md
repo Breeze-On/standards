@@ -69,6 +69,7 @@ Implemented plans that have completed knowledge promotion use `Classification: H
 | **Reference documentation** | Scope-bound contracts shared by humans and agents (e.g. SHARED-UI public `Bo*` API; EAC `docs/db-model.md`; seed READMEs). |
 | **Decisions** (`decisions/`) | Why a choice was made; not the living how-to. |
 | **Runbooks** (`runbooks/`) | Ordered operational procedures. May reference standards; must not redefine them. |
+| **Troubleshooting** (`docs/troubleshooting/`) | Symptom-driven diagnostic knowledge (symptoms, root causes, recovery pointers, prevention links). OPS; must not redefine AA contracts. |
 | **Plans** (`docs/plans/in-progress/`) | Temporary design/implementation artifacts. Never AA for shipped behavior. |
 | **History** (`docs/plans/implemented/` + superseded ADRs) | Frozen record. Readable; not SSOT. |
 | **Deviations** (`docs/deviations/`) | **Only** place an approved exception to a standard may be authoritative. First-class permanent governance (expected to grow). |
@@ -85,7 +86,7 @@ Highest wins on conflict:
 3. Approved **deviation** entry in [`docs/deviations/`](deviations/README.md) (must cite the standard it excepts)
 4. Shared-library **AA** (SHARED-UI public component API; identity/security schema ownership docs for SQL owned by SHARED-UI)
 5. Application **AA** (e.g. EAC `docs/db-model.md`, seed README; STANDARDS `architecture/applications/eac*` as application reference only)
-6. Runbooks (procedure sequencing only)
+6. Runbooks / troubleshooting KB (procedure sequencing and diagnosis only; must not redefine AA)
 7. ADRs (rationale / constraints when standards are silent)
 8. Entry files (`README` / `README_AI` / `AGENTS`) — routing only
 9. AI orientation summaries — non-authoritative
@@ -130,7 +131,7 @@ Allowed values (documentation ownership areas only):
 | `Engineering` | Stack, database, environments, application model, security governance |
 | `UI` | `docs/ui/*` |
 | `Documentation` | Documentation standards, glossary, naming, placeholders for undeclared areas |
-| `Operations` | `runbooks/` |
+| `Operations` | `runbooks/`, `docs/troubleshooting/` |
 | `Product` | Product-facing application descriptions when ownership is product-scoped |
 
 **What this is:** a discoverability hint for maintainers about which organizational **area** a document belongs to.
@@ -166,14 +167,14 @@ Security: Authentication, Authorization, DependencyGovernance, SqlAccessSecrets
 Platform: Hosting, Environments, Applications, AppConfiguration, Database, DataPortability, DataEntities, ProcessFramework, ProcessRuntime, ProcessHistory, ProcessEngine, ProcessMetadata, ProcessSequence, Variables
 UI: ShellNavigation, ShellBranding, Foundations, Layout, Controls, Patterns, PageDevelopment, PublicComponentApi, Gallery, ProcessHistory, ProcessPersistence, ProcessView, NavigationMotion
 Engineering: ApplicationModel, Naming, Stack, DocStandards, Deviations, ReviewGovernance, AdrProcess, Glossary, AgentGovernance, PlanningDevelopmentAgents, AiOnboarding, BusinessDefinitions
-Operations: CustomerOnboarding, ConfigPromote
+Operations: CustomerOnboarding, ConfigPromote, Troubleshooting
 Org: OrgProfile
 <!-- AI-CATALOG-TAXONOMY-END -->
 ```
 
 ### Entry points
 
-`isEntryPoint` / `entryPointPriority` are **generator-derived** from a path allow-list (e.g. Security: `architecture/identity-and-authentication/README.md` + authz README; Platform: `architecture/landscape.md`; UI: `docs/ui/overview.md`; Engineering: this file + `docs/ai/README.md`; Operations: `runbooks/README.md`; Org: `.github` profile README). Do **not** put EntryPoint tokens on banners. Every Domain must have ≥1 entry point after generation.
+`isEntryPoint` / `entryPointPriority` are **generator-derived** from a path allow-list (e.g. Security: `architecture/identity-and-authentication/README.md` + authz README; Platform: `architecture/landscape.md`; UI: `docs/ui/overview.md`; Engineering: this file + `docs/ai/README.md`; Operations: `runbooks/README.md` (primary) + `docs/troubleshooting/README.md` (secondary); Org: `.github` profile README). Do **not** put EntryPoint tokens on banners. Every Domain must have ≥1 entry point after generation.
 
 ### Same-change-set catalog duty
 
@@ -209,6 +210,7 @@ This guidance is **advisory and pragmatic**. It does **not** create mandatory re
 | `docs/hosted-deployment.md` | Canonical hosted deploy standard (App Service, publish profile, GitHub Environments) |
 | `docs/ui/` | Hierarchical UI standards (entry: [`ui/overview.md`](ui/overview.md); page checklist: [`ui/page-development.md`](ui/page-development.md); Example Governance: [`ui/example-governance.md`](ui/example-governance.md)); folders: `foundations/`, `shell/`, `layout/`, `controls/`, `patterns/` |
 | `docs/plans/` | Plan lifecycle only (`in-progress/`, `implemented/`); see [plans/README.md](plans/README.md) |
+| `docs/troubleshooting/` | Symptom / root-cause diagnostic knowledge base; index: [`troubleshooting/README.md`](troubleshooting/README.md) — templates, symptoms, evidence-qualified root causes; Known But Undiagnosed Branches may appear on symptoms until evidence-first |}}
 | `runbooks/` | Operational procedures; index: [`../runbooks/README.md`](../runbooks/README.md) — includes Customer Onboarding Master Flow and slice procedures; deploy **standard** lives in `hosted-deployment.md` |
 | `architecture/` | Descriptions of systems that exist now (what exists); landscape map: [`../architecture/landscape.md`](../architecture/landscape.md) |
 | `architecture/applications/` | Application references (mature consumers / reference implementations); not platform definitions — index: [`../architecture/applications/README.md`](../architecture/applications/README.md) |
