@@ -232,16 +232,18 @@ if (validationFailed)
 }
 ContextNavigation.NavigateToProcessViewAfterWorkflowSuccess(
     ae, processGuid, BoWorkflowSuccessActionKind.CreateProcess);
-// Destination: stable-enough hydrate under handoff, then decorative arrival after Hide
+// Destination: stable-enough hydrate under handoff; decorative arrival after Hide
+// once meaningful loaded composition has painted (not empty shells).
 await PageFreeze.CompleteHandoffOrRunAsync(message: null, async () =>
 {
     await LoadAsync();
     await InvokeAsync(StateHasChanged);
 });
+// await paint of loaded AppTitle / Summary composition, then:
 await WorkflowSuccessArrival.TryRevealAsync(processGuid, async () => await InvokeAsync(StateHasChanged));
 ```
 
-Workflow-success arrival: do **not** invent a second veil. `Arm` may leave arrival `pending` before navigate; run `TryRevealAsync` **after** freeze Hide so motion does not own readiness — [motion.md § Workflow success arrival](../foundations/motion.md#workflow-success-arrival-process-view-only).
+Workflow-success arrival: do **not** invent a second veil. `Arm` may leave arrival `pending` before navigate; run `TryRevealAsync` **after** freeze Hide **and** after meaningful content paint so motion does not own readiness and does not animate empty shells — [motion.md § Workflow success arrival](../foundations/motion.md#workflow-success-arrival-process-view-only).
 
 ### Anti-patterns
 

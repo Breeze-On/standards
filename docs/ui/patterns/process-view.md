@@ -295,8 +295,8 @@ Platform premium arrival when Process View is reached from a **qualifying workfl
 
 | Rule | Contract |
 | --- | --- |
-| Trigger | Circuit-scoped one-shot intent via `IBoWorkflowSuccessArrivalService.Arm` + `NavigateToProcessViewAfterWorkflowSuccess` after **full commit**; destination `TryRevealAsync` **after** freeze Hide |
-| Host | Product Process View pages wrap content in `BoProcessViewArrival`; call `CompleteHandoffOrRunAsync` for stable-enough hydrate, then `TryRevealAsync` after Hide |
+| Trigger | Circuit-scoped one-shot intent via `IBoWorkflowSuccessArrivalService.Arm` + `NavigateToProcessViewAfterWorkflowSuccess` after **full commit**; destination `TryRevealAsync` **after** freeze Hide **and** after meaningful loaded composition has painted |
+| Host | Product Process View pages wrap content in `BoProcessViewArrival`; call `CompleteHandoffOrRunAsync` for stable-enough hydrate, wait for loaded paint, then `TryRevealAsync` after Hide (never animate empty shells) |
 | Participants | Header shell card; Summary peer `BoShellCard`s; non-Summary body shell card when Summary is absent. Exclude transparent Summary outer host, nav, footer |
 | Ordinary opens | Search / grid / bookmark / deep link / refresh / direct URL — **no** arrival (no Arm) |
 | Compose | Body route-enter suppressed while arrival `pending` / `running`; Home hub entrance unchanged |

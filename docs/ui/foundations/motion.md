@@ -184,7 +184,7 @@ Reinforces **workflow completed successfully** after a qualifying redirect into 
 | Participants | Visible Process View `BoShellCard`s: header `.bo-app-shell-header-card`; Summary peer region cards; non-Summary body shell card when Summary is not present. **Exclude** transparent Summary outer body host, left-nav card, footer card |
 | Motion | Scale `--bo-workflow-arrival-from-scale` (`0.85`) → `1` + fade; `--bo-workflow-arrival-duration` / `--bo-workflow-arrival-easing`; light capped stagger |
 | Properties | `opacity` + `transform` only |
-| Sequence | Page Freeze → stable-enough hydrate → freeze Hide → `TryRevealAsync` (pending→running + rAF) → settle |
+| Sequence | Page Freeze → stable-enough hydrate → freeze Hide → paint meaningful loaded composition (AppTitle / Summary) → `TryRevealAsync` (pending→running + rAF) → settle. Do **not** start `running` on empty shells |
 | Reduced motion | Instant final layout; intent still consumed |
 | Shell compose | Suppress `.bo-app-body__transition--enter` while arrival `pending` / `running`; never stack with Home hub entrance |
 | Forbidden | Product CSS forks; coupling animation into Engine/persistence services |
