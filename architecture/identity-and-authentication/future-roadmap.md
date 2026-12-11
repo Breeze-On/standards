@@ -36,7 +36,7 @@ The following are **not** part of the current platform implementation. Headings 
 | Microsoft Graph full directory sync (manual Sync Now) | [directory-synchronization-standard.md](directory-synchronization-standard.md), [ADR-013](../../decisions/ADR-013-microsoft-graph-directory-synchronization.md) |
 | Login-time profile photo refresh into `Identity.UserPhotos` (SQL bytes) | [identity-schema-standard.md](identity-schema-standard.md) |
 | `Identity.Tenants` discovery + explicit `IsSyncEnabled` | Not a login allowlist |
-| Mid-session `IsEnabled` revalidation (`IBoIdentitySessionGate`, 60s cache) | [session-management-standard.md](session-management-standard.md), [ADR-012](../../decisions/ADR-012-cookie-session-management.md) |
+| Mid-session `IsEnabled` revalidation (`IBoIdentitySessionGate`, Page Scope) | [session-management-standard.md](session-management-standard.md), [ADR-012](../../decisions/ADR-012-cookie-session-management.md) |
 | Customer authentication onboarding runbook (Workflows A–F) | [customer-onboarding-authentication.md](../../runbooks/customer-onboarding-authentication.md) |
 | Customer Onboarding Master Flow (end-to-end) | [customer-onboarding-master-flow.md](../../runbooks/customer-onboarding-master-flow.md) |
 | Operator onboarding validation SQL pack | [templates/onboarding/](../../templates/onboarding/) |

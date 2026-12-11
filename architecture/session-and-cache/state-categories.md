@@ -52,7 +52,7 @@ Evaluated at **Page Initialization** for startup sequencing — [application-sta
 
 Mechanics: [app-context/](../app-context/README.md) · [ADR-006](../../decisions/ADR-006-application-context-ownership.md) · [ADR-022](../../decisions/ADR-022-consumer-application-context-bootstrap.md).
 
-AE Bootstrap **cache** necessity is **pending architecture validation** — [cache-governance.md](cache-governance.md). Do not treat the cache as permanently required by this state category.
+AE Bootstrap uses a lifecycle-aligned Browser Tab / circuit-scoped snapshot (process TTL **removed**) — [cache-governance.md](cache-governance.md) § Architecture Validation Outcomes. Application Context remains Browser Tab metadata / URL-derived state.
 
 ## User Preferences State
 
@@ -95,9 +95,7 @@ Code-defined metadata and static application resources **may** be cached, for ex
 
 ### EAC Configuration Session (not a Topic 9 waiver)
 
-[ADR-020](../../decisions/ADR-020-configuration-session-cache.md) `EacConfigurationSession` is **EAC’s own** configuration workspace / working-copy behavior (baselines + dirty working copies). It is **not** a general-purpose product cache of EAC-managed data and does **not** authorize INV/QCR to cache EAC query results.
-
-Classification as **Working Data State** vs **Configuration Workspace State** is pending post-documentation validation — [cache-governance.md](cache-governance.md).
+[ADR-020](../../decisions/ADR-020-configuration-session-cache.md) `EacConfigurationSession` is **EAC’s own** **Working Data State** (Browser Tab): configuration workspace baselines + dirty working copies. It is **not** a general-purpose product cache of EAC-managed data and does **not** authorize INV/QCR to cache EAC query results. Do not invent a separate ADR-033 category named Configuration Workspace State — [cache-governance.md](cache-governance.md) § Architecture Validation Outcomes.
 
 ## Working Data State
 
@@ -108,8 +106,8 @@ Classification as **Working Data State** vs **Configuration Workspace State** is
 | Purpose | Maintain in-progress user work prior to persistence |
 | Persistence | Business data is committed only through explicit business actions |
 
-Examples: Dirty State, form data, unsaved changes, draft processes, multi-step workflows, runtime validation state.
+Examples: Dirty State, form data, unsaved changes, draft processes, multi-step workflows, runtime validation state, EAC Configuration Session (`EacConfigurationSession` baselines + working copies).
 
 **Principle:** Working Data State is required and **distinct** from data caching.
 
-UX mechanics: [dirty-state.md](../../docs/ui/patterns/dirty-state.md) · process-persistence patterns.
+UX mechanics: [dirty-state.md](../../docs/ui/patterns/dirty-state.md) · process-persistence patterns · [configuration-session-cache.md](../app-configuration/configuration-session-cache.md).

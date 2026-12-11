@@ -42,5 +42,5 @@ Future configuration-heavy BreezeOn applications and modules **must** complete a
 - [ADR-017](ADR-017-application-configuration-deployment.md) — Application Configuration deployment
 - [ADR-019](ADR-019-process-framework-metadata.md) — Process Framework metadata
 - [ADR-008](ADR-008-query-driven-data-retrieval.md) — Values remain server-paged (Never Cache)
-- [ADR-033](ADR-033-session-and-cache-architecture.md) — Session & Cache Architecture (EAC workspace/working-copy state mapping; Topic 9 for product EAC consumption remains unweakened; classification validation queued)
+- [ADR-033](ADR-033-session-and-cache-architecture.md) — Session & Cache Architecture (**Working Data State**, Browser Tab; Topic 9 for product EAC consumption remains unweakened; validation disposition **RECLASSIFY**)
 - Architecture: [configuration-session-cache.md](../architecture/app-configuration/configuration-session-cache.md)

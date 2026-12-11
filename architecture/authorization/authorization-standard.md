@@ -33,7 +33,7 @@ SHARED-UI owns **`IBoAuthorizationService`** for **Code-based** membership and *
 
 | Capability | Behavior |
 | --- | --- |
-| Resolve group Codes for a `UserGUID` | SQL read with short TTL cache (~60s; `SqlBoAuthorizationService.CacheTtl`) — **Pending Architecture Validation** ([cache-governance.md](../session-and-cache/cache-governance.md)); not a permanent long-term exception stamp |
+| Resolve group Codes for a `UserGUID` | SQL read held in **Page Scope** via `IBoPageScopeRuntimeState` (seeded at Page Initialization / first check; cleared on navigation; no process/Application Scope / cross-tab TTL cache; privileged writes re-query Database via `InvalidateUser`) — [cache-governance.md](../session-and-cache/cache-governance.md) § Architecture Validation Outcomes |
 | `IsInGroupAsync` | Membership test by Code |
 | `CanAccessPageAsync` / `CanAccessRouteAsync` | Page catalog `RequiredGroupCodes` vs membership (empty ⇒ any authenticated; **unknown catalog key/route ⇒ deny**, subject to longest-prefix route inheritance — [page-security-standard.md](page-security-standard.md)) |
 | `EnsureInGroupAsync` | Privileged-write guard: invalidate cache, require group, throw `BoAuthorizationDeniedException` if denied |
@@ -43,8 +43,8 @@ SHARED-UI owns **`IBoAuthorizationService`** for **Code-based** membership and *
 
 | Path | Mechanism | Consistency |
 | --- | --- | --- |
-| Page security / Code membership | `IBoAuthorizationService` | In-process cache ~60s; `InvalidateUser` on same instance |
-| Object-admin data security (Application / Business Entity `GroupGUID`) | Product data-layer membership checks (e.g. EAC `EnsureCanManageObjectAsync` / SQL `IsMemberAsync` by `GroupGUID`) | Immediate SQL read — **not** the Code TTL cache |
+| Page security / Code membership | `IBoAuthorizationService` | Page Scope authz state; `InvalidateUser` clears Page Scope projection on the circuit |
+| Object-admin data security (Application / Business Entity `GroupGUID`) | Product data-layer membership checks (e.g. EAC `EnsureCanManageObjectAsync` / SQL `IsMemberAsync` by `GroupGUID`) | Immediate SQL read — **not** the Code Page Scope projection |
 
 Passing page security does not imply unrestricted data access. A platform GroupGUID evaluation API on SHARED-UI is **not** shipped (Future Validation).
 
@@ -96,20 +96,20 @@ SHARED-UI `RemoveMemberAsync` rejects removing a membership when the target is a
 
 ## Evaluation
 
-Hybrid: load memberships by `UserGUID` (login and/or first check), cache in-process with short TTL, evaluate page access in memory. **Do not** round-trip the database on every Blazor page render.
+Load memberships by `UserGUID` (login and/or first check), hold Codes in **Page Scope** (`IBoPageScopeRuntimeState`), evaluate page access in memory for the active page. Process TTL Code caches are **removed**. Privileged-write paths re-query Database after `InvalidateUser` — [cache-governance.md](../session-and-cache/cache-governance.md) § Architecture Validation Outcomes.
 
-**Startup placement:** Page-access authorization is evaluated at **Page Initialization** in the approved application startup flow ([application-startup-flow.md](../session-and-cache/application-startup-flow.md) · [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md)). Login-time warm and service-boundary re-checks remain allowed under this standard.
+**Startup placement:** Platform **Code / route** authorization runs at **router-time navigation** (`BoAuthorizeRouteView`); AE-dependent AttributeCode authorization runs **post-AE** at Page Initialization. That ordering is intentional — [application-startup-flow.md](../session-and-cache/application-startup-flow.md) · [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md). Login-time warm and service-boundary re-checks remain allowed under this standard.
 
-## Membership changes and authorization cache
+## Membership changes and authorization state
 
 When a user is added to or removed from a Security Group (for example via EAC **Manage Members**):
 
 1. The membership row is **persisted immediately** to `Security.GroupsMembers`.
-2. Authorization cache invalidation runs through the existing infrastructure (`IBoAuthorizationService.InvalidateUser` for the affected `UserGUID`) so the next authorization check on that process instance reloads group Codes from SQL.
-3. **Existing authenticated sessions are not forcibly terminated.** Cookie/session validity is separate from authorization membership cache (session revocation follows Identity session-gate rules, not membership edits).
-4. Permission changes become effective according to the current cache model: in-process TTL **~60 seconds**, with immediate effect on the same App Service instance after `InvalidateUser` for subsequent cache misses. This TTL remains **Pending Architecture Validation** under Session & Cache Architecture ([cache-governance.md](../session-and-cache/cache-governance.md)).
-5. On multi-instance hosts, other instances may continue serving cached Codes until their local entry expires or is invalidated. **Delayed permission visibility is expected platform behavior under the current model, not a defect.** Administrators and support should not treat non-instantaneous page-access updates after membership edits as a bug when they fall within this model. Cross-server runtime replication is not approved ([ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md)).
-6. APPSG Code rewrites (AttributeCode sync) do not call `InvalidateUser` for all members; other instances may cache the previous Code until TTL expiry (APPSG Codes are not used in page catalogs today).
+2. Invalidation runs through `IBoAuthorizationService.InvalidateUser` (and AE bootstrap `Invalidate` when registered) for the affected `UserGUID` so the next check on that circuit reloads from SQL.
+3. **Existing authenticated sessions are not forcibly terminated.** Cookie/session validity is separate from authorization membership (session revocation follows Identity session-gate rules, not membership edits).
+4. On the same circuit / Page Scope, permission changes take effect on the next evaluation after `InvalidateUser` (or on the next navigation when Page Scope reseeds).
+5. Cross-server runtime replication of Page Scope state is not approved ([ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md)); other circuits reseed from Database on their next page entry or invalidate event.
+6. APPSG Code rewrites (AttributeCode sync) do not call `InvalidateUser` for all members; affected circuits reseed on next Page Scope boundary (APPSG Codes are not used in page catalogs today).
 
 ## Page vs data security
 

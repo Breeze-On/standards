@@ -34,7 +34,7 @@ Owner: Architecture
 
 ## Ongoing session validation
 
-After the cookie is issued, `OnValidatePrincipal` continues to enforce absolute lifetime and **`IBoIdentitySessionGate`** (SHARED-UI). A disabled or missing `Identity.Users` row ends the application session within the platform cache SLO (60 seconds per host instance). Login path does not mutate `IsEnabled`; directory sync / operators own enablement. Details: [session-management-standard.md](session-management-standard.md), [ADR-012](../../decisions/ADR-012-cookie-session-management.md).
+After the cookie is issued, `OnValidatePrincipal` continues to enforce absolute lifetime and **`IBoIdentitySessionGate`** (SHARED-UI). A disabled or missing `Identity.Users` row ends the application session; the gate result is **Page Scope** (no process TTL) — [cache-governance.md](../session-and-cache/cache-governance.md) § Architecture Validation Outcomes. Login path does not mutate `IsEnabled`; directory sync / operators own enablement. Details: [session-management-standard.md](session-management-standard.md), [ADR-012](../../decisions/ADR-012-cookie-session-management.md).
 
 ## Logout
 

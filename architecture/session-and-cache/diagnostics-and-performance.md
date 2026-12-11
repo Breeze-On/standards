@@ -34,4 +34,4 @@ Purpose: evidence-based troubleshooting and performance analysis. Runtime behavi
 
 Organization-wide logging, telemetry, Application Insights, dashboards, and alerting remain **Deferred** — [observability.md](../../docs/observability.md).
 
-This document requires **lifecycle / startup diagnostics** for Session & Cache Architecture only. Implementation may remain product- or Shared-UI-local until broader observability standards are promoted.
+This document requires **lifecycle / startup diagnostics** for Session & Cache Architecture only. Shared-UI exposes `IBoStartupDiagnostics` / `BoStartupMilestone` (Authentication → Interactive). Products consume the platform sink; numeric SLOs remain forbidden until evidence exists. Organization-wide observability remains **Deferred** — [observability.md](../../docs/observability.md).

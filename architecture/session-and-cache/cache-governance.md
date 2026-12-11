@@ -87,32 +87,20 @@ Product applications MUST NOT cache EAC-managed business/query data — [state-c
 
 ## EAC Configuration Session mapping
 
-[configuration-session-cache.md](../app-configuration/configuration-session-cache.md) / [ADR-020](../../decisions/ADR-020-configuration-session-cache.md) maps under Browser Tab–scoped EAC configuration workspace / working-copy state. Classification (**Working Data State** vs **Configuration Workspace State**) is **Pending Architecture Validation** — see below. Mechanics remain in the App Configuration SSOT.
+[configuration-session-cache.md](../app-configuration/configuration-session-cache.md) / [ADR-020](../../decisions/ADR-020-configuration-session-cache.md) is **Working Data State** under Browser Tab Scope (EAC’s own configuration workspace / baselines + dirty working copies). It is **not** a Topic 9 waiver for product apps and is **not** classified primarily as a cache. Do **not** invent a separate ADR-033 category named Configuration Workspace State. Mechanics remain in the App Configuration SSOT.
 
-## Pending Architecture Validation
+## Architecture Validation Outcomes
 
-The following existing time-based (~60s TTL) caches are **current practice inventory only**. They are **not** permanently approved long-term exceptions under ADR-033.
+Session & Cache Architecture validation is **complete** for the ADR-033 pending backlog. Findings report: [session-and-cache-architecture-validation-review.md](../../docs/plans/in-progress/session-and-cache-architecture-validation-review.md). Shared-UI / product remediation (WS-S1–WS-P3) is **implemented** — [implementation report](../../docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md).
 
-| Candidate | Pointer | Notes |
-| --- | --- | --- |
-| Identity Gate cache | [ADR-012](../../decisions/ADR-012-cookie-session-management.md) · session-management-standard | Process-local ~60s |
-| Authorization Code cache | [ADR-014](../../decisions/ADR-014-platform-authorization.md) · authorization-standard | Process-local ~60s |
-| AE Bootstrap cache | [ADR-022](../../decisions/ADR-022-consumer-application-context-bootstrap.md) · [bootstrap-and-cache.md](../app-context/bootstrap-and-cache.md) | **Required** validation item — AE is metadata/URL state; cache necessity is not assumed |
-| Other discovered time-based caches | (add when found) | Same dispositions |
+| Item | Disposition | Approved target (architecture) | Current practice (implemented) |
+| --- | --- | --- | --- |
+| ADR-020 Configuration Session | **RECLASSIFY** | **Working Data State**, Browser Tab Scope | Mechanism matches; EAC vocabulary aligned |
+| ADR-012 Identity Gate cache | **REMOVE** | Keep Identity Gate **policy**; hold gate result as **Page Scope** lifecycle state (seed from Database at page entry; terminate on navigation). No TTL, no process-wide / Application Scope cache | `IBoPageScopeRuntimeState` + `SqlIdentitySessionGate` (no process TTL) |
+| ADR-014 Authorization Code cache | **REMOVE** | Keep page authorization + Page Initialization; hold authorization runtime state as **Page Scope** (seed from Database at Page Initialization; terminate on navigation; no cross-tab retention; privileged writes re-query Database). No TTL, no process-wide / Application Scope cache | `IBoPageScopeRuntimeState` + `SqlBoAuthorizationService` (no process TTL) |
+| ADR-022 AE Bootstrap cache | **REFACTOR** | Keep bootstrap/resolution and Application Context as Browser Tab metadata / URL-derived state; replace absolute process TTL `IMemoryCache` with lifecycle-aligned Browser Tab / circuit-scoped snapshot + event-driven refresh | Circuit-scoped `SqlBoApplicationAccessBootstrap` snapshot; `Invalidate` on membership changes |
+| Other related TTLs | Closed for this set | Cookie idle/absolute lifetimes remain ADR-012 auth-ticket policy (not a TTL-cache backlog item). No additional in-scope process TTL caches found | — |
 
-For each reviewed item capture:
-
-| Field | |
-| --- | --- |
-| Scope owner | |
-| Justification | |
-| Problem being solved | |
-| Current benefit | |
-| Architecture alignment | |
-| Disposition | **Retain** / **Reclassify** / **Refactor** / **Remove** |
-
-Also validate ADR-020 classification wording (Working Data State vs Configuration Workspace State vs “cache”).
-
-Validation runs **after documentation merge**, before Shared-UI / EAC / INV / QCR alignment reviews — [README.md](README.md) § Post-documentation review sequence.
+**None** of the three former SHARED-UI ~60s process TTL caches remain in current practice.
 
 New time-only caches proposed after ADR-033 still require explicit architectural justification and approval (deviation or ADR).

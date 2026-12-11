@@ -105,6 +105,10 @@ Decision record: [ADR-032](../../../decisions/ADR-032-stability-first-loading.md
 
 ### Page lifecycle (`IBoPageLifecycle`)
 
+**Platform-wide mandate:** Every **authenticated page arrival** MUST use `IBoPageLifecycle` (or approved equivalent `CompleteHandoffOrRunAsync` when AE/handoff applies). Not limited to Home / Process View / named pages — binds all authenticated arrivals on all hosts. Work-scope Freeze is not a substitute — [application-startup-flow.md](../../../architecture/session-and-cache/application-startup-flow.md) · [ADR-032](../../../decisions/ADR-032-stability-first-loading.md).
+
+**Sole authenticated exemption:** Application Error (`/application-error`) — recursion-safe error surface. Does **not** exempt Select Context or any other authenticated page.
+
 | Member | Behavior |
 | --- | --- |
 | `RunAsync(profile, stabilize, message?)` | Ensure Freeze **visibly** established → stabilize (`MarkStableEnough`) → arm profile while withheld → Hide |

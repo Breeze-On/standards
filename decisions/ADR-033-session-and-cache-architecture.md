@@ -66,7 +66,7 @@ Phases 5–7 map to Stability-First Loading ([ADR-032](ADR-032-stability-first-l
 
 Product applications (INV, QCR, future products) consume EAC-managed data **through queries, not caches**. Examples: DDL option retrieval, Values retrieval, member retrieval, search results, business/transactional data retrieval. Aligns with [ADR-008](ADR-008-query-driven-data-retrieval.md).
 
-[ADR-020](ADR-020-configuration-session-cache.md) `EacConfigurationSession` is **EAC’s own** configuration workspace / working-copy state — not a general-purpose product cache and **not** a waiver of Topic 9 for product apps. Classification of ADR-020 as Working Data State vs Configuration Workspace State is **pending post-documentation architecture validation**.
+[ADR-020](ADR-020-configuration-session-cache.md) `EacConfigurationSession` is **EAC’s own** **Working Data State** (Browser Tab; baselines + dirty working copies) — not a general-purpose product cache and **not** a waiver of Topic 9 for product apps. Do not invent a separate ADR-033 category named Configuration Workspace State.
 
 ### Browser runtime behavior
 
@@ -83,16 +83,19 @@ Expiration is **lifecycle-driven** (owning scope terminates). Invalidation is **
 
 Applications MUST NOT automatically synchronize runtime state with other applications or replicate runtime state across server instances. The database is the authoritative durable store; servers are compute nodes.
 
-### Pending Architecture Validation (not auto-approved)
+### Architecture Validation Outcomes
 
-Existing ~60s TTL caches are inventoried as **Pending Architecture Validation** only — not permanently blessed by this ADR:
+Post-documentation Session & Cache validation completed. Living outcomes: [cache-governance.md](../architecture/session-and-cache/cache-governance.md) § Architecture Validation Outcomes.
 
-- ADR-012 Identity Gate cache
-- ADR-014 Authorization Code cache
-- ADR-022 AE Bootstrap cache (**required** validation item — AE model does not imply the cache remains necessary)
-- Any other discovered time-based caches
+| Item | Disposition | Approved successor (summary) |
+| --- | --- | --- |
+| ADR-020 Configuration Session | **RECLASSIFY** | Working Data State (Browser Tab) |
+| ADR-012 Identity Gate cache | **REMOVE** | Keep gate policy; Page Scope lifecycle-scoped gate result (no TTL / process cache) |
+| ADR-014 Authorization Code cache | **REMOVE** | Keep page authz + Page Initialization; Page Scope authorization runtime state (no TTL / process / cross-tab cache) |
+| ADR-022 AE Bootstrap cache | **REFACTOR** | Keep bootstrap/AE metadata model; replace process absolute TTL with lifecycle-aligned Tab/circuit snapshot |
+| Other in-scope process TTLs | None found | Cookie idle/absolute lifetimes remain auth-ticket policy |
 
-For each: Scope owner, Justification, Problem solved, Current benefit, Architecture alignment, Disposition (**Retain / Reclassify / Refactor / Remove**). Validation runs after documentation merge, before product alignment reviews.
+None of the three SHARED-UI ~60s process TTL caches are retained as ADR-033-native. Current process TTL implementations remain **non-compliant current practice** until Shared-UI alignment remediates them.
 
 ### Diagnostics
 
@@ -102,8 +105,8 @@ Major startup milestones MUST be instrumented before performance targets are est
 
 - [architecture/session-and-cache/](../architecture/session-and-cache/README.md) is the unifying AA for scopes, state categories, browser behavior, and cache governance.
 - Peer trees (Identity, Authorization, App Context, App Configuration, UI dirty-state / loading) remain SSOTs for their mechanics; they gain thin pointers and disambiguation.
-- Topic 9 stays binding for product EAC consumption; ADR-020 is mapped as EAC workspace state pending classification validation.
-- TTL caches stay on a validation backlog; documentation must not stamp them as long-term approved exceptions before validation completes.
+- Topic 9 stays binding for product EAC consumption; ADR-020 is **Working Data State**.
+- Validation dispositions are binding architecture targets; Shared-UI / product alignment must remove or refactor the inventoried process TTL caches accordingly.
 - Planning/Development agents challenge new ownership scopes, unapproved storage, time-only invalidation, and product-side EAC data caches.
 
 ## Related

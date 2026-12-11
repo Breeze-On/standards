@@ -26,7 +26,7 @@ Do not redesign authentication here. Concrete UX and error-type work remains wit
 
 | Setting | Platform value | Notes |
 | --- | --- | --- |
-| Cookie name | `BreezeOn.Auth` | Host-only; not shared across product apps |
+| Cookie name | `BreezeOn.Auth` (default) | Host-only; not shared across product apps on distinct hostnames. Override via `AUTHENTICATION__COOKIENAME` / `BoAuthenticationOptions.CookieName`. **Local Development:** product hosts MUST use distinct names (e.g. `BreezeOn.Auth.Eac`, `BreezeOn.Auth.Inv`, `BreezeOn.Auth.Qcr`) because browsers share host-only cookies across `localhost` ports |
 | HttpOnly | `true` | |
 | Secure | `Always` | HTTPS required (including local `https://localhost`) |
 | SameSite | `Lax` | Compatible with top-level OIDC redirects. Do **not** set the session cookie to `None`. OIDC correlation/nonce cookies remain framework defaults (`SameSite=None; Secure`) |
@@ -39,7 +39,7 @@ Do not redesign authentication here. Concrete UX and error-type work remains wit
 | Ticket store | Cookie (ASP.NET Core default) | No server-side session store |
 | Login / logout paths | `/Account/Login`, `/Account/Logout` | Mapped by `MapBreezeOnAuthentication` |
 
-Configuration knobs for these security attributes are **not** exposed on `BoAuthenticationOptions`. Change them only in breezeon-system-shared-ui.
+Cookie **name** may be set via `BoAuthenticationOptions.CookieName` (config or `AddBreezeOnAuthentication` configure callback). Other security attributes (HttpOnly, Secure, SameSite, Path, lifetimes) remain Shared-UI-owned — change them only in breezeon-system-shared-ui.
 
 ## Session lifecycle
 
@@ -50,7 +50,7 @@ Configuration knobs for these security attributes are **not** exposed on `BoAuth
 | Absolute expiry | Ticket older than 24 hours from issue is rejected; user is challenged again |
 | Explicit logout | Clear application cookie, then OIDC sign-out (Entra end-session / `signout-callback-oidc`). Clears Session State across BreezeOn runtime scopes for that host flow; does **not** clear User Preferences ([browser-runtime-behavior.md](../session-and-cache/browser-runtime-behavior.md)). F5 / hard refresh does **not** clear the auth cookie or rebuild auth from the URL |
 | Expired / invalid ticket | Challenge → login |
-| `Identity.Users.IsEnabled = 0` | Blocks **new** sessions at login **and** ongoing sessions: `OnValidatePrincipal` calls `IBoIdentitySessionGate`. Missing Identity row or `IsEnabled = 0` → reject principal and clear cookie. Process-local cache TTL **60 seconds** (revocation SLO per App Service instance). Fail closed on recheck errors. No security stamp / server session store ([ADR-012](../../decisions/ADR-012-cookie-session-management.md)). This Identity Gate TTL is **Pending Architecture Validation** under [cache-governance.md](../session-and-cache/cache-governance.md) — not a permanent long-term exception stamp |
+| `Identity.Users.IsEnabled = 0` | Blocks **new** sessions at login **and** ongoing sessions: `OnValidatePrincipal` calls `IBoIdentitySessionGate`. Missing Identity row or `IsEnabled = 0` → reject principal and clear cookie. Gate result held in **Page Scope** (`IBoPageScopeRuntimeState`; cleared on navigation; no process TTL). Fail closed on recheck errors. No security stamp / server session store ([ADR-012](../../decisions/ADR-012-cookie-session-management.md)) — [cache-governance.md](../session-and-cache/cache-governance.md) § Architecture Validation Outcomes |
 | `breezeon_userguid` reconciliation | When the gate returns Valid, it includes the current `Identity.Users.UserGUID` for `(tid, oid)`. If the cookie claim is missing or differs, middleware heals the principal and renews the ticket (`ShouldRenew`). Heal failure rejects the session (challenge). Prevents Access Denied after Identity rebuilds that mint a new `UserGUID` while Entra `(tid, oid)` is unchanged. |
 | Application restart | Depends on Data Protection key persistence (see below) |
 | Multiple App Service instances (same slot) | Cookies remain decryptable via the shared App Service key folder |

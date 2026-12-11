@@ -45,7 +45,7 @@ Future apps may declare different codes (e.g. `APPROVER`, `REVIEWER`) or an empt
 
 Bootstrap cache is independent of the group-Code authorization cache. Authorization must never be cached indefinitely.
 
-**Pending Architecture Validation (required):** This AE Bootstrap cache is **not** pre-approved as a long-term exception under [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md). Application Context is Browser Tab–scoped metadata / URL-derived state — not a Session Scope, runtime layer, or security boundary. Post-documentation validation must decide Retain / Reclassify / Refactor / Remove — [cache-governance.md](../session-and-cache/cache-governance.md). Tab independence and F5 rebuild-from-URL: [browser-runtime-behavior.md](../session-and-cache/browser-runtime-behavior.md).
+**Architecture Validation:** Process absolute TTL AE Bootstrap cache disposition **REFACTOR**. Application Context remains Browser Tab–scoped metadata / URL-derived state — not a Session Scope, runtime layer, or security boundary. **Keep** bootstrap/resolution; **replace** process `IMemoryCache` absolute TTL with lifecycle-aligned Browser Tab / circuit-scoped snapshot and event-driven refresh. Current ~60s process cache is non-compliant current practice until Shared-UI alignment — [cache-governance.md](../session-and-cache/cache-governance.md) § Architecture Validation Outcomes. Tab independence and F5 rebuild-from-URL: [browser-runtime-behavior.md](../session-and-cache/browser-runtime-behavior.md).
 
 ## SP contract (EAC-owned)
 

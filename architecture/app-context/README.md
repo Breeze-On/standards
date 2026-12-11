@@ -26,7 +26,7 @@ Establish a valid AE **before** evaluating permissions ([context-resolution.md](
 | --- | --- |
 | [ae-query-string.md](ae-query-string.md) | `AE` query parameter standard |
 | [context-resolution.md](context-resolution.md) | Establish AE first; then authorize; Error vs Access Denied |
-| [bootstrap-and-cache.md](bootstrap-and-cache.md) | Application Context Bootstrap + 60s cache vs `IBoAuthorizationService` |
+| [bootstrap-and-cache.md](bootstrap-and-cache.md) | Application Context Bootstrap vs `IBoAuthorizationService`; process TTL cache **REFACTOR** target |
 | [ae-fact-providers.md](ae-fact-providers.md) | Future AE-scoped fact providers (Variables, flags, …) — **doc seam only** |
 
 ## Adoption (product apps)

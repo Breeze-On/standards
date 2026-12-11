@@ -3,9 +3,9 @@
 
 Owner: Architecture / EAC
 
-Circuit-scoped **EAC configuration workspace / working-copy state** for Application Configuration (baselines + dirty working copies). Decision: [ADR-020](../../decisions/ADR-020-configuration-session-cache.md). Product implementation: breezeon-system-admin-eac `EacConfigurationSession`.
+Circuit-scoped **EAC Working Data State** for Application Configuration (baselines + dirty working copies). Decision: [ADR-020](../../decisions/ADR-020-configuration-session-cache.md). Product implementation: breezeon-system-admin-eac `EacConfigurationSession`.
 
-**Session & Cache mapping:** Owned under Browser Tab scope as EAC’s own workspace state — **not** a Topic 9 waiver for product apps (INV/QCR/future) to cache EAC-managed query data ([state-categories.md](../session-and-cache/state-categories.md)). Classification as Working Data State vs Configuration Workspace State is **Pending Architecture Validation** ([cache-governance.md](../session-and-cache/cache-governance.md) · [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md)).
+**Session & Cache mapping:** **Working Data State** under Browser Tab Scope — EAC’s own workspace (baselines + dirty working copies). **Not** a Topic 9 waiver for product apps (INV/QCR/future) to cache EAC-managed query data ([state-categories.md](../session-and-cache/state-categories.md)). Primary classification is **not** “cache”; do not invent a Configuration Workspace State category ([cache-governance.md](../session-and-cache/cache-governance.md) § Architecture Validation Outcomes · [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md)).
 
 ## What exists
 

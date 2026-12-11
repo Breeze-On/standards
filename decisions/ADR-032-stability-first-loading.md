@@ -40,7 +40,11 @@ Freeze Show → visible paint → StableEnough → arm profile while withheld �
 
 Applications supply `BoRevealProfile` + stabilize (`MarkStableEnough` only). Applications do not Hide Freeze, trigger reveals/arrivals, or coordinate motion/reveal timing.
 
-Work-scope Freeze (`RunAsync` / `RunHandoffAsync`) remains for explicit ops (import, save, sync) — not a second page reveal engine.
+**Platform-wide mandate (Architecture Authority):** Every **authenticated page arrival** MUST use `IBoPageLifecycle` (or the approved equivalent entry point such as `CompleteHandoffOrRunAsync` when AE/handoff applies). The requirement is not limited to Home, Process View, or any named product page set — it binds all authenticated arrivals on all BreezeOn hosts.
+
+**Sole authenticated exemption:** Application Error (`/application-error`) is exempt due to recursion-safe error-surface responsibilities. The exemption does **not** extend to Select Context or any other authenticated page.
+
+Work-scope Freeze (`RunAsync` / `RunHandoffAsync`) remains for explicit ops (import, save, sync) — not a second page reveal engine and **not** a substitute for page-arrival lifecycle.
 
 ### Page Freeze responsibilities
 
