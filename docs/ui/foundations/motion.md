@@ -150,7 +150,7 @@ Hosts load `_content/BreezeOn.UI/js/bo-sliding-selection.js` once (covers Toggle
 
 SSOT: [navigation-motion.md](../shell/navigation-motion.md). Owned by `BoAppShell` / `BoAppBody`. **Platform page arrival:** enter-focused fade + scale `--bo-route-transition-from-scale` (`0.98`) → `1` (`160ms` `ease-out`, no stagger) on pathname / `AE` change, initial attach / hard refresh, applying the same `bo-route-enter` animation to `.bo-app-body__transition` and the header `.bo-app-shell-header-card` (shell `:has` — header stays outside the body transition node). Compact AE cards use a ~90ms pressed state before `NavigateTo`. Product apps must not fork route transitions.
 
-**Hierarchy (only one owns reveal):** Workflow Success Arrival (suppress body enter and generic header enter while `pending`/`running`) → Home Hub entrance (suppress while `.bo-nav-hub` present) → standard page arrival. Generic page arrival may complete under Page Freeze and is **not** replayed on freeze Hide.
+**Hierarchy (only one owns reveal):** Workflow Success Arrival (suppress body enter and generic header enter while `pending`/`running`, including cold Process View arrival without submit `Arm`) → Home Hub entrance (suppress while `.bo-nav-hub` present) → standard page arrival. Generic page arrival may complete under Page Freeze and is **not** replayed on freeze Hide (`BoAppBody` clears in-flight `--enter` when Freeze becomes visible).
 
 ## Home hub entrance (landing-only)
 

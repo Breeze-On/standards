@@ -1,7 +1,7 @@
 <!-- Classification: AA; Scope: platform; Domain: UI; Capability: ShellNavigation -->
 # Overlays
 
-Shared UI overlays hosted once in `BoProviders` (under `BoThemeProvider`, beside `BoAppShell`). Product apps must not mount these hosts themselves.
+Shared UI overlays hosted once by platform shell hosts (under `BoThemeProvider`). Product apps must not mount these hosts themselves.
 
 Related: [shell.md](shell.md), [tokens.md](../foundations/tokens.md), [i18n.md](../foundations/i18n.md), [page-development.md](../page-development.md), [forms.md](../controls/forms.md).
 
@@ -9,7 +9,7 @@ Related: [shell.md](shell.md), [tokens.md](../foundations/tokens.md), [i18n.md](
 
 | Concern | Standard |
 | --- | --- |
-| Mount | `BoProviders` renders `BoMessageDialogHost`, `BoSettingsDialogHost`, `BoToastHost`, `BoPageFreezeHost` |
+| Mount | `BoAppShell` renders `BoPageFreezeHost` (before nav/body — Freeze-first first paint). `BoProviders` renders `BoMessageDialogHost`, `BoSettingsDialogHost`, `BoToastHost` |
 | Lifetime | All overlay services are **scoped** (Blazor Server circuit-local) |
 | Theme | Under `BoThemeProvider` so Light/Dark tokens apply |
 | Stack | profile `900/901` → dialog `1000` → popup `9998/10000` → toast `11000` → **page freeze `12000`** |
@@ -181,7 +181,7 @@ See also [navigation.md § Branding ownership](navigation.md#branding-ownership-
 - Loading lookups that hit the backend at a scale users can perceive (e.g. full hierarchy fetch before an edit dialog)
 - Process View hydrate ([process-view.md](../patterns/process-view.md)) — via `IBoPageLifecycle`
 - **New Request / initiation hydrate** — `IBoPageLifecycle` (`BoRevealProfile.None`); **do not render** required page content until **stable enough**. Soft navigation keeps shell page-arrival motion ([navigation-motion.md](navigation-motion.md)); freeze covers the hydrate gap.
-- **Application Context cold resolve** (`BoApplicationContextGate` when blanking `ChildContent`) — `RunHandoffAsync` so the body is not left empty without freeze; destination pages finish via `IBoPageLifecycle.CompleteHandoffOrRunAsync`
+- **Application Context cold resolve** (`BoApplicationContextGate` when blanking `ChildContent`) — start under `RunHandoffAsync` during Gate `OnInitializedAsync` (Freeze-first; not deferred to `OnAfterRender`) so the first paint is not an uncovered shell; leave Freeze visible through Resolved / RedirectWithAe / **Select Context** navigation; destination pages (including Select Context) finish via `IBoPageLifecycle.CompleteHandoffOrRunAsync`. Application Error remains the sole path that clears orphaned handoff Freeze.
 - **Workspace or configuration hydration** that performs one or more backend round-trips expected to be user-perceptible — including panel/tab **activation that reloads data** (not chrome-only flips)
 - **Home / Navigation Hub** — `IBoPageLifecycle` + `BoRevealProfile.HomeEntrance`; `BoNavHub` is a platform geometry/entrance adapter (not a product freeze sequencer). Soft chrome-only route changes without hub reveal remain exempt. Do **not** invent a second veil for entrance. Ownership: [shell.md § Home](shell.md#home--navigation-hub-locked-platform-pattern) · [motion.md](../foundations/motion.md).
 

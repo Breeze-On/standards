@@ -41,7 +41,7 @@ This document does **not** replace detailed standards. It is the authoritative *
 | Concern | Requirement |
 | --- | --- |
 | Services | `services.AddBreezeOnUI()` or `AddBreezeOnUI(opts => …)` — registers Fluent internally; `configureTheme` via `IOptions<BoThemeOptions>` ([tokens.md](foundations/tokens.md#theme-options-addbreezeonuiconfiguretheme)); sets Interactive Server `CircuitOptions.DisconnectedCircuitRetentionPeriod` to **10 minutes** |
-| Layout | **`BoThemeProvider`** → **`BoAppShell`** (nav + header + body + optional footer) → **`BoProviders`** (Fluent providers, theme/locale bootstrap, dialog + toast + **page-freeze**) |
+| Layout | **`BoThemeProvider`** → **`BoAppShell`** (hosts **`BoPageFreezeHost`** before nav/body for Freeze-first first paint, then nav + header + body + optional footer) → **`BoProviders`** (Fluent providers, theme/locale bootstrap, dialog + toast) |
 | CSS (in `<head>`) | Fluent bundle CSS + `_content/BreezeOn.UI/breezeon-ui.css` |
 | JS (in `<head>`) | **Eight** core scripts in the host-script inventory below; Shuffle optionals when used |
 

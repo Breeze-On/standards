@@ -60,7 +60,7 @@ Do **not** animate:
 | Class cleanup | `BoAppBody` clears the enter class ~210ms after start (buffer past CSS duration) |
 | Surfaces | Body transition root + header `.bo-app-shell-header-card` (same animation) |
 
-**Reveal hierarchy (only one owns reveal):** Workflow Success Arrival (suppress body enter **and** generic header enter while arrival `pending`/`running`) → Home Hub entrance (suppress while `.bo-nav-hub` present) → standard page arrival. Generic page arrival may complete under Page Freeze and is **not** replayed on freeze Hide.
+**Reveal hierarchy (only one owns reveal):** Workflow Success Arrival (suppress body enter **and** generic header enter while arrival `pending`/`running` — including Process View **cold open / F5**, which sets `pending` without decorative arm when no submit `Arm` intent exists) → Home Hub entrance (suppress while `.bo-nav-hub` present) → standard page arrival. Generic page arrival may complete under Page Freeze and is **not** replayed on freeze Hide (`BoAppBody` clears in-flight `--enter` when Freeze becomes visible).
 
 ### Motion trigger logic
 
