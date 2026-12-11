@@ -16,3 +16,4 @@ Read and follow that document. Key constraints:
 - When complete: prefer delete after knowledge transfer; retain under `docs/plans/implemented/` only when justified
 - Failed/blocked/partial: keep under `docs/plans/in-progress/`; delta status updates only
 - Business panel UI: update `docs/business-definitions/` in the same change set (hierarchy, labels, display behavior, validation messages); not Done until UI BD updates are complete — [docs/business-definitions.md](../../docs/business-definitions.md)
+- Session & Cache: refuse unapproved scopes/storage, Topic 9 product EAC result caches, AE-as-scope, time-only TTL without approval, and missing Session & Cache Architecture Review when triggered — [architecture/session-and-cache/](../../architecture/session-and-cache/README.md) · ADR-033

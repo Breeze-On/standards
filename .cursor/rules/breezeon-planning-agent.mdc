@@ -17,3 +17,4 @@ Read and follow that document. Key constraints:
 - After create/update, reply with **only** the path and `[Build Locally]`
 - **Delta updates only** — no full regenerations, V2, or duplicate plans
 - UI-structure plans: UI Business Definition peer gate; semantic hierarchy Codes; labels + display behavior + validation messages; same-change-set Completion Gating — [docs/business-definitions.md](../../docs/business-definitions.md)
+- Runtime state/cache/storage/F5/logout/startup plans: Session & Cache Architecture Review peer gate — [architecture/session-and-cache/](../../architecture/session-and-cache/README.md) · [docs/ai/planning-and-development-agents.md](../../docs/ai/planning-and-development-agents.md)

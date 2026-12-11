@@ -65,6 +65,27 @@ Evidence-only tables without Recommended Action / Scope / Owner Decision / Revie
 
 ---
 
+## Session & Cache Audit verification
+
+When the change set introduces or changes runtime state containers, caches, TTL, storage location, or scope ownership; Application Context bootstrap / AE usage as state; Working Data / dirty / multi-tab / F5 / logout runtime behavior; or startup phase ordering relative to auth / authz / AE, verify:
+
+| Check | If missing → |
+| --- | --- |
+| State ownership declared; cache treated as owned state (not a parallel architecture) | Session & Cache finding |
+| Scope closed-set only (Platform / Application / Browser / Browser Tab / Page); AE not a scope | Session & Cache finding |
+| Storage closed-set only (URL / Browser Memory / Session Storage / Local Storage / Database) | Session & Cache finding |
+| Working Data is Browser Tab–scoped; not a data cache; lost on F5/logout | Session & Cache finding |
+| Application Context is Browser Tab metadata — not Session Scope / layer / security boundary | Session & Cache finding |
+| URL state survives refresh; non-URL page state does not unless explicitly designed | Session & Cache finding |
+| Tabs independent (auth cookie shared at Browser Scope is the exception) | Session & Cache finding |
+| Logout clears session/working state; does not clear User Preferences | Session & Cache finding |
+| Every cache has approved-scope owner; expiration lifecycle-driven; invalidation event-driven (challenge time-only) | Session & Cache finding |
+| Topic 9: no product EAC query-result caches; ADR-020 is not a Topic 9 waiver | Session & Cache finding |
+| Auth at Platform Init; authz at Page Init (beyond peer-allowed warm/recheck) | Session & Cache finding |
+| Startup milestones instrumented before numeric performance targets | Session & Cache finding |
+
+SSOT: [session-and-cache/](../architecture/session-and-cache/README.md) · [ADR-033](../decisions/ADR-033-session-and-cache-architecture.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § Session & Cache Audit.
+
 ## Validation UX Audit verification
 
 When the change set touches form Submit, mandatory fields, domain validators, or initiation/progression flows, verify:

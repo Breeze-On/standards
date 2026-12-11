@@ -19,6 +19,8 @@ Sections below titled "EAC" describe the reference implementation, not a platfor
 
 ## Philosophy (locked)
 
+Dirty State is the UX expression of **Working Data State** (Browser Tab–scoped in-progress work prior to persistence) under [Session & Cache Architecture](../../../architecture/session-and-cache/state-categories.md) ([ADR-033](../../../decisions/ADR-033-session-and-cache-architecture.md)). Working Data State is distinct from data caching.
+
 Any action that would abandon the active working copy must resolve Dirty State first — **one** framework, not per-feature rules.
 
 | Does | Does not |

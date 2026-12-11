@@ -98,7 +98,8 @@ Include **all eight** core `bo-*.js` scripts even if a page does not use every c
 
 | Concern | Requirement | Deep SSOT |
 | --- | --- | --- |
-| Data Protection | `AddDataProtection().SetApplicationName("<Product>")` (isolate purpose strings per app) | [session-standard.md](../../architecture/identity-and-authentication/session-standard.md) |
+| Data Protection | `AddDataProtection().SetApplicationName("<Product>")` (isolate purpose strings per app) | [session-management-standard.md](../../architecture/identity-and-authentication/session-management-standard.md) |
+| Startup phases | Auth in Platform Initialization; authz at Page Initialization; Stabilization→Reveal→Interactive per ADR-032 | [application-startup-flow.md](../../architecture/session-and-cache/application-startup-flow.md) · [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md) |
 | Branding options | `Configure<BoBrandingOptions>(…)` — Application Display Name (application-definition), Application Logo, Customer Name, Customer Logo source (generates nav + favicon) | [application-branding.md](shell/application-branding.md) |
 | Theme Palette | Optional three brand colors → `BoThemePaletteGenerator` → `Configure<BoThemePaletteConfiguration>(…)` accents; FocusIndicator/OnPrimary generated internally; Theme-Invariant Brand Surfaces on Home icons — [application-theme-palette.md](foundations/application-theme-palette.md) · [application-theme-palette-governance-checklist.md](foundations/application-theme-palette-governance-checklist.md) |
 | Error Message options | `Configure<BoErrorMessageOptions>(o => o.ApplicationDisplayName = "…")` after `AddBreezeOnUI` (same Display Name as branding) | [error-messages.md](shell/error-messages.md) |

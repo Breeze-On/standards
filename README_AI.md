@@ -32,6 +32,7 @@ Owns org-wide standards, platform architecture, ADRs, runbooks, deviations, and 
 | Process runtime (`Global.Process` / `ProcessHistory`, two-tier; PE-owned) | [`architecture/process-runtime/README.md`](architecture/process-runtime/README.md) · [ADR-024](decisions/ADR-024-platform-process-root.md) · [ADR-025](decisions/ADR-025-process-history.md) · [ADR-028](decisions/ADR-028-process-runtime-ownership-process-engine.md) · [`docs/database.md`](docs/database.md) § Process table convention |
 | Database / seed | [`docs/database.md`](docs/database.md) · [`local-database.md`](docs/local-database.md) |
 | Identity / auth | [`architecture/identity-and-authentication/`](architecture/identity-and-authentication/README.md) |
+| Session & Cache (runtime state ownership, scopes, startup, browser/F5/logout, cache governance) | [`architecture/session-and-cache/`](architecture/session-and-cache/README.md) · [ADR-033](decisions/ADR-033-session-and-cache-architecture.md) |
 | Authorization | [`architecture/authorization/`](architecture/authorization/README.md) |
 | EAC (application reference) | [`architecture/applications/`](architecture/applications/README.md) |
 | Construct selection / App Config JSON hazards (**EAC-scoped**) | [`architecture/app-configuration/construct-selection.md`](architecture/app-configuration/construct-selection.md) |

@@ -18,6 +18,8 @@ Application
 
 Establish a valid AE **before** evaluating permissions ([context-resolution.md](context-resolution.md)).
 
+**Session & Cache placement:** Application Context is **Browser Tab–scoped metadata** (URL-derived when present). It is **not** a Session Scope, architecture layer, or security boundary — [state-categories.md](../session-and-cache/state-categories.md) · [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md).
+
 ## Documents
 
 | Doc | Topic |

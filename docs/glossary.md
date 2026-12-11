@@ -45,7 +45,7 @@ A deployable software solution represented by a repository / application code. D
 
 ## Application Context
 
-Application + Business Entity operational instance. Represented by `ApplicationEnabledGUID` in `System.EACApplicationsEnabled`. Root owner of entity-specific application configuration. See [ADR-006](../decisions/ADR-006-application-context-ownership.md).
+Application + Business Entity operational instance. Represented by `ApplicationEnabledGUID` in `System.EACApplicationsEnabled`. Root owner of entity-specific application configuration. Browser Tab–scoped **metadata** for consuming EAC-managed data (URL-derived when present). **Not** a Session Scope, architecture layer, or security boundary. See [ADR-006](../decisions/ADR-006-application-context-ownership.md) · [state-categories.md](../architecture/session-and-cache/state-categories.md) · [ADR-033](../decisions/ADR-033-session-and-cache-architecture.md).
 
 ## ApplicationEnabledGUID
 
@@ -443,6 +443,10 @@ Application technical identifier in the EAC registry; `repositoryName.ToUpperInv
 
 Org-owned GitHub repository names are **lowercase kebab-case** only (e.g. `breezeon-system-admin-eac`, `standards`). A leading `breezeon-` prefix is branding/ownership, not required by the naming standard. SSOT: [naming.md](naming.md) § Repositories.
 
+## Runtime Session
+
+Runtime state associated with an actor’s interaction with a BreezeOn application. Distinct from the auth cookie session and from EAC Configuration Session. Approved ownership scopes: Platform, Application, Browser, Browser Tab, Page. SSOT: [session-and-cache/](../architecture/session-and-cache/README.md) · [ADR-033](../decisions/ADR-033-session-and-cache-architecture.md).
+
 ## Shared Library
 
 Repository kind that ships reusable code without being a full application (today: `breezeon-system-shared-ui` / `BreezeOn.UI` — RCL + local gallery; no business database; and `breezeon-system-process-engine` / `BreezeOn.ProcessEngine` — Process Runtime + metadata services).
@@ -521,6 +525,10 @@ Permanent JSON artifact defining panel → tab → section → sub-section → r
 Related:
 - [business-definitions.md](business-definitions.md)
 - [business-definitions/ui-business-definition.schema.json](business-definitions/ui-business-definition.schema.json)
+
+## Working Data State
+
+Browser Tab–scoped in-progress user work prior to persistence (dirty forms, drafts, multi-step workflows, runtime validation). Distinct from data caching. UX expression often via Dirty State. See [state-categories.md](../architecture/session-and-cache/state-categories.md) · [dirty-state.md](ui/patterns/dirty-state.md) · [ADR-033](../decisions/ADR-033-session-and-cache-architecture.md).
 
 ## Workflow
 

@@ -164,7 +164,7 @@ Prefer an existing Capability. Add a new Capability only when no current token f
 <!-- AI-CATALOG-TAXONOMY-BEGIN -->
 Domains: Security, Platform, UI, Engineering, Operations, Org
 Security: Authentication, Authorization, DependencyGovernance, SqlAccessSecrets
-Platform: Hosting, Environments, Applications, AppConfiguration, Database, DataPortability, DataEntities, ProcessFramework, ProcessRuntime, ProcessHistory, ProcessEngine, ProcessMetadata, ProcessSequence, Variables
+Platform: Hosting, Environments, Applications, AppConfiguration, Database, DataPortability, DataEntities, ProcessFramework, ProcessRuntime, ProcessHistory, ProcessEngine, ProcessMetadata, ProcessSequence, Variables, SessionCache
 UI: ShellNavigation, ShellBranding, Foundations, Layout, Controls, Patterns, PageDevelopment, PublicComponentApi, Gallery, ProcessHistory, ProcessPersistence, ProcessView, NavigationMotion
 Engineering: ApplicationModel, Naming, Stack, DocStandards, Deviations, ReviewGovernance, AdrProcess, Glossary, AgentGovernance, PlanningDevelopmentAgents, AiOnboarding, BusinessDefinitions
 Operations: CustomerOnboarding, ConfigPromote, Troubleshooting
@@ -410,6 +410,10 @@ IF a capability becomes mandatory for new BreezeOn applications:
   Standards change is incomplete until checklist review occurs
   Future Validation stays OUT of the gate / checklist until promoted
 ```
+
+### Session & Cache Architecture DoD (platform)
+
+Any change affecting **runtime state ownership**, **approved ownership scopes**, **approved storage locations**, **Working Data State**, **Application Context placement as state**, **browser/tab/F5/logout runtime behavior**, **cache ownership / expiration / invalidation**, **Topic 9 product EAC query-driven rules**, **startup phase placement** (auth / authz / AE relative to Session & Cache phases), or **lifecycle/startup diagnostics** required by Session & Cache Architecture is incomplete until [`architecture/session-and-cache/`](../architecture/session-and-cache/README.md) and related ADR(s) (ADR-033 or successors) are updated in the **same change set**. When the change introduces a **mandatory new-app** Session & Cache requirement, also evaluate [`application-bootstrap-checklist.md`](application-bootstrap-checklist.md) § Session & Cache Audit and [`application-development-process.md`](ai/application-development-process.md) § Platform bootstrap completion (category 2b) in the **same change set**. Pending Architecture Validation inventory items remain Future Validation until dispositioned — they do not belong in the new-app gate until promoted. This is a mandatory BreezeOn platform standard.
 
 ### Identity & Authentication DoD (platform)
 

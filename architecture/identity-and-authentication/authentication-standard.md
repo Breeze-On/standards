@@ -40,6 +40,8 @@ After the cookie is issued, `OnValidatePrincipal` continues to enforce absolute 
 
 Clear the application cookie and redirect to Entra end-session (`signout-callback-oidc`). Wire through `BoProfileMenu`. Local application logout and Entra sign-out are distinct — see session standard.
 
+Logout clears BreezeOn **Session State** for that host flow. Logout does **not** clear **User Preferences** (e.g. theme / culture / timezone preference cookies). Runtime placement: [browser-runtime-behavior.md](../session-and-cache/browser-runtime-behavior.md) · [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md).
+
 ## Persistence seam
 
 - `IBoIdentityDirectory` + default `SqlIdentityDirectory` in breezeon-system-shared-ui (login upsert / tenant discovery).

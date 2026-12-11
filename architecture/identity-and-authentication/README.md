@@ -7,10 +7,12 @@ Owner: Architecture
 
 This is a **BreezeOn platform standard**. It applies to all current and future Breeze On applications unless a future ADR explicitly supersedes it. It is **not** an EAC-only design.
 
+**Disambiguation:** Auth cookie / OIDC **session** mechanics live in this tree. Platform **Runtime Session** scopes, state ownership, startup placement, and cache governance live under [Session & Cache Architecture](../session-and-cache/README.md) ([ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md)).
+
 | Document type | Location |
 | --- | --- |
 | **What** (this tree) | `architecture/identity-and-authentication/` |
-| **Why** | [ADR-009](../../decisions/ADR-009-entra-oidc-cookie-authentication.md), [ADR-010](../../decisions/ADR-010-platform-identity-schema.md), [ADR-011](../../decisions/ADR-011-app-registration-per-customer-environment.md), [ADR-012](../../decisions/ADR-012-cookie-session-management.md), [ADR-013](../../decisions/ADR-013-microsoft-graph-directory-synchronization.md) |
+| **Why** | [ADR-009](../../decisions/ADR-009-entra-oidc-cookie-authentication.md), [ADR-010](../../decisions/ADR-010-platform-identity-schema.md), [ADR-011](../../decisions/ADR-011-app-registration-per-customer-environment.md), [ADR-012](../../decisions/ADR-012-cookie-session-management.md), [ADR-013](../../decisions/ADR-013-microsoft-graph-directory-synchronization.md), [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md) (runtime state / scopes — peer) |
 | **How** (related) | [database.md](../../docs/database.md), [environments.md](../../docs/environments.md), [hosted-deployment.md](../../docs/hosted-deployment.md) |
 
 ## Index

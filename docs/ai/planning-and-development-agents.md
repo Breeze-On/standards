@@ -200,9 +200,38 @@ For every **UI-bearing** plan, Planning Agents **must** complete a **UX Standard
 
 SSOT detail: [ux-conventions.md](../ui/patterns/ux-conventions.md) · [page-development.md](../ui/page-development.md) · [example-governance.md](../ui/example-governance.md) · [process-view.md](../ui/patterns/process-view.md).
 
+### Session & Cache Architecture Review (mandatory peer gate)
+
+For every plan that introduces or changes **runtime state, caches, storage, scope ownership, Application Context usage as state, Working Data / dirty / multi-tab / F5 / logout behavior, or startup phase ordering** relative to auth / authz / AE, Planning Agents **must** complete a **Session & Cache Architecture Review** before development — peer to UX Standards Compliance and Configuration Session Review.
+
+**Trigger (any one):** runtime state containers, caches, TTL, storage location, or scope ownership; Application Context bootstrap / AE as state; Working Data / dirty / multi-tab / F5 / logout runtime behavior; startup phase ordering relative to auth / authz / AE; configuration-session work (also keep Configuration Session Review — Session & Cache is the parent ownership model).
+
+**Does not trigger** for pure UI chrome, labels, or BD-only changes with no state/cache/storage impact.
+
+**Document in the plan (required fields):**
+
+- State categories / containers touched
+- Scope owner per container
+- Storage location per container
+- Working Data vs cache classification
+- Application Context usage (if any)
+- Refresh / multi-tab / logout behavior
+- Cache ownership + invalidation matrix (lifecycle/event vs time-based justification)
+- Startup-phase placement impact (if any)
+- Diagnostics / milestone instrumentation (if startup path touched)
+- Intentional deviations / Pending Validation references
+
+**Governing question:** What state is owned where, what may be cached, and what must be invalidated or discarded on tab close / F5 / logout?
+
+**Acceptable outcome — “no new state/cache”:** Allowed when the plan documents an explicit N/A rationale for the trigger surface. Skipping the review when triggered is non-compliant.
+
+SSOT: [session-and-cache/](../../architecture/session-and-cache/README.md) · [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md) · [application-bootstrap-checklist.md](../application-bootstrap-checklist.md) § Session & Cache Audit.
+
+Development Agents must refuse undocumented deviations from an approved Session & Cache Architecture Review when implementing triggered work.
+
 ### Configuration Session Review (mandatory peer gate)
 
-For every **configuration-heavy** plan (Application Configuration modules, or any future product workspace with circuit-scoped configuration baselines), Planning Agents **must** complete a **Configuration Session Review** before development — peer to Dirty State and UX Standards Compliance.
+For every **configuration-heavy** plan (Application Configuration modules, or any future product workspace with circuit-scoped configuration baselines), Planning Agents **must** complete a **Configuration Session Review** before development — peer to Dirty State, UX Standards Compliance, and Session & Cache Architecture Review.
 
 **Trigger:** The plan introduces or changes configuration catalogs, values workspaces, import/export sync, or tabbed configuration surfaces that retain baselines across navigation.
 
@@ -221,7 +250,7 @@ For every **configuration-heavy** plan (Application Configuration modules, or an
 
 SSOT: [configuration-session-cache.md](../../architecture/app-configuration/configuration-session-cache.md) · [ADR-020](../../decisions/ADR-020-configuration-session-cache.md).
 
-Development Agents must refuse undocumented deviations from an approved Configuration Session Review when implementing configuration-heavy work.
+Development Agents must refuse undocumented deviations from an approved Configuration Session Review when implementing configuration-heavy work. When both Session & Cache and Configuration Session triggers fire, **both** reviews are required — Configuration Session does not replace Session & Cache, and Session & Cache does not restate ADR-020 field matrices.
 
 ### UI Business Definition Review (mandatory peer gate)
 
@@ -293,6 +322,7 @@ Before inventing placeholders, overlays, alignment CSS, Fluent usage, or other c
 6b. **Validation Lifecycle:** refuse stale chrome / `ErrorText` / badges after business exclusion; refuse ReadOnly field-level validation messages; refuse field-label-specific required messages; refuse missing Validation Lifecycle Audit on new apps with Submit — [forms.md](../ui/controls/forms.md) § Platform standards · [application-bootstrap-checklist.md](../application-bootstrap-checklist.md) § Validation Lifecycle Audit.
 7. **Business exclusion lifecycle:** refuse hide-but-retain, app-invented exclusion semantics, Save that persists excluded content, same-session reactivation that restores prior user-entered / loaded / cached excluded values, and exclusion that leaves validation session state behind — [forms.md](../ui/controls/forms.md#business-exclusion-state-lifecycle-locked) · [ADR-030](../../decisions/ADR-030-business-exclusion-state-lifecycle.md). (Automated CI clear-on-exclude detection remains Future Validation.)
 8. **Process View layout:** refuse non-collapsible Process View sections; refuse peer `BoSectionMain` “Navigation” + topic/content Mains under a nested Workspace `BoPanelHost`; refuse bare `BoPanelNavigation` (missing `BoSectionSub` **Navigation** + ArrowSplit) or ArrowSplit on the outer Topic Details Main; require `BoPanelHostLayout.Content` + EAC-parity Navigation Sub — [process-view.md](../ui/patterns/process-view.md) · [panels.md](../ui/layout/panels.md#bopanelnavigation-navigator-only).
+9. **Session & Cache Architecture:** refuse unapproved ownership scopes or storage locations; product-side EAC query-result caches (Topic 9); treating Application Context as Session Scope / architecture layer / security boundary; time-only invalidation / new TTL caches without approval or completed Pending Validation disposition; cross-tab auto-mutation of Tab/Page state; non-URL page state surviving F5 without explicit design; logout that clears User Preferences or fails to clear session/working state; authz placement conflicting with Page Initialization (beyond peer-allowed warm/recheck); numeric SLOs before startup milestone instrumentation; missing Session & Cache Architecture Review / Session & Cache Audit evidence when triggered — [session-and-cache/](../../architecture/session-and-cache/README.md) · [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md) · [application-bootstrap-checklist.md](../application-bootstrap-checklist.md) § Session & Cache Audit.
 
 Follow Page Freeze MUST / MUST NOT in [overlays.md](../ui/shell/overlays.md).
 

@@ -77,3 +77,4 @@ Skeleton-first platform primitives (rejected). INV hydrate waterfall optimizatio
 - [page-states.md](../docs/ui/patterns/page-states.md)
 - [process-persistence.md](../docs/ui/patterns/process-persistence.md)
 - [motion.md](../docs/ui/foundations/motion.md)
+- [ADR-033](ADR-033-session-and-cache-architecture.md) · [application-startup-flow.md](../architecture/session-and-cache/application-startup-flow.md) — startup phases **5–7** (Page Stabilization → Reveal → Interactive) map here; phases 1–4 live under Session & Cache Architecture

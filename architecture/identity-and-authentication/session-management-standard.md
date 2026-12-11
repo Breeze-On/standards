@@ -5,7 +5,9 @@ Owner: Architecture
 
 Platform cookie authentication and application session policy for BreezeOn product hosts. Implementation lives in breezeon-system-shared-ui (`BoCookieAuthenticationDefaults` / `AddBreezeOnAuthentication`). Products must **not** independently reconfigure authentication cookies.
 
-Related: [authentication-standard.md](authentication-standard.md), [ADR-012](../../decisions/ADR-012-cookie-session-management.md), [ADR-009](../../decisions/ADR-009-entra-oidc-cookie-authentication.md).
+Related: [authentication-standard.md](authentication-standard.md), [ADR-012](../../decisions/ADR-012-cookie-session-management.md), [ADR-009](../../decisions/ADR-009-entra-oidc-cookie-authentication.md), [Session & Cache Architecture](../session-and-cache/README.md) ([ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md)).
+
+**Scope mapping:** The `BreezeOn.Auth` cookie is Platform/Browser–scoped authentication state. Cookie idle/absolute lifetimes below are authentication-ticket policy — **not** the Runtime Session scope lifecycle vocabulary (Created/Active/Idle/Expired/Terminated) in [runtime-scopes-and-lifecycle.md](../session-and-cache/runtime-scopes-and-lifecycle.md).
 
 ## Operational experience direction
 
@@ -46,9 +48,9 @@ Configuration knobs for these security attributes are **not** exposed on `BoAuth
 | Successful authentication | OIDC ID token validated → Identity directory upsert (when enabled) → application cookie issued |
 | Idle renewal | Sliding expiration renews the ticket while requests arrive within the idle window |
 | Absolute expiry | Ticket older than 24 hours from issue is rejected; user is challenged again |
-| Explicit logout | Clear application cookie, then OIDC sign-out (Entra end-session / `signout-callback-oidc`) |
+| Explicit logout | Clear application cookie, then OIDC sign-out (Entra end-session / `signout-callback-oidc`). Clears Session State across BreezeOn runtime scopes for that host flow; does **not** clear User Preferences ([browser-runtime-behavior.md](../session-and-cache/browser-runtime-behavior.md)). F5 / hard refresh does **not** clear the auth cookie or rebuild auth from the URL |
 | Expired / invalid ticket | Challenge → login |
-| `Identity.Users.IsEnabled = 0` | Blocks **new** sessions at login **and** ongoing sessions: `OnValidatePrincipal` calls `IBoIdentitySessionGate`. Missing Identity row or `IsEnabled = 0` → reject principal and clear cookie. Process-local cache TTL **60 seconds** (revocation SLO per App Service instance). Fail closed on recheck errors. No security stamp / server session store ([ADR-012](../../decisions/ADR-012-cookie-session-management.md)) |
+| `Identity.Users.IsEnabled = 0` | Blocks **new** sessions at login **and** ongoing sessions: `OnValidatePrincipal` calls `IBoIdentitySessionGate`. Missing Identity row or `IsEnabled = 0` → reject principal and clear cookie. Process-local cache TTL **60 seconds** (revocation SLO per App Service instance). Fail closed on recheck errors. No security stamp / server session store ([ADR-012](../../decisions/ADR-012-cookie-session-management.md)). This Identity Gate TTL is **Pending Architecture Validation** under [cache-governance.md](../session-and-cache/cache-governance.md) — not a permanent long-term exception stamp |
 | `breezeon_userguid` reconciliation | When the gate returns Valid, it includes the current `Identity.Users.UserGUID` for `(tid, oid)`. If the cookie claim is missing or differs, middleware heals the principal and renews the ticket (`ShouldRenew`). Heal failure rejects the session (challenge). Prevents Access Denied after Identity rebuilds that mint a new `UserGUID` while Entra `(tid, oid)` is unchanged. |
 | Application restart | Depends on Data Protection key persistence (see below) |
 | Multiple App Service instances (same slot) | Cookies remain decryptable via the shared App Service key folder |

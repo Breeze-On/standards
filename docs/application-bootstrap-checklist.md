@@ -154,6 +154,23 @@ Authority: [database.md](database.md) § Process table convention (two-tier) · 
 - [ ] UI designed from **STANDARDS first**, then SHARED-UI; Gallery treated as illustrative only ([example-governance.md](ui/example-governance.md))
 - [ ] Must-consume platform capabilities satisfied — [application-model.md](application-model.md)
 
+## Session & Cache Audit
+
+SSOT: [session-and-cache/](../architecture/session-and-cache/README.md) · [ADR-033](../decisions/ADR-033-session-and-cache-architecture.md). Required for every new product app (Platform bootstrap). Checklist rows are challenge prompts — normative rules stay in the AA.
+
+- [ ] State ownership declared (category mapped; cache treated as owned state, not a parallel architecture)
+- [ ] Scope closed-set only (Platform / Application / Browser / Browser Tab / Page); Application Context is **not** a scope
+- [ ] Storage closed-set only (URL / Browser Memory / Session Storage / Local Storage / Database)
+- [ ] Working Data State is Browser Tab–scoped; not a data cache; lost on F5/logout; persist only via explicit business actions
+- [ ] Application Context is Browser Tab metadata (URL-derived when present); not Session Scope / architecture layer / security boundary
+- [ ] Refresh: URL state survives; non-URL page state does not unless explicitly designed
+- [ ] Multi-tab: tabs independent (auth cookie shared at Browser Scope is the exception)
+- [ ] Logout clears session/working state; does **not** clear User Preferences
+- [ ] Every cache has an approved-scope owner; expiration lifecycle-driven; invalidation event-driven (challenge time-only TTL)
+- [ ] Topic 9: product EAC data is query-driven (no product EAC result caches); ADR-020 is not a Topic 9 waiver
+- [ ] Startup: auth at Platform Init; authz at Page Init; phases 5–7 defer to ADR-032
+- [ ] Diagnostics: major startup milestones instrumented before performance targets
+
 ## UI Business Definitions
 
 SSOT: [business-definitions.md](business-definitions.md) · schema [ui-business-definition.schema.json](business-definitions/ui-business-definition.schema.json). **Completion Gating:** not Done until UI BD updates are complete in the **same change set**.

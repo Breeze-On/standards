@@ -28,6 +28,8 @@ Product applications need a reusable way to resolve EAC Application Enabled cont
 ## Related
 
 - [ADR-006](ADR-006-application-context-ownership.md)
+- [ADR-033](ADR-033-session-and-cache-architecture.md) — AE is Browser Tab metadata (not a Session Scope / layer / security boundary); AE Bootstrap cache is a **required** post-documentation validation item
 - [architecture/app-context/](../architecture/app-context/README.md)
 - [authorization-standard.md](../architecture/authorization/authorization-standard.md)
 - [docs/database.md](../docs/database.md) § EAC Framework Synchronization
+- [cache-governance.md](../architecture/session-and-cache/cache-governance.md)

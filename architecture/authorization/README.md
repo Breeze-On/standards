@@ -5,7 +5,7 @@ Owner: Architecture
 
 Platform authorization for BreezeOn product applications. Answers: **what exists** for Security Groups, page security, and the SHARED-UI authorization service.
 
-Authentication / Identity remain under [Identity & Authentication](../identity-and-authentication/README.md). Dependency/vuln governance: [`docs/security-governance.md`](../../docs/security-governance.md).
+Authentication / Identity remain under [Identity & Authentication](../identity-and-authentication/README.md). Runtime state ownership, startup **Page Initialization** placement for authorization evaluation, and cache-governance rules: [Session & Cache Architecture](../session-and-cache/README.md) ([ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md)). Dependency/vuln governance: [`docs/security-governance.md`](../../docs/security-governance.md).
 
 ## Index
 

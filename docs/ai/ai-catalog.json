@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-10T02:27:41.5110149Z",
+    "generatedAt":  "2026-12-11T00:48:10.4416690Z",
     "generator":  "scripts/docs/Generate-AiCatalog.ps1",
     "repositories":  [
                          "standards",
@@ -38,7 +38,8 @@
                                                            "ProcessEngine",
                                                            "ProcessMetadata",
                                                            "ProcessSequence",
-                                                           "Variables"
+                                                           "Variables",
+                                                           "SessionCache"
                                                        ],
                                           "UI":  [
                                                      "ShellNavigation",
@@ -194,7 +195,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T21:19:29-05:00"
+                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
                       },
                       {
                           "id":  "standards:architecture/README.md",
@@ -559,7 +560,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
+                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
                       },
                       {
                           "id":  "standards:architecture/applications/inv.md",
@@ -1252,7 +1253,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-engine/README.md",
@@ -1452,6 +1453,195 @@
 
                                           ],
                           "lastUpdated":  "2026-11-29T15:27:51-05:00"
+                      },
+                      {
+                          "id":  "standards:architecture/session-and-cache/application-startup-flow.md",
+                          "repository":  "standards",
+                          "path":  "architecture/session-and-cache/application-startup-flow.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "AA",
+                          "kind":  "Architecture",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T19:47:47.0930109-05:00"
+                      },
+                      {
+                          "id":  "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                          "repository":  "standards",
+                          "path":  "architecture/session-and-cache/browser-runtime-behavior.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "AA",
+                          "kind":  "Architecture",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T19:47:47.2276887-05:00"
+                      },
+                      {
+                          "id":  "standards:architecture/session-and-cache/cache-governance.md",
+                          "repository":  "standards",
+                          "path":  "architecture/session-and-cache/cache-governance.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "AA",
+                          "kind":  "Architecture",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T19:47:47.3604726-05:00"
+                      },
+                      {
+                          "id":  "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                          "repository":  "standards",
+                          "path":  "architecture/session-and-cache/diagnostics-and-performance.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "AA",
+                          "kind":  "Architecture",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T19:47:47.4693271-05:00"
+                      },
+                      {
+                          "id":  "standards:architecture/session-and-cache/README.md",
+                          "repository":  "standards",
+                          "path":  "architecture/session-and-cache/README.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "AA",
+                          "kind":  "Architecture",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T19:47:47.5706308-05:00"
+                      },
+                      {
+                          "id":  "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                          "repository":  "standards",
+                          "path":  "architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "AA",
+                          "kind":  "Architecture",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T19:47:47.6596854-05:00"
+                      },
+                      {
+                          "id":  "standards:architecture/session-and-cache/state-categories.md",
+                          "repository":  "standards",
+                          "path":  "architecture/session-and-cache/state-categories.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "AA",
+                          "kind":  "Architecture",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T19:47:47.8114593-05:00"
                       },
                       {
                           "id":  "standards:architecture/variables/ai-authoring-contract.md",
@@ -2519,7 +2709,34 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-032-stability-first-loading.md"
                                           ],
-                          "lastUpdated":  "2026-12-09T21:27:29.8575548-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
+                      },
+                      {
+                          "id":  "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                          "repository":  "standards",
+                          "path":  "decisions/ADR-033-session-and-cache-architecture.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "DEC",
+                          "kind":  "Decision",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md"
+                                      ],
+                          "relatedAdrs":  [
+                                              "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                          ],
+                          "lastUpdated":  "2026-12-10T19:47:51.7987793-05:00"
                       },
                       {
                           "id":  "standards:decisions/README.md",
@@ -2724,7 +2941,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T20:58:41-05:00"
+                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
                       },
                       {
                           "id":  "standards:docs/domain-modeling.md",
@@ -2800,7 +3017,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
                       },
                       {
                           "id":  "standards:docs/glossary.md",
@@ -2842,7 +3059,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
+                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
                       },
                       {
                           "id":  "standards:docs/local-database.md",
@@ -2947,7 +3164,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
                       },
                       {
                           "id":  "standards:docs/review-governance.md",
@@ -3192,7 +3409,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-04T19:37:30-05:00"
+                          "lastUpdated":  "2026-12-09T23:15:57-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/planning-and-development-agents.md",
@@ -3215,7 +3432,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-03T22:52:36-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/README.md",
@@ -3447,7 +3664,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T21:27:32.5809002-05:00"
+                          "lastUpdated":  "2026-12-09T23:15:57-05:00"
                       },
                       {
                           "id":  "standards:docs/troubleshooting/README.md",
@@ -3861,7 +4078,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
+                          "lastUpdated":  "2026-12-09T21:58:00-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/page-development.md",
@@ -3891,7 +4108,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/sections.md",
@@ -4449,7 +4666,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-04T21:51:32-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/normative-tiers.md",
@@ -4853,7 +5070,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-09T21:58:00-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/page-states.md",
@@ -4885,7 +5102,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-04T20:44:57-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/process-history.md",
@@ -4927,7 +5144,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-04T20:44:57-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/process-request-section.md",
@@ -4980,7 +5197,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/ux-conventions.md",
@@ -5012,7 +5229,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/validation-summary.md",
@@ -5164,7 +5381,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T14:33:09-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/shell/shell.md",
@@ -5190,7 +5407,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
                       },
                       {
                           "id":  "standards:runbooks/customer-onboarding-authentication.md",
@@ -6000,7 +6217,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:19-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/security-model.md",
@@ -6028,7 +6245,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
+                          "lastUpdated":  "2026-12-10T00:19:19-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/plans/README.md",
@@ -6319,6 +6536,13 @@
                                                       "standards:architecture/process-framework/worked-examples.md",
                                                       "standards:architecture/process-metadata/README.md",
                                                       "standards:architecture/process-runtime/README.md",
+                                                      "standards:architecture/session-and-cache/application-startup-flow.md",
+                                                      "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                                      "standards:architecture/session-and-cache/cache-governance.md",
+                                                      "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                                      "standards:architecture/session-and-cache/README.md",
+                                                      "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                                      "standards:architecture/session-and-cache/state-categories.md",
                                                       "standards:architecture/variables/ai-authoring-contract.md",
                                                       "standards:architecture/variables/authoring-guide.md",
                                                       "standards:architecture/variables/README.md",
@@ -6333,6 +6557,7 @@
                                                       "standards:decisions/ADR-027-request-number-and-sequence-allocation.md",
                                                       "standards:decisions/ADR-028-process-runtime-ownership-process-engine.md",
                                                       "standards:decisions/ADR-031-schema-ownership-and-current-model-ssot.md",
+                                                      "standards:decisions/ADR-033-session-and-cache-architecture.md",
                                                       "standards:docs/data-portability.md",
                                                       "standards:docs/database.md",
                                                       "standards:docs/environments.md",
@@ -6627,6 +6852,16 @@
                                                                     "standards:architecture/variables/worked-examples.md",
                                                                     "breezeon-system-admin-eac:docs/variables.md"
                                                                 ],
+                                         "Platform/SessionCache":  [
+                                                                       "standards:architecture/session-and-cache/application-startup-flow.md",
+                                                                       "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                                                       "standards:architecture/session-and-cache/cache-governance.md",
+                                                                       "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                                                       "standards:architecture/session-and-cache/README.md",
+                                                                       "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                                                       "standards:architecture/session-and-cache/state-categories.md",
+                                                                       "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                                                   ],
                                          "UI/ShellNavigation":  [
                                                                     "standards:docs/ui/navigation.md",
                                                                     "standards:docs/ui/shell.md",
@@ -6877,6 +7112,13 @@
                                                            "standards:architecture/process-framework/worked-examples.md",
                                                            "standards:architecture/process-metadata/README.md",
                                                            "standards:architecture/process-runtime/README.md",
+                                                           "standards:architecture/session-and-cache/application-startup-flow.md",
+                                                           "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                                           "standards:architecture/session-and-cache/cache-governance.md",
+                                                           "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                                           "standards:architecture/session-and-cache/README.md",
+                                                           "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                                           "standards:architecture/session-and-cache/state-categories.md",
                                                            "standards:architecture/variables/ai-authoring-contract.md",
                                                            "standards:architecture/variables/authoring-guide.md",
                                                            "standards:architecture/variables/README.md",
@@ -6914,6 +7156,7 @@
                                                            "standards:decisions/ADR-030-business-exclusion-state-lifecycle.md",
                                                            "standards:decisions/ADR-031-schema-ownership-and-current-model-ssot.md",
                                                            "standards:decisions/ADR-032-stability-first-loading.md",
+                                                           "standards:decisions/ADR-033-session-and-cache-architecture.md",
                                                            "standards:decisions/README.md",
                                                            "standards:docs/adr.md",
                                                            "standards:docs/application-bootstrap-checklist.md",

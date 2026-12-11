@@ -54,3 +54,9 @@ Local Identity rebuilds (and any recreate of `Identity.Users` rows) mint a new `
 | Cookie claim | Missing or mismatched `breezeon_userguid` → heal + renew ticket |
 | Fallback | Heal failure → reject principal (re-authenticate) |
 | AuthZ cache | Stale UserGUID invalidated when present and replaced |
+
+## Related
+
+- Normative cookie detail: [session-management-standard.md](../architecture/identity-and-authentication/session-management-standard.md)
+- Runtime state / scopes / logout vs preferences / F5: [ADR-033](ADR-033-session-and-cache-architecture.md) · [session-and-cache/](../architecture/session-and-cache/README.md)
+- Identity Gate ~60s TTL: **Pending Architecture Validation** ([cache-governance.md](../architecture/session-and-cache/cache-governance.md)) — not permanently blessed by ADR-033

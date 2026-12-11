@@ -32,3 +32,4 @@ EAC is the administration surface for security access. Authorization must be a p
 - Docs: [architecture/authorization/](../architecture/authorization/README.md). Same-change-set updates with schema and SHARED-UI APIs.
 - Sync Now / Users Security surfaces require `GLOBAL-SYSTEM-ADMINISTRATORS` once page security is wired.
 - Object-scoped authorization SSOT: [ADR-015](ADR-015-object-owned-administrator-groups.md), [eac-authorization-matrix.md](../architecture/applications/eac-authorization-matrix.md).
+- Page-access evaluation placement at **Page Initialization**: [ADR-033](ADR-033-session-and-cache-architecture.md) · [application-startup-flow.md](../architecture/session-and-cache/application-startup-flow.md). AuthZ Code cache ~60s TTL is **Pending Architecture Validation** ([cache-governance.md](../architecture/session-and-cache/cache-governance.md)).
