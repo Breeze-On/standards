@@ -54,6 +54,8 @@ SHARED-UI **`IBoApplicationAccessBootstrap`** loads EAC Application Enabled fact
 
 Product AttributeCode page policy (for example INV `ADMIN` / `INITIATE` / `REPORT`) consumes bootstrap facts after AE resolution. Missing configured AttributeCodes for a required policy set is a **configuration Error**; missing membership in configured groups is **Access Denied**. AttributeCodes are unique per Application Enabled context (`UQ_EACSecurityGroups_ApplicationEnabled_AttributeCode`).
 
+**Visibility parity:** Home cards and left-nav destinations that depend on AttributeCode policy **must** use the same Allow outcome as page entry. Do **not** show a Home card or nav link for a destination the user cannot enter. SSOT: [page-security-standard.md](page-security-standard.md) § Visibility parity.
+
 ## Service-boundary read authorization
 
 Page composition, hidden controls, selector filtering, and route authorization are **not** data-access controls. An application service or DataService that reads grant-scoped data **must enforce the applicable grant again at the service boundary** before querying or returning data.

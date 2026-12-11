@@ -78,6 +78,7 @@ Unless a plan explicitly overrides (encoded in schema defaults / omission behavi
 | Default page icons | New Request → `AddSquareMultiple`; Status Report → `Dashboard`; My Tasks → `AppsListDetail` (all `BoIcon` Regular / outlined) — [application-branding.md](../ui/shell/application-branding.md) |
 | Default subtitles | Reusable platform copy in [application-branding.md](../ui/shell/application-branding.md) |
 | Home card description | **Equals** the destination page subtitle (same string / resource key) |
+| Home / nav visibility | Show Home cards and left-nav destinations **only** when page-entry authorization would **Allow**; never advertise a denied capability — [page-security-standard.md](../../architecture/authorization/page-security-standard.md) § Visibility parity |
 | Browser title | `<Page Title> - <Application Display Name>` via `BoDocumentTitle` |
 | Customer Logo assets | Source `customer-logo.svg`; generated `nav-logo.svg` + `favicon.svg` — rename customer uploads to the source name |
 | Application Logo | `app-logo.svg` — Application Branding package only |
@@ -192,7 +193,7 @@ Verify locally:
 - Build (and repo tests if present)
 - Authentication against the Local App Registration
 - Authorization (page catalog + shared Security)
-- Navigation (Home cards + destination routes; card descriptions match page subtitles; Home has no subtitle)
+- Navigation (Home cards + destination routes; card descriptions match page subtitles; Home has no subtitle; **visibility parity** — cards/nav only when page-entry Allow)
 - Branding bindings (Application Logo independent; Customer Logo source generates nav + favicon; expanded nav shows Customer Name; browser title format)
 - Local bootstrap (including `GLOBAL-SYSTEM-ADMINISTRATORS` when seed tids / bootstrap UPNs are configured)
 - Seeding / reset for the product local database path documented in the product README (EAC consumers: EAC platform reset via sibling checkout, then this repo's `seed/eac/` applied explicitly)

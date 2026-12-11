@@ -45,6 +45,7 @@ Also update [application-development-process.md](ai/application-development-proc
 - [ ] Application registered in EAC (registry / portable `seed/eac/` config as applicable)
 - [ ] `UniqueCode` defined (`repositoryName.ToUpperInvariant()` — [naming.md](naming.md) · schema)
 - [ ] Navigation entry configured (page catalog + left nav / Home cards)
+- [ ] **Visibility parity:** Home cards and left-nav destinations shown **only** when page-entry authorization would **Allow**; denied destinations are hidden (not advertised then Access Denied) — [page-security-standard.md](../architecture/authorization/page-security-standard.md) § Visibility parity · product policy tests lock both sides
 - [ ] Security groups configured (app AttributeCodes / membership seeds as required)
 - [ ] Seed data configured (`seed/eac/` for EAC config; `sql/seed/` for app business data when needed)
 - [ ] **Product `seed/eac` triad (mandatory):** non-empty `Applications.json`, `BusinessEntityTypes.json`, `BusinessEntities.json` — product recreates full business state after EAC `-PlatformOnly` with **no** EAC business-data fallback ([data-portability.md](data-portability.md) · [`templates/seed-eac/`](../templates/seed-eac/))

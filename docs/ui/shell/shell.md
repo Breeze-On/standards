@@ -125,6 +125,8 @@ Home is the cross-app **landing / destination IA** surface: a stable, recognizab
 
 **Hard rule (mandatory BreezeOn Home-page standard):** every product app Home uses `BoNavHub` + one or more `BoNavCardStyleHyperlink` children. Do **not** invent alternate Home chrome (markdown dumps, ad-hoc card grids, Fluent types, custom density/scroll wrappers) unless an **approved deviation** exists.
 
+**Visibility parity (mandatory):** a Home card must **not** advertise a destination the user cannot enter. Show a card only when page-entry authorization for that destination would **Allow**; if entry is denied, hide the card. Same rule for left-nav destinations that project the catalog. Auth SSOT: [page-security-standard.md](../../../architecture/authorization/page-security-standard.md) § Visibility parity.
+
 **Rationale maintenance:** Intent for locked Home rules is maintained in this section (STANDARDS). Do not leave Home WHY only in implementation plans.
 
 ### Home documentation map
@@ -132,6 +134,7 @@ Home is the cross-app **landing / destination IA** surface: a stable, recognizab
 | Topic | SSOT |
 | --- | --- |
 | Purpose, layout, distribution, density, envelope, ambient, cards, ownership | **This section** |
+| Home / nav visibility vs page-entry Allow | [page-security-standard.md](../../../architecture/authorization/page-security-standard.md) § Visibility parity |
 | Archetype summary | [page-archetypes.md](../patterns/page-archetypes.md) § Home |
 | Build checklist | [page-development.md](../page-development.md#home-pages) |
 | Application Logo / Description = Subtitle / default icon **names** | [application-branding.md](application-branding.md) |
@@ -149,7 +152,7 @@ Home is the cross-app **landing / destination IA** surface: a stable, recognizab
 
 | Concern | Owner |
 | --- | --- |
-| Card count, routes, labels, Description (= destination Subtitle), icon **names**, Application Logo **asset**, theme palette | **Product app** |
+| Card count, routes, labels, Description (= destination Subtitle), icon **names**, Application Logo **asset**, theme palette, **which cards/nav links are visible** (Allow-only; never advertise denied entry) | **Product app** (policy + catalog; must match page-entry Allow) |
 | Card distribution, density cascade, equal-height, margins/insets, viewport fit, first-reveal gate, premium entrance | **`BoNavHub`** (Shared UI) |
 | Destination card chrome (non-compact Home); Filled force; Theme-Invariant icon tile | **`BoNavCardStyleHyperlink`** (Shared UI) |
 | `ShowFooter = false`; body scroll suppress while `.bo-nav-hub` present | **`BoAppShell` / `BoAppBody`** (host wiring + Shared UI shell) |

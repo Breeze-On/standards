@@ -13,7 +13,7 @@ Authentication / Identity remain under [Identity & Authentication](../identity-a
 | --- | --- |
 | [Authorization standard](authorization-standard.md) | Groups model, dual evaluation paths, convention-based mutation APIs, named EAC exceptions, page vs data boundary |
 | [Security schema standard](security-schema-standard.md) | `Security.Groups` / `GroupsMembers` |
-| [Page security standard](page-security-standard.md) | Code-based page catalog; nav / home / route / Access Denied |
+| [Page security standard](page-security-standard.md) | Code-based page catalog; nav / home / route / Access Denied; **visibility parity** (Allow-only Home/nav) |
 | [EAC authorization matrix](../applications/eac-authorization-matrix.md) | Capability × persona for Applications, Business Entities, enablement, groups |
 | [Customer onboarding — authorization](../../runbooks/customer-onboarding-authorization.md) | Workflow G bootstrap administrator (slice detail) |
 | [Customer Onboarding Master Flow](../../runbooks/customer-onboarding-master-flow.md) | End-to-end onboarding (Step 7 = Workflow G admins only; Step 8 / Workflow F = sole `IsSyncEnabled` + optional Sync Now) |

@@ -91,6 +91,7 @@ Include **all eight** core `bo-*.js` scripts even if a page does not use every c
 | --- | --- | --- |
 | Registration | `AddBreezeOnAuthorization(pageCatalog)` with the app’s page definitions | [Authorization](../../architecture/authorization/README.md) |
 | Page catalog | Register **every** authenticated route; fail closed on miss | [page-security-standard.md](../../architecture/authorization/page-security-standard.md) |
+| Home / nav visibility | Show Home cards and left-nav destinations **only** when page-entry authorization would **Allow**; never advertise a denied capability | [page-security-standard.md](../../architecture/authorization/page-security-standard.md) § Visibility parity |
 | Route view | Host authenticated routing through **`BoAuthorizeRouteView`** | Same |
 | Required groups | `RequiredGroupCodes` use platform Codes; empty = any authenticated user | Same |
 
@@ -139,6 +140,7 @@ Every new or changed Breeze On page should validate the following.
 When the page is a **Home** (or equivalent landing hub):
 
 - [ ] Uses **`BoNavHub`** (mandatory platform Home standard — consume Shared UI behavior; no app-level layout/density/scroll workarounds).
+- [ ] Home cards / destination links appear **only** when page-entry authorization for that destination would **Allow** (no “advertise then Access Denied”) — [page-security-standard.md](../../architecture/authorization/page-security-standard.md) § Visibility parity.
 - [ ] Uses **`BoNavCardStyleHyperlink`** for destinations.
 - [ ] One card per application destination (internal SPA or external as required).
 - [ ] Home **`AppTitle`** = Application Display Name; Home **`Subtitle` omitted**.
