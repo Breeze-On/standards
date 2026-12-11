@@ -17,7 +17,7 @@ Routine local work uses a **SQL Server Docker sandbox** (not Azure SQL). Pattern
 
 ## Hosted Azure SQL (Managed Identity)
 
-Data-owning apps on App Service use connection string **`SQLAzureConnection`** with `Authentication=Active Directory Managed Identity` ([architecture/security.md](../architecture/security.md), [hosted-deployment.md](hosted-deployment.md)).
+Data-owning apps on App Service use connection string **`SQLAzureConnection`** with `Authentication=Active Directory Managed Identity` ([architecture/security.md](../architecture/security.md), [hosted-deployment.md](hosted-deployment.md)). SHARED-UI `AddBreezeOnSqlIdentityConnection` background-warms that Identity SQL path at process start so interactive `/signin-oidc` does not pay cold first-open / MI latency ([authentication-standard.md](../architecture/identity-and-authentication/authentication-standard.md) § SQL / Managed Identity connection warmup).
 
 **Required (SqlClient 7+ — do not skip):**
 

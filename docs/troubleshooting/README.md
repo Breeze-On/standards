@@ -40,6 +40,7 @@ Related:
 | Article | Summary | Last Validated |
 | --- | --- | --- |
 | [SQLAzureConnection missing or empty](root-causes/sqlazureconnection-missing-or-empty.md) | Missing or empty `SQLAzureConnection` aborts post-login Identity persistence | 2026-12-03 |
+| [Identity SQL connection open blocks `/signin-oidc`](root-causes/identity-sql-connection-open-blocks-signin-oidc.md) | First Identity `SqlConnection.OpenAsync` (MI) dominates `UserLoginUpdate` | 2026-12-11 |
 
 ## Templates
 

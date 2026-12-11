@@ -21,6 +21,7 @@ Concise map of org standards for AI agents. **SSOT remains the linked documents*
 | Environments | Org environment vocabulary | [environments.md](../environments.md) |
 | Hosted deployment | App Service DEV baseline (Basic B1, Always On post-create) / publish profile / GitHub Environment deploy | [hosted-deployment.md](../hosted-deployment.md) |
 | Hosted SQL MI (SqlClient 7+) | **MUST** add `Microsoft.Data.SqlClient.Extensions.Azure` + register `ActiveDirectoryAuthenticationProvider` before SQL open — not optional if using Managed Identity | [hosted-deployment.md](../hosted-deployment.md), [architecture/security.md](../../architecture/security.md) |
+| SQL / MI warmup | **MUST** use SHARED-UI `AddBreezeOnSqlIdentityConnection` (background Identity open at process start) so first `/signin-oidc` does not pay cold MI open | [authentication-standard.md](../../architecture/identity-and-authentication/authentication-standard.md), [hosted-deployment.md](../hosted-deployment.md) |
 
 Before new patterns: read relevant ADRs ([adr.md](../adr.md), [decisions/README.md](../../decisions/README.md)).
 

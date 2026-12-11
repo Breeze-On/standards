@@ -72,6 +72,21 @@ Logout clears BreezeOn **Session State** for that host flow. Logout does **not**
 - No product `DbContext` or repository types inside SHARED-UI.
 - Directory sync, session gate, and photo services also use the same connection factory and authentication options.
 
+## SQL / Managed Identity connection warmup (platform standard)
+
+Hosted apps that register `AddBreezeOnSqlIdentityConnection` (SHARED-UI) **must** warm the Identity `SQLAzureConnection` path at process start so the first interactive `/signin-oidc` does not pay cold `SqlConnection.OpenAsync` / Entra Managed Identity latency inside `UserLoginUpdate` (`LoginSqlOpenMs`).
+
+| Rule | Requirement |
+| --- | --- |
+| Mechanism | SHARED-UI background hosted service registered by `AddBreezeOnSqlIdentityConnection` — open then dispose one connection via `IBoIdentityConnectionFactory` |
+| Host code | No product-specific warmup; registering the platform SQL Identity connection is sufficient |
+| Startup | Warmup runs in the background; host startup must **not** await the multi-second open |
+| Failure | Log and continue — never fail App Service / process start |
+| Auth pipeline | Unchanged — no Identity upsert, Graph photo, or OIDC event changes |
+| Diagnostics | Category `BreezeOn.UI.Authentication.SqlMiWarmup` (`SqlMiWarmupStarted` / `SqlMiWarmupSucceeded` / `SqlMiWarmupFailed` / `SqlMiWarmupCancelled` + `DurationMs`). Keep AuthFlow `LoginSql*Ms` telemetry |
+
+Hosted connection string + MI provider registration remain required per [hosted-deployment.md](../../docs/hosted-deployment.md) and [architecture/security.md](../security.md).
+
 ## Related
 
 - [Customer authentication onboarding](../../runbooks/customer-onboarding-authentication.md)

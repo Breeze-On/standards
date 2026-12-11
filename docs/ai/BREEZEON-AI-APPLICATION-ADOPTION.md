@@ -73,7 +73,7 @@ Success criterion for adoption: a separate application runs on Interactive Serve
 3. **Head assets:** Fluent bundle CSS, `breezeon-ui.css`, and the **seven** core scripts from the host-script inventory SSOT (`bo-sliding-selection.js`, **not** `bo-toggle.js`; no `?v=` cache-bust).
 4. **Nav / Home / titles:** `BoNavPane` + Home hub + per-route localized header titles — see page-development checklist.
 5. **CI:** Sibling Shared UI checkout (EAC DEV workflow pattern) per interim cross-repo contract.
-6. **Hosted SQL (data-owning apps) — checklist (all required):** (a) `SQLAzureConnection` empty in repo `appsettings.json`; (b) App Service connection string + system-assigned MI; (c) grant via [`templates/azure-sql/`](../../templates/azure-sql/); (d) **MUST** add NuGet **`Microsoft.Data.SqlClient.Extensions.Azure`** + register `ActiveDirectoryAuthenticationProvider` before `Migrate`/first SQL open (SqlClient 7+). Procedure: [hosted-deployment.md](../hosted-deployment.md).
+6. **Hosted SQL (data-owning apps) — checklist (all required):** (a) `SQLAzureConnection` empty in repo `appsettings.json`; (b) App Service connection string + system-assigned MI; (c) grant via [`templates/azure-sql/`](../../templates/azure-sql/); (d) **MUST** add NuGet **`Microsoft.Data.SqlClient.Extensions.Azure`** + register `ActiveDirectoryAuthenticationProvider` before `Migrate`/first SQL open (SqlClient 7+); (e) register Identity SQL via SHARED-UI **`AddBreezeOnSqlIdentityConnection`** (includes platform background SQL/MI warmup — no product-specific warmup). Procedure: [hosted-deployment.md](../hosted-deployment.md).
 7. **Registry expectation:** plan to register the app in the EAC-owned `System` catalog (`UniqueCode` = repo name); **mechanics = Future Validation** ([application-model.md](../application-model.md)).
 8. **Docs:** Update product README / README_AI and STANDARDS architecture for the new Shared UI consumer.
 
@@ -111,6 +111,7 @@ Remove when adopting cleanly: default Blazor sidebar/`NavMenu`, Bootstrap-first 
 | Identity vs shell | **Historical EAC lesson:** static AspNet Account SSR and interactive AppShell do not mix well. **Current rule:** use platform Entra OIDC + SHARED-UI auth — do not defer Identity for new apps |
 | EF vs business SQL | EAC keeps SYSADM in `sql/current_model/`; EF `InitialBaseline` only preserves `__EFMigrationsHistory` |
 | SqlClient 7 + MI | `Authentication=Active Directory Managed Identity` needs **`Microsoft.Data.SqlClient.Extensions.Azure`** + provider registration; missing it crash-loops App Service and burns Free F1 into **QuotaExceeded** |
+| SQL / MI warmup | `AddBreezeOnSqlIdentityConnection` background-opens Identity SQL at process start so first `/signin-oidc` does not pay cold `LoginSqlOpenMs` |
 | Docs are part of Done | Landscape must say the app **does** reference Shared UI once true |
 
 ---
