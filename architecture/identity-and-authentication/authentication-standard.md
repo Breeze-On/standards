@@ -87,6 +87,16 @@ Hosted apps that register `AddBreezeOnSqlIdentityConnection` (SHARED-UI) **must*
 
 Hosted connection string + MI provider registration remain required per [hosted-deployment.md](../../docs/hosted-deployment.md) and [architecture/security.md](../security.md).
 
+### SQL / Managed Identity token diagnostics
+
+Data-owning hosts register SqlClient Entra providers via SHARED-UI `BoDiagnosticSqlAuthenticationProvider` wrapping `ActiveDirectoryAuthenticationProvider` (diagnostic only; delegates unchanged). Logger category `BreezeOn.UI.Authentication.SqlMiToken`:
+
+- `SqlMiTokenAcquireStart` / `SqlMiTokenAcquireSucceeded` / `SqlMiTokenAcquireFailed`
+- Failure fields: `StartUtc`, `EndUtc`, `DurationMs`, `FailureKind`, `ConnectionTimeoutSeconds`, `OpenAsyncCancellationSignaled`, exception / inner / deepest types and messages, `ExceptionChain`
+- `FailureKind`: `Timeout` · `Cancellation` · `ManagedIdentityUnavailable` · `IdentityEndpointUnavailable` · `AuthenticationFailure` · `SqlLoginFailure` · `Unknown`
+
+Identity SQL opens also publish `SqlMiConnectionOpenFailed` on the same category when `OpenAsync` throws (includes whether the caller cancellation token was signaled).
+
 ## Related
 
 - [Customer authentication onboarding](../../runbooks/customer-onboarding-authentication.md)
