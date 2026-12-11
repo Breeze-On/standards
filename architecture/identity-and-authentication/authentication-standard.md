@@ -29,8 +29,18 @@ Owner: Architecture
 4. If `Identity.Users.IsEnabled = 0`, **fail sign-in** (no application cookie). Do not write a successful login history row or update `LastLoginUtc`.
 5. When enabled: update informational attributes and `LastLoginUtc`; insert `Identity.UsersLogins` (successful).
 6. Upsert `Identity.Tenants` for claim `tid` (**discover only** — do not set `IsSyncEnabled`).
-7. Best-effort refresh of `Identity.UserPhotos` via Microsoft Graph. Failure must **never** fail sign-in; keep any existing photo.
-8. Establish the authenticated cookie session per [session-management-standard.md](session-management-standard.md).
+7. Establish the authenticated cookie session per [session-management-standard.md](session-management-standard.md). Cookie issuance and the `/signin-oidc` redirect must **not** wait on Microsoft Graph.
+8. Best-effort refresh of `Identity.UserPhotos` via Microsoft Graph runs **after** authentication completes (non-blocking / post-authentication). Failure must **never** fail or delay sign-in; keep any existing photo. Missing photos (e.g. Graph HTTP 404) must not impact login performance.
+
+## Authentication flow diagnostics (Shared-UI)
+
+SHARED-UI emits **diagnostic-only** structured logs for the interactive login pipeline (category `BreezeOn.UI.Authentication.AuthFlow`):
+
+- `AuthFlowCheckpoint` — last-known stage for hang localization
+- `AuthFlowStageStart` / `AuthFlowStageEnd` — per-stage duration and outcome (`Success` / `Failed` / `Cancelled` / `Timeout`)
+- `AuthFlowComplete` — single summary with `CorrelationId`, `UserGUID`, `TenantId`, stage durations, `GraphPhotoBackground`, `Success`
+
+Correlation id is created at `/Account/Login` (or first OIDC redirect) and carried through `/signin-oidc` via authentication properties. Graph / Azure Identity calls during post-auth photo refresh reuse the same correlation via ambient context. Diagnostics must not change authentication behavior, retries, or timeouts.
 
 ## Ongoing session validation
 
