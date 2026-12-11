@@ -33,6 +33,7 @@ Related:
 | Article | Summary |
 | --- | --- |
 | [Provider login succeeds but app session is missing](symptoms/provider-login-succeeds-app-session-missing.md) | Provider completes; app session cookie never established |
+| [Post-MFA `/signin-oidc` delayed before app loads](symptoms/post-mfa-signin-oidc-delayed.md) | MFA succeeds; browser stays on Microsoft redirect 5–10+s while AuthFlow `UserLoginUpdate` dominates |
 
 ## Root causes index
 

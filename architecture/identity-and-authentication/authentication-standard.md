@@ -38,7 +38,19 @@ SHARED-UI emits **diagnostic-only** structured logs for the interactive login pi
 
 - `AuthFlowCheckpoint` — last-known stage for hang localization
 - `AuthFlowStageStart` / `AuthFlowStageEnd` — per-stage duration and outcome (`Success` / `Failed` / `Cancelled` / `Timeout`)
-- `AuthFlowComplete` — single summary with `CorrelationId`, `UserGUID`, `TenantId`, stage durations, `GraphPhotoBackground`, `Success`
+- `AuthFlowComplete` — single summary with `CorrelationId`, `UserGUID`, `TenantId`, stage durations (including login SQL sub-stages `LoginSqlOpenMs` / `LoginSqlBeginTxMs` / `LoginSqlUpsertMs` / `LoginSqlCommitMs`), `GraphPhotoBackground`, `Success`
+
+`UserLoginUpdate` is exclusively `IBoIdentityDirectory.RecordSuccessfulLoginAsync` (SQL Identity upsert). Sub-stages:
+
+| Stage | What it measures |
+| --- | --- |
+| `IdentitySqlConnectionOpen` | `SqlConnection.OpenAsync` (hosted: includes Entra Managed Identity token acquisition when the connection string uses `Authentication=Active Directory Managed Identity`) |
+| `IdentitySqlBeginTransaction` | `BeginTransactionAsync` |
+| `IdentitySqlLoginUpsert` | `Identity.Users` / `Identity.UsersLogins` upsert `ExecuteReaderAsync` |
+| `IdentitySqlCommit` | `CommitAsync` |
+| `IdentitySqlTenantUpsert` | `EnsureTenantAsync` execute (connection open is a second `IdentitySqlConnectionOpen`) |
+
+Login-path SQL sub-durations are snapshotted into `AuthFlowComplete` before `TenantResolution` opens a second connection. No Graph, role resolution, or profile-photo work runs inside `UserLoginUpdate` (photo refresh is post-auth background).
 
 Correlation id is created at `/Account/Login` (or first OIDC redirect) and carried through `/signin-oidc` via authentication properties. Graph / Azure Identity calls during post-auth photo refresh reuse the same correlation via ambient context. Diagnostics must not change authentication behavior, retries, or timeouts.
 
