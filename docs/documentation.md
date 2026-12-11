@@ -207,7 +207,7 @@ This guidance is **advisory and pragmatic**. It does **not** create mandatory re
 | `docs/deviations/` | Approved exceptions to standards (first-class); index: [`deviations/README.md`](deviations/README.md) |
 | `docs/local-development-scripts.md` | Org Local Development Script Standard (`dev-reset.ps1` + `dev-run.ps1`) + Dual-Host Runtime + localhost port registry |
 | `docs/data-portability.md` | File-format standard for JSON import/export (Applications JSON today) |
-| `docs/hosted-deployment.md` | Canonical hosted deploy standard (App Service B1 + Always On DEV baseline, publish profile, GitHub Environments, DEV restart hygiene) |
+| `docs/hosted-deployment.md` | Canonical hosted deploy standard (App Service B1 + Always On DEV baseline, publish profile, GitHub Environments) |
 | `docs/ui/` | Hierarchical UI standards (entry: [`ui/overview.md`](ui/overview.md); page checklist: [`ui/page-development.md`](ui/page-development.md); Example Governance: [`ui/example-governance.md`](ui/example-governance.md)); folders: `foundations/`, `shell/`, `layout/`, `controls/`, `patterns/` |
 | `docs/plans/` | Plan lifecycle only (`in-progress/`, `implemented/`); see [plans/README.md](plans/README.md) |
 | `docs/troubleshooting/` | Symptom / root-cause diagnostic knowledge base; index: [`troubleshooting/README.md`](troubleshooting/README.md) — templates, symptoms, evidence-qualified root causes; Known But Undiagnosed Branches may appear on symptoms until evidence-first |}}

@@ -27,7 +27,7 @@ Until organization-wide standards exist, repositories may implement logging and 
 
 ## Related
 
-- Hosted DEV baseline (Always On, DEV restart): [hosted-deployment.md](hosted-deployment.md)
+- Hosted DEV baseline (Always On): [hosted-deployment.md](hosted-deployment.md)
 - Session operational experience direction: [session-management-standard.md](../architecture/identity-and-authentication/session-management-standard.md)
 - **Lifecycle / startup diagnostics (narrow, in force):** Session & Cache Architecture requires instrumentation of major startup milestones before performance targets — [diagnostics-and-performance.md](../architecture/session-and-cache/diagnostics-and-performance.md) · [ADR-033](../decisions/ADR-033-session-and-cache-architecture.md). That requirement does **not** promote this document out of Deferred for org-wide logging, telemetry, dashboards, or alerting.
 

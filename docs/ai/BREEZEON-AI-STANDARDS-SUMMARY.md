@@ -19,7 +19,7 @@ Concise map of org standards for AI agents. **SSOT remains the linked documents*
 | Process runtime | Two-tier: `Global.Process` (PE) + `{UniqueCode}.Process` extension; `Global.ProcessHistory` decision ledger (PE display-ready GET); create via `CreateProcessAsync`; no app-minted `ProcessGUID`; Save/Submit → history + Process View | [process-runtime](../../architecture/process-runtime/README.md) · [ADR-024](../../decisions/ADR-024-platform-process-root.md) · [ADR-025](../../decisions/ADR-025-process-history.md) · [ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [process-view.md](../ui/patterns/process-view.md) · [process-history.md](../ui/patterns/process-history.md) · [process-persistence.md](../ui/patterns/process-persistence.md) |
 | App shape | Expected application repo contents | [application-model.md](../application-model.md) |
 | Environments | Org environment vocabulary | [environments.md](../environments.md) |
-| Hosted deployment | App Service DEV baseline (Basic B1, Always On post-create, DEV restart hygiene) / publish profile / GitHub Environment deploy | [hosted-deployment.md](../hosted-deployment.md) |
+| Hosted deployment | App Service DEV baseline (Basic B1, Always On post-create) / publish profile / GitHub Environment deploy | [hosted-deployment.md](../hosted-deployment.md) |
 | Hosted SQL MI (SqlClient 7+) | **MUST** add `Microsoft.Data.SqlClient.Extensions.Azure` + register `ActiveDirectoryAuthenticationProvider` before SQL open — not optional if using Managed Identity | [hosted-deployment.md](../hosted-deployment.md), [architecture/security.md](../../architecture/security.md) |
 
 Before new patterns: read relevant ADRs ([adr.md](../adr.md), [decisions/README.md](../../decisions/README.md)).

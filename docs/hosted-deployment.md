@@ -166,7 +166,6 @@ Bump breezeon-system-shared-ui first, then consumer applications, in the **same 
 | Trigger | **`workflow_dispatch` only** — not on push/PR by default |
 | Environment | `environment: DEV` (exact match to GitHub Environment) |
 | Deploy action | `azure/webapps-deploy` (or current org-approved equivalent) using `publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}` |
-| DEV post-deploy restart | Required after successful publish — Kudu `POST /api/app/restart` using the same publish-profile SCM credentials (job fails if restart fails). No extra Azure secrets. |
 | Display name | Workflow `name:` should read clearly as **Deploy DEV** (or Deploy UAT / Deploy PRD) |
 
 Product workflows may include app-specific steps (e.g. checkout a sibling Shared UI repo for `ProjectReference` restore). Which repos/paths to check out are **product metadata**; the **`SHARED_UI_CHECKOUT_TOKEN`** secret name and private-repo token requirement above are part of this standard when that checkout is used.
@@ -198,8 +197,7 @@ After Azure App Service, GitHub Environment, secrets, MI SQL access, and workflo
    - Select **Deploy DEV** (workflow from `deploy-dev.yml`; same pattern for UAT/PRD when those Environments exist).
    - **Run workflow** on the intended branch (usually `main`).
    - Confirm the job uses the matching GitHub Environment (e.g. **`DEV`**) and completes publish + deploy.
-6. **Restart App Service (DEV only)** — after a successful DEV publish, the Deploy DEV workflow **must** restart the App Service via Kudu (`POST https://{app}.scm.azurewebsites.net/api/app/restart`) authenticated with the existing **`AZURE_WEBAPP_PUBLISH_PROFILE`** SCM credentials. Restart failure fails the deployment job. Do **not** apply this convention to UAT/PRD until those environments are standardized. Manual Portal / `az webapp restart` remains acceptable only as an operator recovery path outside the workflow.
-7. **Execute smoke testing** — hit the App Service public URL; confirm sign-in / critical routes as applicable.
+6. **Execute smoke testing** — hit the App Service public URL; confirm sign-in / critical routes as applicable. Manual Portal / `az webapp restart` remains acceptable as an operator recovery path outside the workflow when needed.
 
 ### Ordered migration checklist (minimal)
 
@@ -209,7 +207,7 @@ After Azure App Service, GitHub Environment, secrets, MI SQL access, and workflo
 | 2 | Process Engine `sql/migration_scripts/` | Global deltas when present (non-SSOT) |
 | 3 | Product `sql/migration_scripts/` | UniqueCode schema deltas only |
 
-Apps **without** a business / customer database skip steps 1–4 and follow publish → DEV restart → smoke (Gallery pattern).
+Apps **without** a business / customer database skip steps 1–4 and follow publish → smoke (Gallery pattern).
 
 Failures such as **“No credentials found”** usually mean the workflow’s `environment:` name does not match a GitHub Environment that holds `AZURE_WEBAPP_PUBLISH_PROFILE`, or the secret is missing/empty.
 
@@ -265,7 +263,7 @@ Do not update only a product README or a one-off workflow comment and leave this
 
 **Status: Deferred.**
 
-Deployment reliability matters. Broader deployment standards (beyond today’s publish-profile DEV path, Always On, and DEV restart hygiene) will be formalized in a future operational maturity phase. No redesign in this document until that phase.
+Deployment reliability matters. Broader deployment standards (beyond today’s publish-profile DEV path and Always On) will be formalized in a future operational maturity phase. No redesign in this document until that phase.
 
 ---
 
