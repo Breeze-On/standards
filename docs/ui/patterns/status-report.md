@@ -58,7 +58,9 @@ BoStatusReportPage (SHARED-UI)
     │       Export to Excel (compact slot / Weight≈1; icon DocumentTable Regular) |
     │       spacer empty slots |
     │       Cards/Table BoToggle in compact weighted slot (bo-toggle--comfortable OK only inside that slot)
-    └─ BoSectionSub Data (no icon; IsCollapsible=false)
+    └─ Data (no icon; IsCollapsible=false)
+           Cards: BoSectionSub Data
+           Table: BoGrid owns Data section (Title + Filters HeaderActions)
         └─ Cards XOR Table + shared internal pagination chrome
 ```
 
@@ -73,7 +75,7 @@ Host pages pass definition + query/export delegates. **No** app Razor slots for 
 | Mode | Default | Behavior |
 | --- | --- | --- |
 | **Cards** | **Yes (V1 default)** | Definition-driven `BoStatusReportCardList`; PrimaryFields (no labels, bold) + SecondaryFields (standard read-only with labels); Open icon left |
-| **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` with named **`Columns`** fragment (never bare `BoGridColumn` children); leading empty-header Hug Open column |
+| **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` owns Data section (`Title` / `SectionKey` / non-collapsible) so Filters sits beside Data above the header rule; named **`Columns`** fragment; leading Open column `FilterKind=Action` (empty filter cell) |
 
 **Table composition DoD:** Cards→Table must mount without circuit exception. Table mode must be **fully operational** (initial render, pagination, dynamic page size, Filters, sort, Open, empty state, Cards↔Table transitions, Export while in Table). Copy-source for `Columns`: Gallery Grid / EAC Server grids.
 
@@ -125,12 +127,12 @@ Keyword searches **only** definition-searchable displayed columns: text, read-on
 
 ### Table column filters
 
-- **Table:** `ShowFiltersButton=true` — standard BoGrid Filters button + filter row.
+- **Table:** `ShowFiltersButton=true` — Filters in Data section `HeaderActions` (grid owns section). Filter-row chrome follows [grids.md § Filtering](../controls/grids.md#filtering-lightweight--locked): Open/`Action` empty cell; Date/Number **disabled** typed chrome (not live); Text/People/Lookup interactive **blank** (no `Search...`).
 - **Cards:** **no** Filters button; Keyword / Status / app section filters only.
 
-Type-aware column filtering (text / lookup / date / numeric) is a **BoGrid platform capability**. Status Report **consumes** it; do **not** implement typed filters as Status Report–specific UI. Apps must not build custom filter dialogs.
+Column filtering is a **BoGrid** platform capability. Status Report **consumes** it; do **not** invent Status Report–specific filter dialogs.
 
-Column filters map into `BoQueryRequest.Filters` / `@FiltersJson` with Keyword and section filters. Changing any column filter refreshes and resets to page 1.
+Live column filters (Text/People/Lookup) map into `BoQueryRequest.Filters` / `@FiltersJson` with Keyword and section filters. Changing any live column filter refreshes and resets to page 1.
 
 ## Definition model
 

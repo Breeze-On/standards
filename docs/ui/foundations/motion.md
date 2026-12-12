@@ -201,6 +201,7 @@ SSOT cross-links: [navigation-motion.md](../shell/navigation-motion.md) · [proc
 | Home hub entrance | `--bo-home-entrance-*` (logo 560ms / cards 450ms / ease-out) | Landing-only — [shell.md](../shell/shell.md) |
 | Workflow-success arrival | `--bo-workflow-arrival-*` (400ms / ease-out / scale 0.85) | Process View success redirects only — [process-view.md](../patterns/process-view.md) |
 | Disclosure / expandable | **Disclosure** (`240ms` height + `200ms` opacity) | [expandable-section.md](../layout/expandable-section.md) |
+| Grid Family filter row / filter card | **Disclosure** (`240ms` height + `200ms` opacity) | Expand/collapse from the column-header / separator band via `BoDisclosurePanel` / `.bo-disclosure*`. Reduced-motion: instant. Not app-customizable. [grids.md § Filtering](../controls/grids.md#filtering-lightweight--locked) · [shuffle-card-grid.md](../controls/shuffle-card-grid.md) |
 | `BoClampedPlainText` Read more / Show less | **Disclosure** height timing (`240ms` `ease`); **no opacity** | Subtle vertical slide open/closed in place for both placements (`BlockBelow` read-only `BoTextArea`; `OverlayLastLine` Process History Comments). Reduced-motion: immediate expand/collapse. [forms.md](../controls/forms.md#text-area-botextarea) · [process-history.md](../patterns/process-history.md) |
 | Toast in/out | **Toast in** `220ms` / **Standard** `200ms` out | [overlays.md](../shell/overlays.md) |
 

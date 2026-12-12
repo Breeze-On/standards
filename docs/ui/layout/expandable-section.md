@@ -23,7 +23,7 @@ Do **not** invent custom page expand/collapse. Do **not** use `BoSectionMain`/`B
 
 ## One disclosure engine
 
-`BoExpandableSection` and collapsible Sections share the same underlying engine (`BoDisclosurePanel` + `.bo-disclosure*`):
+`BoExpandableSection` and collapsible Sections share the same underlying engine (`BoDisclosurePanel` + `.bo-disclosure*`). Grid Family filter-row / filter-card open-close **reuses the same timings and panel classes** (no chevron chrome — Filters stays in section HeaderActions) — [grids.md § Filtering](../controls/grids.md#filtering-lightweight--locked):
 
 - WAI-ARIA disclosure (`aria-expanded`, `aria-controls`, button + region)
 - Height animation (`grid-template-rows` 0fr → 1fr) + opacity fade

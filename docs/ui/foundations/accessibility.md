@@ -20,7 +20,7 @@ Current reality only.
 | Activation | Native `<button>` / link semantics: Enter / Space activate |
 | Dialog | Enter = primary (when configured), Escape = close, focus moves in on open and is restored on close ([overlays.md](../shell/overlays.md)) |
 | Popups | Open Drop-Down / Date / People Picker consume Escape first |
-| Grid | Sortable headers are focusable (`tabindex="0"`) with `aria-sort`; Nested View Left / Right expand / collapse; Add New moves focus to the first editable field ([grids.md](../controls/grids.md)) |
+| Grid | Sortable headers are focusable (`tabindex="0"`) with `aria-sort`; Nested View Left / Right expand / collapse; Add New moves focus to the first editable field; Filters toggle uses `aria-pressed` / `aria-controls` and returns focus to Filters when the filter disclosure collapses ([grids.md](../controls/grids.md)) |
 | Shuffle reorder | Keyboard reorder is **not shipped** (Future Validation FV-004); handle remains pointer-driven |
 
 ## Focus (Tier 1 for visibility; Tier 2 for the ring token)

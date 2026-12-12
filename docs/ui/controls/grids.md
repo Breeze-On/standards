@@ -142,10 +142,11 @@ The library **never** talks to SQL or application repositories.
 | `IsPagination` | Default **false** (Nested View: pages **root** cache rows only) |
 | `StartIndex` / `StartIndexChanged` | 0-based offset into the **filtered then sorted** working set (when paginating; Client mode) |
 | `PaginationSize` / `PaginationSizeChanged` | Page size (default **5**). `PaginationSizeChanged` is part of the public bind surface (`@bind-PaginationSize`); raised when the grid **clamps** an invalid size (e.g. &lt; 1 → 1), not on every render |
-| `ShowFiltersButton` | Default **false**. When true, shows Filters toolbar button that toggles the column filter row (ignored in NestedView) |
+| `ShowFiltersButton` | Default **false**. When true, shows Filters in section HeaderActions (requires `Title` / `IconContent`; ignored in NestedView) |
 | `ColumnFilters` / `ColumnFiltersChanged` | Optional controlled filter terms keyed by `FieldKey` (primarily Server hosts → `BoQueryFilter` Contains) |
 | `EnableHorizontalScroll` | Default **false**. When true, wide tables may scroll horizontally |
-| `Columns` | Child `BoGridColumn<TItem>` definitions |
+| `Columns` | **Required** named fragment for `BoGridColumn<TItem>` definitions. **Anti-pattern:** bare `<BoGrid><BoGridColumn/></BoGrid>` (implicit `ChildContent`) — illegal; circuit fails or throw-only diagnostic. Copy-source: Gallery → Components → Grid. Same rule for `BoShuffleCardGrid` + `BoShuffleCardGridColumn`. |
+| `ChildContent` | **Not supported** for column composition. Parameter exists only as a throw-only diagnostic when bare children are supplied — never renders columns. |
 | `ChildRowsHaveDifferentColumns` | Nested View only. Default **false** (same columns / indented tree). **true** → expanded parents render `ChildGridTemplate` |
 | `DefaultExpansionState` | Nested View only. `Collapsed` (default) or `Expanded` — seeds initial expand set; then per-node toggles own state |
 | `NestedExpandedSeedKeys` | Nested View only. When non-null, reseeds from these node keys instead of `DefaultExpansionState` (path-minimal keyword expand) |
@@ -223,7 +224,7 @@ Changing a column's `Title`, `FieldKey`, `Required`, `Align`, `Width`, `WidthPer
 - **Header / aggregate separators:** soft-fade 1px gradient under headers and above the aggregate footer using `--bo-color-card-container-border` (same token family as row hairlines; soft edge fade, reduced opacity). Transparent header band (no fill). Same tokens for editable and read-only.
 - **Section rule:** standard section header rule **remains** when a section hosts a grid.
 - **Column width:** `table-layout: fixed` + `<colgroup>`; Flex = `100%/n`; Compact ≈12%; action Hug = CSS `--bo-grid-action-col-width` (default `4.75rem`; never `1px` — that clips Edit/Delete). Flex `%` + rem action together fill the table; avoid `calc()` on `<col>`. Table **always 100%** of container.
-- **Header actions:** when the grid owns a section and toolbar is shown: `Title [Add New] [Save] [Filters]` on one line (no dash; Filters only when `ShowFiltersButton`); buttons ~**16px** height, **equal width** (widest label / locale-safe); Add New = **primary** fill; Save / Filters = **secondary**; Filters is **rightmost** (variant hierarchy and ordering: [button.md](button.md); these are section `HeaderActions`, not the [Actions area](../patterns/actions-area.md)). Soft elevation. Extra header/body air only when the section has `HeaderActions` (`bo-section--with-header-actions`) — **not** on ancestor sections that merely nest a grid.
+- **Header actions:** when the grid owns a section and toolbar is shown: `Title [Add New] [Save] [Filters]` on one line (no dash; Filters only when `ShowFiltersButton`); buttons ~**16px** height, **equal width** (widest label / locale-safe); Add New = **primary** fill; Save / Filters = **secondary**; Filters is **rightmost** (variant hierarchy and ordering: [button.md](button.md); these are section `HeaderActions`, not the [Actions area](../patterns/actions-area.md)). Soft elevation. Extra header/body air only when the section has `HeaderActions` (`bo-section--with-header-actions`) — **not** on ancestor sections that merely nest a grid. **`ShowFiltersButton` requires section ownership** (`Title` or `IconContent`); untitled embeds throw — Filters must never sit in an in-grid toolbar under the header rule.
 - **Column header row:** tight padding; labels sit close to the header divider.
 - **Display overflow:** single-line ellipsis; hover `title` = full value when truncated (`bo-grid.js`); click expands that cell only (overlay); click elsewhere collapses. Edit cells are not truncated. Columns with `AllowDisplayExpand=false` + `MultilineDisplay=true` opt out of overlay expand and grow the row in-flow (host-owned Read more).
 - **Row separators:** inset hairlines only — never enclose cells. No vertical column lines.
@@ -276,22 +277,24 @@ Default off (`IsPagination = false`). When on:
 
 ## Filtering (lightweight — locked)
 
-Grid Family capability for administration, troubleshooting, data entry, and locating rows. Shared helper: `BoGridFamilyFilter` (contains + AND). Same mental model on [Shuffle Card](shuffle-card-grid.md).
+Grid Family capability for administration, troubleshooting, data entry, and locating rows. Shared helper: `BoGridFamilyFilter` (contains + AND). Same mental model on [Shuffle Card](shuffle-card-grid.md). **Apps do not re-decide filter-row chrome or Filters button placement.**
 
 | Rule | Standard |
 | --- | --- |
 | Opt-in button | `ShowFiltersButton` (default **false**). Gallery demos set **true**. NestedView ignores it (use host keyword + `BoNestedViewKeywordFilter`) |
+| Filters button placement | **Required:** grid owns the section (`Title` or `IconContent`) so Filters sits in section `HeaderActions` beside the title, **above** the header horizontal rule. Untitled + `ShowFiltersButton` is **illegal** (runtime throw). Toolbar order: **Add New \| Save \| Filters** (Filters rightmost). Shuffle Card: host places Filters in section `HeaderActions` (same visual rule). |
 | Toggle | Filters button shows/hides the filter row; hiding does **not** clear terms. State is **component-instance only** (no cookie / cross-navigation persistence) |
-| Filter row | Second header row of `BoTextField` **below** the header separator line (Column headers → separator → filter row → data). **Every data column** gets a `BoTextField` (same size/spacing/alignment) — filterable columns are editable; columns without `FilterText` render **disabled** (standard disabled chrome) so the row has no visual holes. Placeholder **`Grid_Filter_Placeholder`** (`Search...`). Debounce **300** ms. `ShowClearButton` on filterable fields only. Compact vertical spacing (**4px** margin above/below each filter field). No Apply button. Toolbar order: **Add New \| Save \| Filters** (Filters rightmost) |
-| Select All placement | Select All checkbox stays on the **column-header** row (selection column). Filter row uses an empty selection spacer only — filtering controls only |
-| Column opt-in | `BoGridColumn.FilterText` (`Func<TItem, string?>`) — when set with a `FieldKey`, the column is filterable. Match against the **displayed** string the user sees |
-| Match | Case-insensitive **contains** only; multiple active columns AND together. No operators, builders, regex, or saved filters |
+| Filter-row disclosure motion | **Disclosure** tier ([motion.md](../foundations/motion.md)): `240ms` height (`grid-template-rows` 0fr↔1fr) + `200ms` opacity via shared `.bo-disclosure*` / `BoDisclosurePanel`. Perceived origin = **column-header / separator band** (not the Filters button). DOM **retained** when collapsed (`inert` / `aria-hidden`). `prefers-reduced-motion: reduce` → instant. Closing returns focus to the Filters control. **Not** app-customizable. Same lock on Shuffle filter card. |
+| Filter row | Second header row **below** the header separator (Column headers → separator → filter row → data). Compact **4px** vertical margin on filter fields. Debounce **300** ms on live text filters. `ShowClearButton` on interactive fields only. No Apply button. **No** `Search...` / `Grid_Filter_Placeholder` — blank interactive controls (`SuppressPlaceholder`). |
+| Filter-row chrome matrix | **Action / icon** (`BoGridColumnFilterKind.Action` or built-in actions/selection tracks): **empty** cell — no control, no disabled box. **Date / Number** kinds: **disabled** typed control (`BoDateField` / `BoNumberField`); no placeholder/hint; **never** live column filters. **Text / People / Lookup** (filterable): interactive blank control. Other non-filterable data tracks: disabled blank text chrome (alignment). |
+| Select All placement | Select All checkbox stays on the **column-header** row (selection column). Filter row uses an empty selection spacer only |
+| Column opt-in | Live filters: `FilterKind` Text/People/Lookup and/or `FilterText` + `FieldKey`. Date/Number/Action kinds never emit query filters. Match against the **displayed** string for Client contains |
+| Match | Case-insensitive **contains** only (Text/People); Lookup Equals/In via Server mapping. Multiple active columns AND together. No operators, builders, regex, or saved filters |
 | Pipeline (Client) | Data source → **Filters** → Sorting → Pagination → Display |
 | Uncommitted / editing | `IsNew` rows always remain visible; Row Edit keeps the row being edited visible |
-| Select All | When filters are active, Select All targets the **filtered working set**. The Select All checkbox is **always on the column-header row** (selection column) — never on the filter row, even while the filter row is visible (see *Select All placement* above) |
-| Server `QueryMode` | Do **not** filter the current page client-side. Bind `ColumnFilters` / `ColumnFiltersChanged`; host maps to `BoQueryFilter` on `BoQueryRequest` / `@FiltersJson` |
-| Non-text columns (legacy text-only row) | When only `FilterText` is supplied, Number / Boolean / Date / DateTime / Action without filter metadata still show a **disabled** filter `BoTextField`. People / DDL / Lookup / Badge / Metadata participate when the host supplies resolved display text. Action / selection chrome columns stay empty (not data columns) |
-| Type-aware filter row (platform) | When column **filter kind / DataType** is supplied, the filter row renders the matching control (text → Contains; dropdown/lookup → Equals/In; date → Equals; numeric → Equals). This is a **BoGrid** capability — consumers such as [Status Report](../patterns/status-report.md) reuse it; do **not** invent Status Report–specific filter dialogs |
+| Select All | When filters are active, Select All targets the **filtered working set**. Checkbox always on the **column-header** row |
+| Server `QueryMode` | Do **not** filter the current page client-side. Bind `ColumnFilters` / `ColumnFiltersChanged`; host maps live kinds only via `BoGridColumnFilterMapping.ToQueryFilter` |
+| Type-aware filter row (platform) | `BoGridColumn.FilterKind` drives chrome + live eligibility. Consumers such as [Status Report](../patterns/status-report.md) reuse it; do **not** invent Status Report–specific filter dialogs |
 
 ## Row Edit (locked)
 

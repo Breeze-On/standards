@@ -167,8 +167,8 @@ Contract: [status-report.md](patterns/status-report.md) · [page-archetypes.md](
 - [ ] Host SHARED-UI **`BoStatusReportPage`** with **`BoStatusReportDefinition`** — do **not** fork hierarchy, Actions, toggle, pagination, export, Open, or card/table chrome.
 - [ ] `IBoPageLifecycle` on arrival; footer **off**; route `/status-report`; AuthZ/`REPORT` visibility parity with Home/nav.
 - [ ] Sections **non-collapsible**; Filters icon `Filter` Regular; Report icon `DataBarVertical` Filled; page nav icon remains `Dashboard`.
-- [ ] Default display mode **Cards**; Cards page size fixed **5**; Cards/Table share **internal** pagination chrome (no public `BoPager`); Table uses `BoGrid` ReadOnly + Server + `ShowFiltersButton` with named **`Columns`** fragment (Cards: no Filters button).
-- [ ] Table mode **fully operational** after host: render, pagination, dynamic page size, Filters, sort, Open, empty, Cards↔Table, Export-in-Table — not merely “no crash.”
+- [ ] Default display mode **Cards**; Cards page size fixed **5**; Cards/Table share **internal** pagination chrome (no public `BoPager`); Table `BoGrid` owns Data section + `ShowFiltersButton` + named **`Columns`** (Cards: outer Data `BoSectionSub`, no Filters button).
+- [ ] Table mode **fully operational** after host: render, pagination, dynamic page size, Filters beside Data title, sort, Open, empty, Cards↔Table, Export-in-Table — not merely “no crash.”
 - [ ] Actions: Export + Cards/Table toggle on one compact weighted `BoRow`; `BoToggle` uses `SelectedToggleKey`/`ToggleRequested` only (never `Value`).
 - [ ] Product `{AppSchema}.P_GET_StatusReport` (Filter → Sort → Page); keyword + section + column filters; Open Process View in **new tab** (`AE` + `PGUID`).
 - [ ] Excel export via SHARED-UI — all filtered rows; `DocumentTable` icon; filename `Status Report - {AppName} - {UserLocalDate}.xlsx`; worksheet `Data`.
@@ -251,7 +251,7 @@ When the page includes a data grid:
 - [ ] **Anti-pattern (refuse):** do **not** implement editable multi-row tabular collections as `@for` + `BoRow` (+ Add/Remove-last / host total strips). That is not Grid Family — use `BoGrid` InlineEdit or RowEdit ([grids.md § Product adoption](controls/grids.md#product-adoption-locked)).
 - [ ] Uses **`BoGrid`** / **`BoGridColumn`** / **`BoGridCache`** — [grids.md](controls/grids.md).
 - [ ] Column definitions use the named **`Columns`** fragment only (never bare children / implicit `ChildContent`). Same for `BoShuffleCardGrid`.
-- [ ] Lightweight column filters (optional): set `ShowFiltersButton` when needed; supply `FilterText` with the **displayed** string for textual columns; Client pipeline Filter → Sort → Page; Server hosts bind `ColumnFilters` → `BoQueryFilter` Contains — [grids.md § Filtering](controls/grids.md#filtering-lightweight--locked).
+- [ ] Lightweight column filters (optional): `ShowFiltersButton` only when the grid **owns** the section (`Title` / `IconContent`); filter-row chrome matrix (Action empty; Date/Number disabled blank; interactive blank); Client Filter → Sort → Page; Server bind `ColumnFilters` → live kinds only — [grids.md § Filtering](controls/grids.md#filtering-lightweight--locked).
 - [ ] Treats the grid as a **section-level** surface (not a `BoRow` child; not Section → Row → Field for the grid body).
 - [ ] If multi-select is needed: `EnableSelection` (flat: Select All on the **column-header** row; scope = the **filtered working set** when column filters are active, otherwise all cache rows; Server mode = current page; Nested Scenario 1: `SelectedNodeKeys` + cascade select/expand) — [grids.md](controls/grids.md#row-selection), [selection-and-navigation.md](controls/selection-and-navigation.md#grid-selection-brief).
 - [ ] Binds a typed cache with **`CacheId`**; rows expose **`CacheRowId`** + nullable **`PrimaryKey`**.
