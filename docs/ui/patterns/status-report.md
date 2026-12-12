@@ -7,11 +7,11 @@ Related: [page-archetypes.md](page-archetypes.md) · [query-driven-retrieval.md]
 
 ## Purpose
 
-Cross-application **browse / search / open** surface for Process records. Status Report is a **locked specialization of the List archetype** for normal business applications (QCR, INV, future). It does **not** apply to EAC, SHARED-UI (as product), or ENGINE applications.
+Cross-application **browse / search / open** surface for Process records. Status Report is a **locked specialization of the List archetype** for **Default-IA Product Applications** (QCR, INV, future App #N with default process IA). It does **not** apply to the Platform Admin Application (EAC), the SHARED-UI Gallery Host, Shared Libraries, or Process Engine hosts.
 
 ## Mandatory platform pattern
 
-Status Report is a **mandatory BreezeOn platform pattern** for normal applications that include default IA (unless requirements explicitly exclude it). Emerging Status Report standards apply to all in-scope applications by default.
+Status Report is a **mandatory BreezeOn platform pattern** for **Default-IA Product Applications** (unless requirements explicitly exclude it). Status Report standards apply to all in-scope Default-IA Product Applications by default.
 
 Applications **must** host SHARED-UI `BoStatusReportPage` with a `BoStatusReportDefinition`. Applications **must not** invent alternate Status Report page hierarchies, action placement, toggle design, pagination behavior, export behavior, Open Process behavior, card styling, typography, spacing, colors, read-only field rendering, or table styling.
 
@@ -73,7 +73,9 @@ Host pages pass definition + query/export delegates. **No** app Razor slots for 
 | Mode | Default | Behavior |
 | --- | --- | --- |
 | **Cards** | **Yes (V1 default)** | Definition-driven `BoStatusReportCardList`; PrimaryFields (no labels, bold) + SecondaryFields (standard read-only with labels); Open icon left |
-| **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode`; leading empty-header Hug Open column |
+| **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` with named **`Columns`** fragment (never bare `BoGridColumn` children); leading empty-header Hug Open column |
+
+**Table composition DoD:** Cards→Table must mount without circuit exception. Table mode must be **fully operational** (initial render, pagination, dynamic page size, Filters, sort, Open, empty state, Cards↔Table transitions, Export while in Table). Copy-source for `Columns`: Gallery Grid / EAC Server grids.
 
 **Cards-first rationale:** primary job is find-and-open Process records; card layout centers Open + Request Number; aligns with Process History’s non-table default for process-centric browsing.
 
@@ -213,4 +215,8 @@ When Status Report panel hierarchy, labels, display behavior, or related message
 
 ## Gallery / examples
 
-Gallery Status Report golden harness (SHARED-UI) demonstrates definition + mocked server page + Table Filters on / Cards Filters off / 5 cards per page + Cards↔Table mode switch + shared pagination chrome parity. STANDARDS win on conflict — [example-governance.md](../example-governance.md).
+Gallery Status Report golden harness (SHARED-UI) demonstrates definition + mocked server page + Table Filters on / Cards Filters off / 5 cards per page + Cards↔Table mode switch (Table must mount without circuit exception; `BoGrid` uses named `Columns`) + shared pagination chrome parity. STANDARDS win on conflict — [example-governance.md](../example-governance.md).
+
+## Lesson learned — UI Smoke Layer 1 (informational)
+
+Invalid `BoGrid` composition (bare `BoGridColumn` as ChildContent) caused a Cards→Table circuit termination that compile-time checks missed. That class of failure (route open, mode switch, render/startup exception) is what **UI Smoke Layer 1** is intended to detect. Do **not** expand Layer 1 into Status Report workflow assertions — record the connection as a lesson learned only.

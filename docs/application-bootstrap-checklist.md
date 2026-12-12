@@ -235,18 +235,18 @@ Platform owns lifecycle **rules**; applications declare applicability + defaults
 - [ ] Loaded-record mid-session exclude clears working model immediately; reactivation does not restore previously loaded values
 - [ ] Mandatory exclusion lifecycle tests exist ([testing.md](testing.md) § Business exclusion lifecycle)
 
-## UI Smoke Layer 1 (mandatory for new product apps)
+## UI Smoke Layer 1 (mandatory for product applications that ship UI)
 
-SSOT: [testing.md](testing.md) § UI Smoke Layer 1 · [ADR-034](../decisions/ADR-034-smoke-test-auth-harness.md). Established platform standard — mandatory for new product apps.
+SSOT: [testing.md](testing.md) § UI Smoke Layer 1 · [ADR-034](../decisions/ADR-034-smoke-test-auth-harness.md). Established platform standard — **mandatory for every BreezeOn product application that ships UI**. This checklist is the **product application** readiness path (TestAuth + Smoke Test User). The **SHARED-UI Gallery Host** is required under the same Layer 1 standard but uses the separate Gallery readiness checklist in [testing.md](testing.md) (unauthenticated route list; no TestAuth / Smoke Test User).
 
 - [ ] UI Smoke Layer 1 suite exists (`WebApplicationFactory` + EnvironmentName `SmokeTest` + SHARED-UI TestAuth)
 - [ ] Page-catalog routes covered (documented exclusions only for parameterized fixtures / heavy-init pages awaiting stubs)
 - [ ] Pass criteria: host starts; route returns success; no unhandled render/`blazor-error` chrome in response
-- [ ] TestAuth only via `AddBreezeOnSmokeTestAuthentication` (never hosted DEV/UAT/PRD; never product normal `Program` path)
+- [ ] TestAuth only via `AddBreezeOnSmokeTestAuthentication` (never hosted DEV/UAT/PRD; never product non-smoke `Program` path)
 - [ ] Platform **Smoke Test User** provisioned automatically via local/test seed (`UpsertSmokeTestUser.sql` + ADMIN membership UPN `smoke.test@breezeon.local`) — no manual developer action; never hosted DEV/UAT/PRD
 - [ ] Smoke Test User assigned to application **ADMIN** group (AttributeCode `ADMIN`; EAC: `GLOBAL-SYSTEM-ADMINISTRATORS`)
-- [ ] Readiness checklist complete ([testing.md](testing.md) § Readiness checklist): Smoke Test User, ADMIN membership, TestAuth, seed data, Application Context/setup, route coverage, suite green
-- [ ] Local `dotnet test` includes the smoke suite
+- [ ] Product readiness checklist complete ([testing.md](testing.md) § Readiness checklist — product applications): Smoke Test User, ADMIN membership, TestAuth, seed data, Application Context/setup, route coverage, suite green
+- [ ] Local `dotnet test` includes the smoke suite (mandatory enforcement; CI PR gates remain optional per app after stability)
 
 ---
 

@@ -5,7 +5,7 @@ Owner: Engineering
 
 Current conventions for portable payloads used to import and export application registry data, Application Configuration (JSON), and Data Entity Values (Excel) owned by EAC.
 
-**Not in this AA:** Status Report Excel export for normal applications is a **platform list/report export** (`BoExcelExport`, filename `Status Report - {AppName} - {UserLocalDate}.xlsx`) — [status-report.md](ui/patterns/status-report.md). It is **not** EAC data-portability / ADR-018.
+**Not in this AA:** Status Report Excel export for **Default-IA Product Applications** is a **platform list/report export** (`BoExcelExport`, filename `Status Report - {AppName} - {UserLocalDate}.xlsx`) — [status-report.md](ui/patterns/status-report.md). It is **not** EAC data-portability / ADR-018.
 
 ## Kind catalog (semantic families)
 

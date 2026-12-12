@@ -13,7 +13,7 @@ Current reality only. Every archetype lives inside `BoAppShell` (Option B) with 
 | --- | --- |
 | The landing hub of the application | [Home](#home) |
 | Browse / search / maintain a dataset | [List](#list) |
-| Cross-app Process status browse (normal apps) | [Status Report](#status-report) (locked List specialization) |
+| Cross-app Process status browse (Default-IA Product Applications) | [Status Report](#status-report) (locked List specialization) |
 | View or edit one record or one set of settings | [Detail / Edit](#detail--edit) |
 | Read-only terminal process after Save/Submit | [Process View](#process-view) |
 | A large multi-section configuration experience (10–30 sections) | [Workspace](#workspace) |
@@ -63,7 +63,7 @@ Gallery: Components → Other → Grid. EAC reference: Applications, Users Secur
 
 ## Status Report
 
-Locked List specialization for **Process** browse/search/open on normal business applications. Host SHARED-UI `BoStatusReportPage` + `BoStatusReportDefinition`. Apps customize columns, card FieldKeys, and extra section filters only.
+Locked List specialization for **Process** browse/search/open on **Default-IA Product Applications**. Host SHARED-UI `BoStatusReportPage` + `BoStatusReportDefinition`. Apps customize columns, card FieldKeys, and extra section filters only.
 
 ```text
 BoStatusReportPage

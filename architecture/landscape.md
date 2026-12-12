@@ -118,7 +118,7 @@ Hosted **DEV** infrastructure documented today (GitHub Environment name: **`DEV`
 | Azure SQL database (shared DEV catalog) | `BreezeOnDV` |
 | EAC / INV App DB auth | System-assigned Managed Identity |
 
-`BreezeOn.UI` remains a library consumed by product apps; the Gallery is also hosted on DEV for shared UI smoke.
+`BreezeOn.UI` remains a library consumed by product apps; the Gallery Host is also hosted on DEV for shared UI operator/demo checks. That hosted URL check is **operator smoke**, not UI Smoke Layer 1 — [testing.md](../docs/testing.md) § UI Smoke Layer 1.
 
 Detail: [eac.md](eac.md), [environments.md](../docs/environments.md).
 

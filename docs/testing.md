@@ -76,9 +76,11 @@ Shared UI: `IsHidden` does not auto-clear binds — hosts execute platform lifec
 
 **Authority (SSOT):** this section · [ADR-034](../decisions/ADR-034-smoke-test-auth-harness.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § UI Smoke Layer 1 · [planning-and-development-agents.md](ai/planning-and-development-agents.md).
 
-**Status:** **Established platform standard.** Implemented, documented, and enforced. **Mandatory for every new BreezeOn product application.** Existing apps that ship UI must complete adoption (QCR, INV, and EAC local suites are in place). Reference implementations: product `tests/.../Smoke/` (e.g. QCR).
+**Status:** **Established platform standard.** Implemented, documented, and enforced (local `dotnet test` suite). **Mandatory for every BreezeOn product application that ships UI.** Current product adoption: QCR, INV, and EAC. The **SHARED-UI Gallery Host** is required under this standard via an unauthenticated explicit route-list suite (no TestAuth; not a product application). Reference implementations: product `tests/.../Smoke/` (e.g. QCR); Gallery `tests/BreezeOn.UI.Tests/Smoke/GalleryUiSmokeLayer1Tests.cs`.
 
-**Layer boundary (locked):** UI Smoke Layer 1 answers only — *Can the application page successfully open and render through normal BreezeOn security paths?* It does **not** cover workflows, Submit, business-process validation, role/security permutations, full Playwright matrices, or E2E testing. Broader automated testing layers (if defined later) are separate standards.
+Host classification: [glossary.md](glossary.md) (Product Application · Default-IA Product Application · Platform Admin Application · SHARED-UI Gallery Host · Shared Library).
+
+**Layer boundary (locked):** UI Smoke Layer 1 answers only — *Can the application page successfully open and render?* For product applications, that means through normal BreezeOn security paths (AuthZ / RLS / AE / page security remain on). For the Gallery Host, that means unauthenticated page-open of the explicit route list (Gallery does not demonstrate product auth). It does **not** cover workflows, Submit, business-process validation, role/security permutations, full Playwright matrices, or E2E testing. Broader automated testing layers (if defined later) are separate standards.
 
 ### Objective
 
@@ -94,20 +96,32 @@ Validate that major application pages can successfully open/render. Detect page-
 
 ### Coverage
 
-- **Primary source:** product `BoPageDefinition` page catalog routes.
-- **Minimum for normal default-IA apps:** `/`, `/new-request`, `/status-report`, `/my-tasks`, plus Process View when in IA; Select Context / Application Error when catalogued.
+- **Primary source (product applications):** `BoPageDefinition` page catalog routes.
+- **Minimum for Default-IA Product Applications:** `/`, `/new-request`, `/status-report`, `/my-tasks`, plus Process View when in IA; Select Context / Application Error when catalogued.
 - **Parameterized routes:** one fixture deep-link per family, or documented exclusion until a fixture exists.
-- **EAC / Gallery:** catalog-driven (EAC) or explicit Gallery route list (Gallery has no page catalog). Gallery unauthenticated route-list smoke remains an adoption item where not yet present.
+- **Platform Admin Application (EAC):** catalog-driven (admin catalog / GSA shape).
+- **SHARED-UI Gallery Host:** explicit left-nav route list (no page catalog). Unauthenticated; no TestAuth; no Smoke Test User. Suite is **current** — not an adoption item.
+
+#### Gallery route list (current)
+
+| Include | Exclude |
+| --- | --- |
+| `/`, `/components`, `/theme`, `/golden-harnesses` | `/text-field`, `/text-area` (client redirects after render) |
+| | In-page Components tabs, Other-panel demos, Golden Harness scenarios (not separate routes) |
+| | `/Error`, `/not-found` (unless explicitly added later) |
+
+**Gallery route-list maintenance:** when Gallery left-nav destinations are added, removed, or renamed, update `GalleryUiSmokeLayer1Tests` and this table in the **same change set**. Product page-catalog route changes continue to update the product smoke list in the same change set.
 
 ### Tooling and auth
 
-- Test-hosted Blazor Interactive Server app via `WebApplicationFactory` (EnvironmentName `SmokeTest`). Authenticated TestServer page-open asserts are the implemented default; browser Playwright against Kestrel remains optional hardening within the same Layer 1 pass criteria — not a separate product testing layer.
-- Platform **TestAuth** (`AddBreezeOnSmokeTestAuthentication`, SHARED-UI-owned) for authenticated product smoke — smoke-harness only; interactive local login remains real OIDC. Product `Program.cs` must not enable TestAuth for normal hosts; SmokeTest host skips OIDC registration.
+- Test-hosted Blazor Interactive Server app via `WebApplicationFactory` (EnvironmentName `SmokeTest`). Authenticated TestServer page-open asserts are the implemented default for **product applications**; browser Playwright against Kestrel remains optional hardening within the same Layer 1 pass criteria — not a separate product testing layer.
+- Platform **TestAuth** (`AddBreezeOnSmokeTestAuthentication`, SHARED-UI-owned) for authenticated **product** smoke — smoke-harness only; interactive local login remains real OIDC. Product `Program.cs` must not enable TestAuth for non-smoke host paths; SmokeTest host skips OIDC registration.
+- **Gallery Host:** unauthenticated `WebApplicationFactory` under `SmokeTest` — **do not** register TestAuth or provision Smoke Test User.
 - **TestAuth hardening (critical):** impossible to accidentally enable in hosted DEV/UAT/PRD — multi-guardrail (`SmokeTest` env name, no `WEBSITE_*`, deny `BREEZEON_HOSTED_ENVIRONMENT` DEV/UAT/PRD, code `ConfirmSmokeHarnessOnly`, separate API, startup fail-fast). Guard unit tests in SHARED-UI `BoSmokeTestAuthGuardTests`.
 
-### Smoke Test User (platform-standard)
+### Smoke Test User (platform-standard — product applications)
 
-Platform **Smoke Test User** (`BoSmokeTestUserDefaults` / UPN `smoke.test@breezeon.local`) is used exclusively by UI Smoke Layer 1 automation.
+Platform **Smoke Test User** (`BoSmokeTestUserDefaults` / UPN `smoke.test@breezeon.local`) is used by UI Smoke Layer 1 automation for **product applications** only (not Gallery).
 
 | Rule | Requirement |
 | --- | --- |
@@ -119,7 +133,9 @@ Platform **Smoke Test User** (`BoSmokeTestUserDefaults` / UPN `smoke.test@breeze
 
 Layer 1 validates page-open behavior, not role permutations — ADMIN/GSA membership avoids false failures from incomplete permissions while keeping AuthZ/RLS/AE on the normal path.
 
-### Readiness checklist (required before claiming UI Smoke Layer 1 compliance)
+### Readiness checklist — product applications
+
+Required before claiming UI Smoke Layer 1 compliance for a **product application**:
 
 - [ ] Smoke Test User exists (`Identity.Users` for `smoke.test@breezeon.local` / `BoSmokeTestUserDefaults`)
 - [ ] Smoke Test User is assigned to the application ADMIN group (AttributeCode `ADMIN`; EAC: `GLOBAL-SYSTEM-ADMINISTRATORS`)
@@ -129,27 +145,37 @@ Layer 1 validates page-open behavior, not role permutations — ADMIN/GSA member
 - [ ] Route coverage configuration exists (page catalog / documented exclusions)
 - [ ] Smoke suite executes successfully (`dotnet test` smoke project)
 
+### Readiness checklist — SHARED-UI Gallery Host
+
+Required before claiming UI Smoke Layer 1 compliance for the **Gallery Host** (do **not** apply the product Identity / TestAuth checklist):
+
+- [ ] Explicit route list matches Gallery left-nav destinations (`/`, `/components`, `/theme`, `/golden-harnesses`)
+- [ ] Suite runs under EnvironmentName `SmokeTest` **without** TestAuth
+- [ ] Documented exclusions remain current (redirects, in-page tabs/scenarios, error pages as listed above)
+- [ ] Smoke suite executes successfully (`dotnet test` — filter `GalleryUiSmokeLayer1Tests`)
+- [ ] SHARED-UI `README` / `README_AI` describe the Gallery Layer 1 suite as current reality
+
 ### Enforcement (locked)
 
 | Stage | Rule |
 | --- | --- |
-| Local | UI Smoke Layer 1 must pass via `dotnet test` for merge readiness on apps that include the suite (required for all new product apps). |
-| CI PR gate | Optional per app after the local suite is stable; not a substitute for the local suite requirement. |
-| Bootstrap | Required for **new** product apps — [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § UI Smoke Layer 1 (includes Smoke Test User readiness). |
-| Planning / Development agents | Plans and Build Locally must include Smoke Test User + ADMIN seed + readiness checklist — [planning-and-development-agents.md](ai/planning-and-development-agents.md). |
+| Local | **Mandatory** enforcement mechanism: UI Smoke Layer 1 must pass via `dotnet test` for merge readiness on every product application that ships UI and on the SHARED-UI Gallery Host. |
+| CI PR gate | Optional per app after the local suite is stable; not a substitute for the local suite requirement. Org does **not** mandate CI PR gates. |
+| Bootstrap | Required for product applications — [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § UI Smoke Layer 1 (product readiness; Smoke Test User). Gallery uses the Gallery readiness checklist above. |
+| Planning / Development agents | Product plans and Build Locally must include Smoke Test User + ADMIN seed + product readiness checklist. Gallery left-nav route changes update the Gallery smoke list + this coverage table in the same change set — [planning-and-development-agents.md](ai/planning-and-development-agents.md). |
 
 **Fail reporting:** failing route + URL + exception/console snippet + screenshot (when browser harness used); non-zero `dotnet test` exit.
 
-**Out of current org bar (not Layer 1):** full Playwright matrix per app (workflows, Submit, business assertions); security role permutation matrices; E2E business-process tests.
+**Out of current org bar (not Layer 1):** full Playwright matrix per app (workflows, Submit, business assertions); security role permutation matrices; E2E business-process tests; Gallery Components tabs / Other demos / Golden Harness scenario matrices.
 
 **Disambiguation:**
 
 | Term | Meaning |
 | --- | --- |
-| UI Smoke Layer 1 | Automated page-open suite (this section) — typically `WebApplicationFactory` + TestAuth |
+| UI Smoke Layer 1 | Automated page-open suite (this section) — product apps typically `WebApplicationFactory` + TestAuth; Gallery Host unauthenticated route list |
 | Schema Rebuild Layer 1–3 | SQL export / pre-push / local rebuild governance |
 | Required-object smoke | SQL `OBJECT_ID` checks after EAC reset |
-| Operator smoke | Manual hit App Service URL after deploy / onboarding go-live |
+| Operator smoke | Manual hit App Service URL after deploy / onboarding go-live (including hosted Gallery URL checks) — **not** UI Smoke Layer 1 |
 
 ## Scope of future standards
 

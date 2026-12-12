@@ -198,7 +198,7 @@ After Azure App Service, GitHub Environment, secrets, MI SQL access, and workflo
    - Select **Deploy DEV** (workflow from `deploy-dev.yml`; same pattern for UAT/PRD when those Environments exist).
    - **Run workflow** on the intended branch (usually `main`).
    - Confirm the job uses the matching GitHub Environment (e.g. **`DEV`**) and completes publish + deploy.
-6. **Execute smoke testing** — hit the App Service public URL; confirm sign-in / critical routes as applicable. Manual Portal / `az webapp restart` remains acceptable as an operator recovery path outside the workflow when needed. This is **operator / hosted smoke** (manual). It is **not** UI Smoke Layer 1 (automated page-open under SmokeTest + TestAuth) — see [testing.md](testing.md) § UI Smoke Layer 1.
+6. **Execute smoke testing** — hit the App Service public URL; confirm sign-in / critical routes as applicable. Manual Portal / `az webapp restart` remains acceptable as an operator recovery path outside the workflow when needed. This is **operator / hosted smoke** (manual). It is **not** UI Smoke Layer 1 (automated local page-open under SmokeTest — product apps with TestAuth; Gallery Host unauthenticated route list) — see [testing.md](testing.md) § UI Smoke Layer 1.
 
 ### Ordered migration checklist (minimal)
 
@@ -208,7 +208,7 @@ After Azure App Service, GitHub Environment, secrets, MI SQL access, and workflo
 | 2 | Process Engine `sql/migration_scripts/` | Global deltas when present (non-SSOT) |
 | 3 | Product `sql/migration_scripts/` | UniqueCode schema deltas only |
 
-Apps **without** a business / customer database skip steps 1–4 and follow publish → smoke (Gallery pattern).
+Apps **without** a business / customer database skip steps 1–4 and follow publish → operator smoke (Gallery Host pattern). Operator smoke is **not** UI Smoke Layer 1 — see step 6 and [testing.md](testing.md) § UI Smoke Layer 1.
 
 Failures such as **“No credentials found”** usually mean the workflow’s `environment:` name does not match a GitHub Environment that holds `AZURE_WEBAPP_PUBLISH_PROFILE`, or the secret is missing/empty.
 

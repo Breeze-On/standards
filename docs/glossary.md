@@ -43,6 +43,30 @@ AI agent role responsible for feature, architecture, refactoring, technical desi
 
 A deployable software solution represented by a repository / application code. Defines shared software behavior and deployment. In the EAC registry sense, a row in `System.EACApplications`. Distinct from a shared library or the STANDARDS repo.
 
+## Product Application
+
+A deployable BreezeOn product host (EAC, QCR, INV, App #N) with a page catalog and product authentication/authorization. **UI Smoke Layer 1** is mandatory for every product application that ships UI (authenticated TestAuth + Smoke Test User path). See [application-model.md](application-model.md) · [testing.md](testing.md) § UI Smoke Layer 1.
+
+## Default-IA Product Application
+
+A **Product Application** that includes the default process information architecture (typically Home, New Request, Status Report, My Tasks, and Process View when in IA). Status Report is mandatory for these apps unless requirements explicitly exclude it. Layer 1 minimum routes follow the Default-IA set in [testing.md](testing.md). Prefer this term over ambiguous “normal application.”
+
+## Platform Admin Application
+
+EAC — a **Product Application** with an admin page-catalog shape and `GLOBAL-SYSTEM-ADMINISTRATORS` (not product AttributeCode `ADMIN`) for admin-page coverage. Still subject to product UI Smoke Layer 1 (catalog-driven). See [architecture/applications/eac.md](../architecture/applications/eac.md).
+
+## SHARED-UI Gallery Host
+
+Illustrative UI host in `breezeon-system-shared-ui` (`BreezeOn.UI.Gallery`). No product authentication, no page catalog, no business database. Required under **UI Smoke Layer 1** via an unauthenticated explicit left-nav route-list suite (no TestAuth / Smoke Test User). **Not** a product application and **not** App #N onboarding. See [testing.md](testing.md) § UI Smoke Layer 1 · [example-governance.md](ui/example-governance.md).
+
+## Shared Library
+
+A reusable library repository that is **not** an application host — e.g. `BreezeOn.UI` (SHARED-UI RCL) and `BreezeOn.ProcessEngine`. No UI Smoke Layer 1 host obligation. The Gallery Host is a deployable host of SHARED-UI, not the library itself.
+
+## UI Smoke Layer 1
+
+Automated page-open validation standard (not workflows / Submit / E2E). Product applications: `WebApplicationFactory` + TestAuth + Smoke Test User. Gallery Host: unauthenticated explicit route list. Mandatory local enforcement via `dotnet test`; CI PR gates optional per app after stability. SSOT: [testing.md](testing.md) § UI Smoke Layer 1 · [ADR-034](../decisions/ADR-034-smoke-test-auth-harness.md).
+
 ## Application Context
 
 Application + Business Entity operational instance. Represented by `ApplicationEnabledGUID` in `System.EACApplicationsEnabled`. Root owner of entity-specific application configuration. Browser Tab–scoped **metadata** for consuming EAC-managed data (URL-derived when present). **Not** a Session Scope, architecture layer, or security boundary. See [ADR-006](../decisions/ADR-006-application-context-ownership.md) · [state-categories.md](../architecture/session-and-cache/state-categories.md) · [ADR-033](../decisions/ADR-033-session-and-cache-architecture.md).

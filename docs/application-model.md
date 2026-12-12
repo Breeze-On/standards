@@ -5,6 +5,8 @@ Owner: Engineering
 
 Defines what constitutes a **standard Breeze On application** based on patterns already implemented in the ecosystem (primarily EAC). Shared libraries (e.g. `BreezeOn.UI`) follow related documentation and boundary rules but are not full applications.
 
+**Host classification (agents):** prefer [glossary.md](glossary.md) terms — **Product Application**, **Default-IA Product Application**, **Platform Admin Application** (EAC), **SHARED-UI Gallery Host**, **Shared Library**. Do not use ambiguous “normal application.”
+
 ### Product application vs customer-environment onboarding
 
 | Concern | Meaning | SSOT |
@@ -18,9 +20,10 @@ The Customer Onboarding Master Flow does **not** create new BreezeOn application
 
 | Kind | Example repository | Notes |
 | --- | --- | --- |
-| Application | [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) | Blazor Web App, SQL ownership, DEV hosting, `scripts/dev-*.ps1` |
-| Shared library | [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) | RCL + gallery; design system + auth/authZ framework + Identity/Security SQL definitions; no business DB |
-| Shared library | [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | `BreezeOn.ProcessEngine` — Process Metadata Framework (runtime), sequence allocation, Request Number formatting; sibling `ProjectReference` ([ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md)) |
+| Platform Admin Application (product) | [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) | EAC — Blazor Web App, SQL ownership, DEV hosting, `scripts/dev-*.ps1`; product UI Smoke Layer 1 (catalog-driven) |
+| Product Application | QCR / INV (and future App #N) | Default-IA product hosts when they include process IA; product UI Smoke Layer 1 mandatory when the app ships UI |
+| Shared library + Gallery Host | [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) | RCL (`BreezeOn.UI`) is a Shared Library; `BreezeOn.UI.Gallery` is the **SHARED-UI Gallery Host** (no business DB; Layer 1 unauthenticated route list — not a product application) |
+| Shared library | [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | `BreezeOn.ProcessEngine` — Process Metadata Framework (runtime), sequence allocation, Request Number formatting; sibling `ProjectReference` ([ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md)); no UI Smoke Layer 1 host obligation |
 | Org standards | [`standards`](https://github.com/Breeze-On/standards) | Not an application |
 
 ## Dedicated repository ownership
@@ -140,7 +143,7 @@ As implemented today:
 - Environment naming and meaning: [environments.md](environments.md).
 - **Data-owning apps (required):** with `SQLAzureConnection` + Managed Identity, the app **MUST** reference **`Microsoft.Data.SqlClient.Extensions.Azure`** and register `ActiveDirectoryAuthenticationProvider` before any SQL open (SqlClient 7+). See [hosted-deployment.md](hosted-deployment.md) § Hosted database connection step 5 and [architecture/security.md](../architecture/security.md).
 
-`BreezeOn.UI` is consumed as a library per the interim sibling-checkout contract above; the Gallery host may be deployed separately for smoke/demo.
+`BreezeOn.UI` is consumed as a library per the interim sibling-checkout contract above; the Gallery Host may be deployed separately for operator/demo hosting. Hosted Gallery URL checks are **operator smoke**, not UI Smoke Layer 1 — [testing.md](testing.md) § UI Smoke Layer 1 · [hosted-deployment.md](hosted-deployment.md).
 
 ## Database ownership expectations
 
