@@ -3,7 +3,7 @@
 
 Owner: Documentation
 
-**Status:** Partially defined — Schema Rebuild governance (ADR-031), mandatory validation progression / navigability (ADR-029), **and** business exclusion lifecycle (ADR-030). Broader org-wide testing standards remain otherwise not yet formalized.
+**Status:** Partially defined for broader org testing (unit / integration / coverage conventions). **Established and enforced today:** Schema Rebuild governance (ADR-031), mandatory validation progression / navigability (ADR-029), business exclusion lifecycle (ADR-030), and **UI Smoke Layer 1** ([ADR-034](../decisions/ADR-034-smoke-test-auth-harness.md)).
 
 ## Schema Rebuild governance (current)
 
@@ -70,22 +70,104 @@ Shared UI: `IsHidden` does not auto-clear binds — hosts execute platform lifec
 
 **Out of current org bar:** automated CI detector for missing clear-on-exclude (Future Validation — see ADR-030).
 
+## UI Smoke Layer 1 (current)
+
+**Name:** UI Smoke Layer 1 (page-open). Do **not** confuse with Schema Rebuild Layer 1 (export validation) above, SQL required-object smoke, or operator hosted/onboarding smoke.
+
+**Authority (SSOT):** this section · [ADR-034](../decisions/ADR-034-smoke-test-auth-harness.md) · [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § UI Smoke Layer 1 · [planning-and-development-agents.md](ai/planning-and-development-agents.md).
+
+**Status:** **Established platform standard.** Implemented, documented, and enforced. **Mandatory for every new BreezeOn product application.** Existing apps that ship UI must complete adoption (QCR, INV, and EAC local suites are in place). Reference implementations: product `tests/.../Smoke/` (e.g. QCR).
+
+**Layer boundary (locked):** UI Smoke Layer 1 answers only — *Can the application page successfully open and render through normal BreezeOn security paths?* It does **not** cover workflows, Submit, business-process validation, role/security permutations, full Playwright matrices, or E2E testing. Broader automated testing layers (if defined later) are separate standards.
+
+### Objective
+
+Validate that major application pages can successfully open/render. Detect page-load regressions from invalid component parameters, DI failures, render exceptions, missing registrations, routing issues, and startup failures — without E2E / workflow / Submit coverage.
+
+### Pass criteria (each covered route)
+
+1. Application test host starts.
+2. Navigation to the route completes.
+3. Page renders successfully (stable marker defined per app — shell / page root / circuit-ready).
+4. No unhandled browser `pageerror` (when a browser harness is used).
+5. `#blazor-error-ui` is not visible (or equivalent error chrome absent in TestServer responses).
+
+### Coverage
+
+- **Primary source:** product `BoPageDefinition` page catalog routes.
+- **Minimum for normal default-IA apps:** `/`, `/new-request`, `/status-report`, `/my-tasks`, plus Process View when in IA; Select Context / Application Error when catalogued.
+- **Parameterized routes:** one fixture deep-link per family, or documented exclusion until a fixture exists.
+- **EAC / Gallery:** catalog-driven (EAC) or explicit Gallery route list (Gallery has no page catalog). Gallery unauthenticated route-list smoke remains an adoption item where not yet present.
+
+### Tooling and auth
+
+- Test-hosted Blazor Interactive Server app via `WebApplicationFactory` (EnvironmentName `SmokeTest`). Authenticated TestServer page-open asserts are the implemented default; browser Playwright against Kestrel remains optional hardening within the same Layer 1 pass criteria — not a separate product testing layer.
+- Platform **TestAuth** (`AddBreezeOnSmokeTestAuthentication`, SHARED-UI-owned) for authenticated product smoke — smoke-harness only; interactive local login remains real OIDC. Product `Program.cs` must not enable TestAuth for normal hosts; SmokeTest host skips OIDC registration.
+- **TestAuth hardening (critical):** impossible to accidentally enable in hosted DEV/UAT/PRD — multi-guardrail (`SmokeTest` env name, no `WEBSITE_*`, deny `BREEZEON_HOSTED_ENVIRONMENT` DEV/UAT/PRD, code `ConfirmSmokeHarnessOnly`, separate API, startup fail-fast). Guard unit tests in SHARED-UI `BoSmokeTestAuthGuardTests`.
+
+### Smoke Test User (platform-standard)
+
+Platform **Smoke Test User** (`BoSmokeTestUserDefaults` / UPN `smoke.test@breezeon.local`) is used exclusively by UI Smoke Layer 1 automation.
+
+| Rule | Requirement |
+| --- | --- |
+| Auth replacement | Replaces **interactive Entra authentication only** (via TestAuth) |
+| Non-bypass | Does **not** bypass authorization, RLS, Application Context resolution, or page security — uses normal BreezeOn security paths |
+| ADMIN | Automatically assigned to the application **ADMIN** group (AttributeCode `ADMIN` on product apps; EAC uses `GLOBAL-SYSTEM-ADMINISTRATORS` for admin-page coverage) |
+| Seed | Provisioned automatically: EAC local `UpsertSmokeTestUser.sql` (Identity + GSA) + product `seed/eac` ADMIN membership JSON — no manual developer action; new apps inherit via templates |
+| Hosted | **Never** provisioned by normal deployment pipelines into hosted DEV, UAT, or PRD |
+
+Layer 1 validates page-open behavior, not role permutations — ADMIN/GSA membership avoids false failures from incomplete permissions while keeping AuthZ/RLS/AE on the normal path.
+
+### Readiness checklist (required before claiming UI Smoke Layer 1 compliance)
+
+- [ ] Smoke Test User exists (`Identity.Users` for `smoke.test@breezeon.local` / `BoSmokeTestUserDefaults`)
+- [ ] Smoke Test User is assigned to the application ADMIN group (AttributeCode `ADMIN`; EAC: `GLOBAL-SYSTEM-ADMINISTRATORS`)
+- [ ] TestAuth configuration is operational (`SmokeTest` host + `AddBreezeOnSmokeTestAuthentication`)
+- [ ] Required seed data exists (local/test smoke seed pack applied)
+- [ ] Required Application Context / setup exists for catalog destinations that need AE
+- [ ] Route coverage configuration exists (page catalog / documented exclusions)
+- [ ] Smoke suite executes successfully (`dotnet test` smoke project)
+
+### Enforcement (locked)
+
+| Stage | Rule |
+| --- | --- |
+| Local | UI Smoke Layer 1 must pass via `dotnet test` for merge readiness on apps that include the suite (required for all new product apps). |
+| CI PR gate | Optional per app after the local suite is stable; not a substitute for the local suite requirement. |
+| Bootstrap | Required for **new** product apps — [application-bootstrap-checklist.md](application-bootstrap-checklist.md) § UI Smoke Layer 1 (includes Smoke Test User readiness). |
+| Planning / Development agents | Plans and Build Locally must include Smoke Test User + ADMIN seed + readiness checklist — [planning-and-development-agents.md](ai/planning-and-development-agents.md). |
+
+**Fail reporting:** failing route + URL + exception/console snippet + screenshot (when browser harness used); non-zero `dotnet test` exit.
+
+**Out of current org bar (not Layer 1):** full Playwright matrix per app (workflows, Submit, business assertions); security role permutation matrices; E2E business-process tests.
+
+**Disambiguation:**
+
+| Term | Meaning |
+| --- | --- |
+| UI Smoke Layer 1 | Automated page-open suite (this section) — typically `WebApplicationFactory` + TestAuth |
+| Schema Rebuild Layer 1–3 | SQL export / pre-push / local rebuild governance |
+| Required-object smoke | SQL `OBJECT_ID` checks after EAC reset |
+| Operator smoke | Manual hit App Service URL after deploy / onboarding go-live |
+
 ## Scope of future standards
 
 When conventions are established more broadly, this document may also cover:
 
 - Unit testing
 - Integration testing
-- Smoke testing
 - Naming conventions
-- Coverage expectations
+- Coverage expectations beyond UI Smoke Layer 1
 - Automated Submit→navigator architectural tests
 - Automated clear-on-exclude architectural tests
 
+UI Smoke Layer 1 itself is **not** future-state — it is current platform standard (above).
+
 ## Current practice (other areas)
 
-Until organization-wide standards exist for those areas, repositories may implement testing approaches independently. Local test scripts and CI checks in a given repo are that repo’s practice, not org standards, unless documented here.
+Until organization-wide standards exist for unit/integration/coverage areas above, repositories may implement those approaches independently. Local test scripts and CI checks in a given repo are that repo’s practice, not org standards, unless documented here. **UI Smoke Layer 1** follows this document’s UI Smoke Layer 1 section — not an Emerging / optional program.
 
 ## For contributors
 
-When testing conventions become agreed and implemented across the organization, update this document to describe **current reality only**. Do not invent testing requirements ahead of adoption.
+Update this document to describe **current reality only**. Do not reintroduce rollout-era wording (Emerging, pilot-only, Future Validation, “when adopted”) for capabilities that are already established and enforced.

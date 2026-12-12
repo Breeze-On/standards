@@ -1,4 +1,4 @@
-<!-- Classification: P; Scope: platform; Domain: Engineering; Capability: LocalDevelopment -->
+<!-- Classification: P; Scope: platform; Domain: Engineering; Capability: DocStandards -->
 # Local Dual-Host Runtime (EAC + product)
 
 Status: open — remaining Future Validation only  

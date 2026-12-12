@@ -108,6 +108,10 @@ Control detail: [forms.md — Filter execution](forms.md#filter-execution-query-
 
 Detail: [forms.md — Drop-Down data retrieval](forms.md#drop-down-data-retrieval).
 
+## Status Report
+
+Normal-application Status Report pages use one product primary contract (`P_GET_StatusReport`) with Keyword + `@FiltersJson` (section + Table column filters) — [status-report.md](../patterns/status-report.md). Excel export of all filtered rows is an approved full-load exception (same family as EAC Excel tools), distinct from [data-portability.md](../../data-portability.md).
+
 ## Exceptions
 
 An exception to the One Dataset standard (for example a justified secondary contract, or a full-tree load) is allowed only when:

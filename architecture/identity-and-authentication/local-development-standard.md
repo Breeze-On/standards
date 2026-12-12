@@ -7,7 +7,8 @@ Owner: Architecture
 
 - **`BreezeOn-LOCAL`** is the shared local-development App Registration for **all** BreezeOn applications. It is the local instance of the platform rule: **one App Registration shared by every product** in an environment ([cloud-architecture.md](cloud-architecture.md), [ADR-011](../../decisions/ADR-011-app-registration-per-customer-environment.md)).
 - Local development uses the **same OIDC Authorization Code Flow** as hosted environments.
-- **No authentication bypass** and no fake/local-only login that skips Entra.
+- **No authentication bypass** and no fake/local-only login that skips Entra for **interactive** local development.
+- **Sole approved exception:** SHARED-UI **smoke-harness TestAuth** (`AddBreezeOnSmokeTestAuthentication`) for UI Smoke Layer 1 automation only — EnvironmentName `SmokeTest`, multi-guardrail fail-fast, never hosted DEV/UAT/PRD, never product `Program.cs`. Uses the platform **Smoke Test User** (`BoSmokeTestUserDefaults`) which replaces interactive Entra only (no AuthZ/RLS/AE/page-security bypass) and is seeded local/test-only with ADMIN/GSA membership. See [ADR-034](../../decisions/ADR-034-smoke-test-auth-harness.md) · [testing.md](../../docs/testing.md) § UI Smoke Layer 1.
 
 ## Required local configuration
 

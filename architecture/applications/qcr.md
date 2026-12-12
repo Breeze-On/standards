@@ -1,4 +1,4 @@
-<!-- Classification: AA; Scope: application; Domain: Engineering; Capability: ApplicationLandscape -->
+<!-- Classification: AA; Scope: application:qcr; Domain: Platform; Capability: Applications -->
 # Quality Construction Report (QCR)
 
 Owner: Product

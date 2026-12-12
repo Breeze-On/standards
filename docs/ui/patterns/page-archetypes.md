@@ -13,6 +13,7 @@ Current reality only. Every archetype lives inside `BoAppShell` (Option B) with 
 | --- | --- |
 | The landing hub of the application | [Home](#home) |
 | Browse / search / maintain a dataset | [List](#list) |
+| Cross-app Process status browse (normal apps) | [Status Report](#status-report) (locked List specialization) |
 | View or edit one record or one set of settings | [Detail / Edit](#detail--edit) |
 | Read-only terminal process after Save/Submit | [Process View](#process-view) |
 | A large multi-section configuration experience (10–30 sections) | [Workspace](#workspace) |
@@ -24,6 +25,7 @@ Current reality only. Every archetype lives inside `BoAppShell` (Option B) with 
 | --- | --- | --- | --- | --- | --- |
 | Home | `BoNavHub` + `BoNavCardStyleHyperlink` | **false** | None (hub fills the slot) | No | Not expressible |
 | List | Filters section + `BoGrid` section | Per page | Body scrolls | Optional | **Partial** — Filters section only |
+| Status Report | Locked `BoStatusReportPage` (Filters + Report/Actions/Data; Cards\|Table) | **false** | Body scrolls | No | **Partial** — BD + definition; not forms schema |
 | Detail / Edit | Section → Row → Field | Per page | Body scrolls | Optional (page segmentation) | **Yes** — the forms-only schema is built for this |
 | Process View | Section → Row → Field (read-only display) | **false** (must) | Body scrolls | Summary → Request Details → Process History (mandatory order; Summary first/default) | Partial — form content only |
 | Workspace | `BoPanelHost` (Left nav + Fill keep-alive) | Per page | Panels scroll independently | No (use Panel Navigation) | **Partial** — field content inside a panel only |
@@ -58,6 +60,28 @@ BoStack Gap="0"
 | Reorderable cards | Use `BoShuffleCardGrid` instead of `BoGrid` — [shuffle-card-grid.md](../controls/shuffle-card-grid.md) |
 
 Gallery: Components → Other → Grid. EAC reference: Applications, Users Security.
+
+## Status Report
+
+Locked List specialization for **Process** browse/search/open on normal business applications. Host SHARED-UI `BoStatusReportPage` + `BoStatusReportDefinition`. Apps customize columns, card FieldKeys, and extra section filters only.
+
+```text
+BoStatusReportPage
+├─ Filters (Keyword | Status placeholder | app filters)
+└─ Report
+   ├─ Actions (Export | Cards/Table toggle)
+   └─ Data (Cards XOR Table + pager)
+```
+
+| Concern | Standard |
+| --- | --- |
+| Default mode | **Cards** (Table via toggle) |
+| Cards page size | Fixed **5** (not app-configurable) |
+| Table | `BoGrid` ReadOnly + Server; Filters button on; dynamic page size |
+| Open | Process View **new tab** (`AE` + `PGUID`) |
+| Data | Product `{AppSchema}.P_GET_StatusReport` — [query-driven-retrieval.md](../controls/query-driven-retrieval.md) |
+
+Full contract: [status-report.md](status-report.md).
 
 ## Detail / Edit
 

@@ -62,6 +62,7 @@ Current reality only. Update this table in the same change set as any Gallery de
 | Validation Summary | [validation-summary.md](patterns/validation-summary.md) | Components → Other → Validation Summary |
 | Error Message Page (`BoAccessDenied`, Access / Support Details) | [error-messages.md](shell/error-messages.md) | Golden Harnesses → Error Message scenario |
 | Process View (header tabs + read-only panels; footer off; default landing Summary) | [process-view.md](patterns/process-view.md) · [shell.md](shell/shell.md#header-tabs-optional-page-sections) · [motion.md](foundations/motion.md#workflow-success-arrival-process-view-only) · [sections.md](layout/sections.md) | Golden Harnesses → Process View scenario — tabs in `BoAppHeader.TabsContent`; body `BoTabPanels` only; wraps `BoProcessViewArrival` (cold open = no armed intent); Process Request `SEC-001` = three equal-`Weight` fields (Request Number, Initiator via `BoPeopleDisplay`, Requested Date via `BoDateField` ReadOnly); document title PageTitle = sample Request Number only; Summary sections non-collapsible; Request Details / History sections demo `IsCollapsible` / `Expanded` |
+| Status Report (`BoStatusReportPage`) | [status-report.md](patterns/status-report.md) | Golden Harnesses → Status Report (Cards default size 5; Cards↔Table mode switch; shared pagination chrome; Table Filters on; Cards Filters off; mocked server query) |
 
 ## Not covered (registered in DEV-002)
 

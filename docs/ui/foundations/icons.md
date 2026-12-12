@@ -88,7 +88,25 @@ Unless a plan explicitly overrides IA icons, new product catalogs use these `BoI
 | Status Report | `Dashboard` |
 | My Tasks | `AppsListDetail` |
 
+**Status Report page vs section icons:** Home/nav/subtitle page icon is **`Dashboard`**. Locked **section** icons on `BoStatusReportPage` are different — Filters `Filter` Regular 16; Report `DataBarVertical` Filled 16 — [status-report.md](../patterns/status-report.md). Do not reuse the page glyph for the Report section.
+
+**Icon registration DoD:** When STANDARDS name a `BoIcon` Name/Variant for a platform surface, SHARED-UI `BoIconResolver` must register that glyph (explicit size entries with nearest Fluent fallback) in the **same change set**. Pattern docs must use resolver tokens, not prose-only names.
+
 Resolver note: Home cards request Size **32**. Many Fluent Regular glyphs ship only at 16/20/24 (Dashboard Regular in Icons 5.0.1 is Size **20** only). `BoIconResolver` must include explicit Size **32** (and nav Size **20**) entries that fall back to the nearest available Fluent size — convention reflection alone will not find a missing Size32 type and the icon will render blank.
+
+## Status Report section icons (Tier 2 — STANDARD)
+
+| Surface | `Name` | `Variant` | Size |
+| --- | --- | --- | --- |
+| Filters `BoSectionMain` | `Filter` | Regular | 16 |
+| Report `BoSectionMain` | `DataBarVertical` | Filled | 16 |
+| Export to Excel button | `DocumentTable` | Regular | 16 |
+
+## Excel Tool icon (Tier 2 — STANDARD)
+
+| Surface | `Name` | `Variant` | Notes |
+| --- | --- | --- | --- |
+| Excel / spreadsheet Quick Actions (EAC Data Entity; Status Report Export) | `DocumentTable` | Regular | ADR-018 Excel Tool family; not `DocumentArrowDown` |
 
 ## Future Validation
 

@@ -23,6 +23,12 @@ Presentation-only segmented toggle for mutually exclusive options. Related: [for
 
 This is **not** a Tab control and **not** a navigation control. Exactly one item is active as displayed by the host.
 
+### Not a Value control (locked)
+
+`BoToggle` is **not** a field control. **Do not** bind `Value` / `ValueChanged` / `@bind-Value` — those parameters do not exist and cause a **runtime** `InvalidOperationException`. Use **`SelectedToggleKey`** + **`ToggleRequested`** only.
+
+**Mandatory copy-sources** for mode toggles: Process History (`BoProcessHistory`), Gallery → Components → Other → Toggle, and [Status Report](../patterns/status-report.md) Actions toggle. Field-like `Value` muscle memory is a known misuse — documentation alone is insufficient; Gallery + smoke + validation/analyzer guardrails apply for heavily reused shared components.
+
 ## API (locked)
 
 | Parameter | Role |
@@ -71,6 +77,8 @@ Hosts that render `BoToggle` (or `BoTabs`) must load `_content/BreezeOn.UI/js/bo
 ## Comfortable sizing
 
 Optional root class **`bo-toggle--comfortable`**: increases per-option horizontal padding and minimum segment width so short labels (e.g. Feed / Table) are not compressed. Hosts apply via `Class="bo-toggle--comfortable"`. Default `BoToggle` sizing is unchanged.
+
+Comfortable sets `width: 100%` of the **host slot**. Place the toggle in a **compact weighted `BoRow` slot** (EAC Translations / Process History pattern). Do **not** put a comfortable toggle inside a full-band flex wrapper that stretches it across an entire Actions section.
 
 ## Intended use
 

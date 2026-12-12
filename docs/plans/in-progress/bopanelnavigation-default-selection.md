@@ -1,4 +1,4 @@
-<!-- Classification: P; Scope: platform; Domain: Engineering; Capability: SharedUiNavigation -->
+<!-- Classification: P; Scope: platform; Domain: UI; Capability: Layout -->
 # BoPanelNavigation — default selection (STANDARDS follow-up)
 
 Status: recommendation (not yet enforced in Shared UI)

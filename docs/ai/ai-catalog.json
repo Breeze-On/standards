@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-11T00:48:10.4416690Z",
+    "generatedAt":  "2026-12-12T21:07:52.6635734Z",
     "generator":  "scripts/docs/Generate-AiCatalog.ps1",
     "repositories":  [
                          "standards",
@@ -102,7 +102,9 @@
                                           "standards:docs/domain-modeling.md",
                                           "standards:docs/observability.md",
                                           "standards:docs/testing.md",
-                                          "standards:docs/versioning.md"
+                                          "standards:docs/versioning.md",
+                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                          "standards:templates/local-smoke/README.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -130,12 +132,14 @@
                                           "standards:docs/domain-modeling.md",
                                           "standards:docs/observability.md",
                                           "standards:docs/testing.md",
-                                          "standards:docs/versioning.md"
+                                          "standards:docs/versioning.md",
+                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                          "standards:templates/local-smoke/README.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T21:19:29-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:architecture/ecosystem.md",
@@ -158,7 +162,9 @@
                                           "standards:docs/domain-modeling.md",
                                           "standards:docs/observability.md",
                                           "standards:docs/testing.md",
-                                          "standards:docs/versioning.md"
+                                          "standards:docs/versioning.md",
+                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                          "standards:templates/local-smoke/README.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -186,11 +192,11 @@
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
                                           "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -218,12 +224,14 @@
                                           "standards:docs/domain-modeling.md",
                                           "standards:docs/observability.md",
                                           "standards:docs/testing.md",
-                                          "standards:docs/versioning.md"
+                                          "standards:docs/versioning.md",
+                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                          "standards:templates/local-smoke/README.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-02T21:17:32-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:architecture/security.md",
@@ -244,7 +252,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-10T23:21:25-05:00"
                       },
                       {
                           "id":  "standards:architecture/app-configuration/application-configuration-deployment.md",
@@ -292,7 +300,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T14:33:09-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/app-configuration/construct-selection.md",
@@ -363,11 +371,11 @@
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
                                           "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -395,11 +403,11 @@
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
                                           "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -427,16 +435,16 @@
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
                                           "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-26T14:54:02-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/app-context/context-resolution.md",
@@ -459,11 +467,11 @@
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
                                           "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -491,16 +499,16 @@
                                           "standards:architecture/app-context/context-resolution.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
                                           "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-26T21:47:35-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/applications/eac-authorization-matrix.md",
@@ -551,11 +559,11 @@
                                           "standards:architecture/app-context/context-resolution.md",
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
                                           "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -583,11 +591,11 @@
                                           "standards:architecture/app-context/context-resolution.md",
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
                                           "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -598,17 +606,28 @@
                           "id":  "standards:architecture/applications/qcr.md",
                           "repository":  "standards",
                           "path":  "architecture/applications/qcr.md",
-                          "domain":  "Engineering",
-                          "capability":  "ApplicationLandscape",
+                          "domain":  "Platform",
+                          "capability":  "Applications",
                           "documentType":  "AA",
                           "kind":  "Architecture",
                           "owner":  "Product",
-                          "scope":  "application",
+                          "scope":  "application:qcr",
                           "status":  "active",
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-
+                                          "standards:architecture/landscape.md",
+                                          "standards:architecture/app-context/ae-fact-providers.md",
+                                          "standards:architecture/app-context/ae-query-string.md",
+                                          "standards:architecture/app-context/bootstrap-and-cache.md",
+                                          "standards:architecture/app-context/context-resolution.md",
+                                          "standards:architecture/app-context/README.md",
+                                          "standards:architecture/applications/eac.md",
+                                          "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/README.md",
+                                          "breezeon-system-admin-eac:AGENTS.md",
+                                          "breezeon-system-admin-eac:README.md",
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -637,10 +656,10 @@
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
                                           "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -673,7 +692,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-24T17:57:24-05:00"
+                          "lastUpdated":  "2026-12-10T21:32:02-05:00"
                       },
                       {
                           "id":  "standards:architecture/authorization/page-security-standard.md",
@@ -701,7 +720,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
+                          "lastUpdated":  "2026-12-10T21:32:02-05:00"
                       },
                       {
                           "id":  "standards:architecture/authorization/README.md",
@@ -729,7 +748,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-10T21:32:02-05:00"
                       },
                       {
                           "id":  "standards:architecture/authorization/security-schema-standard.md",
@@ -983,7 +1002,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-10T23:57:25-05:00"
                       },
                       {
                           "id":  "standards:architecture/identity-and-authentication/business-vision.md",
@@ -1133,7 +1152,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/identity-and-authentication/identity-schema-standard.md",
@@ -1163,7 +1182,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/identity-and-authentication/local-development-standard.md",
@@ -1223,7 +1242,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:architecture/identity-and-authentication/session-management-standard.md",
@@ -1253,7 +1272,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-engine/README.md",
@@ -1474,12 +1493,17 @@
                                           "standards:architecture/session-and-cache/README.md",
                                           "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
                                           "standards:architecture/session-and-cache/state-categories.md",
-                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T19:47:47.0930109-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/session-and-cache/browser-runtime-behavior.md",
@@ -1501,12 +1525,17 @@
                                           "standards:architecture/session-and-cache/README.md",
                                           "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
                                           "standards:architecture/session-and-cache/state-categories.md",
-                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T19:47:47.2276887-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:architecture/session-and-cache/cache-governance.md",
@@ -1528,12 +1557,17 @@
                                           "standards:architecture/session-and-cache/README.md",
                                           "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
                                           "standards:architecture/session-and-cache/state-categories.md",
-                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T19:47:47.3604726-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/session-and-cache/diagnostics-and-performance.md",
@@ -1555,12 +1589,17 @@
                                           "standards:architecture/session-and-cache/README.md",
                                           "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
                                           "standards:architecture/session-and-cache/state-categories.md",
-                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T19:47:47.4693271-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/session-and-cache/README.md",
@@ -1582,12 +1621,17 @@
                                           "standards:architecture/session-and-cache/diagnostics-and-performance.md",
                                           "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
                                           "standards:architecture/session-and-cache/state-categories.md",
-                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T19:47:47.5706308-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
@@ -1609,12 +1653,17 @@
                                           "standards:architecture/session-and-cache/diagnostics-and-performance.md",
                                           "standards:architecture/session-and-cache/README.md",
                                           "standards:architecture/session-and-cache/state-categories.md",
-                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T19:47:47.6596854-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:architecture/session-and-cache/state-categories.md",
@@ -1636,12 +1685,17 @@
                                           "standards:architecture/session-and-cache/diagnostics-and-performance.md",
                                           "standards:architecture/session-and-cache/README.md",
                                           "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
-                                          "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T19:47:47.8114593-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/variables/ai-authoring-contract.md",
@@ -2150,7 +2204,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-012-cookie-session-management.md"
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-013-microsoft-graph-directory-synchronization.md",
@@ -2182,7 +2236,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-013-microsoft-graph-directory-synchronization.md"
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-10T22:06:08-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-014-platform-authorization.md",
@@ -2210,7 +2264,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-014-platform-authorization.md"
                                           ],
-                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
+                          "lastUpdated":  "2026-12-10T21:32:02-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-015-object-owned-administrator-groups.md",
@@ -2389,7 +2443,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-020-configuration-session-cache.md"
                                           ],
-                          "lastUpdated":  "2026-12-05T14:33:09-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-021-validation-summary-experience.md",
@@ -2449,7 +2503,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-022-consumer-application-context-bootstrap.md"
                                           ],
-                          "lastUpdated":  "2026-11-26T14:54:02-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-023-consumer-data-entity-lookup.md",
@@ -2709,7 +2763,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-032-stability-first-loading.md"
                                           ],
-                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-033-session-and-cache-architecture.md",
@@ -2731,12 +2785,49 @@
                                           "standards:architecture/session-and-cache/diagnostics-and-performance.md",
                                           "standards:architecture/session-and-cache/README.md",
                                           "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
-                                          "standards:architecture/session-and-cache/state-categories.md"
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
                                       ],
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-033-session-and-cache-architecture.md"
                                           ],
-                          "lastUpdated":  "2026-12-10T19:47:51.7987793-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
+                      },
+                      {
+                          "id":  "standards:decisions/ADR-034-smoke-test-auth-harness.md",
+                          "repository":  "standards",
+                          "path":  "decisions/ADR-034-smoke-test-auth-harness.md",
+                          "domain":  "Engineering",
+                          "capability":  "AdrProcess",
+                          "documentType":  "DEC",
+                          "kind":  "Decision",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:decisions/ADR-001-multi-repository-model.md",
+                                          "standards:decisions/ADR-002-blazor-interactive-server.md",
+                                          "standards:decisions/ADR-003-azure-sql-with-local-docker-sql.md",
+                                          "standards:decisions/ADR-004-breezeon-ui-abstraction-layer.md",
+                                          "standards:decisions/ADR-005-mandatory-transactional-audit-columns.md",
+                                          "standards:decisions/ADR-006-application-context-ownership.md",
+                                          "standards:decisions/ADR-007-ai-agent-operational-boundaries.md",
+                                          "standards:decisions/ADR-008-query-driven-data-retrieval.md",
+                                          "standards:decisions/ADR-009-entra-oidc-cookie-authentication.md",
+                                          "standards:decisions/ADR-010-platform-identity-schema.md",
+                                          "standards:decisions/ADR-011-app-registration-per-customer-environment.md",
+                                          "standards:decisions/ADR-012-cookie-session-management.md"
+                                      ],
+                          "relatedAdrs":  [
+                                              "standards:decisions/ADR-034-smoke-test-auth-harness.md"
+                                          ],
+                          "lastUpdated":  "2026-12-12T16:07:35.1057241-05:00"
                       },
                       {
                           "id":  "standards:decisions/README.md",
@@ -2768,7 +2859,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/README.md"
                                           ],
-                          "lastUpdated":  "2026-12-02T17:20:04-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:docs/adr.md",
@@ -2821,7 +2912,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-04T00:43:42-05:00"
+                          "lastUpdated":  "2026-12-10T21:32:02-05:00"
                       },
                       {
                           "id":  "standards:docs/application-model.md",
@@ -2842,7 +2933,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:docs/business-definitions.md",
@@ -2913,7 +3004,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-03T20:43:22-05:00"
+                          "lastUpdated":  "2026-12-10T23:21:25-05:00"
                       },
                       {
                           "id":  "standards:docs/documentation.md",
@@ -2936,12 +3027,14 @@
                                           "standards:docs/domain-modeling.md",
                                           "standards:docs/observability.md",
                                           "standards:docs/testing.md",
-                                          "standards:docs/versioning.md"
+                                          "standards:docs/versioning.md",
+                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                          "standards:templates/local-smoke/README.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
+                          "lastUpdated":  "2026-12-10T23:11:42-05:00"
                       },
                       {
                           "id":  "standards:docs/domain-modeling.md",
@@ -2964,7 +3057,9 @@
                                           "standards:docs/documentation.md",
                                           "standards:docs/observability.md",
                                           "standards:docs/testing.md",
-                                          "standards:docs/versioning.md"
+                                          "standards:docs/versioning.md",
+                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                          "standards:templates/local-smoke/README.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -3038,7 +3133,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-02T21:17:32-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:docs/hosted-deployment.md",
@@ -3059,7 +3154,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
+                          "lastUpdated":  "2026-12-10T23:21:25-05:00"
                       },
                       {
                           "id":  "standards:docs/local-database.md",
@@ -3159,12 +3254,14 @@
                                           "standards:docs/documentation.md",
                                           "standards:docs/domain-modeling.md",
                                           "standards:docs/testing.md",
-                                          "standards:docs/versioning.md"
+                                          "standards:docs/versioning.md",
+                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                          "standards:templates/local-smoke/README.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
+                          "lastUpdated":  "2026-12-10T23:11:42-05:00"
                       },
                       {
                           "id":  "standards:docs/review-governance.md",
@@ -3180,12 +3277,13 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-                                          "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md"
+                                          "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md",
+                                          "breezeon-system-shared-ui:docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-03T22:52:36-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:docs/security-governance.md",
@@ -3229,7 +3327,9 @@
                                           "standards:docs/documentation.md",
                                           "standards:docs/domain-modeling.md",
                                           "standards:docs/observability.md",
-                                          "standards:docs/versioning.md"
+                                          "standards:docs/versioning.md",
+                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                          "standards:templates/local-smoke/README.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -3287,7 +3387,9 @@
                                           "standards:docs/documentation.md",
                                           "standards:docs/domain-modeling.md",
                                           "standards:docs/observability.md",
-                                          "standards:docs/testing.md"
+                                          "standards:docs/testing.md",
+                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                          "standards:templates/local-smoke/README.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -3337,7 +3439,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-04T00:43:42-05:00"
+                          "lastUpdated":  "2026-12-10T21:32:02-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/BREEZEON-AI-APPLICATION-ADOPTION.md",
@@ -3361,7 +3463,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-04T00:26:21-05:00"
+                          "lastUpdated":  "2026-12-10T23:21:25-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/BREEZEON-AI-QUICKSTART.md",
@@ -3385,7 +3487,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-04T19:37:30-05:00"
+                          "lastUpdated":  "2026-12-10T23:21:25-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/BREEZEON-AI-STANDARDS-SUMMARY.md",
@@ -3409,7 +3511,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T23:15:57-05:00"
+                          "lastUpdated":  "2026-12-10T23:21:25-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/planning-and-development-agents.md",
@@ -3432,7 +3534,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
+                          "lastUpdated":  "2026-12-10T21:32:02-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/README.md",
@@ -3604,11 +3706,43 @@
                           "lastUpdated":  "2026-11-22T10:28:29-05:00"
                       },
                       {
+                          "id":  "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "H",
+                          "kind":  "Standard",
+                          "owner":  "Architecture / Development",
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
+                      },
+                      {
                           "id":  "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                           "repository":  "standards",
                           "path":  "docs/plans/in-progress/bopanelnavigation-default-selection.md",
-                          "domain":  "Engineering",
-                          "capability":  "SharedUiNavigation",
+                          "domain":  "UI",
+                          "capability":  "Layout",
                           "documentType":  "P",
                           "kind":  "Standard",
                           "owner":  null,
@@ -3617,7 +3751,11 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-
+                                          "standards:docs/ui/layout.md",
+                                          "standards:docs/ui/layout/expandable-section.md",
+                                          "standards:docs/ui/layout/layout.md",
+                                          "standards:docs/ui/layout/panels.md",
+                                          "standards:docs/ui/layout/sections.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -3625,11 +3763,75 @@
                           "lastUpdated":  "2026-12-05T18:51:01-05:00"
                       },
                       {
+                          "id":  "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "H",
+                          "kind":  "Standard",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "H",
+                          "kind":  "Standard",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
+                      },
+                      {
                           "id":  "standards:docs/plans/in-progress/local-dual-host-runtime.md",
                           "repository":  "standards",
                           "path":  "docs/plans/in-progress/local-dual-host-runtime.md",
                           "domain":  "Engineering",
-                          "capability":  "LocalDevelopment",
+                          "capability":  "DocStandards",
                           "documentType":  "P",
                           "kind":  "Standard",
                           "owner":  null,
@@ -3638,7 +3840,16 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-
+                                          "standards:README.md",
+                                          "standards:README_AI.md",
+                                          "standards:architecture/ecosystem.md",
+                                          "standards:architecture/README.md",
+                                          "standards:docs/documentation.md",
+                                          "standards:docs/domain-modeling.md",
+                                          "standards:docs/observability.md",
+                                          "standards:docs/testing.md",
+                                          "standards:docs/versioning.md",
+                                          "standards:templates/local-smoke/README.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -3659,12 +3870,109 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-                                          "standards:docs/review-governance.md"
+                                          "standards:docs/review-governance.md",
+                                          "breezeon-system-shared-ui:docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
                           "lastUpdated":  "2026-12-09T23:15:57-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "H",
+                          "kind":  "Standard",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/in-progress/session-and-cache-consolidated-remediation.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "H",
+                          "kind":  "Standard",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/plans/in-progress/shared-ui-session-and-cache-alignment-review.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/in-progress/shared-ui-session-and-cache-alignment-review.md",
+                          "domain":  "Platform",
+                          "capability":  "SessionCache",
+                          "documentType":  "H",
+                          "kind":  "Standard",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/session-and-cache/application-startup-flow.md",
+                                          "standards:architecture/session-and-cache/browser-runtime-behavior.md",
+                                          "standards:architecture/session-and-cache/cache-governance.md",
+                                          "standards:architecture/session-and-cache/diagnostics-and-performance.md",
+                                          "standards:architecture/session-and-cache/README.md",
+                                          "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
+                                          "standards:architecture/session-and-cache/state-categories.md",
+                                          "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                          "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                          "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                          "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:docs/troubleshooting/README.md",
@@ -3680,7 +3988,9 @@
                           "isEntryPoint":  true,
                           "entryPointPriority":  20,
                           "related":  [
+                                          "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
                                           "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                          "standards:docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
                                           "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
                                           "standards:docs/troubleshooting/templates/root-cause-template.md",
                                           "standards:docs/troubleshooting/templates/symptom-template.md"
@@ -3688,7 +3998,33 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T20:58:41-05:00"
+                          "lastUpdated":  "2026-12-10T23:21:25-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
+                          "repository":  "standards",
+                          "path":  "docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
+                          "domain":  "Operations",
+                          "capability":  "Troubleshooting",
+                          "documentType":  "OPS",
+                          "kind":  "Runbook",
+                          "owner":  "Operations",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/troubleshooting/README.md",
+                                          "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                          "standards:docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
+                                          "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                                          "standards:docs/troubleshooting/templates/root-cause-template.md",
+                                          "standards:docs/troubleshooting/templates/symptom-template.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T23:21:25-05:00"
                       },
                       {
                           "id":  "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
@@ -3705,6 +4041,8 @@
                           "entryPointPriority":  null,
                           "related":  [
                                           "standards:docs/troubleshooting/README.md",
+                                          "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
+                                          "standards:docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
                                           "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
                                           "standards:docs/troubleshooting/templates/root-cause-template.md",
                                           "standards:docs/troubleshooting/templates/symptom-template.md"
@@ -3713,6 +4051,32 @@
 
                                           ],
                           "lastUpdated":  "2026-12-09T20:58:41-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
+                          "repository":  "standards",
+                          "path":  "docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
+                          "domain":  "Operations",
+                          "capability":  "Troubleshooting",
+                          "documentType":  "OPS",
+                          "kind":  "Runbook",
+                          "owner":  "Operations",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/troubleshooting/README.md",
+                                          "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
+                                          "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                          "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
+                                          "standards:docs/troubleshooting/templates/root-cause-template.md",
+                                          "standards:docs/troubleshooting/templates/symptom-template.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-10T23:21:25-05:00"
                       },
                       {
                           "id":  "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
@@ -3729,7 +4093,9 @@
                           "entryPointPriority":  null,
                           "related":  [
                                           "standards:docs/troubleshooting/README.md",
+                                          "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
                                           "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                          "standards:docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
                                           "standards:docs/troubleshooting/templates/root-cause-template.md",
                                           "standards:docs/troubleshooting/templates/symptom-template.md"
                                       ],
@@ -3753,7 +4119,9 @@
                           "entryPointPriority":  null,
                           "related":  [
                                           "standards:docs/troubleshooting/README.md",
+                                          "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
                                           "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                          "standards:docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
                                           "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
                                           "standards:docs/troubleshooting/templates/symptom-template.md"
                                       ],
@@ -3777,7 +4145,9 @@
                           "entryPointPriority":  null,
                           "related":  [
                                           "standards:docs/troubleshooting/README.md",
+                                          "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
                                           "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                          "standards:docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
                                           "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
                                           "standards:docs/troubleshooting/templates/root-cause-template.md"
                                       ],
@@ -3954,6 +4324,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                                           "standards:docs/ui/layout/expandable-section.md",
                                           "standards:docs/ui/layout/layout.md",
                                           "standards:docs/ui/layout/panels.md",
@@ -4108,7 +4479,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
+                          "lastUpdated":  "2026-12-10T22:34:25-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/sections.md",
@@ -4610,7 +4981,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/icons.md",
@@ -4666,7 +5037,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
+                          "lastUpdated":  "2026-12-10T22:34:25-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/normative-tiers.md",
@@ -4722,7 +5093,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/foundations/typography.md",
@@ -4766,6 +5137,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                                           "standards:docs/ui/layout.md",
                                           "standards:docs/ui/layout/layout.md",
                                           "standards:docs/ui/layout/panels.md",
@@ -4790,6 +5162,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                                           "standards:docs/ui/layout.md",
                                           "standards:docs/ui/layout/expandable-section.md",
                                           "standards:docs/ui/layout/panels.md",
@@ -4814,6 +5187,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                                           "standards:docs/ui/layout.md",
                                           "standards:docs/ui/layout/expandable-section.md",
                                           "standards:docs/ui/layout/layout.md",
@@ -4838,6 +5212,7 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
+                                          "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                                           "standards:docs/ui/layout.md",
                                           "standards:docs/ui/layout/expandable-section.md",
                                           "standards:docs/ui/layout/layout.md",
@@ -4942,7 +5317,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:51:01-05:00"
+                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/import-summary.md",
@@ -5102,7 +5477,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/process-history.md",
@@ -5198,6 +5573,38 @@
 
                                           ],
                           "lastUpdated":  "2026-12-10T00:19:17-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/ui/patterns/status-report.md",
+                          "repository":  "standards",
+                          "path":  "docs/ui/patterns/status-report.md",
+                          "domain":  "UI",
+                          "capability":  "Patterns",
+                          "documentType":  "AA",
+                          "kind":  "Standard",
+                          "owner":  "breezeon-system-shared-ui (platform page pattern) · product apps supply definition + data contract",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/deviations/DEV-002-example-governance-approved-exceptions.md",
+                                          "standards:docs/ui/example-governance.md",
+                                          "standards:docs/ui/gallery-index.md",
+                                          "standards:docs/ui/ux-pr-review-checklist.md",
+                                          "standards:docs/ui/patterns/actions-area.md",
+                                          "standards:docs/ui/patterns/context-selection.md",
+                                          "standards:docs/ui/patterns/dirty-state.md",
+                                          "standards:docs/ui/patterns/import-summary.md",
+                                          "standards:docs/ui/patterns/initiation-experience.md",
+                                          "standards:docs/ui/patterns/page-archetypes.md",
+                                          "standards:docs/ui/patterns/page-footer-actions.md",
+                                          "standards:docs/ui/patterns/page-states.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-12T16:07:46.0847000-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/patterns/ux-conventions.md",
@@ -5329,7 +5736,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-04T20:44:57-05:00"
+                          "lastUpdated":  "2026-12-10T22:34:25-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/shell/navigation.md",
@@ -5381,7 +5788,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
+                          "lastUpdated":  "2026-12-10T22:34:25-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/shell/shell.md",
@@ -5407,7 +5814,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T00:19:17-05:00"
+                          "lastUpdated":  "2026-12-10T21:32:02-05:00"
                       },
                       {
                           "id":  "standards:runbooks/customer-onboarding-authentication.md",
@@ -5633,6 +6040,36 @@
                           "lastUpdated":  "2026-11-22T10:28:29-05:00"
                       },
                       {
+                          "id":  "standards:templates/local-smoke/README.md",
+                          "repository":  "standards",
+                          "path":  "templates/local-smoke/README.md",
+                          "domain":  "Engineering",
+                          "capability":  "DocStandards",
+                          "documentType":  "AA",
+                          "kind":  "Standard",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:README.md",
+                                          "standards:README_AI.md",
+                                          "standards:architecture/ecosystem.md",
+                                          "standards:architecture/README.md",
+                                          "standards:docs/documentation.md",
+                                          "standards:docs/domain-modeling.md",
+                                          "standards:docs/observability.md",
+                                          "standards:docs/testing.md",
+                                          "standards:docs/versioning.md",
+                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-12T16:07:47.8738528-05:00"
+                      },
+                      {
                           "id":  "standards:templates/local-sql/README.md",
                           "repository":  "standards",
                           "path":  "templates/local-sql/README.md",
@@ -5766,10 +6203,10 @@
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -5798,10 +6235,10 @@
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
-                                          "breezeon-system-admin-eac:README_AI.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README_AI.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -5830,15 +6267,15 @@
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
-                                          "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:scripts/README.md"
+                                          "breezeon-system-admin-eac:README.md"
                                       ],
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T14:29:45-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:12-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:docs/data-entities.md",
@@ -5994,10 +6431,10 @@
                                           "standards:architecture/app-context/README.md",
                                           "standards:architecture/applications/eac.md",
                                           "standards:architecture/applications/inv.md",
+                                          "standards:architecture/applications/qcr.md",
                                           "standards:architecture/applications/README.md",
                                           "breezeon-system-admin-eac:AGENTS.md",
-                                          "breezeon-system-admin-eac:README.md",
-                                          "breezeon-system-admin-eac:README_AI.md"
+                                          "breezeon-system-admin-eac:README.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -6160,7 +6597,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
+                          "lastUpdated":  "2026-12-10T22:34:25-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/identity-model.md",
@@ -6190,7 +6627,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-05T18:50:57-05:00"
+                          "lastUpdated":  "2026-12-10T23:57:24-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/public-component-api.md",
@@ -6217,7 +6654,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T00:19:19-05:00"
+                          "lastUpdated":  "2026-12-10T22:34:25-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/security-model.md",
@@ -6245,7 +6682,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T00:19:19-05:00"
+                          "lastUpdated":  "2026-12-10T21:08:16-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:docs/plans/README.md",
@@ -6274,7 +6711,7 @@
                           "id":  "breezeon-system-shared-ui:docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md",
                           "repository":  "breezeon-system-shared-ui",
                           "path":  "docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md",
-                          "domain":  "UI",
+                          "domain":  "Engineering",
                           "capability":  "ReviewGovernance",
                           "documentType":  "P",
                           "kind":  "Standard",
@@ -6284,7 +6721,8 @@
                           "isEntryPoint":  false,
                           "entryPointPriority":  null,
                           "related":  [
-
+                                          "standards:docs/review-governance.md",
+                                          "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md"
                                       ],
                           "relatedAdrs":  [
 
@@ -6460,6 +6898,38 @@
                           "lastUpdated":  "2026-11-22T10:28:30-05:00"
                       },
                       {
+                          "id":  "breezeon-system-shared-ui:src/BreezeOn.UI/StatusReport/README.md",
+                          "repository":  "breezeon-system-shared-ui",
+                          "path":  "src/BreezeOn.UI/StatusReport/README.md",
+                          "domain":  "UI",
+                          "capability":  "Patterns",
+                          "documentType":  "AA",
+                          "kind":  "Standard",
+                          "owner":  null,
+                          "scope":  "shared-ui",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/deviations/DEV-002-example-governance-approved-exceptions.md",
+                                          "standards:docs/ui/example-governance.md",
+                                          "standards:docs/ui/gallery-index.md",
+                                          "standards:docs/ui/ux-pr-review-checklist.md",
+                                          "standards:docs/ui/patterns/actions-area.md",
+                                          "standards:docs/ui/patterns/context-selection.md",
+                                          "standards:docs/ui/patterns/dirty-state.md",
+                                          "standards:docs/ui/patterns/import-summary.md",
+                                          "standards:docs/ui/patterns/initiation-experience.md",
+                                          "standards:docs/ui/patterns/page-archetypes.md",
+                                          "standards:docs/ui/patterns/page-footer-actions.md",
+                                          "standards:docs/ui/patterns/page-states.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-12T16:07:51.2711814-05:00"
+                      },
+                      {
                           "id":  ".github:profile/README.md",
                           "repository":  ".github",
                           "path":  "profile/README.md",
@@ -6520,6 +6990,7 @@
                                                       "standards:architecture/app-context/README.md",
                                                       "standards:architecture/applications/eac.md",
                                                       "standards:architecture/applications/inv.md",
+                                                      "standards:architecture/applications/qcr.md",
                                                       "standards:architecture/applications/README.md",
                                                       "standards:architecture/data-entities/ai-authoring-contract.md",
                                                       "standards:architecture/data-entities/authoring-guide.md",
@@ -6564,6 +7035,12 @@
                                                       "standards:docs/hosted-deployment.md",
                                                       "standards:docs/local-database.md",
                                                       "standards:docs/deviations/DEV-001-process-framework-future-engine-vision.md",
+                                                      "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                                      "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                                      "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                                      "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                                      "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md",
+                                                      "standards:docs/plans/in-progress/shared-ui-session-and-cache-alignment-review.md",
                                                       "standards:templates/seed-eac/README.md",
                                                       "standards:templates/sql/README.md",
                                                       "breezeon-system-admin-eac:AGENTS.md",
@@ -6582,6 +7059,7 @@
                                      "UI":  [
                                                 "standards:docs/ui-components.md",
                                                 "standards:docs/deviations/DEV-002-example-governance-approved-exceptions.md",
+                                                "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                                                 "standards:docs/ui/example-governance.md",
                                                 "standards:docs/ui/forms.md",
                                                 "standards:docs/ui/gallery-index.md",
@@ -6632,6 +7110,7 @@
                                                 "standards:docs/ui/patterns/process-persistence.md",
                                                 "standards:docs/ui/patterns/process-request-section.md",
                                                 "standards:docs/ui/patterns/process-view.md",
+                                                "standards:docs/ui/patterns/status-report.md",
                                                 "standards:docs/ui/patterns/ux-conventions.md",
                                                 "standards:docs/ui/patterns/validation-summary.md",
                                                 "standards:docs/ui/shell/application-branding.md",
@@ -6646,17 +7125,16 @@
                                                 "breezeon-system-shared-ui:assets/brand/README.md",
                                                 "breezeon-system-shared-ui:docs/application-branding-host-contract.md",
                                                 "breezeon-system-shared-ui:docs/public-component-api.md",
-                                                "breezeon-system-shared-ui:docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md",
                                                 "breezeon-system-shared-ui:scripts/README.md",
                                                 "breezeon-system-shared-ui:sql/identity/seed/README.md",
-                                                "breezeon-system-shared-ui:sql/security/seed/README.md"
+                                                "breezeon-system-shared-ui:sql/security/seed/README.md",
+                                                "breezeon-system-shared-ui:src/BreezeOn.UI/StatusReport/README.md"
                                             ],
                                      "Engineering":  [
                                                          "standards:README.md",
                                                          "standards:README_AI.md",
                                                          "standards:architecture/ecosystem.md",
                                                          "standards:architecture/README.md",
-                                                         "standards:architecture/applications/qcr.md",
                                                          "standards:decisions/ADR-001-multi-repository-model.md",
                                                          "standards:decisions/ADR-002-blazor-interactive-server.md",
                                                          "standards:decisions/ADR-003-azure-sql-with-local-docker-sql.md",
@@ -6678,6 +7156,7 @@
                                                          "standards:decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md",
                                                          "standards:decisions/ADR-030-business-exclusion-state-lifecycle.md",
                                                          "standards:decisions/ADR-032-stability-first-loading.md",
+                                                         "standards:decisions/ADR-034-smoke-test-auth-harness.md",
                                                          "standards:decisions/README.md",
                                                          "standards:docs/adr.md",
                                                          "standards:docs/application-bootstrap-checklist.md",
@@ -6704,21 +7183,24 @@
                                                          "standards:docs/deviations/README.md",
                                                          "standards:docs/deviations/TEMPLATE.md",
                                                          "standards:docs/plans/README.md",
-                                                         "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
                                                          "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md",
                                                          "standards:templates/azure-sql/README.md",
                                                          "standards:templates/cursor-rules/README.md",
                                                          "standards:templates/dependabot/README.md",
                                                          "standards:templates/docs-plans/README.md",
+                                                         "standards:templates/local-smoke/README.md",
                                                          "standards:templates/local-sql/README.md",
                                                          "standards:templates/onboarding/README.md",
                                                          "breezeon-system-admin-eac:docs/plans/README.md",
-                                                         "breezeon-system-shared-ui:docs/plans/README.md"
+                                                         "breezeon-system-shared-ui:docs/plans/README.md",
+                                                         "breezeon-system-shared-ui:docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md"
                                                      ],
                                      "Operations":  [
                                                         "standards:docs/troubleshooting/README.md",
+                                                        "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
                                                         "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                                        "standards:docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
                                                         "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
                                                         "standards:docs/troubleshooting/templates/root-cause-template.md",
                                                         "standards:docs/troubleshooting/templates/symptom-template.md",
@@ -6777,6 +7259,7 @@
                                                                        "standards:architecture/app-context/README.md",
                                                                        "standards:architecture/applications/eac.md",
                                                                        "standards:architecture/applications/inv.md",
+                                                                       "standards:architecture/applications/qcr.md",
                                                                        "standards:architecture/applications/README.md",
                                                                        "breezeon-system-admin-eac:AGENTS.md",
                                                                        "breezeon-system-admin-eac:README.md",
@@ -6860,7 +7343,13 @@
                                                                        "standards:architecture/session-and-cache/README.md",
                                                                        "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
                                                                        "standards:architecture/session-and-cache/state-categories.md",
-                                                                       "standards:decisions/ADR-033-session-and-cache-architecture.md"
+                                                                       "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                                                       "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
+                                                                       "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                                                       "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
+                                                                       "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                                                       "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md",
+                                                                       "standards:docs/plans/in-progress/shared-ui-session-and-cache-alignment-review.md"
                                                                    ],
                                          "UI/ShellNavigation":  [
                                                                     "standards:docs/ui/navigation.md",
@@ -6887,6 +7376,7 @@
                                                                 "standards:docs/ui/foundations/typography.md"
                                                             ],
                                          "UI/Layout":  [
+                                                           "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
                                                            "standards:docs/ui/layout.md",
                                                            "standards:docs/ui/layout/expandable-section.md",
                                                            "standards:docs/ui/layout/layout.md",
@@ -6917,8 +7407,10 @@
                                                              "standards:docs/ui/patterns/page-footer-actions.md",
                                                              "standards:docs/ui/patterns/page-states.md",
                                                              "standards:docs/ui/patterns/process-request-section.md",
+                                                             "standards:docs/ui/patterns/status-report.md",
                                                              "standards:docs/ui/patterns/ux-conventions.md",
-                                                             "standards:docs/ui/patterns/validation-summary.md"
+                                                             "standards:docs/ui/patterns/validation-summary.md",
+                                                             "breezeon-system-shared-ui:src/BreezeOn.UI/StatusReport/README.md"
                                                          ],
                                          "UI/PageDevelopment":  [
                                                                     "standards:docs/ui-components.md",
@@ -6984,7 +7476,9 @@
                                                                           "standards:docs/domain-modeling.md",
                                                                           "standards:docs/observability.md",
                                                                           "standards:docs/testing.md",
-                                                                          "standards:docs/versioning.md"
+                                                                          "standards:docs/versioning.md",
+                                                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
+                                                                          "standards:templates/local-smoke/README.md"
                                                                       ],
                                          "Engineering/Deviations":  [
                                                                         "standards:docs/deviations/README.md",
@@ -6992,7 +7486,8 @@
                                                                     ],
                                          "Engineering/ReviewGovernance":  [
                                                                               "standards:docs/review-governance.md",
-                                                                              "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md"
+                                                                              "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md",
+                                                                              "breezeon-system-shared-ui:docs/plans/in-progress/ui-ecosystem-final-reconciliation-complete.md"
                                                                           ],
                                          "Engineering/AdrProcess":  [
                                                                         "standards:decisions/ADR-001-multi-repository-model.md",
@@ -7016,6 +7511,7 @@
                                                                         "standards:decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md",
                                                                         "standards:decisions/ADR-030-business-exclusion-state-lifecycle.md",
                                                                         "standards:decisions/ADR-032-stability-first-loading.md",
+                                                                        "standards:decisions/ADR-034-smoke-test-auth-harness.md",
                                                                         "standards:decisions/README.md",
                                                                         "standards:docs/adr.md"
                                                                     ],
@@ -7052,7 +7548,9 @@
                                                                       ],
                                          "Operations/Troubleshooting":  [
                                                                             "standards:docs/troubleshooting/README.md",
+                                                                            "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
                                                                             "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                                                            "standards:docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
                                                                             "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
                                                                             "standards:docs/troubleshooting/templates/root-cause-template.md",
                                                                             "standards:docs/troubleshooting/templates/symptom-template.md"
@@ -7157,6 +7655,7 @@
                                                            "standards:decisions/ADR-031-schema-ownership-and-current-model-ssot.md",
                                                            "standards:decisions/ADR-032-stability-first-loading.md",
                                                            "standards:decisions/ADR-033-session-and-cache-architecture.md",
+                                                           "standards:decisions/ADR-034-smoke-test-auth-harness.md",
                                                            "standards:decisions/README.md",
                                                            "standards:docs/adr.md",
                                                            "standards:docs/application-bootstrap-checklist.md",
@@ -7192,11 +7691,19 @@
                                                            "standards:docs/deviations/README.md",
                                                            "standards:docs/deviations/TEMPLATE.md",
                                                            "standards:docs/plans/README.md",
+                                                           "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
                                                            "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
+                                                           "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                                           "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
                                                            "standards:docs/plans/in-progress/local-dual-host-runtime.md",
                                                            "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md",
+                                                           "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
+                                                           "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md",
+                                                           "standards:docs/plans/in-progress/shared-ui-session-and-cache-alignment-review.md",
                                                            "standards:docs/troubleshooting/README.md",
+                                                           "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",
                                                            "standards:docs/troubleshooting/root-causes/sqlazureconnection-missing-or-empty.md",
+                                                           "standards:docs/troubleshooting/symptoms/post-mfa-signin-oidc-delayed.md",
                                                            "standards:docs/troubleshooting/symptoms/provider-login-succeeds-app-session-missing.md",
                                                            "standards:docs/troubleshooting/templates/root-cause-template.md",
                                                            "standards:docs/troubleshooting/templates/symptom-template.md",
@@ -7250,6 +7757,7 @@
                                                            "standards:docs/ui/patterns/process-persistence.md",
                                                            "standards:docs/ui/patterns/process-request-section.md",
                                                            "standards:docs/ui/patterns/process-view.md",
+                                                           "standards:docs/ui/patterns/status-report.md",
                                                            "standards:docs/ui/patterns/ux-conventions.md",
                                                            "standards:docs/ui/patterns/validation-summary.md",
                                                            "standards:docs/ui/shell/application-branding.md",
@@ -7267,6 +7775,7 @@
                                                            "standards:templates/cursor-rules/README.md",
                                                            "standards:templates/dependabot/README.md",
                                                            "standards:templates/docs-plans/README.md",
+                                                           "standards:templates/local-smoke/README.md",
                                                            "standards:templates/local-sql/README.md",
                                                            "standards:templates/onboarding/README.md",
                                                            "standards:templates/seed-eac/README.md",
@@ -7300,7 +7809,8 @@
                                                                            "breezeon-system-shared-ui:sql/identity/seed/README.md",
                                                                            "breezeon-system-shared-ui:sql/platform/README.md",
                                                                            "breezeon-system-shared-ui:sql/security/README.md",
-                                                                           "breezeon-system-shared-ui:sql/security/seed/README.md"
+                                                                           "breezeon-system-shared-ui:sql/security/seed/README.md",
+                                                                           "breezeon-system-shared-ui:src/BreezeOn.UI/StatusReport/README.md"
                                                                        ],
                                          ".github":  [
                                                          ".github:profile/README.md"

@@ -272,6 +272,8 @@ Default off (`IsPagination = false`). When on:
 - Window examples: page 1 → `1 2 3 4 5`; page 5 → `3 4 5 6 7`; near end clamps correctly.
 - Client total uses the **filtered** working set when column filters are active.
 
+**Shared internal chrome:** Pagination visual chrome is owned by a **platform-internal** shared helper/fragment used by `BoGrid` and non-grid platform surfaces that must match (e.g. [Status Report](../patterns/status-report.md) Cards). **Do not** publish a product-public / app-customizable `BoPager`. Product apps must not invent alternate pagers.
+
 ## Filtering (lightweight — locked)
 
 Grid Family capability for administration, troubleshooting, data entry, and locating rows. Shared helper: `BoGridFamilyFilter` (contains + AND). Same mental model on [Shuffle Card](shuffle-card-grid.md).
@@ -287,8 +289,9 @@ Grid Family capability for administration, troubleshooting, data entry, and loca
 | Pipeline (Client) | Data source → **Filters** → Sorting → Pagination → Display |
 | Uncommitted / editing | `IsNew` rows always remain visible; Row Edit keeps the row being edited visible |
 | Select All | When filters are active, Select All targets the **filtered working set**. The Select All checkbox is **always on the column-header row** (selection column) — never on the filter row, even while the filter row is visible (see *Select All placement* above) |
-| Server `QueryMode` | Do **not** filter the current page client-side. Bind `ColumnFilters` / `ColumnFiltersChanged`; host maps to `BoQueryFilter` (`Contains`) on `BoQueryRequest` |
-| Non-text columns | Omit `FilterText` for Number / Boolean / Date / DateTime / Action unless a compelling display-string reason exists — those columns still show a **disabled** filter `BoTextField`. People / DDL / Lookup / Badge / Metadata participate only when the host supplies resolved display text. Action / selection chrome columns stay empty (not data columns) |
+| Server `QueryMode` | Do **not** filter the current page client-side. Bind `ColumnFilters` / `ColumnFiltersChanged`; host maps to `BoQueryFilter` on `BoQueryRequest` / `@FiltersJson` |
+| Non-text columns (legacy text-only row) | When only `FilterText` is supplied, Number / Boolean / Date / DateTime / Action without filter metadata still show a **disabled** filter `BoTextField`. People / DDL / Lookup / Badge / Metadata participate when the host supplies resolved display text. Action / selection chrome columns stay empty (not data columns) |
+| Type-aware filter row (platform) | When column **filter kind / DataType** is supplied, the filter row renders the matching control (text → Contains; dropdown/lookup → Equals/In; date → Equals; numeric → Equals). This is a **BoGrid** capability — consumers such as [Status Report](../patterns/status-report.md) reuse it; do **not** invent Status Report–specific filter dialogs |
 
 ## Row Edit (locked)
 
@@ -486,7 +489,7 @@ Organizational structures, business capabilities, menus, permissions, categories
 
 **Maintainability notes (current):** Investigation/`data-bo-grid-*` debug attributes removed. Action `<col>` width comes from CSS class + variable (no duplicated hard-coded rem in markup).
 
-Future extract candidates (do **not** extract in product apps): split `BoGrid.razor` into partial class files (`BoGrid.Nested.cs`, sort/pager) if the file grows further — still **not** a public grid type.
+Future extract candidates (do **not** extract in product apps): split `BoGrid.razor` into partial class files (`BoGrid.Nested.cs`, sort/pager) if the file grows further — still **not** a public grid type. Shared pagination chrome may live as an **internal** SHARED-UI helper consumed by `BoGrid` and Status Report Cards — still **not** a public/customizable `BoPager`.
 
 ## Gallery
 

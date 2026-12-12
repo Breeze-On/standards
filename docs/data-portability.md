@@ -5,6 +5,8 @@ Owner: Engineering
 
 Current conventions for portable payloads used to import and export application registry data, Application Configuration (JSON), and Data Entity Values (Excel) owned by EAC.
 
+**Not in this AA:** Status Report Excel export for normal applications is a **platform list/report export** (`BoExcelExport`, filename `Status Report - {AppName} - {UserLocalDate}.xlsx`) — [status-report.md](ui/patterns/status-report.md). It is **not** EAC data-portability / ADR-018.
+
 ## Kind catalog (semantic families)
 
 | Kind / path | Semantics | Empty / missing behavior | Primary surface | Hosted? |
@@ -651,9 +653,14 @@ Flow: upload → parse (JSON or Excel) → shared document → validate → bulk
 
 ### Local Docker seed
 
-Consuming apps ship `SecurityGroupMembersSeeds.json` + `*.security-group-members.json` under `seed/eac/`. Product `dev-reset` applies them via EAC `seed-product-owned.ps1` → `LocalSecurityGroupMembersSeed` **after** LocalDirectoryBootstrap (UPNs must already exist in `Identity.Users`). Default catalog mode is **Add Missing** (idempotent). Unresolved UPNs or missing AttributeCodes fail the seed. Never applied to hosted DEV / UAT / PRD.
+Consuming apps ship `SecurityGroupMembersSeeds.json` + `*.security-group-members.json` under `seed/eac/`. Product `dev-reset` applies them via EAC `seed-product-owned.ps1` → `LocalSecurityGroupMembersSeed` **after** LocalDirectoryBootstrap and the local Smoke Test User Identity upsert (UPNs must already exist in `Identity.Users`). Default catalog mode is **Add Missing** (idempotent). Unresolved UPNs or missing AttributeCodes fail the seed. Never applied to hosted DEV / UAT / PRD.
 
-**Mandatory default local ADMIN membership (all new product apps):** AttributeCode `ADMIN` for each enabled Business Entity context **must** include UPN `david.brisson@davidbrisson1997outlook.onmicrosoft.com`. This is platform default onboarding — not optional tribal knowledge. Scaffold from [`templates/seed-eac/`](../templates/seed-eac/) (rename UniqueCode / BE placeholders). Additional UPNs may be added; this UPN must not be omitted.
+**Mandatory default local ADMIN membership (all new product apps):** AttributeCode `ADMIN` for each enabled Business Entity context **must** include:
+
+- UPN `david.brisson@davidbrisson1997outlook.onmicrosoft.com` (interactive local admin)
+- UPN `smoke.test@breezeon.local` (platform **Smoke Test User** for UI Smoke Layer 1 — automatic; Identity row from EAC `UpsertSmokeTestUser.sql`)
+
+This is platform default onboarding — not optional tribal knowledge. Scaffold from [`templates/seed-eac/`](../templates/seed-eac/) (rename UniqueCode / BE placeholders). Neither UPN may be omitted. Smoke Test User must never be provisioned by hosted DEV/UAT/PRD pipelines.
 
 ---
 

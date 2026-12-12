@@ -60,8 +60,10 @@ This document does **not** replace detailed standards. It is the authoritative *
 | `bo-dialog.js` | **Required for `BoDialog`** |
 | `bo-sliding-selection.js` | **Required for sliding `BoToggle` / `BoTabs` selection** (shared `boSlidingSelection`) |
 | `js/lib/sortable.min.js` + `bo-sortable.js` | **Required for `BoShuffleCardGrid`** only |
+| `bo-download.js` | **Required for Status Report / `BoExcelDownload`** stream file download |
+| `bo-viewport-page-size.js` | **Required for Status Report Table** dynamic page size (`boViewportPageSize`) |
 
-Include **all eight** core `bo-*.js` scripts even if a page does not use every control. Paths: `_content/BreezeOn.UI/js/…`.
+Include **all eight** core `bo-*.js` scripts even if a page does not use every control. Paths: `_content/BreezeOn.UI/js/…`. Load `bo-download.js` + `bo-viewport-page-size.js` when hosting Status Report.
 
 **Component-imported modules are not host scripts.** Shared UI also ships JS under `wwwroot/js/` that components load on demand (for example `bo-nav-hub-fit.js`, `bo-nav-hub-validate.js`, `bo-workflow-success-arrival.js`, `bo-motion-prefs.js`, `bo-clamped-plain-text.js`). Completeness of shipped library JS ≠ this host inventory. Do **not** add those modules to App.razor `<head>`. Inventory: SHARED-UI [`public-component-api.md`](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md) (On-demand / component-imported).
 
@@ -112,6 +114,10 @@ Include **all eight** core `bo-*.js` scripts even if a page does not use every c
 
 Platform consumption summary: [application-model.md](../application-model.md). Theme-mode early paint: `bo-theme-mode.js` + `breezeon-ui.css` html dataset backgrounds; HTTP cookie restore in `BoThemeModeService` (see [tokens.md](foundations/tokens.md)).
 
+### UI Smoke Layer 1 (required for new product apps)
+
+Established platform standard. Page-open coverage is driven by the product page catalog (and documented fixtures/exclusions for parameterized or heavy-init routes). Pass criteria, TestAuth, Smoke Test User, and readiness checklist: [testing.md](../testing.md) § UI Smoke Layer 1 · [ADR-034](../../decisions/ADR-034-smoke-test-auth-harness.md). Catalog route changes update the smoke suite in the same change set.
+
 ## New page development checklist
 
 Every new or changed Breeze On page should validate the following.
@@ -153,6 +159,19 @@ When the page is a **Home** (or equivalent landing hub):
 - [ ] **Theme-Invariant** Home icon tiles (Primary + OnPrimary in Light and Dark) — do **not** theme-fork icon branding — [application-theme-palette.md](foundations/application-theme-palette.md).
 
 **Per-app only on Home:** card count/routes, localized labels (descriptions tied to page subtitles), card icons (apps pass `BoIcon` Size **32** **Filled**; platform forces Filled if Regular is passed; defaults: New Request `AddSquareMultiple`, Status Report `Dashboard`, My Tasks `AppsListDetail` — [application-branding.md](shell/application-branding.md) · [icons.md](foundations/icons.md)), Application Logo asset, Customer Branding brand colors (derived Theme Palette).
+
+### Status Report (mandatory on normal apps with default IA)
+
+Contract: [status-report.md](patterns/status-report.md) · [page-archetypes.md](patterns/page-archetypes.md) · [query-driven-retrieval.md](controls/query-driven-retrieval.md) · [grids.md](controls/grids.md).
+
+- [ ] Host SHARED-UI **`BoStatusReportPage`** with **`BoStatusReportDefinition`** — do **not** fork hierarchy, Actions, toggle, pagination, export, Open, or card/table chrome.
+- [ ] `IBoPageLifecycle` on arrival; footer **off**; route `/status-report`; AuthZ/`REPORT` visibility parity with Home/nav.
+- [ ] Sections **non-collapsible**; Filters icon `Filter` Regular; Report icon `DataBarVertical` Filled; page nav icon remains `Dashboard`.
+- [ ] Default display mode **Cards**; Cards page size fixed **5**; Cards/Table share **internal** pagination chrome (no public `BoPager`); Table uses `BoGrid` ReadOnly + Server + `ShowFiltersButton` (Cards: no Filters button).
+- [ ] Actions: Export + Cards/Table toggle on one compact weighted `BoRow`; `BoToggle` uses `SelectedToggleKey`/`ToggleRequested` only (never `Value`).
+- [ ] Product `{AppSchema}.P_GET_StatusReport` (Filter → Sort → Page); keyword + section + column filters; Open Process View in **new tab** (`AE` + `PGUID`).
+- [ ] Excel export via SHARED-UI — all filtered rows; `DocumentTable` icon; filename `Status Report - {AppName} - {UserLocalDate}.xlsx`; worksheet `Data`.
+- [ ] UI BD under `docs/business-definitions/` when hierarchy/labels/display change — [business-definitions.md](../business-definitions.md).
 
 ### Process Request / initiation (mandatory on New Request / process Detail-Edit)
 

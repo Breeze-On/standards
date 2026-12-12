@@ -146,6 +146,8 @@ Unless a plan overrides IA, every new BreezeOn application includes:
 | --- | --- | --- | --- |
 | New Request | `/new-request` | Start a new request and capture the information needed for review and processing. | `AddSquareMultiple` |
 | Status Report | `/status-report` | Review the current status of requests and track progress toward completion. | `Dashboard` |
+
+Platform page pattern (locked shell): [status-report.md](../patterns/status-report.md).
 | My Tasks | `/my-tasks` | Open the tasks assigned to you and continue work that needs your attention. | `AppsListDetail` |
 
 Subtitles **must not** name a specific application, UniqueCode, or business workflow.

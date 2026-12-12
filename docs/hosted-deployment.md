@@ -198,7 +198,7 @@ After Azure App Service, GitHub Environment, secrets, MI SQL access, and workflo
    - Select **Deploy DEV** (workflow from `deploy-dev.yml`; same pattern for UAT/PRD when those Environments exist).
    - **Run workflow** on the intended branch (usually `main`).
    - Confirm the job uses the matching GitHub Environment (e.g. **`DEV`**) and completes publish + deploy.
-6. **Execute smoke testing** — hit the App Service public URL; confirm sign-in / critical routes as applicable. Manual Portal / `az webapp restart` remains acceptable as an operator recovery path outside the workflow when needed.
+6. **Execute smoke testing** — hit the App Service public URL; confirm sign-in / critical routes as applicable. Manual Portal / `az webapp restart` remains acceptable as an operator recovery path outside the workflow when needed. This is **operator / hosted smoke** (manual). It is **not** UI Smoke Layer 1 (automated page-open under SmokeTest + TestAuth) — see [testing.md](testing.md) § UI Smoke Layer 1.
 
 ### Ordered migration checklist (minimal)
 

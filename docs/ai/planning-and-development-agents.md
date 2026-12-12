@@ -276,6 +276,22 @@ SSOT: [business-definitions.md](../business-definitions.md) · [ui-business-defi
 - Identify UI Business Definition impacts in plans.
 - Include UI Business Definition work in implementation plans.
 
+### UI Smoke Layer 1 (mandatory for new product apps)
+
+**Established platform standard** — not Emerging, not Future Validation, not pilot-only.
+
+Planning Agents **must** include UI Smoke Layer 1 in new-app / bootstrap plans and refuse plans that omit any of:
+
+- Page-catalog page-open smoke suite under EnvironmentName `SmokeTest`
+- SHARED-UI TestAuth only (`AddBreezeOnSmokeTestAuthentication` — never hosted DEV/UAT/PRD; never product `Program.cs`)
+- Platform **Smoke Test User** (`BoSmokeTestUserDefaults` / `smoke.test@breezeon.local`) replacing interactive Entra only (no AuthZ/RLS/AE/page-security bypass)
+- Automatic local/test seed: Identity upsert + application **ADMIN** membership (EAC: `GLOBAL-SYSTEM-ADMINISTRATORS`) — no manual developer action; never hosted pipelines
+- Readiness checklist from [testing.md](../testing.md) § UI Smoke Layer 1
+
+Do **not** expand Layer 1 into workflow, Submit, E2E, or role-permutation testing in plans.
+
+SSOT: [testing.md](../testing.md) § UI Smoke Layer 1 · [ADR-034](../../decisions/ADR-034-smoke-test-auth-harness.md) · [application-bootstrap-checklist.md](../application-bootstrap-checklist.md) § UI Smoke Layer 1.
+
 ---
 
 ## Development Agent
@@ -321,6 +337,8 @@ Before inventing placeholders, overlays, alignment CSS, Fluent usage, or other c
 4. Refuse undocumented deviations (placeholders, overlays, alignment forks, direct Fluent on product pages).
 5. **Editable multi-row tables:** refuse Build Locally on unnamed or custom hosts (`@for` + `BoRow`, Add/Remove-last, host total strips) when `BoGrid` InlineEdit/RowEdit satisfies the requirement. Soft plan wording (“grid”) without a Selected Shared UI surface naming `BoGrid` + mode is incomplete — send back to Planning.
 6. **Validation UX:** refuse field `IsHidden` used for tab/panel presentation; non-navigable blocking domain errors; fake FieldKey ownership for aggregates; initiation/progression Submit fail without `IBoValidationNavigator`; missing Validation UX Audit / progression test evidence on new apps — [forms.md](../ui/controls/forms.md) · [ADR-029](../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md). (Automated CI detection of navigator invocation remains Future Validation.)
+
+6b. **UI Smoke Layer 1:** mandatory for new product apps — [testing.md](../testing.md) § UI Smoke Layer 1 · [ADR-034](../../decisions/ADR-034-smoke-test-auth-harness.md). Refuse new-app plans that omit page-open smoke; catalog route changes update the smoke list in the same change set. TestAuth is SHARED-UI-owned smoke-harness only (never hosted DEV/UAT/PRD). Refuse plans/implementations that omit the platform **Smoke Test User** (`smoke.test@breezeon.local` / `BoSmokeTestUserDefaults`), automatic ADMIN (or EAC GSA) membership seed, local-only Identity upsert, or the readiness checklist. Never provision Smoke Test User via hosted DEV/UAT/PRD pipelines. Smoke Test User replaces interactive Entra only — no AuthZ/RLS/AE/page-security bypass.
 6b. **Validation Lifecycle:** refuse stale chrome / `ErrorText` / badges after business exclusion; refuse ReadOnly field-level validation messages; refuse field-label-specific required messages; refuse missing Validation Lifecycle Audit on new apps with Submit — [forms.md](../ui/controls/forms.md) § Platform standards · [application-bootstrap-checklist.md](../application-bootstrap-checklist.md) § Validation Lifecycle Audit.
 7. **Business exclusion lifecycle:** refuse hide-but-retain, app-invented exclusion semantics, Save that persists excluded content, same-session reactivation that restores prior user-entered / loaded / cached excluded values, and exclusion that leaves validation session state behind — [forms.md](../ui/controls/forms.md#business-exclusion-state-lifecycle-locked) · [ADR-030](../../decisions/ADR-030-business-exclusion-state-lifecycle.md). (Automated CI clear-on-exclude detection remains Future Validation.)
 8. **Process View layout:** refuse non-collapsible Process View sections; refuse peer `BoSectionMain` “Navigation” + topic/content Mains under a nested Workspace `BoPanelHost`; refuse bare `BoPanelNavigation` (missing `BoSectionSub` **Navigation** + ArrowSplit) or ArrowSplit on the outer Topic Details Main; require `BoPanelHostLayout.Content` + EAC-parity Navigation Sub — [process-view.md](../ui/patterns/process-view.md) · [panels.md](../ui/layout/panels.md#bopanelnavigation-navigator-only).
