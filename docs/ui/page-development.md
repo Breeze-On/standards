@@ -65,7 +65,7 @@ This document does **not** replace detailed standards. It is the authoritative *
 
 Include **all eight** core `bo-*.js` scripts even if a page does not use every control. Paths: `_content/BreezeOn.UI/js/…`. Load `bo-download.js` + `bo-viewport-page-size.js` when hosting Status Report.
 
-**Component-imported modules are not host scripts.** Shared UI also ships JS under `wwwroot/js/` that components load on demand (for example `bo-nav-hub-fit.js`, `bo-nav-hub-validate.js`, `bo-workflow-success-arrival.js`, `bo-motion-prefs.js`, `bo-clamped-plain-text.js`). Completeness of shipped library JS ≠ this host inventory. Do **not** add those modules to App.razor `<head>`. Inventory: SHARED-UI [`public-component-api.md`](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md) (On-demand / component-imported).
+**Component-imported modules are not host scripts.** Shared UI also ships JS under `wwwroot/js/` that components load on demand (for example `bo-nav-hub-fit.js`, `bo-nav-hub-validate.js`, `bo-workflow-success-arrival.js`, `bo-motion-prefs.js`, `bo-clamped-plain-text.js`, `bo-cards-table-mode.js`). Completeness of shipped library JS ≠ this host inventory. Do **not** add those modules to App.razor `<head>`. Inventory: SHARED-UI [`public-component-api.md`](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md) (On-demand / component-imported).
 
 **Cache-busting:** Do **not** append `?v=` (or similar) query strings to Shared UI host scripts in product/Gallery `App.razor`. Script identity is the library file path; cache invalidation follows Shared UI package / ProjectReference updates. Remove any legacy `?v=` attributes when touching host markup.
 
@@ -167,7 +167,7 @@ Contract: [status-report.md](patterns/status-report.md) · [page-archetypes.md](
 - [ ] Host SHARED-UI **`BoStatusReportPage`** with **`BoStatusReportDefinition`** — do **not** fork hierarchy, Actions, toggle, pagination, export, Open, or card/table chrome.
 - [ ] `IBoPageLifecycle` on arrival; footer **off**; route `/status-report`; AuthZ/`REPORT` visibility parity with Home/nav.
 - [ ] Sections **non-collapsible**; Filters icon `Filter` Regular; Report icon `DataBarVertical` Filled; page nav icon remains `Dashboard`.
-- [ ] Default display mode **Cards**; Cards page size fixed **5**; Cards/Table share **internal** pagination chrome (no public `BoPager`); Table `BoGrid` owns Data section + `ShowFiltersButton` + named **`Columns`** (Cards: outer Data `BoSectionSub`, no Filters button).
+- [ ] Display mode restores platform **CardsTablePreference** (`bo-cards-table-mode`); else **Cards**; Cards page size fixed **5**; Cards/Table share **internal** pagination chrome (no public `BoPager`); Table `BoGrid` owns Data section + `ShowFiltersButton` + named **`Columns`** (Cards: outer Data `BoSectionSub`, no Filters button); apps must **not** persist mode locally.
 - [ ] Table mode **fully operational** after host: render, pagination, dynamic page size, Filters beside Data title, sort, Open, empty, Cards↔Table, Export-in-Table — not merely “no crash.”
 - [ ] Actions: Export + Cards/Table toggle on one compact weighted `BoRow`; `BoToggle` uses `SelectedToggleKey`/`ToggleRequested` only (never `Value`).
 - [ ] Product `{AppSchema}.P_GET_StatusReport` (Filter → Sort → Page); keyword + section + column filters; Open Process View in **new tab** (`AE` + `PGUID`).

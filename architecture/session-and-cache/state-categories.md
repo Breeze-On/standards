@@ -65,7 +65,7 @@ AE Bootstrap uses a lifecycle-aligned Browser Tab / circuit-scoped snapshot (pro
 
 Logout clears Session State and does **not** clear User Preferences — [browser-runtime-behavior.md](browser-runtime-behavior.md).
 
-Current preference cookies: [i18n.md](../../docs/ui/foundations/i18n.md) · [tokens.md](../../docs/ui/foundations/tokens.md).
+Current preference cookies: [i18n.md](../../docs/ui/foundations/i18n.md) · [tokens.md](../../docs/ui/foundations/tokens.md) · Cards ↔ Table (`bo-cards-table-mode`) — [status-report.md](../../docs/ui/patterns/status-report.md) § Display modes.
 
 ## Reference data and product EAC-managed data (Topic 9)
 

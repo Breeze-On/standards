@@ -74,12 +74,14 @@ Host pages pass definition + query/export delegates. **No** app Razor slots for 
 
 | Mode | Default | Behavior |
 | --- | --- | --- |
-| **Cards** | **Yes (V1 default)** | Definition-driven `BoStatusReportCardList`; PrimaryFields (no labels, bold) + SecondaryFields (standard read-only with labels); Open icon left |
+| **Cards** | **Fallback when no preference** | Definition-driven `BoStatusReportCardList`; PrimaryFields (no labels, bold) + SecondaryFields (standard read-only with labels); Open icon left |
 | **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` owns Data section (`Title` / `SectionKey` / non-collapsible) so Filters sits beside Data above the header rule; named **`Columns`** fragment; leading Open column `FilterKind=Action` (empty filter cell) |
+
+**CardsTablePreference (locked):** SHARED-UI persists the user’s Cards ↔ Table choice as User Preferences State cookie `bo-cards-table-mode` (`cards` \| `table`; host-only; Path=/; Max-Age≈1y; SameSite=Lax; Secure on HTTPS; HttpOnly=false). Owned by platform `IBoCardsTablePreferenceService` inside `BoStatusReportPage` — **not** product-local storage. Restore order: valid preference → else `Definition.DefaultMode` when `cards`\|`table` → else **Cards**. Logout does **not** clear the cookie. Multi-tab: shared artifact on next load; do **not** live-push mode into other open tabs. Production hosts are independent (no cross-app Domain cookie). Apps must **not** invent alternate keys, product cookies, or bindable storage parameters. Do **not** reuse for Process History Feed\|Table (that mode stays non-persistent — [process-history.md](process-history.md)).
 
 **Table composition DoD:** Cards→Table must mount without circuit exception. Table mode must be **fully operational** (initial render, pagination, dynamic page size, Filters, sort, Open, empty state, Cards↔Table transitions, Export while in Table). Copy-source for `Columns`: Gallery Grid / EAC Server grids.
 
-**Cards-first rationale:** primary job is find-and-open Process records; card layout centers Open + Request Number; aligns with Process History’s non-table default for process-centric browsing.
+**Cards-first rationale:** primary job is find-and-open Process records; card layout centers Open + Request Number; aligns with Process History’s non-table default for process-centric browsing when no preference is stored.
 
 ### Card definition (locked)
 
@@ -209,6 +211,8 @@ When Status Report panel hierarchy, labels, display behavior, or related message
 - Enabled Status filter options (control reserved disabled)
 - Dynamic card page size / card height fill
 - App-configurable Cards page size
+- Product-local Cards/Table persistence (platform `CardsTablePreference` only)
+- Generic user-preferences framework / preference registry
 - Editable maintenance on Status Report
 - PE platform process-list API
 - Status Report–specific typed filter UI (belongs on BoGrid)

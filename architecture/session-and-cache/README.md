@@ -38,7 +38,7 @@ Decision: [ADR-033](../../decisions/ADR-033-session-and-cache-architecture.md).
 | Query-driven retrieval | [ADR-008](../../decisions/ADR-008-query-driven-data-retrieval.md) · [query-driven-retrieval.md](../../docs/ui/controls/query-driven-retrieval.md) |
 | Dirty / working copy UX | [dirty-state.md](../../docs/ui/patterns/dirty-state.md) |
 | Page Stabilization → Reveal → Interactive | [ADR-032](../../decisions/ADR-032-stability-first-loading.md) · [overlays.md](../../docs/ui/shell/overlays.md) |
-| Preference cookies | [i18n.md](../../docs/ui/foundations/i18n.md) · [tokens.md](../../docs/ui/foundations/tokens.md) |
+| Preference cookies | [i18n.md](../../docs/ui/foundations/i18n.md) · [tokens.md](../../docs/ui/foundations/tokens.md) · Cards ↔ Table [status-report.md](../../docs/ui/patterns/status-report.md) |
 
 Do **not** duplicate those mechanics here.
 

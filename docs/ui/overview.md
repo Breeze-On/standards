@@ -119,6 +119,7 @@ Inventory with UX pointers only. **Parameters, events, and types** for every com
 | `IBoThemeModeService` | `ThemeMode` + active palette; cookie `bo-theme-mode` restore via `BoProviders` bootstrap | [tokens.md](foundations/tokens.md) |
 | `BoProviders` | Hosts Fluent providers, theme/locale bootstrap, dialog / toast / page-freeze hosts | [tokens.md](foundations/tokens.md), [i18n.md](foundations/i18n.md), [shell.md](shell/shell.md), [overlays.md](shell/overlays.md) |
 | `IBoLocaleService` | Culture + IANA timezone; cookies `bo-culture` / `bo-timezone`; `FormatCulture` (en-CA / fr-CA) + `UiCulture`; no process-wide culture mutation | [i18n.md](foundations/i18n.md) |
+| `IBoCardsTablePreferenceService` | Cards ↔ Table preference cookie `bo-cards-table-mode`; Status Report restores/writes (platform components only) | [status-report.md](patterns/status-report.md) |
 | `IBoBrandingService` | Customer Name + Customer/Application logos (`CustomerLogoSrc` → nav/favicon; `LogoMinimizedSrc` for page freeze) | [navigation.md](shell/navigation.md), [overlays.md](shell/overlays.md), [application-branding.md](shell/application-branding.md) |
 | `BoAppShell` | Option B app chrome: full-height nav + header / body / footer column | [shell.md](shell/shell.md) |
 | `BoShellCard` | Floating card chrome (border, shadow, `card-container-background`); margin density Shell/Content/None | [shell.md](shell/shell.md), [tokens.md](foundations/tokens.md) |

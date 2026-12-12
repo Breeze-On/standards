@@ -75,7 +75,7 @@ BoStatusReportPage
 
 | Concern | Standard |
 | --- | --- |
-| Default mode | **Cards** (Table via toggle) |
+| Display mode | Restore platform **CardsTablePreference**; else **Cards** (Table via toggle) |
 | Cards page size | Fixed **5** (not app-configurable) |
 | Table | `BoGrid` ReadOnly + Server; Filters button on; dynamic page size |
 | Open | Process View **new tab** (`AE` + `PGUID`) |

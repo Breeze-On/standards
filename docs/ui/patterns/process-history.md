@@ -66,7 +66,7 @@ Process History tab
 | **Feed** (default) | `BoProcessHistoryFeed` | Continuous timeline with inline day labels (MMM-dd); Time tag \| vertical track \| avatar \| card; same dataset and filter as Table |
 | **Table** | `BoProcessHistoryGrid` | Existing columns/UX unchanged: Role \| Name \| Response Status \| Date \| Comments |
 
-- Mode switch is presentation-only (`BoToggle`); default **Feed** on each page load; no cross-session persistence. Feed toggle icon: outlined **Timeline**.
+- Mode switch is presentation-only (`BoToggle`); default **Feed** on each page load; no cross-session persistence. **Do not** reuse Status Report `CardsTablePreference` / `bo-cards-table-mode` for Feed\|Table. Feed toggle icon: outlined **Timeline**.
 - Keyword, mode toggle, and section chrome keys are **SHARED-UI internal component concerns** — not Business Definitions / reserved business Codes.
 
 ### Keyword filter (locked)
