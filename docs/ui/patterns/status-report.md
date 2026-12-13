@@ -37,7 +37,7 @@ Applications **must** host SHARED-UI `BoStatusReportPage` with a `BoStatusReport
 | AuthZ | Typical `REPORT` (or `ADMIN`) page capability; Home/nav/page visibility parity |
 | Footer | **On** (`ShowFooter=true`) — **Export to Excel only** (left-aligned). Not Save+Submit `BoPageFooterActions`. Future footer actions require separate design/governance approval |
 | Header | AppTitle + SubTitle only (no Status Report header cards in V1) |
-| Lifecycle | `IBoPageLifecycle` on page arrival ([page-states.md](page-states.md)) |
+| Lifecycle | SHARED-UI `BoStatusReportPage` owns `IBoPageLifecycle.CompleteHandoffOrRunAsync` on arrival ([page-states.md](page-states.md)). **Ready only after the initial query result is applied to the rendered view model** (Cards/Table `_rows` / cache). Structural chrome alone does **not** qualify. Hosts supply query delegates only — do **not** MarkStableEnough around an empty shell. Zero-row apply is ready; query failure uses the standard failure path (Freeze must not stick). Later filter/sort/page/toggle/viewport/refresh use normal reload — **not** page-arrival lifecycle. Export remains op-scoped `IBoPageFreezeService.RunAsync`. |
 
 ## Composition (locked)
 
@@ -100,16 +100,20 @@ SecondaryFields **layout** (how many per row) may vary by app. Truncation behavi
 
 ### Cards workspace (locked — Cards mode only)
 
+Status Report is the **first consumer**, **validation host**, and **implementation vehicle** for the platform [scroll workspace](../layout/scroll-workspace.md) pattern (Shared UI CSS — no `BoScrollWorkspace` component). Future fill workspaces with scroll + discrete paging must reuse that proven pattern.
+
 ```text
 Data section header — fixed / always visible
-Cards scroll region — only overflow owner (overflow-y: auto) + `.bo-scroll` (primary scrollport)
-BoPaginationChrome — flex 0; bottom-anchored even with 0/1/few cards
+.bo-scroll-workspace
+  ├─ .bo-scroll-workspace__body.bo-scroll  (+ Status Report card hover-lift padding as needed)
+  └─ .bo-scroll-workspace__footer → BoPaginationChrome  (bottom-anchored even with 0/1/few cards)
 ```
 
-- Cards scroll host is a **primary scrollport**: markup **must** compose layout class + **`.bo-scroll`** in the same change set (`bo-status-report__cards-scroll bo-scroll`). Do **not** invent Status Report–specific scrollbar CSS — [shell.md § Scrollbar chrome](../shell/shell.md#scrollbar-chrome-locked--boscroll-ssot).
+- Cards scroll host is a **primary scrollport**: markup **must** compose `.bo-scroll-workspace__body` + **`.bo-scroll`** in the same change set. Do **not** invent Status Report–specific scrollbar or edge-fade CSS — [shell.md § Scrollbar chrome](../shell/shell.md#scrollbar-chrome-locked--boscroll-ssot) · [shell.md § Scroll overflow affordance](../shell/shell.md#scroll-overflow-affordance-locked--boscroll-edge).
 - Page must **not** scroll due to card overflow.
+- Footer spacing is **footer-owned** (`.bo-scroll-workspace__footer` tokens); Data section body **padding-bottom is 0** so parent padding does not create under-pager gap — [scroll-workspace.md § Footer spacing ownership](../layout/scroll-workspace.md#footer-spacing-ownership-locked).
 - Export is **not** part of the Data workspace and must not affect pager placement.
-- Table mode keeps `BoGrid` + dynamic page size (not this Cards scroll host).
+- Table mode keeps fill-mode `BoGrid` + dynamic page size (anchored pager via grid flex-fill — not the Cards scroll host).
 
 ### Pagination (locked)
 
@@ -118,7 +122,7 @@ BoPaginationChrome — flex 0; bottom-anchored even with 0/1/few cards
 | **Cards** | Platform-fixed **5** — **not** app-configurable |
 | **Table** | Host-driven dynamic `PaginationSize` via `boViewportPageSize` (fill vertical space; clamp 5–40). Filter disclosure show/hide **must** call `boViewportPageSize.notify` so chrome height is remeasured — do not fork a Status Report–only calculator |
 
-Always show the pager. Changing keyword, Status, column filter, sort, or app section filter **resets to page 1**. Shared `BoPaginationChrome` parity with `BoGrid` — no public `BoPager`.
+Always show the pager. **Anchored paging** is the platform default for this fill workspace — pager remains visible and outside the scrollport; leftover height is absorbed by the Cards scroll body or Table wrap, never as a dead band under the pager — [scroll-workspace.md § Anchored paging](../layout/scroll-workspace.md#anchored-paging-platform-default). Changing keyword, Status, column filter, sort, or app section filter **resets to page 1**. Shared `BoPaginationChrome` parity with `BoGrid` — no public `BoPager`.
 
 ## Filtering
 
@@ -243,7 +247,7 @@ When Status Report panel hierarchy, labels, display behavior, or related message
 
 ## Gallery / examples
 
-Gallery Status Report golden harness demonstrates: collapsible Filters; Keyword/Status/Toggle one row; Cards workspace + bottom pager; footer Export; default RequestedDate DESC query contract; Cards↔Table preference; BoGrid named `Columns`. STANDARDS win on conflict — [example-governance.md](../example-governance.md).
+Gallery Status Report golden harness demonstrates: page-owned arrival (`CompleteHandoffOrRunAsync` + single initial query before `MarkStableEnough`; host supplies query delegates only); collapsible Filters; Keyword/Status/Toggle one row; Cards workspace + bottom pager; footer Export; default RequestedDate DESC query contract; Cards↔Table preference; BoGrid named `Columns`. STANDARDS win on conflict — [example-governance.md](../example-governance.md).
 
 ## Lesson learned — UI Smoke Layer 1 (informational)
 

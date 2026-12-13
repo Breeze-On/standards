@@ -3,7 +3,7 @@
 
 Owner: UI
 
-Row layout and the Page → Section → Row → Field composition contract. Related: [sections.md](sections.md), [forms.md](../controls/forms.md), [tokens.md](../foundations/tokens.md), [overview.md](../overview.md), [page-archetypes.md](../patterns/page-archetypes.md) (page shapes: Home / List / Detail-Edit / Workspace / Error). Parameters for `BoRow` and field controls: [`public-component-api.md`](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md#layout-and-sections).
+Row layout and the Page → Section → Row → Field composition contract. Related: [sections.md](sections.md), [scroll-workspace.md](scroll-workspace.md) (fill host + anchored footer/paging), [forms.md](../controls/forms.md), [tokens.md](../foundations/tokens.md), [overview.md](../overview.md), [page-archetypes.md](../patterns/page-archetypes.md) (page shapes: Home / List / Detail-Edit / Workspace / Error). Parameters for `BoRow` and field controls: [`public-component-api.md`](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md#layout-and-sections).
 
 ## Page composition (locked — hard standard)
 

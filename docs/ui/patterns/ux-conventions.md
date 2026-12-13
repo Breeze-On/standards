@@ -25,7 +25,10 @@ Planning Agents must document a **UX Standards Compliance** subsection in every 
 | Navigation state | Reset vs keep-alive intent |
 | Truncation | How long values stay stable (ellipsis + hover title) |
 | Disabled / read-only | Which path for each non-editable value; **Process View = read-only display (not Disabled)** ([process-view.md](process-view.md)) |
-| Primary scrollports | New `overflow: auto` / `overflow-y: auto` hosts that own a visible vertical bar **must** compose **`.bo-scroll`** on the same node (or a Shared UI host that applies it) — no feature-local scrollbar CSS — [shell.md § Scrollbar chrome](../shell/shell.md#scrollbar-chrome-locked--boscroll-ssot) |
+| Primary scrollports | New `overflow: auto` / `overflow-y: auto` hosts that own a visible vertical bar **must** compose **`.bo-scroll`** on the same node (or a Shared UI host that applies it) — no feature-local scrollbar CSS — inherit platform **edge affordance** with `.bo-scroll` — [shell.md § Scrollbar chrome](../shell/shell.md#scrollbar-chrome-locked--boscroll-ssot) · [shell.md § Scroll overflow affordance](../shell/shell.md#scroll-overflow-affordance-locked--boscroll-edge) |
+| Scroll workspace | Fill workspace with scroll + footer/pager uses [`.bo-scroll-workspace*`](../layout/scroll-workspace.md); scroll owns leftover height; footer bottom-anchored — Status Report is the validation host |
+| Anchored paging | Default for discrete pagers in fill workspaces; exceptions named and justified against [scroll-workspace.md](../layout/scroll-workspace.md#documented-exceptions-challenged) |
+| Footer spacing ownership | Footer region owns spacing tokens; parent padding must not create under-footer gap — [scroll-workspace.md § Footer spacing](../layout/scroll-workspace.md#footer-spacing-ownership-locked) |
 | Deviations | Any intentional deviation with justification |
 | Validation Summary Adoption Matrix | Required / Optional / Not Recommended for Save/Commit validation UX ([validation-summary.md](validation-summary.md)) |
 | Selection / navigation control | Which control and why, per the [decision matrix](../controls/selection-and-navigation.md); intent event used for guarded surfaces |

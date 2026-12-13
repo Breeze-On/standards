@@ -96,9 +96,9 @@ Full-viewport App Config / onboarding workspaces continue to use default `Layout
 
 ### Pinned chrome inside Fill (EAC reference composition)
 
-> **EAC reference composition** — a product composition, not a SHARED-UI API. The platform concept of the Actions area is defined in [actions-area.md](../patterns/actions-area.md).
+> **EAC reference composition** — a product composition for **Actions** above workspace scroll. For fill workspaces with **scroll + discrete paging / pinned footer**, use the Shared UI [scroll-workspace](scroll-workspace.md) CSS contract (proven by Status Report Cards). Do **not** invent a second product flex recipe for that case.
 
-When Fill content needs a stable [Actions area](../patterns/actions-area.md) / toolbar row **and** a scrollable body (so Save/Discard never leave the viewport while grids grow), compose a **product flex column** inside the Fill panel — do **not** add fill/scroll APIs to `BoSectionMain` / `BoSectionSub`.
+When Fill content needs a stable [Actions area](../patterns/actions-area.md) / toolbar row **and** a scrollable body (so Save/Discard never leave the viewport while grids grow), compose a **product flex column** inside the Fill panel — do **not** add fill/scroll APIs to `BoSectionMain` / `BoSectionSub`. New fill workspaces that need an external pinned footer/pager should prefer [`.bo-scroll-workspace*`](scroll-workspace.md) instead of forking EAC class names.
 
 ```text
 .bo-panel__scroll
@@ -114,10 +114,11 @@ When Fill content needs a stable [Actions area](../patterns/actions-area.md) / t
 | Viewport / footer | `BoAppShell` (unchanged) |
 | Panel height slot | `BoPanelHost` / `.bo-panel__scroll` |
 | Anchored Actions | Non-scrolling sibling above the workspace scroll region |
-| Workspace overflow | Inner product scroll container only |
+| Workspace overflow | Inner product scroll container only (compose `.bo-scroll`) |
 | Section chrome | `BoSectionSub` remains grouping only |
+| Scroll + discrete paging | [scroll-workspace.md](scroll-workspace.md) — Status Report is the validation host |
 
-**EAC reference:** App Configuration → Data Entities Fill (`.eac-data-entities-fill` / `.eac-data-entities-workspace-scroll`). Reuse this composition for future App Configuration workspaces; promote to SHARED-UI only when a second product needs the same helper.
+**EAC reference:** App Configuration → Data Entities Fill (`.eac-data-entities-fill` / `.eac-data-entities-workspace-scroll`). Values grids that keep content-flow pagers **inside** the workspace scroll remain a documented [anchored-paging exception](scroll-workspace.md#documented-exceptions-challenged) until that host becomes a fill workspace with external pinned chrome.
 
 ## `BoPanelNavigation` (navigator only)
 

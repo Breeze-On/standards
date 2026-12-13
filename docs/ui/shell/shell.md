@@ -40,7 +40,20 @@ Shared UI owns platform scrollbar chrome exclusively. **Shared metric custom pro
 
 **Secondary overflow** (DDL lists, dialogs, nav link lists, grid horizontal scroll, etc.) remains deferred until Shared UI promotes them to primary; products still must not invent chrome for them.
 
-Cross-links: [panels.md](../layout/panels.md) (`.bo-panel__scroll`) · [process-view.md](../patterns/process-view.md) (Summary region scroll hosts) · [status-report.md](../patterns/status-report.md) (Cards workspace `__cards-scroll`) · [forms.md](../controls/forms.md) (editable `BoTextArea` control-internal consumer) · [page-development.md](../page-development.md) (checklist) · Shared UI `BoScrollbarChromeAssetsTests` (primary-scrollport inventory).
+### Scroll overflow affordance (locked) — `.bo-scroll` edge
+
+Primary scrollports also carry a **subtle edge fade/shadow** owned with `.bo-scroll` (same Shared UI ownership as scrollbar chrome). Products must not invent edge fades in `app.css`.
+
+| Rule | Expectation |
+| --- | --- |
+| Default | On for every primary `.bo-scroll` port |
+| Behavior | Content clipped below → bottom edge visible; clipped above → top edge visible; at absolute top/bottom (or no overflow) → that edge off |
+| Implementation | Shared UI tokens + overlay chrome on `.bo-scroll`; JS (`bo-scroll-affordance.js`) sets `data-bo-scroll-edge="none\|top\|bottom\|both"` from scroll metrics |
+| Opt-out | Documented exceptions only (`data-bo-scroll-edge="off"`); control-internal TextArea metrics consumers stay out |
+| Accessibility | Decorative overlays (non-interactive); scrollbar remains the a11y cue; soften/disable under reduced transparency / reduced motion |
+| Secondary | Deferred with secondary overflow |
+
+Cross-links: [panels.md](../layout/panels.md) (`.bo-panel__scroll`) · [process-view.md](../patterns/process-view.md) (Summary region scroll hosts) · [status-report.md](../patterns/status-report.md) (Cards scroll workspace — validation host) · [scroll-workspace.md](../layout/scroll-workspace.md) (fill host + anchored footer) · [forms.md](../controls/forms.md) (editable `BoTextArea` control-internal consumer) · [page-development.md](../page-development.md) (checklist) · Shared UI `BoScrollbarChromeAssetsTests` (primary-scrollport inventory + affordance).
 
 **Left-nav card exception (locked):** the nav `BoShellCard` paints platform surface depth on a fixed expanded-width **artboard** (Primary→darkened Primary gradient, upper-left ambient shading, A1 wireframe SVG) behind nav content. Collapsed width **crops** that artboard (same artwork — never a second composition). Home hub uses a flat tertiary-tinted surface (no L→R gradient), the **same ambient origin** at **1.5×** left-nav strength (**locked**), and a quieter dot matrix — **no** architectural wireframe on the hub — [navigation.md](navigation.md) § Nav surface treatment · Home Background below.
 

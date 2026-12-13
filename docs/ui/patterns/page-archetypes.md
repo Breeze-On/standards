@@ -76,8 +76,8 @@ BoStatusReportPage + shell footer
 | Concern | Standard |
 | --- | --- |
 | Display mode | Restore platform **CardsTablePreference**; else **Cards** (Table via toggle) |
-| Cards page size | Fixed **5** (not app-configurable); Cards workspace scrolls cards only |
-| Table | `BoGrid` ReadOnly + Server; Filters button on; dynamic page size |
+| Cards page size | Fixed **5** (not app-configurable); Cards uses platform [scroll-workspace](../layout/scroll-workspace.md) (Status Report = validation host); cards scroll only; pager anchored |
+| Table | Fill-mode `BoGrid` ReadOnly + Server; Filters button on; dynamic page size; pager anchored (no dead band under pager) |
 | Footer | **On** — left Export only (`BoStatusReportFooterExport`; not `BoPageFooterActions`) |
 | Open | Process View **new tab** (`AE` + `PGUID`) |
 | Data | Product `{AppSchema}.P_GET_StatusReport` — [query-driven-retrieval.md](../controls/query-driven-retrieval.md) |

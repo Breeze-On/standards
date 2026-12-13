@@ -275,6 +275,8 @@ Default off (`IsPagination = false`). When on:
 
 **Shared internal chrome:** Pagination visual chrome is owned by a **platform-internal** shared helper/fragment used by `BoGrid` and non-grid platform surfaces that must match (e.g. [Status Report](../patterns/status-report.md) Cards). **Do not** publish a product-public / app-customizable `BoPager`. Product apps must not invent alternate pagers.
 
+**Anchored paging (fill workspaces):** When a fill workspace hosts discrete paging, the pager stays visible and anchored outside the scrollport (or as `BoGrid` flex-fill with table wrap absorbing height). Do not leave a dead band under the pager. Status Report proves the external-footer form via [scroll-workspace.md](../layout/scroll-workspace.md). Content-sized / dialog content-flow grids remain documented exceptions.
+
 ## Filtering (lightweight — locked)
 
 Grid Family capability for administration, troubleshooting, data entry, and locating rows. Shared helper: `BoGridFamilyFilter` (contains + AND). Same mental model on [Shuffle Card](shuffle-card-grid.md). **Apps do not re-decide filter-row chrome or Filters button placement.**
