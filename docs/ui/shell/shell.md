@@ -48,9 +48,10 @@ Primary scrollports also carry a **subtle edge fade/shadow** owned with `.bo-scr
 | --- | --- |
 | Default | On for every primary `.bo-scroll` port |
 | Behavior | Content clipped below → bottom edge visible; clipped above → top edge visible; at absolute top/bottom (or no overflow) → that edge off |
-| Implementation | Shared UI tokens + overlay chrome on `.bo-scroll`; JS (`bo-scroll-affordance.js`) sets `data-bo-scroll-edge="none\|top\|bottom\|both"` from scroll metrics |
+| Implementation | Shared UI tokens + soft edge chrome. **Generic** ports: subtle inset on `.bo-scroll`. **Scroll-workspace** ports: metrics stay on `__body.bo-scroll`; visual overlays are owned by `.bo-scroll-workspace__viewport` (workspace chrome), with `data-bo-scroll-edge` mirrored onto `.bo-scroll-workspace` by `bo-scroll-affordance.js` |
+| Intensity | Premium / subtle — Light barely noticed consciously; Dark discoverable without drawing attention |
 | Opt-out | Documented exceptions only (`data-bo-scroll-edge="off"`); control-internal TextArea metrics consumers stay out |
-| Accessibility | Decorative overlays (non-interactive); scrollbar remains the a11y cue; soften/disable under reduced transparency / reduced motion |
+| Accessibility | Decorative overlays (non-interactive); scrollbar remains the a11y cue; disable under `prefers-reduced-transparency` only (not reduced-motion — edge cues are static) |
 | Secondary | Deferred with secondary overflow |
 
 Cross-links: [panels.md](../layout/panels.md) (`.bo-panel__scroll`) · [process-view.md](../patterns/process-view.md) (Summary region scroll hosts) · [status-report.md](../patterns/status-report.md) (Cards scroll workspace — validation host) · [scroll-workspace.md](../layout/scroll-workspace.md) (fill host + anchored footer) · [forms.md](../controls/forms.md) (editable `BoTextArea` control-internal consumer) · [page-development.md](../page-development.md) (checklist) · Shared UI `BoScrollbarChromeAssetsTests` (primary-scrollport inventory + affordance).

@@ -105,7 +105,8 @@ Status Report is the **first consumer**, **validation host**, and **implementati
 ```text
 Data section header — fixed / always visible
 .bo-scroll-workspace
-  ├─ .bo-scroll-workspace__body.bo-scroll  (+ Status Report card hover-lift padding as needed)
+  ├─ .bo-scroll-workspace__viewport  (workspace chrome edge overlays)
+  │    └─ .bo-scroll-workspace__body.bo-scroll  (+ Status Report card hover-lift padding as needed)
   └─ .bo-scroll-workspace__footer → BoPaginationChrome  (bottom-anchored even with 0/1/few cards)
 ```
 

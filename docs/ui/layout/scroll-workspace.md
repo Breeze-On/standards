@@ -14,14 +14,17 @@ Shared UI–owned composition for fill workspaces where **scrollable content** a
 ```text
 .bo-scroll-workspace          (flex column; flex 1; min-height 0; overflow hidden)
   ├─ [optional pinned header] (flex 0)
-  ├─ .bo-scroll-workspace__body.bo-scroll  (flex 1; min-height 0; overflow auto)
+  ├─ .bo-scroll-workspace__viewport  (flex 1; min-height 0; position relative; owns edge overlays)
+  │    └─ .bo-scroll-workspace__body.bo-scroll  (flex 1; min-height 0; overflow auto)
   └─ .bo-scroll-workspace__footer         (flex 0; bottom-anchored; owns its spacing)
 ```
 
 | Rule | Expectation |
 | --- | --- |
+| Viewport | Wraps the scroll body; owns **workspace chrome** edge overlays (`::before` / `::after`) — not content inset |
 | Scroll body | Owns leftover height; primary scrollport — compose **`.bo-scroll`** on `__body` |
-| Footer | Permanently visible; sibling of the scrollport (not inside it) |
+| Edge state | JS reads body scroll metrics; mirrors `data-bo-scroll-edge` onto **`.bo-scroll-workspace`** so viewport overlays respond |
+| Footer | Permanently visible; sibling of the viewport (not inside the scrollport) |
 | Slack | Empty space lives in the scroll body (or fill-mode table wrap), **never** as a dead band under the footer |
 | Shell footer | `BoAppFooter` / Export stay **outside** this workspace |
 | Product ban | Apps must not invent alternate flex recipes, parent-padding footer gaps, or product-local edge fades |
@@ -65,8 +68,9 @@ Do **not** use `.bo-section__body` bottom padding as the lever for pager-to-edge
 
 | Class | Role |
 | --- | --- |
-| `.bo-scroll-workspace` | Flex column fill host |
-| `.bo-scroll-workspace__body` | Scroll region — must also carry `.bo-scroll` |
+| `.bo-scroll-workspace` | Flex column fill host; carries mirrored `data-bo-scroll-edge` for chrome overlays |
+| `.bo-scroll-workspace__viewport` | Relative fill slot over the scroll body; paints top/bottom edge overlays |
+| `.bo-scroll-workspace__body` | Scroll region — must also carry `.bo-scroll` (metrics source; inset shadow suppressed here) |
 | `.bo-scroll-workspace__footer` | Pinned footer / pager host — owns spacing tokens |
 
 Opt out of edge affordance only with a documented exception (`data-bo-scroll-edge="off"` on the scrollport) — [shell.md § Scroll overflow affordance](../shell/shell.md#scroll-overflow-affordance-locked--boscroll-edge).
