@@ -124,6 +124,8 @@ When a product introduces stored procedures under the EAC-owned **`System`** sch
 
 Prefer one upsert POST plus a dedicated delete procedure when delete semantics differ (for example recursive hierarchy delete). Pass the audit actor as a parameter (for example `@Actor`) so procedures can stamp mandatory audit columns. Document each procedure in the product `docs/db-model.md`. Script file names should match the procedure name (e.g. `System.P_POST_EACBusinessEntityDelete.sql`).
 
+**Status Report exception:** product-owned `{AppSchema}.P_GET_StatusReport` is the locked name (no app-code infix). Do **not** rename it to `P_GET_<AppCode>StatusReport`. Implementation: [Status Report stored procedure implementation](#status-report-stored-procedure-implementation) · [status-report.md](ui/patterns/status-report.md).
+
 ### Platform Identity procedure (People Picker — one-off)
 
 `Identity.P_GET_UsersComponentValues` (`breezeon-system-shared-ui` `sql/identity/current_model/`) is a **documented one-off** exception for the platform `BoPeoplePicker` control:
@@ -169,7 +171,7 @@ When a dataset is a filterable / sortable / paged list **and** a stored procedur
 - **Pipeline:** Filter → Sort → Pagination.
 - **Sort whitelist:** only known columns sort; an unknown `@SortColumn` / `@SortDirection` falls back to a **safe default** (never concatenated into SQL).
 - **Status Report default sort (scoped):** when the UI submits no explicit user sort, SHARED-UI sends `RequestedDate` / `DESC` and the product `{AppSchema}.P_GET_StatusReport` orders accordingly. Do **not** broaden this default to unrelated list SPs — [status-report.md](ui/patterns/status-report.md).
-- **Status Report Keyword / materialization (scoped):** Keyword display-parity + Searchable-column coverage + no multi-statement CTE for Count+page — [status-report.md § Keyword](ui/patterns/status-report.md#keyword-locked--server-contract). Document field list in product `docs/db-model.md`.
+- **Status Report Keyword / materialization (scoped):** Keyword display-parity + Searchable-column coverage + no multi-statement CTE for Count+page — [status-report.md § Keyword](ui/patterns/status-report.md#keyword-locked--server-contract). Document field list in product `docs/db-model.md`. Body rules: [Status Report stored procedure implementation](#status-report-stored-procedure-implementation).
 - **Do not default to a companion FilterOptions procedure.** Prefer EF Core / app-service **FilterCatalog** queries for simple distinct catalogs; `@IncludeFilterMetadata` only for advanced primary contracts.
 - **Forbidden:** generic distinct-values procedures that take schema / table / column names.
 - A documented need is still required to introduce **any** procedure; document it in the product `docs/db-model.md` (secondary contracts and exceptions need a recorded rationale).
@@ -208,6 +210,79 @@ Canonical JSON for `@FiltersJson`, aligned with `BoQueryFilter` / `BoQueryFilter
 ```
 
 **SP expectations:** ignore or reject unknown `Field` / `Operator` per product contract (document in `docs/db-model.md`); never concatenate unchecked values into SQL. Keyword (`@Keyword`) is separate from `@FiltersJson`.
+
+### Status Report stored procedure implementation
+
+Authoring rules for product `{AppSchema}.P_GET_StatusReport`. UI behavior stays in [status-report.md](ui/patterns/status-report.md). This subsection does **not** replace ADR-008 or ADR-027; it states how the procedure body must implement them.
+
+**Required parameters**
+
+| Parameter | Role |
+| --- | --- |
+| `@Keyword` | Visible-value contains-match (see Keyword) |
+| `@FiltersJson` | Typed filters; may be unused until the product enables them (still present). Status filter is a separate UI placeholder until enabled |
+| `@PageNumber` | 1-based; invalid / `< 1` → `1` |
+| `@PageSize` | Applied after filter and sort. Interactive clamp is product-documented. Invalid / `< 1` → safe default |
+| `@SortColumn` / `@SortDirection` | FieldKey whitelist (below) |
+| `@ApplicationEnabledGUID` | Current Application Context scope |
+| `@TotalCount` `OUTPUT` | Count **after filter, before pagination** |
+
+Optional product parameters (for example a live formatter digit width) are allowed when they are **query inputs**, not persisted Process fields. Document them in product `docs/db-model.md`.
+
+**Paging**
+
+Pipeline: **Filter → Sort → Pagination**. Count after filter, before page. SHARED-UI table default before viewport attach is `15`; Cards page size is a UI concern (platform 5), not an SP default change.
+
+**Sorting**
+
+- `@SortColumn` is the **visible FieldKey** of a sortable Status Report column, plus locked hidden `RequestedDate`.
+- Unknown column or direction → `RequestedDate DESC`.
+- Never concatenate `@SortColumn` into SQL. Use a static `CASE` (or equivalent) whitelist.
+- Calculated columns not returned by the SP (for example Overall Score) may be ordered in the product host on the **full filtered** projection, then paged — not on an already-paged page, not in the UI client.
+
+**Keyword / visible-value search**
+
+Contains-match on **user-visible** searchable fields only (composed Request Number, Project label, people `DisplayName`). Do **not** search raw `Sequence` or treat prefix-only `SequenceDisplay` as a substitute for the composed Request Number. Fallback (EF / in-process) must use the **same** field set.
+
+**Visible-value sort parity**
+
+`ORDER BY` uses the same projected display expressions the user sees (composed Request Number, people DisplayName, visible dates / lookup text). Do not sort Request Number by storage `Sequence` or `SequenceDisplay` alone.
+
+**Request Number / `RequestNumberDisplay`**
+
+- Semantic SSOT is Process Engine `IRequestNumberFormatter` ([ADR-027](../decisions/ADR-027-request-number-and-sequence-allocation.md)): null `Sequence` → `SequenceDisplay + "DRAFT"`; otherwise `SequenceDisplay + Sequence` formatted with `ProcessSequenceOptions.Digits` (**pad, never truncate**); empty display allowed.
+- Status Report SQL **must remain semantically identical** to that formatter. Drift is a defect.
+- Compute the composed value **once** per row (for example `CROSS APPLY`) and reuse it for Keyword, sort, and the result. Name the alias `RequestNumberDisplay`.
+- `RequestNumberDisplay` is a **query projection alias and result field only**. It is **not** a persisted column, **not** a Process/extension field, and **not** a business-owned stored value. No persistence model changes.
+- Digit width is **not** a Status Report standard. It is product `ProcessSequenceOptions` (formatter configuration). Product `docs/db-model.md` may record the app’s current configuration as an implementation note. Prefer the host passing the live digit width into the procedure when the product needs configurability without an SP edit.
+
+**Deterministic paging**
+
+After the requested sort (and Status Report secondary `RequestedDate DESC` when it is not the primary key), tie-break on unique `ProcessGUID` so `OFFSET/FETCH` cannot skip or duplicate rows between executions.
+
+**Export**
+
+SHARED-UI `BoStatusReportPage` export sends `PageNumber = 1` and `PageSize = 2147483647` (`int.MaxValue`). Treat that sentinel as **all filtered rows**: skip the interactive page-size clamp; do **not** apply a silent `FETCH` cap. Distinct from [data-portability.md](data-portability.md).
+
+**Query-driven architecture**
+
+One primary retrieval contract per Status Report. No companion FilterOptions SP. No generic distinct-by-schema/table/column procedures. UI controls do not call SQL ([ADR-004](../decisions/ADR-004-breezeon-ui-abstraction-layer.md) · [ADR-008](../decisions/ADR-008-query-driven-data-retrieval.md)).
+
+**Allowed**
+
+- `#temp` / table variable / a single statement for count + page
+- Static `CASE` sort whitelist with a safe default
+- EF / in-process fallback with **identical** Keyword coverage and FieldKey sort names
+- Host-side sort only for calculated columns not returned by the SP
+
+**Disallowed**
+
+- Multi-statement CTE reused for count + page
+- Dynamic SQL concatenation of `@SortColumn` / `@SortDirection`
+- Keyword or sort on storage-only names while the UI shows composed values
+- Persisting Request Number / `RequestNumberDisplay`
+- Client-side sort of the current page
+- A Status Report–standard fixed digit width (digits belong to the formatter)
 
 ## Shared System schema ownership
 

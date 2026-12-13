@@ -176,10 +176,12 @@ CardDefinition — PrimaryFields[] / SecondaryFields[]
 ## Data and server query
 
 - Purpose: access **Process** records for the current Application Context (`ApplicationEnabledGUID`).
-- Product-owned primary contract: `{AppSchema}.P_GET_StatusReport` — [database.md](../../database.md) · [ADR-008](../../../decisions/ADR-008-query-driven-data-retrieval.md).
+- Product-owned primary contract: `{AppSchema}.P_GET_StatusReport` — [database.md](../../database.md) · [ADR-008](../../../decisions/ADR-008-query-driven-data-retrieval.md). Procedure **body** (FieldKey sort, `RequestNumberDisplay` projection, deterministic paging, export sentinel): [database.md § Status Report stored procedure implementation](../../database.md#status-report-stored-procedure-implementation).
 - Pipeline: **Filter → Sort → Pagination**. Do **not** load all rows into the browser (except Export exception).
 - Parameters: `@Keyword`, `@FiltersJson`, `@PageNumber`/`@PageSize`, `@SortColumn`/`@SortDirection`, `@ApplicationEnabledGUID`, `@TotalCount OUTPUT`.
 - `@Keyword` semantics: [Keyword (locked — server contract)](#keyword-locked--server-contract) above.
+- `@SortColumn` is the column **FieldKey** (plus locked hidden `RequestedDate`). Unknown values fall back to RequestedDate DESC.
+- `RequestNumberDisplay` is an SP **result alias** for display/search/sort parity with [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md) `IRequestNumberFormatter`. It is **not** a persisted column. Digit width is product `ProcessSequenceOptions`, not a Status Report standard.
 - Host: `BoLatestWinsQuery` + `BoQueryRequest`; cache = current page only.
 
 ### Default sort (locked — server query contract)
@@ -207,7 +209,7 @@ Table header sort uses the Grid Family cycle and chrome ([grids.md](../controls/
 | Governance | **Export-specific.** Future Status Report actions must **not** automatically go in the footer |
 | Loading | `IBoPageFreezeService.RunAsync` until download triggers ([page-states.md](page-states.md)) |
 | Visibility | Cards and Table; remains available when Filters are collapsed |
-| Scope | **All** rows matching active filters — not current page only (ADR-008 exception) |
+| Scope | **All** rows matching active filters — not current page only (ADR-008 exception). SHARED-UI sends `PageNumber = 1`, `PageSize = int.MaxValue` (`2147483647`); the product SP treats that sentinel as the full filtered set (no silent row cap) — [database.md § Status Report stored procedure implementation](../../database.md#status-report-stored-procedure-implementation) |
 | Columns | Visible + Exportable |
 | Filename | `Status Report - {AppName} - {UserLocalDate}.xlsx` |
 | Worksheet | `Data` |
