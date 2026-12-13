@@ -90,7 +90,7 @@ The sequence below is executed by the repository that owns the reset. For `Breez
 6. Build a **consolidated** seed deployment script from `sql/seed/` sources (and any JSON→T-SQL generation) and apply it with **one** `sqlcmd` execution ([database.md](database.md) § Database Seed Maintenance Standard). Never default-apply seed to hosted Azure SQL. Seed/`seed/eac` are **not** framework DDL channels.
 7. Configure the app’s local SA password (`LocalSql:SaPassword` user-secrets and/or `MSSQL_SA_PASSWORD`) and launch via `.\scripts\dev-reset.ps1` (fresh environment). For day-to-day relaunch use `.\scripts\dev-run.ps1`. Prefer applying empty/history EF migrations on app startup rather than a separate `dotnet ef database update` in every reset when the host already calls `Database.Migrate()`.
 
-Apps that own business schema **must** maintain `sql/seed/` and update it in the same change set as schema changes (see [database.md](database.md)). After EAC framework DDL lands, consumers must run **`dev-reset`** (not `dev-run`) so `BreezeOnLocal` is rebuilt from the allowlisted model.
+Apps that own business schema **must** maintain `sql/seed/` and update it in the same change set as schema changes (see [database.md](database.md)). Products that host Status Report **must** seed 15–20 local processes with history and child-grid rows ([status-report.md](ui/patterns/status-report.md) § Local process sample seed). After EAC framework DDL lands, consumers must run **`dev-reset`** (not `dev-run`) so `BreezeOnLocal` is rebuilt from the allowlisted model.
 
 ### SSMS / Azure Data Studio
 

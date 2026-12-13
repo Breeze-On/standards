@@ -16,19 +16,21 @@ BreezeOn product host for invoice approval. Consumes `BreezeOn.UI` (AuthN, AuthZ
 | Home | `BoNavHub` with cards: New Request, Status Report, My Tasks (listed when AE resolved; entry still AttributeCode-gated); links preserve `AE` via `IBoApplicationContextNavigation` |
 | `/new-request` | Header tabs **Request Details** + **Additional Information**; **Process Request** then **Request Details** then **Invoice Details** (`BoGrid` Inline Edit, DE `products`, historical `UnitCost` snapshot, UI-only Total Cost + `BoGrid` aggregate footer; currency ISO from process Budget `CurrencyCode`); shell footer **Save** / **Submit** → Process Engine `CreateProcessAsync` then `[BREEZEON-CORP-FIN-INV].[Process]` + meaningful `[InvoiceDetails]` rows → Process View ([process-persistence.md](../../docs/ui/patterns/process-persistence.md)); DE lookup via SHARED-UI `IBoDataEntityLookupQueries`; AttributeCode gate after AE |
 | `/process-view` | Terminal read-only Process View (`AE` + `PGUID`); App Title = `[Request Number] - [Application Name]`; stacked contextual SubTitle + Context Cards (**INV accent choice:** Blue / Turquoise / Purple / Green — application decision, not a Process-View color mandate); tabs **Summary** (`TAB-004`, first/default; LEFT Invoice / Purpose of Service / Invoice Details + platform Open Tasks + History Summary Mode) → **Request Details** → **Process History** (Process Request first + full history) — [process-view.md](../../docs/ui/patterns/process-view.md) |
-| `/status-report`, `/my-tasks` | Empty `BoCard` (`MarginDensity=Content`); footer off; AttributeCode gates **after** AE establishment |
+| `/status-report` | SHARED-UI `BoStatusReportPage` + INV definition (semantic FieldKeys); `{AppSchema}.P_GET_StatusReport` with universal `@UserGUID`/`@LanguageCode`; lookups via EAC Lookup Projection; Invoice Total in SQL; footer Export; AttributeCode `REPORT` after AE |
+| `/my-tasks` | Empty `BoCard` (`MarginDensity=Content`); footer off; AttributeCode gates **after** AE establishment |
 | `/select-context` | Multi-visible-context picker (`BoContextSelection`): Home-style AppTitle + brand panel; informational header card; compact icon/label BE cards |
 | `/application-error` | Generic `BoApplicationError` — outside AE bootstrap chain; no title/message query transport |
 | AuthN | Platform Entra OIDC (`AddBreezeOnAuthentication`); local **BreezeOn-LOCAL**; hosted registration input **BreezeOn-DEV** (process **Step 6** when requested) |
 | AuthZ | Page catalog + `IBoAuthorizationService` (empty `RequiredGroupCodes`); Application Context Bootstrap + INV AttributeCode policy (`ADMIN` / `INITIATE` / `REPORT`; My Tasks = any authenticated) |
 | App context | `AddBreezeOnApplicationAccess` with required AttributeCodes `ADMIN`/`INITIATE`/`REPORT` + `BoApplicationContextGate` |
-| Local DB | `scripts/dev-reset.ps1` invokes sibling EAC reset (applies `Global` before consumer), then applies INV `sql/current_model/` (`[Process]` + `[InvoiceDetails]`), then launches INV; day-to-day relaunch is `scripts/dev-run.ps1` — [`docs/local-database.md`](../../docs/local-database.md) · product [`docs/db-model.md`](https://github.com/Breeze-On/breezeon-corp-fin-inv/blob/main/docs/db-model.md) |
+| Local DB | `scripts/dev-reset.ps1` invokes sibling EAC reset, applies INV `sql/current_model/` (`[Process]` + `[InvoiceDetails]` + `P_GET_StatusReport`), installs `seed/eac`, then `sql/seed/` Process samples (18 FIN rows, history, Invoice Details — local only); day-to-day relaunch is `scripts/dev-run.ps1` — [`docs/local-database.md`](../../docs/local-database.md) · product [`docs/db-model.md`](https://github.com/Breeze-On/breezeon-corp-fin-inv/blob/main/docs/db-model.md) |
 
 ## UI Business Definitions
 
 Panel structure / display / UI validation SSOT:
 - New Request (`PanelInitiation`): product [`docs/business-definitions/INV.panel-PanelInitiation.ui-business-definition.json`](https://github.com/Breeze-On/breezeon-corp-fin-inv/blob/main/docs/business-definitions/INV.panel-PanelInitiation.ui-business-definition.json)
 - Process View (`PanelProcessView`, includes Summary composition): product [`docs/business-definitions/INV.panel-PanelProcessView.ui-business-definition.json`](https://github.com/Breeze-On/breezeon-corp-fin-inv/blob/main/docs/business-definitions/INV.panel-PanelProcessView.ui-business-definition.json)
+- Status Report (`PanelStatusReport`): product [`docs/business-definitions/INV.panel-PanelStatusReport.ui-business-definition.json`](https://github.com/Breeze-On/breezeon-corp-fin-inv/blob/main/docs/business-definitions/INV.panel-PanelStatusReport.ui-business-definition.json)
 
 Org standard: [`docs/business-definitions.md`](../../docs/business-definitions.md).
 

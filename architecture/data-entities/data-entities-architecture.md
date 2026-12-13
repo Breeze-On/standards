@@ -106,6 +106,8 @@ Decision: [ADR-023](../../decisions/ADR-023-consumer-data-entity-lookup.md). Con
 
 Separate from the Values grid (`P_GET_EACDataEntitiesRows`) and Excel full-load SP. SHARED-UI consumes it via `IBoDataEntityLookupQueries`.
 
+**Lookup Projection:** `System.F_GET_EACDataEntityLookupProjection` — joinable Code/Description for query-driven lists. Not Search/Resolve. See [using-data-entities.md](using-data-entities.md) § Lookup Projection.
+
 ## Sparse metadata rules
 
 - Absence of a metadata row means NULL.

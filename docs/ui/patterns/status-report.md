@@ -7,7 +7,9 @@ Related: [page-archetypes.md](page-archetypes.md) · [query-driven-retrieval.md]
 
 ## Purpose
 
-Cross-application **browse / search / open** surface for Process records. Status Report is a **locked specialization of the List archetype** for **Default-IA Product Applications** (QCR, INV, future App #N with default process IA). It does **not** apply to the Platform Admin Application (EAC), the SHARED-UI Gallery Host, Shared Libraries, or Process Engine hosts.
+Cross-application **browse / search / open** surface for Process records. Status Report is a **locked specialization of the List archetype** for **Default-IA Product Applications**. It does **not** apply to the Platform Admin Application (EAC), the SHARED-UI Gallery Host, Shared Libraries, or Process Engine hosts.
+
+**Layer 1 is self-sufficient.** Implement this pattern from this document plus [database.md § Status Report stored procedure implementation](../../database.md#status-report-stored-procedure-implementation) and [using-data-entities.md](../../../architecture/data-entities/using-data-entities.md) Lookup Projection. Gallery, product repositories, and `architecture/applications/` are **optional** illustrations. They are **never required** to understand Mandatory platform pattern, Keyword, sort, export, or SP rules.
 
 ## Mandatory platform pattern
 
@@ -80,7 +82,7 @@ Shell page footer (BoAppFooter):
 | Mode | Default | Behavior |
 | --- | --- | --- |
 | **Cards** | **Fallback when no preference** | Definition-driven cards; PrimaryFields (no labels, bold) + SecondaryFields (`BoFieldReadOnly`); whole-card open |
-| **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` owns Data section; named **`Columns`** fragment; leading Open column `FilterKind=Action` (not sortable). Visible data columns with definition `Sortable` (default **true**) use **`BoGrid` header sort** — click / Enter / Space cycles **Asc → Desc → Off** with `ArrowSortUp` / `ArrowSortDown` on the active column ([grids.md](../controls/grids.md)). Sort is **server query** (`SortColumn` / `SortDirection` on `BoQueryRequest`); not a current-page cache reorder. Default unsorted contract remains RequestedDate DESC (that column is often hidden). Product `{AppSchema}.P_GET_StatusReport` must honor FieldKeys of Sortable visible columns (formatted Request Number, people DisplayName, dates). Calculated columns not returned by the SP (e.g. QCR Overall Score) are ordered in the product query host after projection — still not UI client-page sort. |
+| **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` owns Data section; named **`Columns`** fragment; leading Open column `FilterKind=Action` (not sortable). Visible data columns with definition `Sortable` (default **true**) use **`BoGrid` header sort** — click / Enter / Space cycles **Asc → Desc → Off** with `ArrowSortUp` / `ArrowSortDown` on the active column ([grids.md](../controls/grids.md)). Sort is **server query** (`SortColumn` / `SortDirection` on `BoQueryRequest` — **semantic FieldKeys**). Default unsorted contract remains RequestedDate DESC (that column is often hidden). Product `{AppSchema}.P_GET_StatusReport` must honor semantic FieldKeys of Sortable visible columns (formatted Request Number, people DisplayName, formatted lookup text, dates, SQL-expressible calculated columns). Host-side ordering of the **full filtered** set is allowed only for documented non-SQL-expressible calculated columns — never UI client-page sort. |
 
 **CardsTablePreference (locked):** cookie `bo-cards-table-mode` via `IBoCardsTablePreferenceService` — unchanged contract (see prior AA). Do **not** reuse for Process History Feed\|Table.
 
@@ -96,7 +98,7 @@ Status Report cards **must** look similar to Home destination cards but **must n
 | Open | Entire card is native `target=_blank` link when AE+PGUID known (Ctrl+Click stays on current tab); Table Open icon same; not EyeLines-only |
 | Truncation | Platform standard: `BoFieldReadOnly` `IsWrapping=false` — single-line ellipsis; conditional overflow tooltip **only when truncated** |
 
-SecondaryFields **layout** (how many per row) may vary by app. Truncation behavior does **not**.
+SecondaryFields **layout** defaults to the platform auto-fit CSS grid when row packing is omitted. Truncation behavior does **not** vary. Product CSS packing of all secondaries onto one row is a documented exception, not the default.
 
 ### Cards workspace (locked — Cards mode only)
 
@@ -140,7 +142,8 @@ Always show the pager. **Anchored paging** is the platform default for this fill
 
 | Rule | Expectation |
 | --- | --- |
-| Display parity | Keyword matches what the user sees on the card/table. If Request Number is computed (`SequenceDisplay` + `Sequence` / `DRAFT` via PE `IRequestNumberFormatter` — [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md)), the SP **must** search that **composed** Request Number. Searching `SequenceDisplay` alone is **insufficient** (e.g. stored `QCR-` vs displayed `QCR-0001`) |
+| Display parity | Keyword matches what the user sees on the card/table. If Request Number is computed (`SequenceDisplay` + `Sequence` / `DRAFT` via PE `IRequestNumberFormatter` — [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md)), the SP **must** search that **composed** Request Number. Searching `SequenceDisplay` alone is **insufficient** (stored prefix vs padded sequence / `DRAFT`) |
+| Lookup parity | Data Entity columns search the **formatted** visible value (Description, Code, or `Code - Description` per definition). Raw projection comes from EAC Lookup Projection ([using-data-entities.md](../../../architecture/data-entities/using-data-entities.md)); the product SP composes displayFormat. Searching persisted Code while the UI shows Description is a **defect**. Do **not** use SearchAsync/ResolveAsync as the list Keyword engine |
 | Searchable columns | Every column with effective `Searchable=true` (default for Text / Lookup / People when Visible and non-action) **must** be covered by the Keyword predicate. Dates / Numbers / Action / calculated fields are typically `Searchable=false` unless the product explicitly opts in |
 | People | People columns match `Identity.Users.DisplayName` (same display family as Status Report / Process View `BoPeopleDisplay`) |
 | Materialization | Do **not** reuse a SQL CTE across Count + page SELECT (SQL Server CTEs are **single-statement** — second use fails with `Invalid object name` and forces a narrower fallback). Prefer `#temp` / table variable / one statement |
@@ -168,19 +171,25 @@ Row target total weight = **6**.
 `BoStatusReportDefinition` (SHARED-UI):
 
 ```text
-Columns[] — FieldKey, Label, DataType, Visible, Searchable, Exportable, Sortable, Filterable, IsAction, IsCalculated, DisplayControl
+Columns[] — FieldKey (semantic report contract / SortColumn / Values key — not UI BD fieldCode),
+            Label, DataType, Visible, Searchable, Exportable, Sortable, Filterable,
+            IsAction, IsCalculated, DisplayControl, DataEntityCode, LookupDisplayFormat
 Filters[] — section-level (Status reserved disabled)
-CardDefinition — PrimaryFields[] / SecondaryFields[]
+CardDefinition — PrimaryFields[] / SecondaryFields[]  (semantic FieldKeys)
 ```
+
+UI BD `fieldCode` remains panel hierarchy identity. Product hosts map fieldCode → semantic FieldKey. Platform Filter/Report section Codes: `SEC-STATUS-REPORT`, `SEC-STATUS-FILTERS` (Data is the non-collapsible workspace below Filters).
 
 ## Data and server query
 
 - Purpose: access **Process** records for the current Application Context (`ApplicationEnabledGUID`).
 - Product-owned primary contract: `{AppSchema}.P_GET_StatusReport` — [database.md](../../database.md) · [ADR-008](../../../decisions/ADR-008-query-driven-data-retrieval.md). Procedure **body** (FieldKey sort, `RequestNumberDisplay` projection, deterministic paging, export sentinel): [database.md § Status Report stored procedure implementation](../../database.md#status-report-stored-procedure-implementation).
 - Pipeline: **Filter → Sort → Pagination**. Do **not** load all rows into the browser (except Export exception).
-- Parameters: `@Keyword`, `@FiltersJson`, `@PageNumber`/`@PageSize`, `@SortColumn`/`@SortDirection`, `@ApplicationEnabledGUID`, `@TotalCount OUTPUT`.
+- Parameters (universal): `@Keyword`, `@FiltersJson`, `@PageNumber`/`@PageSize`, `@SortColumn`/`@SortDirection`, `@ApplicationEnabledGUID`, `@UserGUID`, `@LanguageCode`, `@TotalCount OUTPUT`.
 - `@Keyword` semantics: [Keyword (locked — server contract)](#keyword-locked--server-contract) above.
-- `@SortColumn` is the column **FieldKey** (plus locked hidden `RequestedDate`). Unknown values fall back to RequestedDate DESC.
+- `@SortColumn` is the **semantic** FieldKey (plus locked hidden `RequestedDate`). Unknown values fall back to RequestedDate DESC.
+- Lookup columns: join EAC Lookup Projection; compose application displayFormat in the product SP; visible-value parity on that formatted string. Lookup Projection is an **EAC platform capability** — this page is a consumer, not the owner.
+- SQL-expressible calculated values that participate in search/sort/filter/export/page belong in the SP ([database.md](../../database.md#status-report-stored-procedure-implementation)).
 - `RequestNumberDisplay` is an SP **result alias** for display/search/sort parity with [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md) `IRequestNumberFormatter`. It is **not** a persisted column. Digit width is product `ProcessSequenceOptions`, not a Status Report standard.
 - Host: `BoLatestWinsQuery` + `BoQueryRequest`; cache = current page only.
 
@@ -191,7 +200,7 @@ When no explicit user sort exists, SHARED-UI `BoStatusReportPage` **must** submi
 - `SortColumn = RequestedDate`
 - `SortDirection = Descending`
 
-Status Report stored procedures / query handlers perform the ordering. **No** client-side sorting of the current page. **No** post-query in-memory reordering of an already-paged result set. Pagination operates on already-sorted server-side results (or, for calculated columns not in the SP, on the full filtered projection before paging). Scope is **Status Report only** — do not apply to unrelated pages/SPs/grids.
+Status Report stored procedures / query handlers perform the ordering. **No** client-side sorting of the current page. **No** post-query in-memory reordering of an already-paged result set. Pagination operates on already-sorted server-side results. Host-side ordering of a full filtered set is allowed only for documented non-SQL-expressible calculated columns. Scope is **Status Report only** — do not apply to unrelated pages/SPs/grids.
 
 Table header sort uses the Grid Family cycle and chrome ([grids.md](../controls/grids.md) sortable headers). Action / hidden columns stay `Sortable=false`.
 
@@ -216,6 +225,21 @@ Table header sort uses the Grid Family cycle and chrome ([grids.md](../controls/
 | Button icon | `BoIcon Name="DocumentTable" Variant=Regular Size=16` |
 
 Do **not** use initiation `BoPageFooterActions` (Save+Submit) for Export.
+
+## Local process sample seed (mandatory)
+
+Status Report must not ship against an empty local Process table. Product `dev-reset` applies **`sql/seed/`** after `seed/eac` so a developer can exercise Cards, Table, Keyword, sort, pagination, export, Open → Process View, Process History, child grids, lookup display, and SQL-expressible calculated fields without creating requests by hand.
+
+| Floor | Contract |
+| --- | --- |
+| Processes | **15–20** varied rows in the Application Context used for local Status Report (enough for Cards page size 5 and Table default 15) |
+| Identity | Unique `ProcessGUID` from `Global.P_POST_Process` (never app-minted; never direct `INSERT` into `Global.Process`) |
+| Variety | Multiple lookup Codes, people, dates, and calculated totals; draft **and** sequenced Request Numbers when the product supports drafts |
+| History | **3–8** `Global.P_POST_ProcessHistory` rows per process (varied step/option, user, timestamp, comments) |
+| Child grids | **3–5** realistic rows per child collection the process owns (INV: Invoice Details) |
+| Hosted | Local Docker only — do **not** apply to DEV / UAT / PRD by default |
+
+Empty `sql/seed/` (or schema-only seed) is **not** Status Report Done. Document the seed in product `sql/seed/README.md` and `docs/db-model.md`. Platform apply rules: [database.md](../../database.md) § `sql/seed/`.
 
 ## Enforcement
 
@@ -252,7 +276,7 @@ When Status Report panel hierarchy, labels, display behavior, or related message
 
 ## Gallery / examples
 
-Gallery Status Report golden harness demonstrates: page-owned arrival (`CompleteHandoffOrRunAsync` + single initial query before `MarkStableEnough`; host supplies query delegates only); collapsible Filters; Keyword/Status/Toggle one row; Cards workspace + bottom pager; footer Export; default RequestedDate DESC query contract; Cards↔Table preference; BoGrid named `Columns`. STANDARDS win on conflict — [example-governance.md](../example-governance.md).
+Gallery (and any product page) is an **optional** illustration of chrome. Agents **must not** open Gallery, or any product repository, to learn Mandatory platform pattern, Keyword, sort, export, Lookup Projection, or SP rules. When Gallery is used as a copy-source **after** this SSOT, STANDARDS win on conflict — [example-governance.md](../example-governance.md). The Golden Harness may show: page-owned arrival; collapsible Filters; Keyword/Status/Toggle one row; Cards workspace + bottom pager; footer Export; default RequestedDate DESC; Cards↔Table preference; BoGrid named `Columns`. Sample data **must not** use a product application code as if it were the pattern.
 
 ## Lesson learned — UI Smoke Layer 1 (informational)
 

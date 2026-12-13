@@ -10,7 +10,7 @@ Normative contract for **product applications** that consume Data Entity rows. D
 | Consumer | Contract |
 | --- | --- |
 | Process Framework `DDL` metadata (EAC) | Stores Data Entity **row Code** (never GUID) |
-| Product Process apps (e.g. INV) | EAC `System.P_GET_EACDataEntityLookupValues` via SHARED-UI `IBoDataEntityLookupQueries` |
+| Product Process apps | EAC `System.P_GET_EACDataEntityLookupValues` (Search/Resolve) and `System.F_GET_EACDataEntityLookupProjection` (list projection) via SHARED-UI `IBoDataEntityLookupQueries` |
 
 Definitions are Application-scoped (portable via App Config JSON by **Code**). Rows are Application Context (AE) scoped (portable via Excel / local `seed/eac/` Values JSON).
 
@@ -27,9 +27,29 @@ Definitions are Application-scoped (portable via App Config JSON by **Code**). R
 | Approved Description override | INV Supplier / `suppliers` sorts by localized Description |
 | Authorization | Fails closed to an empty set (Global System Administrator or Security Group member of the AE) |
 
-Do not use Search to hydrate saved values; do not use Resolve for open-ended search.
+Do not use Search to hydrate saved values; do not use Resolve for open-ended search. Do **not** repurpose Search or Resolve as query-driven list projection.
 
-Do **not** snapshot Descriptions onto Process rows. Resolve **current** EAC values at read time (Process View hydrate).
+Do **not** snapshot Descriptions onto Process rows. Resolve **current** EAC values at read time (Process View hydrate). Join Lookup Projection at query time for lists/export.
+
+## Lookup Projection (query-driven lists)
+
+EAC **Lookup Projection** is a **platform capability**, not a Status Report feature. Status Report is the first consumer and validation host. Any future query-driven surface that needs Data Entity display, search, sort, or export parity consumes the same contract.
+
+Treat it like Identity `DisplayName`: EAC owns implementation; consumers use the contract only.
+
+| Concern | Rule |
+| --- | --- |
+| EAC owner | `System.F_GET_EACDataEntityLookupProjection` (`@ApplicationEnabledGUID`, `@DataEntityCode`, `@LanguageCode`, `@UserGUID`) |
+| SHARED-UI | `IBoDataEntityLookupQueries.ProjectAsync` (not `SearchAsync` / `ResolveAsync`) for EF / in-process fallback over the same TVF |
+| Returns | Raw **Code** and **Description** only. Description = requested language → `en-CA` → Code; never blank |
+| Does not return | Product display formatting (for example `PRJ001 - Montreal Expansion`) |
+| Display formatting | Application-owned (`description` / `code` / `code-description` / other approved visible format). Compose in the consumer query from the raw pair |
+| Visible-value parity | If the column displays `Code - Description`, Keyword, sort, and export **must** use that same composed string |
+| Shape | Set-based, **joinable**, uncapped relative to typeahead. Not a stored-procedure `INSERT…EXEC` hydrate |
+| Auth | Same fail-closed model as Search/Resolve |
+| Prohibited | Product joins to `System.EACDataEntities*`; depending on EAC table structure, schema design, storage, or indexes; stretching Search/Resolve into list Filter→Sort→Page |
+
+Search remains typeahead. Resolve remains selected-value hydration. Projection remains query-driven reporting/list retrieval. These are distinct responsibilities.
 
 ## Batch resolve (multi-entity hydrate)
 
@@ -53,9 +73,10 @@ Typeahead continues to use Search/Resolve. Process View hydrate **must** use bat
 
 ## Prohibited
 
-- Querying `System.EACDataEntities*` tables from a product app.
-- Reusing `P_GET_EACDataEntitiesRows` (Values grid) or `P_GET_EACDataEntitiesRowsForExcel` for typeahead or Process View hydrate.
-- Authoring per-app DE lookup / batch stored procedures (consumer-owned contracts).
+- Querying `System.EACDataEntities*` tables from a product app (including Status Report SPs).
+- Reusing `P_GET_EACDataEntitiesRows` (Values grid) or `P_GET_EACDataEntitiesRowsForExcel` for typeahead, Process View hydrate, or list projection.
+- Repurposing Search or Resolve as list projection.
+- Authoring per-app DE lookup / batch / projection stored procedures (consumer-owned contracts).
 
 ## Seed ownership
 

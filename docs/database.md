@@ -141,6 +141,8 @@ Do **not** treat this name as the start of a `P_GET_*ComponentValues` family acr
 
 `System.P_GET_EACDataEntityLookupValues` (`breezeon-system-admin-eac` `sql/current_model/`) is a **justified lookup procedure** for product apps consuming Data Entity rows. It is **not** a `*ComponentValues` family member and not a template for per-app lookup SPs. Decision: [ADR-023](../decisions/ADR-023-consumer-data-entity-lookup.md); contract: [using-data-entities.md](../architecture/data-entities/using-data-entities.md).
 
+**Lookup Projection (third EAC capability):** `System.F_GET_EACDataEntityLookupProjection` is the joinable, set-based contract for query-driven lists and export. It returns raw **Code** and **Description** only. It is **not** a Status Report feature (Status Report is the first consumer). Product SPs `LEFT JOIN` / `CROSS APPLY` this function by name. They **must not** join `System.EACDataEntities*` tables. Do **not** use Search/Resolve procedures as projection. Display formatting stays in the consumer query.
+
 - `@Mode` = `Search` (**TOP 100**, `@MaxItems` clamped 1..100; `@SearchText` on Code or display Description) or `Resolve` (`@ResolveCodesJson` — JSON string array, first 100 exact Codes).
 - Keyed by `@ApplicationEnabledGUID` + `@DataEntityCode` (Code, not GUID) + `@LanguageCode` + `@UserGUID`.
 - `@SortField` (Search only): `SortOrder` default (`SortOrder` ASC, then Code); `Code` / `Description` are explicit caller overrides (INV Supplier / `suppliers` → Description). Null/empty/unknown → SortOrder. Resolve always orders by Code.
@@ -148,7 +150,7 @@ Do **not** treat this name as the start of a `P_GET_*ComponentValues` family acr
 - Authorization fails closed to an empty set.
 - Consumed only through SHARED-UI `IBoDataEntityLookupQueries`. Product apps do **not** query `System.EACDataEntities*` or reuse `P_GET_EACDataEntitiesRows` for typeahead.
 
-**Batch hydrate (Process View / multi-field):** `System.P_GET_EACDataEntityValuesBatch` resolves many Data Entity Codes × many row Codes in one round-trip under one AE. Caps and contract: [using-data-entities.md](../architecture/data-entities/using-data-entities.md). Consumed via SHARED-UI `ResolveBatchAsync` only.
+**Batch hydrate (Process View / multi-field):** `System.P_GET_EACDataEntityValuesBatch` resolves many Data Entity Codes × many row Codes in one round-trip under one AE. Caps and contract: [using-data-entities.md](../architecture/data-entities/using-data-entities.md). Consumed via SHARED-UI `ResolveBatchAsync` only. Not a projection contract.
 
 ## Query-driven paged list stored procedures
 
@@ -215,17 +217,21 @@ Canonical JSON for `@FiltersJson`, aligned with `BoQueryFilter` / `BoQueryFilter
 
 Authoring rules for product `{AppSchema}.P_GET_StatusReport`. UI behavior stays in [status-report.md](ui/patterns/status-report.md). This subsection does **not** replace ADR-008 or ADR-027; it states how the procedure body must implement them.
 
-**Required parameters**
+**Required parameters (universal — every product, always)**
 
 | Parameter | Role |
 | --- | --- |
 | `@Keyword` | Visible-value contains-match (see Keyword) |
-| `@FiltersJson` | Typed filters; may be unused until the product enables them (still present). Status filter is a separate UI placeholder until enabled |
+| `@FiltersJson` | Typed filters applied **before** sort and page (Table column filters). May be unused until enabled; still present. Status filter is a UI placeholder until enabled |
 | `@PageNumber` | 1-based; invalid / `< 1` → `1` |
 | `@PageSize` | Applied after filter and sort. Interactive clamp is product-documented. Invalid / `< 1` → safe default |
-| `@SortColumn` / `@SortDirection` | FieldKey whitelist (below) |
+| `@SortColumn` / `@SortDirection` | **Semantic** FieldKey whitelist (below) — not UI BD `fieldCode` |
 | `@ApplicationEnabledGUID` | Current Application Context scope |
+| `@UserGUID` | Caller for Lookup Projection authorization. **Always present** — not added only when the app currently has lookup columns |
+| `@LanguageCode` | Caller language for Lookup Projection Description. **Always present** |
 | `@TotalCount` `OUTPUT` | Count **after filter, before pagination** |
+
+Rationale for `@UserGUID` / `@LanguageCode` on every Status Report SP: almost all applications consume Data Entities; projection authorization depends on user context; projection language depends on language context; one platform signature; no per-app drift.
 
 Optional product parameters (for example a live formatter digit width) are allowed when they are **query inputs**, not persisted Process fields. Document them in product `docs/db-model.md`.
 
@@ -235,14 +241,27 @@ Pipeline: **Filter → Sort → Pagination**. Count after filter, before page. S
 
 **Sorting**
 
-- `@SortColumn` is the **visible FieldKey** of a sortable Status Report column, plus locked hidden `RequestedDate`.
+- `@SortColumn` is the **semantic FieldKey** of a sortable Status Report column (for example `RequestNumber`, `Project`), plus locked hidden `RequestedDate`. It is **not** a UI BD `fieldCode` (`FIELD-001`).
 - Unknown column or direction → `RequestedDate DESC`.
 - Never concatenate `@SortColumn` into SQL. Use a static `CASE` (or equivalent) whitelist.
-- Calculated columns not returned by the SP (for example Overall Score) may be ordered in the product host on the **full filtered** projection, then paged — not on an already-paged page, not in the UI client.
+- After the requested sort, apply secondary `RequestedDate DESC` when it is not the primary key, then tie-break on `ProcessGUID`.
+- `ORDER BY` uses the **same visible expressions** the user sees (composed Request Number, people DisplayName, composed lookup text, numeric aggregates).
+
+**Calculated fields (generic)**
+
+If a calculated value is SQL-expressible, is displayed on Status Report, and participates in Keyword searching, sorting, filtering, export, or paging, **it belongs in this procedure** (`RequestNumberDisplay`, aggregated monetary values, counts, other SQL-expressible projections). Product formulas stay in product `docs/db-model.md`. Host-side calculation is allowed **only** when the value cannot reasonably be expressed in SQL; the exception must be documented and must preserve Filter → Sort → Page and export parity (full filtered set before page — never current-page sort).
+
+**Lookup Projection (consume EAC contract)**
+
+Join `System.F_GET_EACDataEntityLookupProjection(@ApplicationEnabledGUID, @DataEntityCode, @LanguageCode, @UserGUID)` by **contract name** for each lookup column. Compose application `displayFormat` in this procedure from raw `Code` and `Description`. Do **not** join EAC implementation tables. Do **not** search or sort stored Code when the UI shows Description or `Code - Description`.
+
+**Table `@FiltersJson`**
+
+Apply typed filters **before** sort and pagination (same pipeline as Keyword). Do not filter the already-paged page in the host.
 
 **Keyword / visible-value search**
 
-Contains-match on **user-visible** searchable fields only (composed Request Number, Project label, people `DisplayName`). Do **not** search raw `Sequence` or treat prefix-only `SequenceDisplay` as a substitute for the composed Request Number. Fallback (EF / in-process) must use the **same** field set.
+Contains-match on **user-visible** searchable fields only (composed Request Number, people `DisplayName`, **formatted** lookup text). Do **not** search raw `Sequence` or treat prefix-only `SequenceDisplay` as a substitute for the composed Request Number. Do **not** search persisted lookup Code when the column displays Description or `Code - Description`. Fallback (EF / in-process) must use the **same** field set and the SHARED-UI Lookup Projection API (not Search/Resolve).
 
 **Visible-value sort parity**
 
@@ -260,9 +279,13 @@ Contains-match on **user-visible** searchable fields only (composed Request Numb
 
 After the requested sort (and Status Report secondary `RequestedDate DESC` when it is not the primary key), tie-break on unique `ProcessGUID` so `OFFSET/FETCH` cannot skip or duplicate rows between executions.
 
+**Required result columns**
+
+Every page and export result set includes `ProcessGUID`, `ApplicationEnabledGUID`, `RequestNumberDisplay`, `RequestedDate`, plus product semantic FieldKey projections.
+
 **Export**
 
-SHARED-UI `BoStatusReportPage` export sends `PageNumber = 1` and `PageSize = 2147483647` (`int.MaxValue`). Treat that sentinel as **all filtered rows**: skip the interactive page-size clamp; do **not** apply a silent `FETCH` cap. Distinct from [data-portability.md](data-portability.md).
+SHARED-UI `BoStatusReportPage` export sends `PageNumber = 1` and `PageSize = 2147483647` (`int.MaxValue`). Treat that sentinel as **all filtered rows**: skip the interactive page-size clamp; do **not** apply a silent `FETCH` cap. Distinct from [data-portability.md](data-portability.md). Export cells use the **same visible values** as Cards/Table (formatted lookup text, composed Request Number).
 
 **Query-driven architecture**
 
@@ -272,16 +295,21 @@ One primary retrieval contract per Status Report. No companion FilterOptions SP.
 
 - `#temp` / table variable / a single statement for count + page
 - Static `CASE` sort whitelist with a safe default
-- EF / in-process fallback with **identical** Keyword coverage and FieldKey sort names
-- Host-side sort only for calculated columns not returned by the SP
+- EF / in-process fallback with **identical** Keyword coverage and semantic FieldKey sort names, using Lookup Projection (not Search/Resolve)
+- Host-side sort **only** for documented non-SQL-expressible calculated columns (full filtered set, then page)
 
 **Disallowed**
 
 - Multi-statement CTE reused for count + page
 - Dynamic SQL concatenation of `@SortColumn` / `@SortDirection`
 - Keyword or sort on storage-only names while the UI shows composed values
+- Product joins to `System.EACDataEntities*`
+- Repurposing Search/Resolve as list projection
+- Omitting `@UserGUID` or `@LanguageCode` because the app “has no lookups yet”
+- Using UI BD `fieldCode` values as `@SortColumn`
 - Persisting Request Number / `RequestNumberDisplay`
 - Client-side sort of the current page
+- Filtering the already-paged page in the host
 - A Status Report–standard fixed digit width (digits belong to the formatter)
 
 ## Shared System schema ownership
@@ -568,6 +596,7 @@ Every application that owns business tables must keep a **local-ready** sample s
 - Seed assets are usually T-SQL under `sql/seed/`. Portable JSON payloads (same envelopes as import/export; [data-portability.md](data-portability.md)) are allowed when the app’s local seed scripts apply them to Docker SQL.
 - Local apply path: build consolidated `generated/seed.sql` → single `sqlcmd` (see Database Seed Maintenance Standard).
 - Ship a seed script (e.g. `scripts/local-db-seed.ps1`) and document it in the app README / README_AI.
+- **Status Report / Process View:** when the product hosts Status Report, `sql/seed/` **must** include meaningful Process samples (15–20 rows, 3–8 History rows each, 3–5 child-grid rows each, lookup and calculated-field variety). Apply on `dev-reset` after `seed/eac`. Create via `Global.P_POST_Process` / `Global.P_POST_ProcessHistory` — never direct inserts into those tables. Empty local Process data is not Status Report Done — [status-report.md](ui/patterns/status-report.md) § Local process sample seed.
 - Local sandbox workflow: [local-database.md](local-database.md).
 
 ### `seed/eac/` (EAC-consuming apps)
