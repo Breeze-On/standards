@@ -80,7 +80,7 @@ Shell page footer (BoAppFooter):
 | Mode | Default | Behavior |
 | --- | --- | --- |
 | **Cards** | **Fallback when no preference** | Definition-driven cards; PrimaryFields (no labels, bold) + SecondaryFields (`BoFieldReadOnly`); whole-card open |
-| **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` owns Data section; named **`Columns`** fragment; leading Open column `FilterKind=Action` |
+| **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` owns Data section; named **`Columns`** fragment; leading Open column `FilterKind=Action` (not sortable). Visible data columns with definition `Sortable` (default **true**) use **`BoGrid` header sort** — click / Enter / Space cycles **Asc → Desc → Off** with `ArrowSortUp` / `ArrowSortDown` on the active column ([grids.md](../controls/grids.md)). Sort is **server query** (`SortColumn` / `SortDirection` on `BoQueryRequest`); not a current-page cache reorder. Default unsorted contract remains RequestedDate DESC (that column is often hidden). Product `{AppSchema}.P_GET_StatusReport` must honor FieldKeys of Sortable visible columns (formatted Request Number, people DisplayName, dates). Calculated columns not returned by the SP (e.g. QCR Overall Score) are ordered in the product query host after projection — still not UI client-page sort. |
 
 **CardsTablePreference (locked):** cookie `bo-cards-table-mode` via `IBoCardsTablePreferenceService` — unchanged contract (see prior AA). Do **not** reuse for Process History Feed\|Table.
 
@@ -189,7 +189,9 @@ When no explicit user sort exists, SHARED-UI `BoStatusReportPage` **must** submi
 - `SortColumn = RequestedDate`
 - `SortDirection = Descending`
 
-Status Report stored procedures / query handlers perform the ordering. **No** client-side sorting. **No** post-query in-memory reordering of paged results. Pagination operates on already-sorted server-side results. Scope is **Status Report only** — do not apply to unrelated pages/SPs/grids.
+Status Report stored procedures / query handlers perform the ordering. **No** client-side sorting of the current page. **No** post-query in-memory reordering of an already-paged result set. Pagination operates on already-sorted server-side results (or, for calculated columns not in the SP, on the full filtered projection before paging). Scope is **Status Report only** — do not apply to unrelated pages/SPs/grids.
+
+Table header sort uses the Grid Family cycle and chrome ([grids.md](../controls/grids.md) sortable headers). Action / hidden columns stay `Sortable=false`.
 
 ## Open Process (locked)
 
