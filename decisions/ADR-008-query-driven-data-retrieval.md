@@ -43,7 +43,8 @@ Adopt the **Query-Driven Data Retrieval Standard** ([docs/ui/controls/query-driv
 - Simple catalogs stay in EF / app services (**FilterCatalog** naming preferred); stored procedures remain for justified needs (consistent with [database.md](../docs/database.md)).
 - Pages with full-tree or small preloaded datasets remain valid when documented as exceptions or as small-set preloads. EAC Process Framework Roles / Steps / Options and Variable Values remain client full-load configuration workspaces; paging is not currently required.
 - Existing companion FilterOptions procedures in products are migration candidates; new work must not introduce them by default.
-- `BoGrid` Client mode (full cache) remains the default; Server `QueryMode` is documented in [grids.md](../docs/ui/controls/grids.md#server-querymode).
+- `BoGrid` Client mode (full cache) remains the default for ordinary grids; Server `QueryMode` is documented in [grids.md](../docs/ui/controls/grids.md#server-querymode).
+- **Status Report Table is mandatory Server `QueryMode`.** Export `PageSize = 2147483647` is an approved full-load exception on the **same** `{AppSchema}.P_GET_StatusReport` contract. It is **not** the EAC Values Excel procedure (`P_GET_EACDataEntitiesRowsForExcel`) — [status-report.md](../docs/ui/patterns/status-report.md) · [database.md](../docs/database.md) § Status Report stored procedure implementation.
 - Host reuse: **`BoLatestWinsQuery`** (cancellation / latest-wins / optional signature skip) and **`BoNestedViewKeywordFilter`** (client Rules 1–3) live in `BreezeOn.UI` without SQL awareness (ADR-004). Large dropdowns use **`ItemsProvider`**.
 - Working examples follow [Example Governance](../docs/ui/example-governance.md) (Gallery for library patterns).
 - Canonical `@FiltersJson` schema is published in [database.md](../docs/database.md#filtersjson-schema).

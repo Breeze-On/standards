@@ -9,7 +9,7 @@ Related: [page-archetypes.md](page-archetypes.md) · [query-driven-retrieval.md]
 
 Cross-application **browse / search / open** surface for Process records. Status Report is a **locked specialization of the List archetype** for **Default-IA Product Applications**. It does **not** apply to the Platform Admin Application (EAC), the SHARED-UI Gallery Host, Shared Libraries, or Process Engine hosts.
 
-**Layer 1 is self-sufficient.** Implement this pattern from this document plus [database.md § Status Report stored procedure implementation](../../database.md#status-report-stored-procedure-implementation) and [using-data-entities.md](../../../architecture/data-entities/using-data-entities.md) Lookup Projection. Gallery, product repositories, and `architecture/applications/` are **optional** illustrations. They are **never required** to understand Mandatory platform pattern, Keyword, sort, export, or SP rules.
+**STANDARDS are self-sufficient.** Implement this pattern from this document plus [database.md § Status Report stored procedure implementation](../../database.md#status-report-stored-procedure-implementation) and [using-data-entities.md](../../../architecture/data-entities/using-data-entities.md) Lookup Projection. **QCR and INV are not reference implementations.** Gallery, product repositories, and `architecture/applications/` are **optional** consumer illustrations. They are **never required** to understand Mandatory platform pattern, Keyword, sort, export, or SP rules.
 
 ## Mandatory platform pattern
 
@@ -165,13 +165,14 @@ Row target total weight = **6**.
 
 - **Table:** `ShowFiltersButton=true` — BoGrid Filters in Data `HeaderActions`.
 - **Cards:** no Filters button; Filters section controls only.
+- **Visible-value parity (locked):** `@FiltersJson` predicates use the **same formatted values** the user sees (composed Request Number, people DisplayName, composed lookup text). Lookup Equals/Contains match that string — **not** persisted Code. This overrides [grids.md](../controls/grids.md) “Lookup Equals/In via Server mapping” **for Status Report only**. Apply filters **before** sort and page in `{AppSchema}.P_GET_StatusReport`. Do **not** filter the already-paged page in the host.
 
 ## Definition model
 
 `BoStatusReportDefinition` (SHARED-UI):
 
 ```text
-Columns[] — FieldKey (semantic report contract / SortColumn / Values key — not UI BD fieldCode),
+Columns[] — FieldKey (semantic report contract / SortColumn / Values key — not UI BD fieldCode, not storage *Code / Sequence / *UserGUID when display differs),
             Label, DataType, Visible, Searchable, Exportable, Sortable, Filterable,
             IsAction, IsCalculated, DisplayControl, DataEntityCode, LookupDisplayFormat
 Filters[] — section-level (Status reserved disabled)
@@ -190,7 +191,7 @@ UI BD `fieldCode` remains panel hierarchy identity. Product hosts map fieldCode 
 - `@SortColumn` is the **semantic** FieldKey (plus locked hidden `RequestedDate`). Unknown values fall back to RequestedDate DESC.
 - Lookup columns: join EAC Lookup Projection; compose application displayFormat in the product SP; visible-value parity on that formatted string. Lookup Projection is an **EAC platform capability** — this page is a consumer, not the owner.
 - SQL-expressible calculated values that participate in search/sort/filter/export/page belong in the SP ([database.md](../../database.md#status-report-stored-procedure-implementation)).
-- `RequestNumberDisplay` is an SP **result alias** for display/search/sort parity with [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md) `IRequestNumberFormatter`. It is **not** a persisted column. Digit width is product `ProcessSequenceOptions`, not a Status Report standard.
+- Semantic FieldKey for the column is **`RequestNumber`**. `RequestNumberDisplay` is the SP **result alias** (and `ORDER BY` / Keyword expression) for display/search/sort/filter/export parity with [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md) `IRequestNumberFormatter`. Map `@SortColumn = N'RequestNumber'` → `RequestNumberDisplay`. It is **not** a persisted column. Digit width is product `ProcessSequenceOptions`, not a Status Report standard.
 - Host: `BoLatestWinsQuery` + `BoQueryRequest`; cache = current page only.
 
 ### Default sort (locked — server query contract)
@@ -236,7 +237,7 @@ Status Report must not ship against an empty local Process table. Product `dev-r
 | Identity | Unique `ProcessGUID` from `Global.P_POST_Process` (never app-minted; never direct `INSERT` into `Global.Process`) |
 | Variety | Multiple lookup Codes, people, dates, and calculated totals; draft **and** sequenced Request Numbers when the product supports drafts |
 | History | **3–8** `Global.P_POST_ProcessHistory` rows per process (varied step/option, user, timestamp, comments) |
-| Child grids | **3–5** realistic rows per child collection the process owns (INV: Invoice Details) |
+| Child grids | **3–5** realistic rows per child collection the process owns |
 | Hosted | Local Docker only — do **not** apply to DEV / UAT / PRD by default |
 
 Empty `sql/seed/` (or schema-only seed) is **not** Status Report Done. Document the seed in product `sql/seed/README.md` and `docs/db-model.md`. Platform apply rules: [database.md](../../database.md) § `sql/seed/`.
@@ -253,7 +254,7 @@ Empty `sql/seed/` (or schema-only seed) is **not** Status Report Done. Document 
 | This standard + bootstrap checklist | Review gate |
 | Gallery golden harness | Copy-source aligned to STANDARDS |
 | UI Business Definition Completion Gating | Same-change-set labels/hierarchy |
-| Agent rules | Refuse custom Status Report pages outside the shell |
+| Agent rules | Refuse custom Status Report pages; Keyword/sort/filter on storage columns while the UI shows composed values; Search/Resolve as list projection; filtering or sorting the already-paged page; omitting `@UserGUID` / `@LanguageCode` |
 
 ## UI Business Definitions
 

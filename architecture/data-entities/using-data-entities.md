@@ -41,10 +41,11 @@ Treat it like Identity `DisplayName`: EAC owns implementation; consumers use the
 | --- | --- |
 | EAC owner | `System.F_GET_EACDataEntityLookupProjection` (`@ApplicationEnabledGUID`, `@DataEntityCode`, `@LanguageCode`, `@UserGUID`) |
 | SHARED-UI | `IBoDataEntityLookupQueries.ProjectAsync` (not `SearchAsync` / `ResolveAsync`) for EF / in-process fallback over the same TVF |
-| Returns | Raw **Code** and **Description** only. Description = requested language → `en-CA` → Code; never blank |
+| Returns | Raw **Code**, **Description**, and **`MetadataJson`** (`[{ "code", "value" }]` by column Code; `[]` when none). Description = requested language → `en-CA` → Code; never blank |
 | Does not return | Product display formatting (for example `PRJ001 - Montreal Expansion`) |
 | Display formatting | Application-owned (`description` / `code` / `code-description` / other approved visible format). Compose in the consumer query from the raw pair |
-| Visible-value parity | If the column displays `Code - Description`, Keyword, sort, and export **must** use that same composed string |
+| Visible-value parity | If the column displays `Code - Description`, Keyword, sort, **filter**, and export **must** use that same composed string |
+| Join | Product list queries **LEFT JOIN** the TVF so empty projection (auth fail / unknown entity) does not drop host rows; fall back to stored Code |
 | Shape | Set-based, **joinable**, uncapped relative to typeahead. Not a stored-procedure `INSERT…EXEC` hydrate |
 | Auth | Same fail-closed model as Search/Resolve |
 | Prohibited | Product joins to `System.EACDataEntities*`; depending on EAC table structure, schema design, storage, or indexes; stretching Search/Resolve into list Filter→Sort→Page |

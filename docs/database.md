@@ -141,7 +141,7 @@ Do **not** treat this name as the start of a `P_GET_*ComponentValues` family acr
 
 `System.P_GET_EACDataEntityLookupValues` (`breezeon-system-admin-eac` `sql/current_model/`) is a **justified lookup procedure** for product apps consuming Data Entity rows. It is **not** a `*ComponentValues` family member and not a template for per-app lookup SPs. Decision: [ADR-023](../decisions/ADR-023-consumer-data-entity-lookup.md); contract: [using-data-entities.md](../architecture/data-entities/using-data-entities.md).
 
-**Lookup Projection (third EAC capability):** `System.F_GET_EACDataEntityLookupProjection` is the joinable, set-based contract for query-driven lists and export. It returns raw **Code** and **Description** only. It is **not** a Status Report feature (Status Report is the first consumer). Product SPs `LEFT JOIN` / `CROSS APPLY` this function by name. They **must not** join `System.EACDataEntities*` tables. Do **not** use Search/Resolve procedures as projection. Display formatting stays in the consumer query.
+**Lookup Projection (third EAC capability):** `System.F_GET_EACDataEntityLookupProjection` is the joinable, set-based contract for query-driven lists and export. It returns raw **Code**, **Description**, and **`MetadataJson`** (same sparse `{ code, value }` array as Search/Resolve). It is **not** a Status Report feature (Status Report is the first consumer). Product SPs `LEFT JOIN` / `CROSS APPLY` this function by name. They **must not** join `System.EACDataEntities*` tables. Do **not** use Search/Resolve procedures as projection. Display formatting stays in the consumer query.
 
 - `@Mode` = `Search` (**TOP 100**, `@MaxItems` clamped 1..100; `@SearchText` on Code or display Description) or `Resolve` (`@ResolveCodesJson` — JSON string array, first 100 exact Codes).
 - Keyed by `@ApplicationEnabledGUID` + `@DataEntityCode` (Code, not GUID) + `@LanguageCode` + `@UserGUID`.
@@ -241,7 +241,8 @@ Pipeline: **Filter → Sort → Pagination**. Count after filter, before page. S
 
 **Sorting**
 
-- `@SortColumn` is the **semantic FieldKey** of a sortable Status Report column (for example `RequestNumber`, `Project`), plus locked hidden `RequestedDate`. It is **not** a UI BD `fieldCode` (`FIELD-001`).
+- `@SortColumn` is the **semantic FieldKey** of a sortable Status Report column (for example `RequestNumber`, `Project`), plus locked hidden `RequestedDate`. It is **not** a UI BD `fieldCode` (`FIELD-001`) and **not** a storage column name when display differs.
+- Map FieldKey → visible expression in a static `CASE` (for example `@SortColumn = N'RequestNumber'` → `RequestNumberDisplay`). `@SortDirection` is `ASC`/`DESC`, not a FieldKey.
 - Unknown column or direction → `RequestedDate DESC`.
 - Never concatenate `@SortColumn` into SQL. Use a static `CASE` (or equivalent) whitelist.
 - After the requested sort, apply secondary `RequestedDate DESC` when it is not the primary key, then tie-break on `ProcessGUID`.
@@ -253,11 +254,11 @@ If a calculated value is SQL-expressible, is displayed on Status Report, and par
 
 **Lookup Projection (consume EAC contract)**
 
-Join `System.F_GET_EACDataEntityLookupProjection(@ApplicationEnabledGUID, @DataEntityCode, @LanguageCode, @UserGUID)` by **contract name** for each lookup column. Compose application `displayFormat` in this procedure from raw `Code` and `Description`. Do **not** join EAC implementation tables. Do **not** search or sort stored Code when the UI shows Description or `Code - Description`.
+**LEFT JOIN** / `CROSS APPLY` `System.F_GET_EACDataEntityLookupProjection(@ApplicationEnabledGUID, @DataEntityCode, @LanguageCode, @UserGUID)` by **contract name** for each lookup column. Use **LEFT JOIN** so an empty projection (unauthorized, unknown entity) does **not** drop process rows — fall back to stored Code. Compose application `displayFormat` in this procedure from raw `Code` and `Description` using the same rules as `BoDropDownSelection.FormatDisplay` (`description` / `code` / `code-description` as `"{Code} - {Description}"`). Do **not** join EAC implementation tables. Do **not** search, sort, or filter stored Code when the UI shows Description or `Code - Description`.
 
 **Table `@FiltersJson`**
 
-Apply typed filters **before** sort and pagination (same pipeline as Keyword). Do not filter the already-paged page in the host.
+Apply typed filters **before** sort and pagination (same pipeline as Keyword). `Field` is the semantic FieldKey. Lookup Equals/Contains and text Contains match the **formatted visible string** the user sees — not persisted Code. Do not filter the already-paged page in the host.
 
 **Keyword / visible-value search**
 
@@ -302,7 +303,7 @@ One primary retrieval contract per Status Report. No companion FilterOptions SP.
 
 - Multi-statement CTE reused for count + page
 - Dynamic SQL concatenation of `@SortColumn` / `@SortDirection`
-- Keyword or sort on storage-only names while the UI shows composed values
+- Keyword, sort, or `@FiltersJson` on storage-only names while the UI shows composed values
 - Product joins to `System.EACDataEntities*`
 - Repurposing Search/Resolve as list projection
 - Omitting `@UserGUID` or `@LanguageCode` because the app “has no lookups yet”

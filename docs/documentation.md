@@ -65,7 +65,7 @@ Implemented plans that have completed knowledge promotion use `Classification: H
 | --- | --- |
 | **Standards** (`docs/` engineering/process/UI; excluding AI orientation summaries, plans, and deviation *entries* as defined below) | Normative how-we-work / how-we-build rules for all BreezeOn apps. Current state only. |
 | **Architecture** (`architecture/`) | Describes systems that exist. Not procedures. Not plans. |
-| **Application references** (`architecture/applications/`) | Mature application / platform consumer / reference implementation docs. Never auto-promote to platform standards. EAC lives here as a completed-scope reference consumer — not the definition of the platform. |
+| **Application references** (`architecture/applications/`) | Current-reality notes for mature platform **consumers**. Never auto-promote to platform standards. **Not** Status Report (or other pattern) reference implementations — QCR and INV are optional illustrations. EAC lives here as a completed-scope admin consumer — not the definition of product Status Report. |
 | **Reference documentation** | Scope-bound contracts shared by humans and agents (e.g. SHARED-UI public `Bo*` API; EAC `docs/db-model.md`; seed READMEs). |
 | **Decisions** (`decisions/`) | Why a choice was made; not the living how-to. |
 | **Runbooks** (`runbooks/`) | Ordered operational procedures. May reference standards; must not redefine them. |
@@ -213,7 +213,7 @@ This guidance is **advisory and pragmatic**. It does **not** create mandatory re
 | `docs/troubleshooting/` | Symptom / root-cause diagnostic knowledge base; index: [`troubleshooting/README.md`](troubleshooting/README.md) — templates, symptoms, evidence-qualified root causes; Known But Undiagnosed Branches may appear on symptoms until evidence-first |}}
 | `runbooks/` | Operational procedures; index: [`../runbooks/README.md`](../runbooks/README.md) — includes Customer Onboarding Master Flow and slice procedures; deploy **standard** lives in `hosted-deployment.md` |
 | `architecture/` | Descriptions of systems that exist now (what exists); landscape map: [`../architecture/landscape.md`](../architecture/landscape.md) |
-| `architecture/applications/` | Application references (mature consumers / reference implementations); not platform definitions — index: [`../architecture/applications/README.md`](../architecture/applications/README.md) |
+| `architecture/applications/` | Application references (mature consumers; not pattern SSOT); not platform definitions — index: [`../architecture/applications/README.md`](../architecture/applications/README.md) |
 | `decisions/` | Architecture Decision Records (why decisions were made); index with Category / Impact Area: [`../decisions/README.md`](../decisions/README.md) |
 | `templates/` | Copy-into-product starters |
 

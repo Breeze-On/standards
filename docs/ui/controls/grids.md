@@ -291,7 +291,7 @@ Grid Family capability for administration, troubleshooting, data entry, and loca
 | Filter-row chrome matrix | **Action / icon** (`BoGridColumnFilterKind.Action` or built-in actions/selection tracks): **empty** cell — no control, no disabled box. **Date / Number** kinds: **disabled** typed control (`BoDateField` / `BoNumberField`); no placeholder/hint; **never** live column filters. **Text / People / Lookup** (filterable): interactive blank control. Other non-filterable data tracks: disabled blank text chrome (alignment). |
 | Select All placement | Select All checkbox stays on the **column-header** row (selection column). Filter row uses an empty selection spacer only |
 | Column opt-in | Live filters: `FilterKind` Text/People/Lookup and/or `FilterText` + `FieldKey`. Date/Number/Action kinds never emit query filters. Match against the **displayed** string for Client contains |
-| Match | Case-insensitive **contains** only (Text/People); Lookup Equals/In via Server mapping. Multiple active columns AND together. No operators, builders, regex, or saved filters |
+| Match | Case-insensitive **contains** only (Text/People); Lookup Equals/In via Server mapping **except Status Report**, where lookup filters match the **formatted visible string** ([status-report.md](../patterns/status-report.md) § Table column filters). Multiple active columns AND together. No operators, builders, regex, or saved filters |
 | Pipeline (Client) | Data source → **Filters** → Sorting → Pagination → Display |
 | Uncommitted / editing | `IsNew` rows always remain visible; Row Edit keeps the row being edited visible |
 | Select All | When filters are active, Select All targets the **filtered working set**. Checkbox always on the **column-header** row |
@@ -362,7 +362,7 @@ When a Server-paged grid should fill available vertical space (larger monitors �
 | Rule | Guidance |
 | --- | --- |
 | Measure | Available workspace height minus stable chrome (section header, toolbar, table header, pager) |
-| Apply | `floor(remaining / rowHeight)`, then **clamp** (product chooses bounds; EAC Values uses 5–40), then optionally reserve one row (EAC Values: `max(min, size - 1)` for footer breathing room) |
+| Apply | `floor(remaining / rowHeight)`, then **clamp** (product chooses bounds). Status Report Table and EAC Values use **5–40** via `boViewportPageSize`. Optionally reserve one row (EAC Values: `max(min, size - 1)` for footer breathing room) |
 | When to recompute | First layout after the workspace becomes active, and **debounced** container/window resize |
 | When not to recompute | Typing, dirty toggles, Add/Delete row, sort, or page navigation |
 | StartIndex | If size changes, snap `StartIndex` down to a page boundary before re-querying |

@@ -3,7 +3,7 @@
 
 ## Status
 
-Amended — Lookup Projection (third capability: joinable Code/Description; not Search/Resolve).
+Amended — Lookup Projection (third capability: joinable Code/Description/MetadataJson; not Search/Resolve).
 
 ## Context
 
@@ -24,7 +24,7 @@ Product applications persist Data Entity (DE) selections on their own `{UniqueCo
 9. Authorization fails closed inside the procedure (empty result, no `RAISERROR`): Global System Administrator or any Security Group member of the Application Context. This is not a replacement for `IBoAuthorizationService` page authorization.
 10. **Seed ownership:** EAC owns the platform baseline and the importer; each application repo owns its `seed/eac/` payloads (Applications, Business Entity delta, Application Configuration, Data Entity Values, Translations) — [data-portability.md](../docs/data-portability.md) § Per-application `seed/eac`.
 11. **Batch resolve:** EAC owns `System.P_GET_EACDataEntityValuesBatch` for multi-entity multi-code hydrate (Process View). SHARED-UI exposes `ResolveBatchAsync`. Caps ≤20 entities / ≤100 codes. No consumer-owned batch contracts.
-12. **Lookup Projection (third capability):** EAC owns `System.F_GET_EACDataEntityLookupProjection` — a set-based, joinable, query-driven contract that returns raw **Code** and **Description** only (requested language → `en-CA` → Code; never blank). It is **not** a Status Report feature. Status Report is the first consumer and validation host. Any query-driven list/export that needs Data Entity display, search, sort, or export parity consumes this contract. **Do not** repurpose Search or Resolve as projection (Search is capped typeahead; Resolve is capped hydration). Projection is uncapped relative to typeahead, joinable, sortable, and exportable. Product applications **must not** depend on EAC table structure, schema design, implementation details, storage model, or indexing strategy. Display formatting (Description vs Code vs `Code - Description`) remains application-owned; visible-value parity applies to the **formatted** string composed by the consumer from the raw pair. SHARED-UI exposes a distinct set-based API for EF fallback — not `SearchAsync` / `ResolveAsync`. Same fail-closed authorization as Search/Resolve.
+12. **Lookup Projection (third capability):** EAC owns `System.F_GET_EACDataEntityLookupProjection` — a set-based, joinable, query-driven contract that returns raw **Code**, **Description**, and **`MetadataJson`** (requested language → `en-CA` → Code; never blank; metadata same `{ code, value }` shape as Search/Resolve). It is **not** a Status Report feature. Status Report is the first consumer and validation host. Any query-driven list/export that needs Data Entity display, search, sort, export parity, or SQL-expressible calculated values from DE metadata consumes this contract. **Do not** repurpose Search or Resolve as projection (Search is capped typeahead; Resolve is capped hydration). Projection is uncapped relative to typeahead, joinable, sortable, and exportable. Product applications **must not** depend on EAC table structure, schema design, implementation details, storage model, or indexing strategy. Display formatting (Description vs Code vs `Code - Description`) remains application-owned; visible-value parity applies to the **formatted** string composed by the consumer from the raw pair. SHARED-UI exposes a distinct set-based API for EF fallback — not `SearchAsync` / `ResolveAsync`. Same fail-closed authorization as Search/Resolve.
 
 ## Consequences
 

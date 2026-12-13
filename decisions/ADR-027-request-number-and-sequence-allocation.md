@@ -51,8 +51,9 @@ Rules:
 
 - App configuration section: **`ProcessSequence:Digits`**
 - Default: **4**
-- Applied **only** by the Process Engine Request Number formatter (`IRequestNumberFormatter` / `ProcessSequenceOptions`)
-- Not stored per row; changing digits re-pads on read (e.g. 4→6 ⇒ `INV-001234`)
+- Applied by the Process Engine Request Number formatter (`IRequestNumberFormatter` / `ProcessSequenceOptions`) on Process View / initiation display
+- Status Report SQL **must duplicate those semantics** in `{AppSchema}.P_GET_StatusReport` (`RequestNumberDisplay` projection). There is no separate PE SQL function; drift from the formatter is a defect ([database.md](../docs/database.md) § Request Number / `RequestNumberDisplay`)
+- Not stored per row; changing digits re-pads on read (e.g. 4→6 ⇒ `PREFIX-001234`)
 
 Formatting:
 

@@ -110,7 +110,7 @@ Detail: [forms.md — Drop-Down data retrieval](forms.md#drop-down-data-retrieva
 
 ## Status Report
 
-Normal-application Status Report pages use one product primary contract (`P_GET_StatusReport`) with Keyword + `@FiltersJson` (section + Table column filters) — [status-report.md](../patterns/status-report.md). Excel export of all filtered rows is an approved full-load exception (same family as EAC Excel tools), distinct from [data-portability.md](../../data-portability.md).
+Default-IA Product Application Status Report pages use one product primary contract (`P_GET_StatusReport`) with Keyword + `@FiltersJson` (section + Table column filters) — [status-report.md](../patterns/status-report.md). Excel export of all filtered rows (`PageSize = 2147483647` on the **same** procedure) is an approved full-load exception. It is **not** the EAC Values Excel procedure and is distinct from [data-portability.md](../../data-portability.md).
 
 **Lookup Projection** (`System.F_GET_EACDataEntityLookupProjection`) is a **platform query-driven join** for Data Entity Code/Description. It is an EAC capability (not a Status Report-only trick and not a client hydrate). Search and Resolve are **not** substitutes. Product queries compose application displayFormat from the raw pair. See [using-data-entities.md](../../../architecture/data-entities/using-data-entities.md) · [ADR-023](../../../decisions/ADR-023-consumer-data-entity-lookup.md).
 

@@ -122,6 +122,8 @@ On `{UniqueCode}.Process` extension ([database.md](database.md) § Process table
 
 A flat field's typed property name = `FieldKey` = column name.
 
+**Status Report exception:** report `FieldKey` is the semantic list contract (`SortColumn`, `Values` key, `@FiltersJson.Field`) — **not** UI BD `fieldCode` and **not** the persistence column when the user sees a composed value (for example `RequestNumber` vs `Sequence` / `RequestNumberDisplay` alias; `Project` vs `ProjectCode`). Persistence FieldKey rules above still apply to Process tables. SSOT: [status-report.md](ui/patterns/status-report.md) · [database.md](database.md) § Status Report stored procedure implementation.
+
 ## Stored procedures
 
 When used: `P_GET_` / `P_POST_` + friendly app **Code** (e.g. `EAC`) + PascalCase subject with **no spaces or underscores**. Separate delete procedures append `Delete` (e.g. `P_POST_EACBusinessEntityDelete`, not `…_Delete`). Full rules: [database.md](database.md) § Stored procedure naming.
