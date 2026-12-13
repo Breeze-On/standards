@@ -3,7 +3,7 @@
 
 Owner: breezeon-system-shared-ui (platform page pattern) · product apps supply definition + data contract
 
-Related: [page-archetypes.md](page-archetypes.md) · [query-driven-retrieval.md](../controls/query-driven-retrieval.md) · [grids.md](../controls/grids.md) · [toggle.md](../controls/toggle.md) · [icons.md](../foundations/icons.md) · [process-view.md](process-view.md) · [ADR-008](../../../decisions/ADR-008-query-driven-data-retrieval.md) · [ADR-024](../../../decisions/ADR-024-platform-process-root.md) · [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md) · [database.md](../../database.md) · [application-branding.md](../shell/application-branding.md) · [business-definitions.md](../../business-definitions.md)
+Related: [page-archetypes.md](page-archetypes.md) · [query-driven-retrieval.md](../controls/query-driven-retrieval.md) · [grids.md](../controls/grids.md) · [toggle.md](../controls/toggle.md) · [icons.md](../foundations/icons.md) · [process-view.md](process-view.md) · [page-footer-actions.md](page-footer-actions.md) · [page-states.md](page-states.md) · [shell.md](../shell/shell.md) · [ADR-008](../../../decisions/ADR-008-query-driven-data-retrieval.md) · [ADR-024](../../../decisions/ADR-024-platform-process-root.md) · [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md) · [database.md](../../database.md) · [application-branding.md](../shell/application-branding.md) · [business-definitions.md](../../business-definitions.md)
 
 ## Purpose
 
@@ -13,20 +13,20 @@ Cross-application **browse / search / open** surface for Process records. Status
 
 Status Report is a **mandatory BreezeOn platform pattern** for **Default-IA Product Applications** (unless requirements explicitly exclude it). Status Report standards apply to all in-scope Default-IA Product Applications by default.
 
-Applications **must** host SHARED-UI `BoStatusReportPage` with a `BoStatusReportDefinition`. Applications **must not** invent alternate Status Report page hierarchies, action placement, toggle design, pagination behavior, export behavior, Open Process behavior, card styling, typography, spacing, colors, read-only field rendering, or table styling.
+Applications **must** host SHARED-UI `BoStatusReportPage` with a `BoStatusReportDefinition`. Applications **must not** invent alternate Status Report page hierarchies, Filters/Data structure, toggle design, pagination behavior, Export footer placement, Open Process behavior, card chrome (except documented product layout exceptions for SecondaryFields arrangement only), typography, spacing, colors, or table styling.
 
 ### Customization matrix (locked)
 
 | Apps may customize | Apps must not customize |
 | --- | --- |
-| Columns (via definition) | Page hierarchy / section structure |
-| Card field selection (`PrimaryFields` / `SecondaryFields` FieldKeys only) | Action placement, Cards/Table toggle design |
-| Additional section-level filters (via definition) | Pagination behavior, export behavior, Open Process behavior |
-| | Card container styling, typography, spacing, colors |
-| | Read-only field rendering, table styling |
+| Columns (via definition) | Page hierarchy / section structure (Report → Filters + Data) |
+| Card field selection (`PrimaryFields` / `SecondaryFields` FieldKeys only) | Cards/Table toggle design or Filters-row placement |
+| Additional section-level filters (via definition) | Pagination behavior, Export footer behavior, Open Process behavior |
+| SecondaryFields **arrangement** (e.g. how many per row) | Card container chrome, hover, icon tile recipe, truncation behavior |
+| | Read-only value truncation rules, table styling |
 | | Custom filter dialogs |
-| | Section collapsibility (all sections non-collapsible) |
-| | Filter / Actions row weights |
+| | Data section collapsibility; Filters collapse defaults |
+| | Filter row weights |
 
 ## Route and IA
 
@@ -35,84 +35,114 @@ Applications **must** host SHARED-UI `BoStatusReportPage` with a `BoStatusReport
 | Route | `/status-report` ([navigation.md](../shell/navigation.md)) |
 | Subtitle / icon | [application-branding.md](../shell/application-branding.md) — page icon `Dashboard` (**not** the Report section icon) |
 | AuthZ | Typical `REPORT` (or `ADMIN`) page capability; Home/nav/page visibility parity |
-| Footer | **Off** (`ShowFooter=false`) |
+| Footer | **On** (`ShowFooter=true`) — **Export to Excel only** (left-aligned). Not Save+Submit `BoPageFooterActions`. Future footer actions require separate design/governance approval |
 | Header | AppTitle + SubTitle only (no Status Report header cards in V1) |
 | Lifecycle | `IBoPageLifecycle` on page arrival ([page-states.md](page-states.md)) |
 
 ## Composition (locked)
 
 ```text
-BoStatusReportPage (SHARED-UI)
-├─ BoSectionMain Filters
-│   Icon: BoIcon Name="Filter" Variant=Regular Size=16
-│   IsCollapsible=false (platform rule — no collapse chrome)
-│   └─ BoRow (target total weight 6):
-│       Keyword (Weight = 6 − count(section filters)) |
-│       Status Weight=1 (disabled empty placeholder) |
-│       app extra filters each Weight=1
-└─ BoSectionMain Report
-    Icon: BoIcon Name="DataBarVertical" Variant=Filled Size=16
-    IsCollapsible=false
-    ├─ BoSectionSub Actions (no icon; IsCollapsible=false)
-    │   └─ BoRow (compact same-line Actions):
-    │       Export to Excel (compact slot / Weight≈1; icon DocumentTable Regular) |
-    │       spacer empty slots |
-    │       Cards/Table BoToggle in compact weighted slot (bo-toggle--comfortable OK only inside that slot)
-    └─ Data (no icon; IsCollapsible=false)
-           Cards: BoSectionSub Data
-           Table: BoGrid owns Data section (Title + Filters HeaderActions)
+BoStatusReportPage (SHARED-UI) + shell footer
+└─ BoSectionMain Report SEC-STATUS-REPORT
+   Icon: BoIcon Name="DataBarVertical" Variant=Filled Size=16
+   IsCollapsible=false
+   ├─ BoSectionSub Filters SEC-STATUS-FILTERS
+   │   Icon: BoIcon Name="Filter" Variant=Regular Size=16
+   │   IsCollapsible=true; Expanded=true default
+   │   └─ BoRow (target total weight 6):
+   │       Keyword | Status Weight=1 (disabled V1) | AdditionalFilters Weight=1 each | Cards/Table BoToggle Weight=1
+   └─ Data (immediately below Filters)
+        Cards: BoSectionSub Data — fixed workspace (header + scroll region + bottom pager)
+        Table: BoGrid owns Data section (Title + Filters HeaderActions)
         └─ Cards XOR Table + shared internal pagination chrome
+
+Shell page footer (BoAppFooter):
+└─ BoStatusReportFooterExport — left-aligned Export to Excel (DocumentTable Regular)
+   Bridged via scoped BoStatusReportExportHost (body/footer are siblings)
 ```
 
-Host pages pass definition + query/export delegates. **No** app Razor slots for Data/Actions structure or card markup.
+**No Actions section.** Hosts wire `ShowFooter=true` on Status Report routes and render `BoStatusReportFooterExport` in `FooterContent`.
 
-**Icon registration DoD:** When this pattern (or any STANDARDS doc) names a `BoIcon` Name/Variant, SHARED-UI `BoIconResolver` **must** register that glyph in the same change set. Pattern docs use exact resolver tokens — not prose-only icon names.
+**Icon registration DoD:** When this pattern names a `BoIcon` Name/Variant, SHARED-UI `BoIconResolver` **must** register that glyph in the same change set.
 
-**Mode toggle copy-source:** `SelectedToggleKey` + `ToggleRequested` only — [toggle.md](../controls/toggle.md). Mandatory references: Process History (`BoProcessHistory`) and Gallery Toggle demo. **Never** bind `Value` / `ValueChanged` on `BoToggle`.
+**Mode toggle copy-source:** `SelectedToggleKey` + `ToggleRequested` only — [toggle.md](../controls/toggle.md). **Never** bind `Value` / `ValueChanged` on `BoToggle`.
+
+### Filters collapsibility (locked)
+
+- Filters Sub is **collapsible**; default **Expanded**.
+- Reuse `BoSectionSub` disclosure patterns.
+- When collapsed, available height returns to the Data workspace.
+- Future Status Report pages use collapsible Filters by default unless a documented exception exists.
+- Data remains **non-collapsible**.
 
 ## Display modes
 
 | Mode | Default | Behavior |
 | --- | --- | --- |
-| **Cards** | **Fallback when no preference** | Definition-driven `BoStatusReportCardList`; PrimaryFields (no labels, bold) + SecondaryFields (standard read-only with labels); Open icon left |
-| **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` owns Data section (`Title` / `SectionKey` / non-collapsible) so Filters sits beside Data above the header rule; named **`Columns`** fragment; leading Open column `FilterKind=Action` (empty filter cell) |
+| **Cards** | **Fallback when no preference** | Definition-driven cards; PrimaryFields (no labels, bold) + SecondaryFields (`BoFieldReadOnly`); whole-card open |
+| **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` owns Data section; named **`Columns`** fragment; leading Open column `FilterKind=Action` |
 
-**CardsTablePreference (locked):** SHARED-UI persists the user’s Cards ↔ Table choice as User Preferences State cookie `bo-cards-table-mode` (`cards` \| `table`; host-only; Path=/; Max-Age≈1y; SameSite=Lax; Secure on HTTPS; HttpOnly=false). Owned by platform `IBoCardsTablePreferenceService` inside `BoStatusReportPage` — **not** product-local storage. Restore order: valid preference → else `Definition.DefaultMode` when `cards`\|`table` → else **Cards**. Logout does **not** clear the cookie. Multi-tab: shared artifact on next load; do **not** live-push mode into other open tabs. Production hosts are independent (no cross-app Domain cookie). Apps must **not** invent alternate keys, product cookies, or bindable storage parameters. Do **not** reuse for Process History Feed\|Table (that mode stays non-persistent — [process-history.md](process-history.md)).
+**CardsTablePreference (locked):** cookie `bo-cards-table-mode` via `IBoCardsTablePreferenceService` — unchanged contract (see prior AA). Do **not** reuse for Process History Feed\|Table.
 
-**Table composition DoD:** Cards→Table must mount without circuit exception. Table mode must be **fully operational** (initial render, pagination, dynamic page size, Filters, sort, Open, empty state, Cards↔Table transitions, Export while in Table). Copy-source for `Columns`: Gallery Grid / EAC Server grids.
+### Card chrome (locked — independent of Home nav cards)
 
-**Cards-first rationale:** primary job is find-and-open Process records; card layout centers Open + Request Number; aligns with Process History’s non-table default for process-centric browsing when no preference is stored.
+Status Report cards **must** look similar to Home destination cards but **must not** share Home components/classes (`BoNavCardStyle*`, `.bo-nav-card*`, `BoHomeNavCardIcon`).
 
-### Card definition (locked)
+| Element | Contract |
+| --- | --- |
+| Structure | Top: icon tile + PrimaryFields · horizontal rule · Bottom: SecondaryFields |
+| Icon | Open/view glyph (`BoIcon Name="Open"` Filled — not page `Dashboard`) in Primary/OnPrimary rounded tile; **compact rem-based** size (not Home hub `clamp`); scales with browser zoom |
+| Hover | Home-parity lift/shadow/border/gradient/icon motion under `.bo-status-report-card*` only |
+| Open | Entire card is native `target=_blank` link when AE+PGUID known (Ctrl+Click stays on current tab); Table Open icon same; not EyeLines-only |
+| Truncation | Platform standard: `BoFieldReadOnly` `IsWrapping=false` — single-line ellipsis; conditional overflow tooltip **only when truncated** |
 
-Only `PrimaryFields[]` and `SecondaryFields[]` (FieldKeys into Columns[]). No additional card customization. Platform owns layout, Open icon strip, typography, spacing, colors.
+SecondaryFields **layout** (how many per row) may vary by app. Truncation behavior does **not**.
+
+### Cards workspace (locked — Cards mode only)
+
+```text
+Data section header — fixed / always visible
+Cards scroll region — only overflow owner (overflow-y: auto) + `.bo-scroll` (primary scrollport)
+BoPaginationChrome — flex 0; bottom-anchored even with 0/1/few cards
+```
+
+- Cards scroll host is a **primary scrollport**: markup **must** compose layout class + **`.bo-scroll`** in the same change set (`bo-status-report__cards-scroll bo-scroll`). Do **not** invent Status Report–specific scrollbar CSS — [shell.md § Scrollbar chrome](../shell/shell.md#scrollbar-chrome-locked--boscroll-ssot).
+- Page must **not** scroll due to card overflow.
+- Export is **not** part of the Data workspace and must not affect pager placement.
+- Table mode keeps `BoGrid` + dynamic page size (not this Cards scroll host).
 
 ### Pagination (locked)
 
 | Mode | Page size |
 | --- | --- |
 | **Cards** | Platform-fixed **5** — **not** app-configurable |
-| **Table** | Host-driven dynamic `PaginationSize` (fill vertical space; clamp 5–40) |
+| **Table** | Host-driven dynamic `PaginationSize` via `boViewportPageSize` (fill vertical space; clamp 5–40). Filter disclosure show/hide **must** call `boViewportPageSize.notify` so chrome height is remeasured — do not fork a Status Report–only calculator |
 
-Always show the pager (including zero results / one page). Changing keyword, Status, any column filter, sort, or app section filter **resets to page 1** and refreshes.
-
-#### Pagination chrome (locked — parity with grids)
-
-Cards and Table **must** use the **same shared internal pagination chrome** as `BoGrid` ([grids.md](../controls/grids.md) § Pagination):
-
-- Summary: **Showing {from}–{to} of {total}** (`Grid_Pagination_Showing`) with `IBoLocaleService.FormatCulture`
-- Controls: first / previous / **windowed page numbers (max 5)** / next / last — **chevron icons** (no text «‹› on buttons)
-- Always visible; aria labels from grid pagination resources
-
-Implementation: platform-internal shared pager fragment/helper consumed by `BoGrid` and Status Report Cards. **Do not** invent a product-public / app-customizable `BoPager`. **Do not** ship a private minimal Cards-only pager that diverges visually.
+Always show the pager. Changing keyword, Status, column filter, sort, or app section filter **resets to page 1**. Shared `BoPaginationChrome` parity with `BoGrid` — no public `BoPager`.
 
 ## Filtering
 
-### Section filters (both modes)
+### Filters row (both modes)
 
 - Keyword (300 ms debounce; no Apply)
-- Status (always visible; V1 **disabled** empty placeholder — future platform standard)
-- Future app-specific filters via definition only
+- Status (always visible; V1 **disabled** empty placeholder)
+- Cards/Table toggle on the **same row** (trailing Weight=1)
+- Future app-specific filters via definition only (Weight=1 each)
+
+### Keyword (locked — server contract)
+
+`@Keyword` is product-owned in `{AppSchema}.P_GET_StatusReport` (and any EF/in-process fallback). It **must** match **user-visible** values for searchable Status Report fields — not only raw storage columns. Cards and Table use the same query contract.
+
+| Rule | Expectation |
+| --- | --- |
+| Display parity | Keyword matches what the user sees on the card/table. If Request Number is computed (`SequenceDisplay` + `Sequence` / `DRAFT` via PE `IRequestNumberFormatter` — [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md)), the SP **must** search that **composed** Request Number. Searching `SequenceDisplay` alone is **insufficient** (e.g. stored `QCR-` vs displayed `QCR-0001`) |
+| Searchable columns | Every column with effective `Searchable=true` (default for Text / Lookup / People when Visible and non-action) **must** be covered by the Keyword predicate. Dates / Numbers / Action / calculated fields are typically `Searchable=false` unless the product explicitly opts in |
+| People | People columns match `Identity.Users.DisplayName` (same display family as Status Report / Process View `BoPeopleDisplay`) |
+| Materialization | Do **not** reuse a SQL CTE across Count + page SELECT (SQL Server CTEs are **single-statement** — second use fails with `Invalid object name` and forces a narrower fallback). Prefer `#temp` / table variable / one statement |
+| Fallback parity | If the host falls back when the SP is unavailable, the fallback **must** implement the **same** Keyword field set (including people + composed Request Number). A silent narrower Keyword is a **defect** |
+| Documentation | Product `docs/db-model.md` lists Keyword target fields for `{AppSchema}.P_GET_StatusReport` |
+
+**Anti-patterns:** Keyword only on `SequenceDisplay` / raw `Sequence` / `ProjectCode` while cards show people or formatted Request Numbers; multi-statement `;WITH Base … SELECT COUNT FROM Base; SELECT … FROM Base;`.
 
 ### Filters row weights (locked)
 
@@ -120,21 +150,13 @@ Row target total weight = **6**.
 
 | Slot | Weight |
 | --- | --- |
-| Each non-keyword section filter (Status + app extras from definition) | **1** |
-| Keyword | **`6 − count(non-keyword section filters)`** (minimum **1**) |
-
-Examples: Keyword **5** + Status **1**; Keyword **4** + Status **1** + Project **1**. Apps must not override these weights. Host `AdditionalFilters` children must use Weight **1** and match definition filter count.
-
-Keyword searches **only** definition-searchable displayed columns: text, read-only dropdown display values, read-only people display values. Excludes dates, numbers, hidden fields, action columns.
+| Status + Toggle + each app extra filter | **1** each |
+| Keyword | **`6 − count(non-keyword controls on the row)`** (minimum **1**) |
 
 ### Table column filters
 
-- **Table:** `ShowFiltersButton=true` — Filters in Data section `HeaderActions` (grid owns section). Filter-row chrome follows [grids.md § Filtering](../controls/grids.md#filtering-lightweight--locked): Open/`Action` empty cell; Date/Number **disabled** typed chrome (not live); Text/People/Lookup interactive **blank** (no `Search...`).
-- **Cards:** **no** Filters button; Keyword / Status / app section filters only.
-
-Column filtering is a **BoGrid** platform capability. Status Report **consumes** it; do **not** invent Status Report–specific filter dialogs.
-
-Live column filters (Text/People/Lookup) map into `BoQueryRequest.Filters` / `@FiltersJson` with Keyword and section filters. Changing any live column filter refreshes and resets to page 1.
+- **Table:** `ShowFiltersButton=true` — BoGrid Filters in Data `HeaderActions`.
+- **Cards:** no Filters button; Filters section controls only.
 
 ## Definition model
 
@@ -146,46 +168,45 @@ Filters[] — section-level (Status reserved disabled)
 CardDefinition — PrimaryFields[] / SecondaryFields[]
 ```
 
-Define columns **once**. Platform derives table rendering, card rendering, keyword participation, export behavior, and column-filter behavior. Prefer deriving `Filterable` from `DataType` + visibility + `IsAction`.
-
-**Calculated / report fields** use `IsCalculated` (or equivalent). Values come from the app query/projection layer (e.g. QCR Overall Score, same family as Process View score calculations). No separate customization model. Same Visible/Searchable/Exportable/Filterable flags apply.
-
-Hidden infra fields (`ProcessGUID`, `ApplicationEnabledGUID` as required) may exist with Visible/Searchable/Exportable/Filterable false.
-
 ## Data and server query
 
 - Purpose: access **Process** records for the current Application Context (`ApplicationEnabledGUID`).
-- Product-owned primary contract: `{AppSchema}.P_GET_StatusReport` — [database.md](../../database.md) § Query-driven paged list · [ADR-008](../../../decisions/ADR-008-query-driven-data-retrieval.md).
-- **Do not** load all rows into the browser. Pipeline: **Filter → Sort → Pagination**.
+- Product-owned primary contract: `{AppSchema}.P_GET_StatusReport` — [database.md](../../database.md) · [ADR-008](../../../decisions/ADR-008-query-driven-data-retrieval.md).
+- Pipeline: **Filter → Sort → Pagination**. Do **not** load all rows into the browser (except Export exception).
 - Parameters: `@Keyword`, `@FiltersJson`, `@PageNumber`/`@PageSize`, `@SortColumn`/`@SortDirection`, `@ApplicationEnabledGUID`, `@TotalCount OUTPUT`.
-- Process Engine remains single-GUID; Status Report does **not** add a PE list API.
-- Request Number is **computed display** ([ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md)); never persist `RequestNumber`.
+- `@Keyword` semantics: [Keyword (locked — server contract)](#keyword-locked--server-contract) above.
 - Host: `BoLatestWinsQuery` + `BoQueryRequest`; cache = current page only.
+
+### Default sort (locked — server query contract)
+
+When no explicit user sort exists, SHARED-UI `BoStatusReportPage` **must** submit:
+
+- `SortColumn = RequestedDate`
+- `SortDirection = Descending`
+
+Status Report stored procedures / query handlers perform the ordering. **No** client-side sorting. **No** post-query in-memory reordering of paged results. Pagination operates on already-sorted server-side results. Scope is **Status Report only** — do not apply to unrelated pages/SPs/grids.
 
 ## Open Process (locked)
 
-Open action (table first column + card Open icon):
-
-- Opens Process View in a **new browser tab**
+- Whole card (Cards) or Open column (Table) opens Process View in a **new browser tab**
 - URL: `/process-view?AE={ApplicationEnabledGUID}&PGUID={ProcessGUID}` — [process-view.md](process-view.md)
-- Use SHARED-UI open helper (user-gesture click only)
-
-Action column: not searchable, not exportable, no header label.
+- SHARED-UI open helper; user-gesture click only
 
 ## Export to Excel (locked)
 
-Platform capability via SHARED-UI `BoExcelExport` (not app-specific Excel forks).
-
 | Rule | Contract |
 | --- | --- |
-| Scope | **All** rows matching active filters (including column filters) — not current page only |
-| Columns | Visible + Exportable (exclude action / hidden) |
+| Placement | **Shell page footer**, left-aligned (`BoStatusReportFooterExport` + `BoStatusReportExportHost`) — **not** Filters, Data, or pagination |
+| Governance | **Export-specific.** Future Status Report actions must **not** automatically go in the footer |
+| Loading | `IBoPageFreezeService.RunAsync` until download triggers ([page-states.md](page-states.md)) |
+| Visibility | Cards and Table; remains available when Filters are collapsed |
+| Scope | **All** rows matching active filters — not current page only (ADR-008 exception) |
+| Columns | Visible + Exportable |
 | Filename | `Status Report - {AppName} - {UserLocalDate}.xlsx` |
 | Worksheet | `Data` |
-| Types | Preserve dates/numbers where applicable |
-| Button icon | `BoIcon Name="DocumentTable" Variant=Regular Size=16` (Excel Tool glyph; same family as EAC Data Entity Excel Quick Actions) |
+| Button icon | `BoIcon Name="DocumentTable" Variant=Regular Size=16` |
 
-Full-load export is an approved ADR-008 exception (same family as EAC Excel tools). **Distinct from** EAC data-portability Excel ([data-portability.md](../../data-portability.md) / ADR-018).
+Do **not** use initiation `BoPageFooterActions` (Save+Submit) for Export.
 
 ## Enforcement
 
@@ -194,16 +215,16 @@ Full-load export is an approved ADR-008 exception (same family as EAC Excel tool
 | Locked `BoStatusReportPage` | No structural forks |
 | `BoStatusReportDefinition` + validators | Columns/cards/filters only variance path |
 | Definition-driven cards only | No app Razor card templates |
-| BoGrid Filters only | No custom filter dialogs |
+| `BoStatusReportExportHost` + footer helper | Export footer wiring without body/footer cascade |
 | Shared internal pagination chrome | Cards/Table visual parity; no public `BoPager` |
 | This standard + bootstrap checklist | Review gate |
-| Gallery golden harness | Copy-source aligned to STANDARDS (mode switch + pager parity) |
+| Gallery golden harness | Copy-source aligned to STANDARDS |
 | UI Business Definition Completion Gating | Same-change-set labels/hierarchy |
 | Agent rules | Refuse custom Status Report pages outside the shell |
 
 ## UI Business Definitions
 
-When Status Report panel hierarchy, labels, display behavior, or related messages change, product repos maintain a UI BD under `docs/business-definitions/` (e.g. `PanelStatusReport`) — [business-definitions.md](../../business-definitions.md). Keep BD concise and business-oriented; SP/query detail stays in product `docs/db-model.md`.
+When Status Report panel hierarchy, labels, display behavior, or related messages change, product repos maintain a UI BD under `docs/business-definitions/` (e.g. `PanelStatusReport`) — [business-definitions.md](../../business-definitions.md).
 
 ## Non-goals (V1)
 
@@ -217,12 +238,13 @@ When Status Report panel hierarchy, labels, display behavior, or related message
 - PE platform process-list API
 - Status Report–specific typed filter UI (belongs on BoGrid)
 - Public / app-customizable `BoPager` component
-- Collapsible Status Report sections
+- Actions section on Status Report
+- Automatic placement of non-Export actions in the footer
 
 ## Gallery / examples
 
-Gallery Status Report golden harness (SHARED-UI) demonstrates definition + mocked server page + Table Filters on / Cards Filters off / 5 cards per page + Cards↔Table mode switch (Table must mount without circuit exception; `BoGrid` uses named `Columns`) + shared pagination chrome parity. STANDARDS win on conflict — [example-governance.md](../example-governance.md).
+Gallery Status Report golden harness demonstrates: collapsible Filters; Keyword/Status/Toggle one row; Cards workspace + bottom pager; footer Export; default RequestedDate DESC query contract; Cards↔Table preference; BoGrid named `Columns`. STANDARDS win on conflict — [example-governance.md](../example-governance.md).
 
 ## Lesson learned — UI Smoke Layer 1 (informational)
 
-Invalid `BoGrid` composition (bare `BoGridColumn` as ChildContent) caused a Cards→Table circuit termination that compile-time checks missed. That class of failure (route open, mode switch, render/startup exception) is what **UI Smoke Layer 1** is intended to detect. Do **not** expand Layer 1 into Status Report workflow assertions — record the connection as a lesson learned only.
+Invalid `BoGrid` composition (bare `BoGridColumn` as ChildContent) caused a Cards→Table circuit termination that compile-time checks missed. That class of failure is what **UI Smoke Layer 1** is intended to detect. Do **not** expand Layer 1 into Status Report workflow assertions.

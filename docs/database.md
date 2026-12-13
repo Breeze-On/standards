@@ -159,7 +159,7 @@ When a dataset is a filterable / sortable / paged list **and** a stored procedur
 
 | Parameter | Role |
 | --- | --- |
-| `@Keyword` | Free-text keyword filter |
+| `@Keyword` | Free-text keyword filter. For **Status Report** `{AppSchema}.P_GET_StatusReport`, Keyword **must** match user-visible searchable fields (composed Request Number per ADR-027, people DisplayName, etc.) — [status-report.md § Keyword](ui/patterns/status-report.md#keyword-locked--server-contract) |
 | `@FiltersJson` | Typed filters (`In` / `Equals` / `Contains`) as JSON — see [FiltersJson schema](#filtersjson-schema) |
 | `@PageNumber` / `@PageSize` | Pagination (applied **after** filter and sort) |
 | `@SortColumn` / `@SortDirection` | Sort request |
@@ -168,6 +168,8 @@ When a dataset is a filterable / sortable / paged list **and** a stored procedur
 
 - **Pipeline:** Filter → Sort → Pagination.
 - **Sort whitelist:** only known columns sort; an unknown `@SortColumn` / `@SortDirection` falls back to a **safe default** (never concatenated into SQL).
+- **Status Report default sort (scoped):** when the UI submits no explicit user sort, SHARED-UI sends `RequestedDate` / `DESC` and the product `{AppSchema}.P_GET_StatusReport` orders accordingly. Do **not** broaden this default to unrelated list SPs — [status-report.md](ui/patterns/status-report.md).
+- **Status Report Keyword / materialization (scoped):** Keyword display-parity + Searchable-column coverage + no multi-statement CTE for Count+page — [status-report.md § Keyword](ui/patterns/status-report.md#keyword-locked--server-contract). Document field list in product `docs/db-model.md`.
 - **Do not default to a companion FilterOptions procedure.** Prefer EF Core / app-service **FilterCatalog** queries for simple distinct catalogs; `@IncludeFilterMetadata` only for advanced primary contracts.
 - **Forbidden:** generic distinct-values procedures that take schema / table / column names.
 - A documented need is still required to introduce **any** procedure; document it in the product `docs/db-model.md` (secondary contracts and exceptions need a recorded rationale).

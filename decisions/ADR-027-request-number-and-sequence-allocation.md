@@ -101,6 +101,7 @@ Request Numbers are **not** required to be unique across applications. Uniquenes
 | Request Number control (initiation) | Disabled `BoTextField`; resolve AE Variables via `IProcessMetadataResolver`, then `IRequestNumberFormatter.FormatInitiationDisplay` — never format from unset model `SequenceDisplay` |
 | Request Number control (Process View) | `BoFieldReadOnly` (computed display; not an editable scalar column) |
 | Process View | Same Request Number display in Process Request; **App Title = `[Request Number] - [Application Name]`**; browser document title = Request Number only — [process-view.md](../docs/ui/patterns/process-view.md) |
+| Status Report Keyword | When Request Number is searchable / shown, `{AppSchema}.P_GET_StatusReport` `@Keyword` **must** match the **formatted** Request Number (not `SequenceDisplay` alone) — [status-report.md § Keyword](../docs/ui/patterns/status-report.md#keyword-locked--server-contract) |
 
 SSOT patterns: [process-request-section.md](../docs/ui/patterns/process-request-section.md) · [process-view.md](../docs/ui/patterns/process-view.md).
 

@@ -306,7 +306,7 @@ Flat **display-only** companion for read views. Always shows **already-formatted
 | Concern | Standard |
 | --- | --- |
 | Label font | **Same as Text Field** — 10px bold uppercase; `--bo-color-text-field-label` (identical editable / read-only label standard — no RO-specific label size or weight) |
-| Label-to-value gap | Same BoRow label convention as sibling fields (`margin-bottom: 0` in row). Read-only value chrome does **not** reserve Fluent input height (no empty 32px band under the label) — denser than editable controls without changing editable spacing |
+| Label-to-value gap | **`--bo-field-readonly-label-gap`** (default **1px**) — platform RO density for all `BoFieldReadOnly` / typed `ReadOnly` surfaces (Status Report, Process View, Context Cards, forms). Editable fields keep **`--bo-field-label-gap`** (4px). Read-only value chrome does **not** reserve Fluent input height |
 | Value text | **Calibri** **14px** **Semibold (600)**; body text color (`--bo-color-text`); no input border, fill, or focus ring. Same size as editable Body; weight alone emphasizes business data ([typography.md](../foundations/typography.md)). **Default** (`IsWrapping=false`): single-line ellipsis + conditional overflow `title`. **`IsWrapping=true`**: `pre-wrap` preserves newlines. Dense Grid / Shuffle cells stay Regular (400) |
 | Linkify | Opt-in via `LinkifyUrls`; scheme allowlist `http`/`https` only; `target="_blank"` + `rel="noopener noreferrer"` |
 | Validation | None — not required, no asterisk, no deferred validation |
@@ -348,7 +348,7 @@ Apps bind values with `@bind-Value` to a **typed DTO / working-model property**.
 | Concern | Standard |
 | --- | --- |
 | Label font | **10px**, **bold**, **uppercase**; color `--bo-color-text-field-label` (`color-text-field-label`, default `#757575`) — see [tokens.md](../foundations/tokens.md). Same label standard when `ReadOnly` |
-| Label-to-input gap | **`--bo-field-label-gap`** (default **4px**) — same for Text Field and Drop-Down List |
+| Label-to-input gap | Editable: **`--bo-field-label-gap`** (default **4px**). Read-only (`BoFieldReadOnly` / typed `ReadOnly`): **`--bo-field-readonly-label-gap`** (default **1px**) for denser label→value |
 | Input typed text | **Calibri** (`--bo-font-family`); **14px** Regular (400) when editable — see [typography.md](../foundations/typography.md). **`ReadOnly`**: flat `.bo-field__value` at **14px Semibold (600)** (parity with `BoFieldReadOnly`; not larger typography) |
 | Mandatory mark | When `Required` and not `Disabled`: bold red `*` after the label; modest gap before the star (`margin-left` ~0.2em); color `--bo-color-danger` |
 | Rest border / outline | Grey using `--bo-color-card-container-border`; rounded control corners via `--bo-radius-md` (same as Drop-Down List closed box) |

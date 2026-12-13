@@ -137,6 +137,7 @@ Every new or changed Breeze On page should validate the following.
 - [ ] `Subtitle` provided when appropriate; empty/whitespace subtitle **omits** the title dash. **Home:** omit subtitle — [application-branding.md](shell/application-branding.md).
 - [ ] Header actions remain platform-standard (`BoHeaderActions`: Theme → Settings → Profile) unless the host intentionally overrides `ActionsContent`.
 - [ ] Footer behavior follows standards (`ShowFooter`; Home **must** be **false**; Error Message Pages **must** be **false**) — [shell.md](shell/shell.md), [error-messages.md](shell/error-messages.md).
+- [ ] Any new **primary scrollport** (`overflow: auto` / `overflow-y: auto` owning a visible vertical bar in shell/card/panel chrome) applies **`.bo-scroll`** on the **same node** as overflow — do not invent product or feature-local scrollbar CSS — [shell.md § Scrollbar chrome](shell/shell.md#scrollbar-chrome-locked--boscroll-ssot).
 - [ ] Error Message Pages follow the Error Message framework (shared `Bo*` + foundation CSS; no product-specific remediation in shared components; showcase ≡ production) — [error-messages.md](shell/error-messages.md).
 - [ ] Branding: Application Branding (`applicationLogo` only) decoupled from Customer Branding (`customerName`, `customerLogo`, three colors); Application Display Name outside both packages; theme inputs only the three brand colors — [application-branding.md](shell/application-branding.md), [application-theme-palette.md](foundations/application-theme-palette.md).
 - [ ] Browser title via `BoDocumentTitle` (no hardcoded app name in page-title resources).
@@ -164,14 +165,14 @@ When the page is a **Home** (or equivalent landing hub):
 
 Contract: [status-report.md](patterns/status-report.md) · [page-archetypes.md](patterns/page-archetypes.md) · [query-driven-retrieval.md](controls/query-driven-retrieval.md) · [grids.md](controls/grids.md).
 
-- [ ] Host SHARED-UI **`BoStatusReportPage`** with **`BoStatusReportDefinition`** — do **not** fork hierarchy, Actions, toggle, pagination, export, Open, or card/table chrome.
-- [ ] `IBoPageLifecycle` on arrival; footer **off**; route `/status-report`; AuthZ/`REPORT` visibility parity with Home/nav.
-- [ ] Sections **non-collapsible**; Filters icon `Filter` Regular; Report icon `DataBarVertical` Filled; page nav icon remains `Dashboard`.
-- [ ] Display mode restores platform **CardsTablePreference** (`bo-cards-table-mode`); else **Cards**; Cards page size fixed **5**; Cards/Table share **internal** pagination chrome (no public `BoPager`); Table `BoGrid` owns Data section + `ShowFiltersButton` + named **`Columns`** (Cards: outer Data `BoSectionSub`, no Filters button); apps must **not** persist mode locally.
-- [ ] Table mode **fully operational** after host: render, pagination, dynamic page size, Filters beside Data title, sort, Open, empty, Cards↔Table, Export-in-Table — not merely “no crash.”
-- [ ] Actions: Export + Cards/Table toggle on one compact weighted `BoRow`; `BoToggle` uses `SelectedToggleKey`/`ToggleRequested` only (never `Value`).
-- [ ] Product `{AppSchema}.P_GET_StatusReport` (Filter → Sort → Page); keyword + section + column filters; Open Process View in **new tab** (`AE` + `PGUID`).
-- [ ] Excel export via SHARED-UI — all filtered rows; `DocumentTable` icon; filename `Status Report - {AppName} - {UserLocalDate}.xlsx`; worksheet `Data`.
+- [ ] Host SHARED-UI **`BoStatusReportPage`** with **`BoStatusReportDefinition`** — do **not** fork hierarchy, Filters/Data structure, toggle, pagination, Export footer, Open, or card/table chrome.
+- [ ] `IBoPageLifecycle` on arrival; footer **on** with left-aligned Export (`BoStatusReportFooterExport` / `BoStatusReportExportHost` — not `BoPageFooterActions`); Filters Sub **collapsible** Expanded default; Data non-collapsible; route `/status-report`; AuthZ/`REPORT` visibility parity with Home/nav; default sort contract RequestedDate DESC.
+- [ ] Report Main hosts Filters Sub + Data Sub (no Actions section); Filters icon `Filter` Regular; Data icon `DataBarVertical` Filled; page nav icon remains `Dashboard`.
+- [ ] Filters row: Keyword | Status (disabled V1) | AdditionalFilters* | Cards/Table `BoToggle` (trailing Weight=1); `BoToggle` uses `SelectedToggleKey`/`ToggleRequested` only (never `Value`).
+- [ ] Display mode restores platform **CardsTablePreference** (`bo-cards-table-mode`); else **Cards**; Cards page size fixed **5** + Cards workspace (header + bottom pager fixed; card region scrolls); Table `BoGrid` owns Data section + `ShowFiltersButton` + named **`Columns`**; apps must **not** persist mode locally.
+- [ ] Table mode **fully operational** after host: render, pagination, dynamic page size, Filters beside Data title, sort, Open, empty, Cards↔Table, footer Export in Table — not merely “no crash.”
+- [ ] Product `{AppSchema}.P_GET_StatusReport` (Filter → Sort → Page); Keyword matches **user-visible** searchable fields (composed Request Number per ADR-027, people DisplayName, etc. — not `SequenceDisplay` alone); no multi-statement CTE for Count+page; any SP fallback has **same** Keyword coverage; section + column filters; Open Process View in **new tab** (`AE` + `PGUID`) — [status-report.md § Keyword](patterns/status-report.md#keyword-locked--server-contract).
+- [ ] Excel export via SHARED-UI shell footer — all filtered rows; `DocumentTable` icon; `IBoPageFreezeService.RunAsync`; filename `Status Report - {AppName} - {UserLocalDate}.xlsx`; worksheet `Data`.
 - [ ] UI BD under `docs/business-definitions/` when hierarchy/labels/display change — [business-definitions.md](../business-definitions.md).
 
 ### Process Request / initiation (mandatory on New Request / process Detail-Edit)

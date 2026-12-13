@@ -25,7 +25,7 @@ Current reality only. Every archetype lives inside `BoAppShell` (Option B) with 
 | --- | --- | --- | --- | --- | --- |
 | Home | `BoNavHub` + `BoNavCardStyleHyperlink` | **false** | None (hub fills the slot) | No | Not expressible |
 | List | Filters section + `BoGrid` section | Per page | Body scrolls | Optional | **Partial** — Filters section only |
-| Status Report | Locked `BoStatusReportPage` (Filters + Report/Actions/Data; Cards\|Table) | **false** | Body scrolls | No | **Partial** — BD + definition; not forms schema |
+| Status Report | Locked `BoStatusReportPage` (Report → Filters + Data; Cards\|Table; footer Export) | **true** (Export only) | Body fills above footer; Cards scroll internally | No | **Partial** — BD + definition; not forms schema |
 | Detail / Edit | Section → Row → Field | Per page | Body scrolls | Optional (page segmentation) | **Yes** — the forms-only schema is built for this |
 | Process View | Section → Row → Field (read-only display) | **false** (must) | Body scrolls | Summary → Request Details → Process History (mandatory order; Summary first/default) | Partial — form content only |
 | Workspace | `BoPanelHost` (Left nav + Fill keep-alive) | Per page | Panels scroll independently | No (use Panel Navigation) | **Partial** — field content inside a panel only |
@@ -66,18 +66,19 @@ Gallery: Components → Other → Grid. EAC reference: Applications, Users Secur
 Locked List specialization for **Process** browse/search/open on **Default-IA Product Applications**. Host SHARED-UI `BoStatusReportPage` + `BoStatusReportDefinition`. Apps customize columns, card FieldKeys, and extra section filters only.
 
 ```text
-BoStatusReportPage
-├─ Filters (Keyword | Status placeholder | app filters)
+BoStatusReportPage + shell footer
 └─ Report
-   ├─ Actions (Export | Cards/Table toggle)
+   ├─ Filters (collapsible Expanded default: Keyword | Status | Toggle)
    └─ Data (Cards XOR Table + pager)
+└─ Footer Export (left; Export-specific)
 ```
 
 | Concern | Standard |
 | --- | --- |
 | Display mode | Restore platform **CardsTablePreference**; else **Cards** (Table via toggle) |
-| Cards page size | Fixed **5** (not app-configurable) |
+| Cards page size | Fixed **5** (not app-configurable); Cards workspace scrolls cards only |
 | Table | `BoGrid` ReadOnly + Server; Filters button on; dynamic page size |
+| Footer | **On** — left Export only (`BoStatusReportFooterExport`; not `BoPageFooterActions`) |
 | Open | Process View **new tab** (`AE` + `PGUID`) |
 | Data | Product `{AppSchema}.P_GET_StatusReport` — [query-driven-retrieval.md](../controls/query-driven-retrieval.md) |
 

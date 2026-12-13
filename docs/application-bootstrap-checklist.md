@@ -71,7 +71,7 @@ Authority: [application-theme-palette.md](ui/foundations/application-theme-palet
 
 - [ ] Home page implemented (`BoNavHub` / Product Host Contract)
 - [ ] New Request page implemented
-- [ ] Status Report page implemented via SHARED-UI `BoStatusReportPage` + definition (default IA unless plan overrides) — [status-report.md](ui/patterns/status-report.md)
+- [ ] Status Report page implemented via SHARED-UI `BoStatusReportPage` + definition; footer **on** with left Export; Filters collapsible Expanded default (default IA unless plan overrides); `{AppSchema}.P_GET_StatusReport` Keyword contract (display-parity Request Number + Searchable columns + people; no multi-statement CTE) documented in `docs/db-model.md` — [status-report.md § Keyword](ui/patterns/status-report.md#keyword-locked--server-contract)
 - [ ] My Tasks page implemented (default IA unless plan overrides)
 - [ ] Error / Application Error page implemented
 - [ ] Access Denied page implemented (`ShowFooter=false` on error surfaces)

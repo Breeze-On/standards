@@ -5,15 +5,18 @@ Owner: UI
 
 Default **shell footer** command pattern for initiation and other pages that need Save + Submit in the footer. Related: [initiation-experience.md](initiation-experience.md), [process-persistence.md](process-persistence.md), [actions-area.md](actions-area.md), [shell.md](../shell/shell.md), [button.md](../controls/button.md), [application-bootstrap-checklist.md](../../application-bootstrap-checklist.md).
 
-## vs Actions area
+## vs Actions area / Status Report Export
 
 | Surface | Where | Typical commands |
 | --- | --- | --- |
 | **Page footer actions** | `BoAppShell` footer → `BoAppFooter` → **`BoPageFooterActions`** | Save (icon) + Submit (Primary) — **default initiation** |
+| **Status Report Export** | `BoAppShell` footer → `BoAppFooter` → **`BoStatusReportFooterExport`** | Export to Excel (left-aligned) — [status-report.md](status-report.md) |
 | **Actions area** | Top of editable body (`BoSectionSub` “Actions”) | Save \| Discard — workspace / catalog working copies |
 | **Dialog footer** | `BoDialog` | Cancel / Confirm |
 
 Do not reimplement the Save+Submit row per application — use `BoPageFooterActions`.
+
+**Status Report:** Export to Excel uses `BoStatusReportFooterExport` + scoped `BoStatusReportExportHost` — **not** `BoPageFooterActions`. That decision is **Export-specific**; future Status Report footer actions require separate design and governance approval.
 
 ## Default layout (Tier 2 — STANDARD)
 

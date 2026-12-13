@@ -27,6 +27,8 @@ On **Process View** pages, collapse is **mandatory**, not optional:
 
 SSOT: [process-view.md](../patterns/process-view.md#body-sections--panel-workspaces-locked).
 
+**Status Report:** Filters Sub (`SEC-STATUS-FILTERS`) is **collapsible** (`IsCollapsible=true`, Expanded default). Data Sub stays non-collapsible. No Actions section — [status-report.md](../patterns/status-report.md).
+
 When `IsCollapsible=true`, the section header becomes a WAI-ARIA disclosure control; the body uses the **same disclosure engine** as [`BoExpandableSection`](expandable-section.md) (animation, reduced-motion, DOM retention, `inert`/`aria-hidden` when collapsed). Main/Sub typography, header rule, validation badge, `Required`, and `HeaderActions` are retained. `HeaderActions` clicks must not toggle collapse.
 
 ### Collapsible header chrome (locked)

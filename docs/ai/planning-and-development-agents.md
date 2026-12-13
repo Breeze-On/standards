@@ -192,6 +192,7 @@ For every **UI-bearing** plan, Planning Agents **must** complete a **UX Standard
 - Navigation-state behavior
 - Truncation strategy (prefer default non-wrapping read-only scalars / `IsWrapping=false`; set `IsWrapping=true` only when intentional wrap is required)
 - Disabled / read-only behavior
+- **Primary scrollports:** any new overflow host that owns a visible vertical scrollbar must adopt **`.bo-scroll`** (or a Shared UI host that applies it) in the same change set — no feature-local `::-webkit-scrollbar` / `scrollbar-*` CSS — [shell.md § Scrollbar chrome](../ui/shell/shell.md#scrollbar-chrome-locked--boscroll-ssot)
 - Intentional deviations with justification
 - For any editable multi-row table: a **Selected Shared UI surface** table (`Component`, `Mode`, `Gallery path`, `SSOT`, `Deviations`). Plans that say “grid” without naming `BoGrid` + mode are **incomplete** ([grids.md § Product adoption](../ui/controls/grids.md#product-adoption-locked)).
 - **Validation UX Audit** (when the plan includes initiation/progression Submit or mandatory/domain validation): business-vs-UI hidden participation; Submit navigate-to-first (`IBoValidationNavigator`); every blocking error has `FieldKey` or `ValidationAnchorKey`; aggregate failures prefer `ValidationAnchorKey`; mandatory progression test. SSOT: [forms.md](../ui/controls/forms.md) · [ADR-029](../../decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md) · [application-bootstrap-checklist.md](../application-bootstrap-checklist.md).

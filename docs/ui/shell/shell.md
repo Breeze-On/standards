@@ -32,6 +32,7 @@ Shared UI owns platform scrollbar chrome exclusively. **Shared metric custom pro
 | Primary scrollport | Any Shared UI–owned surface whose primary overflow scrollbar is part of shell/card/panel chrome |
 | Ownership | Shared UI **identifies and owns** primary scrollports; when a new surface becomes primary, it adopts `.bo-scroll` (directly or via a Shared UI host) in the **same change set** |
 | Consumer | Every primary scrollport must **directly use `.bo-scroll`** or **consume a Shared UI scroll host** that applies `.bo-scroll` |
+| New overflow host | Introducing `overflow: auto` / `overflow-y: auto` on a Shared UI surface that owns a visible vertical bar **is** creating a primary scrollport — compose **`.bo-scroll` on the same node** as overflow. Layout-only classes (`__cards-scroll`, `__card-scroll`, etc.) are **not** a substitute for `.bo-scroll` |
 | Control-internal consumer | When a Shared UI control scrolls inside engine shadow DOM (editable **`BoTextArea`** → Fluent `::part(control)`), Shared UI applies the **same shared metrics** via scoped selectors — **consumer of the SSOT**, not a second implementation. Do **not** duplicate hard-coded scrollbar pixel/color/radius values |
 | Product ban | QCR, INV, EAC, Gallery, and future apps must not implement scrollbar CSS |
 | Card-edge placement | When the bar must sit at the floating-card edge, **padding lives on the scroll container** (same node as `overflow: auto`) — do not pad a parent while scrolling a child |
@@ -39,7 +40,7 @@ Shared UI owns platform scrollbar chrome exclusively. **Shared metric custom pro
 
 **Secondary overflow** (DDL lists, dialogs, nav link lists, grid horizontal scroll, etc.) remains deferred until Shared UI promotes them to primary; products still must not invent chrome for them.
 
-Cross-links: [panels.md](../layout/panels.md) (`.bo-panel__scroll`) · [process-view.md](../patterns/process-view.md) (Summary region scroll hosts) · [forms.md](../controls/forms.md) (editable `BoTextArea` control-internal consumer).
+Cross-links: [panels.md](../layout/panels.md) (`.bo-panel__scroll`) · [process-view.md](../patterns/process-view.md) (Summary region scroll hosts) · [status-report.md](../patterns/status-report.md) (Cards workspace `__cards-scroll`) · [forms.md](../controls/forms.md) (editable `BoTextArea` control-internal consumer) · [page-development.md](../page-development.md) (checklist) · Shared UI `BoScrollbarChromeAssetsTests` (primary-scrollport inventory).
 
 **Left-nav card exception (locked):** the nav `BoShellCard` paints platform surface depth on a fixed expanded-width **artboard** (Primary→darkened Primary gradient, upper-left ambient shading, A1 wireframe SVG) behind nav content. Collapsed width **crops** that artboard (same artwork — never a second composition). Home hub uses a flat tertiary-tinted surface (no L→R gradient), the **same ambient origin** at **1.5×** left-nav strength (**locked**), and a quieter dot matrix — **no** architectural wireframe on the hub — [navigation.md](navigation.md) § Nav surface treatment · Home Background below.
 
@@ -84,7 +85,9 @@ Slight **horizontal emphasis** vs equal scaling. Preserve flex title/actions ali
 
 ## App shell footer (optional per page)
 
-Footer is **optional per page** via `BoAppShell.ShowFooter` (default `true`). When `ShowFooter` is true, use the fixed bottom footer shell region (`BoAppFooter` / `FooterContent`) — same floating-card chrome family as the header. When false, omit the footer region (gallery: Home, Theme, and Golden Harnesses have no footer; Components keeps it).
+Footer is **optional per page** via `BoAppShell.ShowFooter` (default `true`). When `ShowFooter` is true, use the fixed bottom footer shell region (`BoAppFooter` / `FooterContent`) — same floating-card chrome family as the header. When false, omit the footer region (gallery: Home, Theme, and non–Status Report Golden Harnesses omit footer; Components keeps Save+Submit; Status Report golden harness uses Export footer).
+
+**Status Report** pages **must** use `ShowFooter = true` with left-aligned Export (`BoStatusReportFooterExport`) — Export-specific; not initiation `BoPageFooterActions` — [status-report.md](../patterns/status-report.md) · [page-footer-actions.md](../patterns/page-footer-actions.md).
 
 **Error Message Pages** (Access Denied and future standardized error states) **must** use `ShowFooter = false` to keep focus on the error experience. Product hosts that render `BoAccessDenied` (via `BoAuthorizeRouteView` or in-page) **must** suppress the footer — EAC implements this as the product host reference ([page-development.md](../page-development.md#product-host-contract-required)).
 

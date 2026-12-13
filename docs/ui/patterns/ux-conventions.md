@@ -25,6 +25,7 @@ Planning Agents must document a **UX Standards Compliance** subsection in every 
 | Navigation state | Reset vs keep-alive intent |
 | Truncation | How long values stay stable (ellipsis + hover title) |
 | Disabled / read-only | Which path for each non-editable value; **Process View = read-only display (not Disabled)** ([process-view.md](process-view.md)) |
+| Primary scrollports | New `overflow: auto` / `overflow-y: auto` hosts that own a visible vertical bar **must** compose **`.bo-scroll`** on the same node (or a Shared UI host that applies it) — no feature-local scrollbar CSS — [shell.md § Scrollbar chrome](../shell/shell.md#scrollbar-chrome-locked--boscroll-ssot) |
 | Deviations | Any intentional deviation with justification |
 | Validation Summary Adoption Matrix | Required / Optional / Not Recommended for Save/Commit validation UX ([validation-summary.md](validation-summary.md)) |
 | Selection / navigation control | Which control and why, per the [decision matrix](../controls/selection-and-navigation.md); intent event used for guarded surfaces |
