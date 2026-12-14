@@ -36,7 +36,7 @@ Current-reality only. For org identity and the repository table, see [ecosystem.
 | [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) | Application | EAC Blazor app (no ASP.NET Core Identity), business schema, local SQL sandbox, DEV deploy |
 | [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) | Application | INV (Invoice Approval Request) thin product host — AuthN/AuthZ + IA shell pages; UniqueCode `BREEZEON-CORP-FIN-INV` |
 | [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) | Shared library (mandatory for apps) | `BreezeOn.UI`: UI framework (`Bo*` / shell) + authentication framework + authorization framework + Identity schema definitions + Security schema definitions + local component gallery |
-| [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | Shared library | `BreezeOn.ProcessEngine`: Process table resolution consumer, token/context, Process Metadata resolution, Request Number formatter semantics, CreateProcess (includes initiation history). GenerateSequence execution is the consumer application — no sequence counter under `Global` |
+| [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | Shared library | `BreezeOn.ProcessEngine`: entire `Global` schema (including `P_GET_ProcessTable`), token/context, Process Metadata resolution, Request Number formatter semantics, CreateProcess (includes initiation history), shared GenerateSequence implementation. Consumer owns GenerateSequence when/whether/triggers only — no sequence counter under `Global` |
 
 **Boundary rules in force today**
 
@@ -44,7 +44,7 @@ Current-reality only. For org identity and the repository table, see [ecosystem.
 - Product repos stay thin and **link** to `standards`; they do not redefine org-wide rules.
 - `breezeon-system-shared-ui` does not own EAC business domains, workflows, or business databases. It **does** own platform Identity/Security SQL **definitions** and auth/authZ runtime; EAC-named reserved group Code prefixes (`APP_*` / `BUSENT_*` / `APPENA_*` / `APPSG_*`) live in SHARED-UI as collision defense / EAC naming on the shared schema ([ADR-014](../decisions/ADR-014-platform-authorization.md), [ADR-015](../decisions/ADR-015-object-owned-administrator-groups.md)).
 - EAC does not own the design-system implementation.
-- Schema **`Global`** container is **EAC-owned**; EAC also owns `Global.P_GET_ProcessTable`. Process Runtime objects (`Global.Process` / `ProcessHistory` + SPs) are **owned by Process Engine** and **deployed** by EAC local reset ([ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)). There is no sequence counter. Product apps (INV is the reference) own `{UniqueCode}.Process` **extension** tables (including required Sequence\* columns), execute GenerateSequence against those rows, and consume platform `ProcessGUID` via PE `CreateProcess` ([ADR-024](../decisions/ADR-024-platform-process-root.md) · [process-runtime](process-runtime/README.md) · [generate-sequence-capability.md](process-runtime/generate-sequence-capability.md)).
+- Schema **`Global`** (container and all objects, including Process Runtime and `Global.P_GET_ProcessTable`) is **owned by Process Engine** ([ADR-031](../decisions/ADR-031-schema-ownership-and-current-model-ssot.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)). EAC local reset **deploys** the PE pack and must not author Global DDL. There is no sequence counter. Product apps (INV is the reference) own `{UniqueCode}.Process` **extension** tables (including required Sequence\* columns), decide when/whether/triggers for GenerateSequence, and invoke the shared platform implementation. They consume platform `ProcessGUID` via PE `CreateProcess` ([ADR-024](../decisions/ADR-024-platform-process-root.md) · [ownership-matrix.md](process-runtime/ownership-matrix.md) · [generate-sequence-capability.md](process-runtime/generate-sequence-capability.md)).
 - Process Engine is consumed via sibling **`ProjectReference`** (interim, same model as SHARED-UI) — [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [process-engine](process-engine/README.md). PE is **not** a workflow engine in Current Implementation.
 
 ```text
@@ -161,6 +161,7 @@ Decision record: [ADR-003](../decisions/ADR-003-azure-sql-with-local-docker-sql.
 | [ecosystem.md](ecosystem.md) | Org identity and repository list |
 | [eac.md](eac.md) | Enterprise Administration Center |
 | [process-runtime/README.md](process-runtime/README.md) | Two-tier Process runtime (`Global.Process`) |
+| [process-runtime/ownership-matrix.md](process-runtime/ownership-matrix.md) | Agent-facing SSOT for Process Runtime ownership |
 | [process-engine/README.md](process-engine/README.md) | Process Engine shared library (Current Implementation vs Future Direction) |
 | [process-metadata/README.md](process-metadata/README.md) | Runtime Process Metadata Framework (disambiguate ADR-019) |
 | [security.md](security.md) | Auth and access as implemented |

@@ -43,13 +43,14 @@ Related: [local-database.md](local-database.md) (SQL Docker pattern), [applicati
 
 **AA for Process Runtime consumers — not optional and not capability-subset optional.**
 
-Applications consuming Process Runtime capabilities **must** implement the **full** ENGINE dependency model. Claiming only CreateProcess, only History, only sequence metadata resolution, or any other ENGINE subset does **not** waive any requirement. GenerateSequence **execution** is application-owned and does not remove the ENGINE dependency (CreateProcess, standalone History, `ResolveSequenceMetadata`).
+Applications consuming Process Runtime capabilities **must** implement the **full** ENGINE dependency model. Claiming only CreateProcess, only History, only sequence metadata resolution, or any other ENGINE subset does **not** waive any requirement. GenerateSequence through library `IProcessSequenceService` (`AddBreezeOnProcessEngine`) does **not** waive ENGINE for CreateProcess, standalone History, or `ResolveSequenceMetadata`.
 
 Required pattern:
 
 | Requirement | Notes |
 | --- | --- |
-| ENGINE Client | Sibling `ProjectReference` to `BreezeOn.ProcessEngine.Client` (not in-proc SQL runtime DI for those capabilities) |
+| ENGINE Client | Sibling `ProjectReference` to `BreezeOn.ProcessEngine.Client` for CreateProcess, standalone History, and `ResolveSequenceMetadata` (HTTP; not in-proc SQL for those capabilities) |
+| Process Engine library (Request Numbers) | Sibling `ProjectReference` to `BreezeOn.ProcessEngine` and `AddBreezeOnProcessEngine` (`IProcessSequenceService`, `IRequestNumberFormatter`). Does not replace the Client or the ENGINE host |
 | `ProcessEngine:BaseUrl` | Points at ENGINE (`https://localhost:7281` locally) |
 | Triple-Host baseline | **EAC + ENGINE + consumer** concurrently |
 | ENGINE health validation | Consumer `dev-run` / `dev-reset` assert `GET …/health` (fail-fast) |
@@ -58,8 +59,8 @@ Required pattern:
 | Host | Role |
 | --- | --- |
 | EAC | Catalog / App Context; deploys Global SQL pack |
-| ENGINE (`BreezeOn.Engine`) | Process Runtime HTTP: CreateProcess (includes initiation history), standalone History, `ResolveSequenceMetadata`. GenerateSequence execution is the consumer. Mandatory like EAC for Process Runtime apps |
-| Consumer (e.g. INV) | Business UI/persistence; `ProcessEngine:BaseUrl` → ENGINE |
+| ENGINE (`BreezeOn.Engine`) | Process Runtime HTTP: CreateProcess (includes initiation history), standalone History, `ResolveSequenceMetadata`. GenerateSequence is **not** an ENGINE HTTP capability. Mandatory like EAC for Process Runtime apps |
+| Consumer (e.g. INV) | Business UI/persistence; `ProcessEngine:BaseUrl` → ENGINE; calls library `IProcessSequenceService` for GenerateSequence (when / whether / triggers only) |
 
 Startup order: EAC (DB ready) → ENGINE (`/health`) → consumer. Product `dev-run` must not stop EAC or ENGINE.
 
@@ -206,7 +207,7 @@ Every new application **must** before Platform bootstrap completion:
 **Process Runtime apps additionally must:**
 
 6. Claim / respect ENGINE ports `7281`/`5226` and sibling `breezeon-system-process-engine` checkout.  
-7. Adopt the **full** ENGINE dependency model (Client + `ProcessEngine:BaseUrl` + Triple-Host + health validation + startup checks) — no subset bypass.  
+7. Adopt the **full** ENGINE dependency model (Client + `ProcessEngine:BaseUrl` + Triple-Host + health validation + startup checks, and `AddBreezeOnProcessEngine` when Request Numbers are in scope) — no subset bypass. Library sequence execution does not waive ENGINE for Create, History, or metadata.  
 8. Demonstrate consumer `dev-run` fail-fast when ENGINE `/health` is down, and Triple-Host reset path (EAC → ENGINE healthy → consumer).  
 
 **Automated enforcement (prefer over docs-only):** STANDARDS ships [`scripts/assert-localhost-ports.ps1`](../scripts/assert-localhost-ports.ps1) — fails when a product `launchSettings.json` HTTPS/HTTP pair is missing from the registry, collides with another owner, or mismatches the registered ports. Run it in the same change set as port claims; product CI may invoke it against the product repo path.

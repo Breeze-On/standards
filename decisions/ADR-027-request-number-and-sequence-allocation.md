@@ -3,13 +3,13 @@
 
 ## Status
 
-Amended — 2026-04-13
+Amended — 2026-12-13
 
-GenerateSequence **execution** is an application capability. The behavioral rules in this ADR remain platform law. `Global.ProcessSequenceCounter` and `Global.P_POST_ProcessSequenceAllocate` are removed. SSOT: [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md).
+GenerateSequence **execution** binds to library `IProcessSequenceService` (`AddBreezeOnProcessEngine`). The consumer owns **when**, **whether**, and **triggers** only and must not fork the implementation. The behavioral rules in this ADR remain platform law. `Global.ProcessSequenceCounter` and `Global.P_POST_ProcessSequenceAllocate` are removed. Contract: [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md) · [ownership-matrix.md](../architecture/process-runtime/ownership-matrix.md).
 
 ## Context
 
-Process instances need a **business display identity** (Request Number) in addition to the immutable technical `ProcessGUID` from [ADR-024](ADR-024-platform-process-root.md). Administrators configure templates per Application Context via Variables. Allocation must be concurrency-safe and identical across product applications. Process Engine resolves sequence metadata and standardizes Request Number formatting ([ADR-026](ADR-026-process-engine-and-metadata-framework.md)). Applications **execute** GenerateSequence. They must not invent a numbering architecture.
+Process instances need a **business display identity** (Request Number) in addition to the immutable technical `ProcessGUID` from [ADR-024](ADR-024-platform-process-root.md). Administrators configure templates per Application Context via Variables. Allocation must be concurrency-safe and identical across product applications. Process Engine resolves sequence metadata and standardizes Request Number formatting ([ADR-026](ADR-026-process-engine-and-metadata-framework.md)). Applications call library `IProcessSequenceService`. They own **when**, **whether**, and **triggers** only. They must not invent a numbering architecture or fork the implementation.
 
 This decision freezes the persistence contract, Variable Codes, digit formatting, save/generate lifecycle, uniqueness policy, and UI placement for Request Number.
 
@@ -71,13 +71,13 @@ Formatting:
 | --- | --- |
 | **Save** (while `Sequence IS NULL`) | Re-resolve Variables + tokens; **overwrite** `SequenceTemplate` / `SequenceDisplay` |
 | **After `Sequence` is set** | Template + Display are **frozen** (immutable); save refresh no-ops |
-| **Generate** | Application executes GenerateSequence: allocate the next integer for the template stream inside this application's `{UniqueCode}.Process` rows; set `Sequence`; reject if already set |
+| **Generate** | Consumer calls `IProcessSequenceService`: the shared implementation allocates the next integer for the template stream inside this application's `{UniqueCode}.Process` rows; sets `Sequence`; rejects if already set |
 
-Save does **not** allocate a sequence. Applications choose when to execute GenerateSequence (typical: after Initiation **Submit**).
+Save does **not** allocate a sequence. Applications choose when to call `IProcessSequenceService` (typical: after Initiation **Submit**).
 
 ### GenerateSequence
 
-Authoritative algorithm (application execution; platform law — [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md)):
+Authoritative algorithm, implemented only by `IProcessSequenceService` (platform law — [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md)). Consumers must not copy it:
 
 1. Load extension `Sequence` / `SequenceTemplate` / `SequenceDisplay` on the application's `{UniqueCode}.Process`.
 2. If `Sequence IS NOT NULL` → fail with exact message:  
@@ -111,30 +111,44 @@ SSOT patterns: [process-request-section.md](../docs/ui/patterns/process-request-
 ## Consequences
 
 - Every product Process extension schema includes `SequenceTemplate` / `SequenceDisplay` / `Sequence`.
-- Product apps ProjectReference Process Engine Client for CreateProcess, History, `ResolveSequenceMetadata`, and shared formatter semantics, and bind `ProcessSequence:Digits`.
-- Initiation Save refreshes templates until sequence generation; Submit (or app-chosen moment) executes GenerateSequence in the application.
+- Product apps that expose Request Numbers `ProjectReference` both `BreezeOn.ProcessEngine.Client` (CreateProcess, History, `ResolveSequenceMetadata`) and `BreezeOn.ProcessEngine` (`AddBreezeOnProcessEngine` for `IProcessSequenceService` and `IRequestNumberFormatter`), and bind `ProcessSequence:Digits`.
+- Initiation Save refreshes templates until sequence generation; Submit (or the app-chosen moment) calls `IProcessSequenceService`. The consumer owns when, whether, and triggers only.
 - UI shows Request Number left of Initiator; Process View App Title uses `[Request Number] - [Application Name]`; browser document title uses Request Number only.
 - Cross-app duplicate display strings (e.g. two apps both showing `INV-0001`) are allowed. Each application stream starts at 1.
 - INV (`breezeon-corp-fin-inv`) is the reference implementation. Other applications follow this ADR; they do not fork a numbering design.
 - **Amended 2026-04-13:** no `Global.ProcessSequenceCounter` and no `P_POST_ProcessSequenceAllocate`. No replacement counter table. Stream scope narrowed from cross-app Global to per-application schema.
+- **Amended 2026-12-13:** execution binds to `IProcessSequenceService`. No forks. See the amendment below.
 
 ## Amendment — GenerateSequence execution ownership (2026-04-13)
 
-| Topic | Current platform behaviour |
+| Topic | Platform behaviour at that amendment |
 | --- | --- |
-| Execution | Consumer application |
-| Standards | This ADR · [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md). Execution ownership is not freedom to invent numbering architectures. |
+| Execution | Moved off ENGINE HTTP and off the Global counter. Timing stays with the consumer. |
+| Standards | This ADR · [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md). Execution ownership is not freedom to invent numbering architectures. |
 | Storage | `Global.ProcessSequenceCounter` and `Global.P_POST_ProcessSequenceAllocate` are removed. No replacement counter table. Next integer from `{UniqueCode}.Process` rows for that `SequenceTemplate`, under `UPDLOCK` / `HOLDLOCK`, starting at 1. |
 | Stream | Per application schema. The former Global counter was one stream per template across applications. |
 | Resolution | `ResolveSequenceMetadata` remains Process Engine. Consumers call it. |
 | Formatter | Shared `IRequestNumberFormatter` semantics. No alternate formatters. |
 | Unchanged | `ProcessGUID` authority; Sequence\* columns; Variable Codes; fail message; `DRAFT`; Digits default 4; pad-not-truncate; never persist RequestNumber. |
 
+## Amendment — bind execution to IProcessSequenceService (2026-12-13)
+
+This supersedes any reading of the 2026-04-13 execution row as permission to copy the algorithm or to ship a private GenerateSequence.
+
+| Topic | Current platform behaviour |
+| --- | --- |
+| Implementation | Library `IProcessSequenceService` via `AddBreezeOnProcessEngine` on the caller connection. Not an ENGINE HTTP route. |
+| Consumer | Owns **when**, **whether**, and **triggers** only. |
+| Must not | Fork the algorithm, the fail message, the `DRAFT` rule, the formatter, or metadata resolution. |
+| Contract | [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md) · [ownership-matrix.md](../architecture/process-runtime/ownership-matrix.md) |
+
 ## Related
 
 - [ADR-026](ADR-026-process-engine-and-metadata-framework.md)
 - [ADR-024](ADR-024-platform-process-root.md)
-- [ADR-028](ADR-028-process-runtime-ownership-process-engine.md) — PE owns Process / History / `ProcessGUID`; GenerateSequence execution is the application
+- [ADR-028](ADR-028-process-runtime-ownership-process-engine.md) — PE owns Process / History / `ProcessGUID`; GenerateSequence is library `IProcessSequenceService`, not ENGINE HTTP
+- [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md)
+- [ownership-matrix.md](../architecture/process-runtime/ownership-matrix.md)
 - [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md)
 - [architecture/process-metadata/README.md](../architecture/process-metadata/README.md)
 - [architecture/process-engine/README.md](../architecture/process-engine/README.md)

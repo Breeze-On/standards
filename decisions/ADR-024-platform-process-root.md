@@ -3,7 +3,7 @@
 
 ## Status
 
-Amended — ownership of `Global.Process` / `Global.P_POST_Process` transferred to Process Engine per [ADR-028](ADR-028-process-runtime-ownership-process-engine.md). Two-tier model and create-order semantics remain.
+Amended — ownership of `Global.Process` / `Global.P_POST_Process` transferred to Process Engine per [ADR-028](ADR-028-process-runtime-ownership-process-engine.md). Schema `Global` (container and `Global.P_GET_ProcessTable`) is Process Engine–owned per [ADR-031](ADR-031-schema-ownership-and-current-model-ssot.md); EAC deploys. Two-tier model and create-order semantics remain.
 
 ## Context
 
@@ -24,12 +24,12 @@ This decision migrates the platform from a **single-tier** Process model to a **
 
 | Asset | Owner |
 | --- | --- |
-| Schema `Global` (container script) | breezeon-system-admin-eac |
+| Schema `Global` (container and all Global objects, including `Global.P_GET_ProcessTable`) | breezeon-system-process-engine ([ADR-031](ADR-031-schema-ownership-and-current-model-ssot.md)). EAC deploys |
 | Table `Global.Process` | breezeon-system-process-engine |
 | Create procedure `Global.P_POST_Process` | breezeon-system-process-engine |
 | `{UniqueCode}.Process` (extension) | Product application repository |
 
-EAC owns the `Global` schema container and other EAC Global objects (notably `Global.P_GET_ProcessTable`). Process Engine owns the Process Runtime table and create SP ([ADR-028](ADR-028-process-runtime-ownership-process-engine.md)).
+Process Engine owns the `Global` schema container, `Global.P_GET_ProcessTable`, the Process Runtime table, and the create SP ([ADR-031](ADR-031-schema-ownership-and-current-model-ssot.md) · [ADR-028](ADR-028-process-runtime-ownership-process-engine.md)). EAC deploys that pack and must not author Global DDL.
 
 ### `Global.Process` contract (intentionally minimal)
 

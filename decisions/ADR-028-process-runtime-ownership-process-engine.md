@@ -7,13 +7,15 @@ Amended
 
 Global schema container ownership and `Global.P_GET_ProcessTable` are consolidated under Process Engine by [ADR-031](ADR-031-schema-ownership-and-current-model-ssot.md). Process, Process History, and `ProcessGUID` ownership in this ADR remain in force.
 
-**Amendment (2026-04-13):** GenerateSequence **execution** moved to consumer applications. Process Engine does not own a sequence counter. CreateProcess writes the initiation Process History row. See [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md).
+**Amendment (2026-04-13):** Process Engine does not own a sequence counter. CreateProcess writes the initiation Process History row.
+
+**Amendment (2026-12-13):** `IProcessSequenceService.GenerateProcessSequenceAsync` is the shared library implementation (`AddBreezeOnProcessEngine` on the caller connection). It is not an ENGINE HTTP service. ENGINE HTTP remains CreateProcess (writes initiation history), standalone History, and `ResolveSequenceMetadata`. The consumer owns when, whether, and triggers only. Contract: [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md) · [ownership-matrix.md](../architecture/process-runtime/ownership-matrix.md).
 
 ## Context
 
-[ADR-024](ADR-024-platform-process-root.md) and [ADR-025](ADR-025-process-history.md) established the two-tier Process Runtime (`Global.Process` + `Global.ProcessHistory`) with EAC as SQL owner and SHARED-UI shipping create/list clients. [ADR-026](ADR-026-process-engine-and-metadata-framework.md) placed Process Metadata resolution in Process Engine. GenerateSequence execution is application-owned (amendment 2026-04-13).
+[ADR-024](ADR-024-platform-process-root.md) and [ADR-025](ADR-025-process-history.md) established the two-tier Process Runtime (`Global.Process` + `Global.ProcessHistory`) with EAC as SQL owner and SHARED-UI shipping create/list clients. [ADR-026](ADR-026-process-engine-and-metadata-framework.md) placed Process Metadata resolution in Process Engine. GenerateSequence is the shared library implementation; the consumer owns when, whether, and triggers (amendment 2026-12-13). The 2026-04-13 amendment removed the Global sequence counter.
 
-That split left Process Runtime fragmented: root/history SQL in EAC, persistence clients in SHARED-UI. SHARED-UI documented as presentation-only while owning runtime persistence clients. This decision consolidates Process and Process History ownership in Process Engine. It does not place GenerateSequence execution in Process Engine.
+That split left Process Runtime fragmented: root/history SQL in EAC, persistence clients in SHARED-UI. SHARED-UI documented as presentation-only while owning runtime persistence clients. This decision consolidates Process and Process History ownership in Process Engine. It does not place GenerateSequence on the ENGINE HTTP API. The shared implementation is library `IProcessSequenceService`.
 
 ## Decision
 
@@ -29,7 +31,7 @@ That split left Process Runtime fragmented: root/history SQL in EAC, persistence
 | `Global.P_POST_ProcessHistory` / `Global.P_GET_ProcessHistoryByProcessGUID` | Process Engine |
 | Runtime command/query services and **runtime** contracts/models for Process and History | Process Engine |
 
-`Global.ProcessSequenceCounter` and `Global.P_POST_ProcessSequenceAllocate` are **removed** (2026-04-13). There is no replacement counter table. GenerateSequence execution is the consumer application ([ADR-027](ADR-027-request-number-and-sequence-allocation.md)).
+`Global.ProcessSequenceCounter` and `Global.P_POST_ProcessSequenceAllocate` are **removed** (2026-04-13). There is no replacement counter table. GenerateSequence is library `IProcessSequenceService.GenerateProcessSequenceAsync` on the caller connection. It is not an ENGINE HTTP capability. The consumer owns when, whether, and triggers ([ADR-027](ADR-027-request-number-and-sequence-allocation.md) · [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md)).
 
 ### Authoritative create / history path
 
@@ -38,28 +40,27 @@ Product applications **must not**:
 - `INSERT` directly into `Global.Process` or `Global.ProcessHistory`
 - Call runtime persistence stored procedures directly
 
-Applications consume Process Engine services:
+Applications consume Process Engine on two surfaces:
 
-- `CreateProcessAsync` — also writes the initiation `Global.ProcessHistory` row. Inputs include `UserGuid`, `StepCode`, `OptionCode`, and `Comments`. Applications **must not** also call `RecordProcessHistoryAsync` on the normal CreateProcess path.
-- `RecordProcessHistoryAsync` — standalone later workflow actions only. Still ENGINE-owned. Apps must not INSERT or call the history SP directly.
+- **ENGINE HTTP** (`BreezeOn.ProcessEngine.Client`, `ProcessEngine:BaseUrl`): `CreateProcessAsync` writes `Global.Process` and the initiation `Global.ProcessHistory` row. Inputs include `UserGuid`, `StepCode`, `OptionCode`, and `Comments`. Applications **must not** also call `RecordProcessHistoryAsync` on the normal CreateProcess path. `RecordProcessHistoryAsync` remains for later workflow actions only (still ENGINE HTTP). `ResolveSequenceMetadata` is ENGINE HTTP. Apps must not INSERT or call runtime stored procedures directly.
+- **Library** (`BreezeOn.ProcessEngine`, `AddBreezeOnProcessEngine`): `IProcessSequenceService.GenerateProcessSequenceAsync` is the shared GenerateSequence implementation on the caller connection. It is **not** an ENGINE HTTP service. The consumer owns **when**, **whether**, and **triggers** only and must not reimplement it ([generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md) · [ownership-matrix.md](../architecture/process-runtime/ownership-matrix.md) · [ADR-027](ADR-027-request-number-and-sequence-allocation.md)).
 
-GenerateSequence is **not** an ENGINE service. The application executes it under [ADR-027](ADR-027-request-number-and-sequence-allocation.md).
-
-**Do not** introduce a higher-level `InitiateProcessAsync` orchestration service. Applications continue to orchestrate their own business persistence, including GenerateSequence, while delegating Process create, History, and sequence metadata resolution to Process Engine.
+**Do not** introduce a higher-level `InitiateProcessAsync` orchestration service. Applications continue to orchestrate their own business persistence, including when to call `IProcessSequenceService`, while delegating Process create, History, and sequence metadata resolution to ENGINE HTTP.
 
 ### Transaction rule
 
 **In-proc library (ENGINE host / non-cut-over):** runtime write operations must participate in the caller’s existing SQL transaction when one is supplied. Process Engine services must not create independent commits that can leave orphaned runtime data in that mode.
 
-**ENGINE HTTP / Client cut-over (current Process Runtime consumers):** ENGINE opens **its own** SQL connection. There is **no** ambient application transaction across the HTTP boundary. Applications orchestrate: call ENGINE capabilities, then persist the extension, execute GenerateSequence, and persist other business data in the app transaction, handling compensation/failure explicitly when ENGINE succeeded and local work fails.
+**ENGINE HTTP / Client cut-over (current Process Runtime consumers):** ENGINE opens **its own** SQL connection. There is **no** ambient application transaction across the HTTP boundary. Applications orchestrate: call ENGINE HTTP capabilities, then persist the extension, call library `IProcessSequenceService` on the application connection, and persist other business data in the app transaction, handling compensation/failure explicitly when ENGINE succeeded and local work fails.
 
 ```text
 ENGINE HTTP (own connection/commit per capability)
     Client → CreateProcess (Global.Process + initiation ProcessHistory)
     Client → standalone History (later actions only)
+    Client → ResolveSequenceMetadata
 Application Transaction
     Persist {UniqueCode}.Process extension
-    GenerateSequence (UPDLOCK/HOLDLOCK on that template's Process rows)
+    IProcessSequenceService.GenerateProcessSequenceAsync (library; caller connection; UPDLOCK/HOLDLOCK on that template's Process rows)
     Persist other business data
 Commit
 ```
@@ -110,21 +111,31 @@ EAC-driven reset remains the orchestrator. After EAC baseline, reset **deploys**
 ## Consequences
 
 - ADR-024 / ADR-025 / ADR-026 ownership tables are amended to name Process Engine as Process Runtime owner where applicable.
-- SHARED-UI removes runtime SQL client registrations; Process Runtime product apps use `BreezeOn.ProcessEngine.Client` + ENGINE (`ProcessEngine:BaseUrl`) — full ENGINE dependency model.
+- SHARED-UI removes runtime SQL client registrations; Process Runtime product apps use `BreezeOn.ProcessEngine.Client` + ENGINE (`ProcessEngine:BaseUrl`) for HTTP capabilities, and `BreezeOn.ProcessEngine` (`AddBreezeOnProcessEngine`) when they expose Request Numbers — full ENGINE dependency model. Library GenerateSequence does not waive ENGINE HTTP.
 - EAC `current_model` no longer ships duplicate Process/History authoritative scripts; `Invoke-EacProcessEngineDeployment` applies the PE Process and History pack. It does not deploy a sequence counter.
 - STANDARDS process-runtime, database, glossary, bootstrap, and local-dev docs distinguish ownership vs deployment vs consumption.
-- **Amended 2026-04-13:** GenerateSequence execution is the application. `ProcessGUID` and Process History stay ENGINE-owned. CreateProcess writes initiation history; apps must not also record history on that path.
+- **Amended 2026-04-13:** No Global sequence counter. `ProcessGUID` and Process History stay ENGINE-owned. CreateProcess writes initiation history; apps must not also record history on that path.
+- **Amended 2026-12-13:** GenerateSequence is library `IProcessSequenceService`, not an ENGINE HTTP service. See the amendment below.
 
 ## Amendment — GenerateSequence execution and CreateProcess history (2026-04-13)
 
-| Topic | Current platform behaviour |
+| Topic | Platform behaviour at that amendment |
 | --- | --- |
-| GenerateSequence | Application-executed. Standards remain [ADR-027](ADR-027-request-number-and-sequence-allocation.md). |
+| GenerateSequence | Removed from the Global counter and from any allocate HTTP API. Standards remain [ADR-027](ADR-027-request-number-and-sequence-allocation.md). |
 | Counter | `Global.ProcessSequenceCounter` and `Global.P_POST_ProcessSequenceAllocate` removed. No replacement. |
 | Stream | Per `SequenceTemplate` within one application's `{UniqueCode}.Process` rows. |
 | CreateProcess | Writes `Global.Process` and the initiation history row (`UserGuid`, `StepCode`, `OptionCode`, `Comments`). |
 | Standalone History | `RecordProcessHistoryAsync` remains for later actions. Not used on the normal CreateProcess path. |
 | Unchanged | `ProcessGUID` is authoritative. Apps must not mint it or INSERT into `Global.Process` / `Global.ProcessHistory`. |
+
+## Amendment — HTTP runtime vs library GenerateSequence (2026-12-13)
+
+| Topic | Current platform behaviour |
+| --- | --- |
+| ENGINE HTTP | `CreateProcessAsync` writes `Global.Process` and the initiation history row (`UserGuid`, `StepCode`, `OptionCode`, `Comments`). Standalone `RecordProcessHistoryAsync` and `ResolveSequenceMetadata` stay ENGINE HTTP via `BreezeOn.ProcessEngine.Client` and `ProcessEngine:BaseUrl`. |
+| Library | `IProcessSequenceService.GenerateProcessSequenceAsync` is the shared implementation via `AddBreezeOnProcessEngine` on the caller connection. Not an ENGINE HTTP route. |
+| Consumer | Owns when, whether, and triggers only. Must not reimplement GenerateSequence. |
+| Contract | [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md) · [ownership-matrix.md](../architecture/process-runtime/ownership-matrix.md) |
 
 ## Related
 
@@ -132,6 +143,8 @@ EAC-driven reset remains the orchestrator. After EAC baseline, reset **deploys**
 - [ADR-025](ADR-025-process-history.md)
 - [ADR-026](ADR-026-process-engine-and-metadata-framework.md)
 - [ADR-027](ADR-027-request-number-and-sequence-allocation.md)
+- [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md)
+- [ownership-matrix.md](../architecture/process-runtime/ownership-matrix.md)
 - [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md)
 - [ADR-019](ADR-019-process-framework-metadata.md)
 - [architecture/process-runtime/README.md](../architecture/process-runtime/README.md)

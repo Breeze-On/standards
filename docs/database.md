@@ -407,7 +407,7 @@ Runtime process identity is a **two-tier** model ([ADR-024](../decisions/ADR-024
 | `ProcessGUID` | `UNIQUEIDENTIFIER NOT NULL` | UNIQUE. Consumed from platform root; never minted by the app. |
 | `SequenceTemplate` | `NVARCHAR(600) NULL` | Resolved allocation-stream key (Process Metadata Framework runtime). Required column on every extension. **Immediately after** `ProcessGUID`. |
 | `SequenceDisplay` | `NVARCHAR(600) NULL` | Resolved Request Number display prefix. Required column on every extension. |
-| `Sequence` | `INT NULL` | Allocated integer; null until the application executes GenerateSequence. Required column on every extension. |
+| `Sequence` | `INT NULL` | Allocated integer; null until the consumer calls `IProcessSequenceService`. Required column on every extension. |
 | *(flat fields)* | Per field | One column per flat field the application persists (e.g. `InitiatorUserGUID`, `RequestedDate`). |
 | Audit quartet | See [Mandatory audit columns](#mandatory-audit-columns) | Always present on `Process`. |
 
@@ -417,22 +417,22 @@ Runtime process identity is a **two-tier** model ([ADR-024](../decisions/ADR-024
 
 | Artifact | Owner | Role |
 | --- | --- | --- |
-| `Global.P_GET_ProcessTable` | `breezeon-system-admin-eac` | Resolves `ProcessGUID` → application Process extension schema/table |
+| `Global.P_GET_ProcessTable` | `breezeon-system-process-engine` | Resolves `ProcessGUID` → application Process extension schema/table. Process Engine owns it ([ADR-031](../decisions/ADR-031-schema-ownership-and-current-model-ssot.md)); EAC deploys and must not author it. |
 | `IProcessTableResolver` | Process Engine | Foundational consumer of `P_GET_ProcessTable` |
 | `Global.Process` / `P_POST_Process` / History pack | Process Engine (authoritative); EAC deploys | Process Runtime root + ledger ([ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)) |
-| `ResolveSequenceMetadata` | Process Engine | Centralized template resolution. Applications call it. |
-| GenerateSequence | Product application | Next integer per `SequenceTemplate` on `{UniqueCode}.Process` (`UPDLOCK`/`HOLDLOCK`; start at 1). No counter table. |
+| `ResolveSequenceMetadata` | Process Engine (ENGINE HTTP) | Centralized template resolution. Applications call it via the Client. |
+| GenerateSequence | Process Engine library (`IProcessSequenceService`); consumer owns when / whether / triggers | Next integer per `SequenceTemplate` on `{UniqueCode}.Process` (`UPDLOCK`/`HOLDLOCK`; start at 1). No counter table. Not an ENGINE HTTP route. Apps must not reimplement it. |
 
 `Global.ProcessSequenceCounter` and `Global.P_POST_ProcessSequenceAllocate` are **removed**. Do not add a replacement counter. Stream scope is one application schema, not cross-app Global.
 
-SSOT: [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-027](../decisions/ADR-027-request-number-and-sequence-allocation.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md) · [process-engine](../architecture/process-engine/README.md) · [process-metadata](../architecture/process-metadata/README.md).
+SSOT: [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-027](../decisions/ADR-027-request-number-and-sequence-allocation.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [ADR-031](../decisions/ADR-031-schema-ownership-and-current-model-ssot.md) · [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md) · [ownership-matrix.md](../architecture/process-runtime/ownership-matrix.md) · [process-engine](../architecture/process-engine/README.md) · [process-metadata](../architecture/process-metadata/README.md).
 
 ### Mandatory create order
 
 1. Process Engine `CreateProcessAsync` → `Global.P_POST_Process` and the initiation history row (`UserGuid`, `StepCode`, `OptionCode`, `Comments`; `00`/`va` or `00`/`va1`) → SQL generates `ProcessGUID`. Do not also call `RecordProcessHistoryAsync`.
 2. Insert `{UniqueCode}.Process` with that `ProcessGUID` (Sequence\* null initially)
 3. Resolve/persist `SequenceTemplate` / `SequenceDisplay` via ENGINE `ResolveSequenceMetadata` (Save while `Sequence IS NULL`)
-4. Application GenerateSequence at app-chosen timing (typically after Initiation Submit) — `UPDLOCK`/`HOLDLOCK` on that template's Process rows; no counter table
+4. Call library `IProcessSequenceService` at app-chosen timing (when / whether / triggers only; typically after Initiation Submit) — `UPDLOCK`/`HOLDLOCK` on that template's Process rows; no counter table; do not reimplement
 5. Commit the application transaction (extension + sequence + business data). CreateProcess already committed on ENGINE's connection.
 6. Return `ProcessGUID` → redirect to Process View
 
@@ -448,7 +448,7 @@ See [process-persistence.md](ui/patterns/process-persistence.md) · [process-his
 
 Baseline Process Request fields (`InitiatorUserGUID`, `RequestedDate`) and UI placement (Request Number left of Initiator): [process-request-section.md](ui/patterns/process-request-section.md). New-app checklist rows: [application-bootstrap-checklist.md](application-bootstrap-checklist.md). Applications may add columns; they must keep `ProcessId` / `ProcessGUID` / Sequence\* / audit columns on the extension table.
 
-**Distinct from EAC Process Framework:** PF tables under `System` hold process **definition** metadata only. Runtime platform root is `Global.Process`; decision ledger is `Global.ProcessHistory`; app business fields and Sequence\* columns live in `{UniqueCode}.Process`. Runtime Process Metadata resolution and Request Number formatting semantics = Process Engine ([ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md)). GenerateSequence execution = the application ([generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md)) — orthogonal to ADR-019 PF metadata.
+**Distinct from EAC Process Framework:** PF tables under `System` hold process **definition** metadata only. Runtime platform root is `Global.Process`; decision ledger is `Global.ProcessHistory`; app business fields and Sequence\* columns live in `{UniqueCode}.Process`. Runtime Process Metadata resolution and Request Number formatting semantics = Process Engine ([ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md)). GenerateSequence = library `IProcessSequenceService`; the consumer owns when, whether, and triggers ([generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md)) — orthogonal to ADR-019 PF metadata.
 
 ## Application registry identity columns
 
