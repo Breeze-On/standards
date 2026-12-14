@@ -83,7 +83,7 @@ Library `AddBreezeOnProcessEngine` is required when Request Numbers apply. It is
 
 ## Reference Implementation
 
-INV (`breezeon-corp-fin-inv`): Triple-Host, ports `7271` / `5216`, ENGINE `7281`, Client plus `AddBreezeOnProcessEngine`. QCR remains Dual-Host until it adopts the Process Runtime Client and is not this reference.
+INV (`breezeon-corp-fin-inv`): Triple-Host, ports `7271` / `5216`, ENGINE `7281`, Client plus `AddBreezeOnProcessEngine`. **INV is the sole Process Runtime reference implementation.** QCR (`breezeon-busops-const-qcr`) is a Triple-Host consumer (ports `7272` / `5217`) and must not be cited as a Process Runtime reference.
 
 ## Current Implementation
 

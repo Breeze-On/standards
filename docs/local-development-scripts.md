@@ -252,7 +252,7 @@ Implemented for:
 
 - [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) — `scripts/dev-reset.ps1` + `scripts/dev-run.ps1` (Process Runtime consumer; **Triple-Host** ports `7271`/`5216` + ENGINE `7281`; full ENGINE dependency model)  
 - [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) — ENGINE host `BreezeOn.Engine` (`7281`/`5226`); `dev-run` / `dev-reset` wait on `/health`  
-- [`breezeon-busops-const-qcr`](https://github.com/Breeze-On/breezeon-busops-const-qcr) — Dual-Host ports `7272`/`5217` (Triple-Host when Process Runtime Client lands)  
+- [`breezeon-busops-const-qcr`](https://github.com/Breeze-On/breezeon-busops-const-qcr) — Triple-Host Process Runtime **consumer** ports `7272`/`5217` (INV remains the sole Process Runtime reference)  
 - [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) — `scripts/dev-reset.ps1` (+ `-SkipLaunch`) + `scripts/dev-run.ps1` (platform reset owner; ports `7261`/`5206`; deploys PE SQL pack; does **not** require ENGINE process)  
 - [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) — `scripts/dev-reset.ps1` + `scripts/dev-run.ps1` (Gallery; no SQL)  
 
