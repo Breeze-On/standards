@@ -5,23 +5,23 @@ Owner: Architecture · implemented in [`breezeon-system-process-engine`](https:/
 
 **This document is the org SSOT for the runtime Process Metadata Framework.** It is **orthogonal** to Process Framework (PF) definition metadata ([ADR-019](../../decisions/ADR-019-process-framework-metadata.md) · [process-framework/README.md](../process-framework/README.md)).
 
-Decisions: [ADR-026](../../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-027](../../decisions/ADR-027-request-number-and-sequence-allocation.md) · [ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md) (Process Runtime ownership). Engine index: [process-engine/README.md](../process-engine/README.md).
+Decisions: [ADR-026](../../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-027](../../decisions/ADR-027-request-number-and-sequence-allocation.md) · [ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md) (Process / History ownership). Engine index: [process-engine/README.md](../process-engine/README.md). GenerateSequence execution: [generate-sequence-capability.md](../process-runtime/generate-sequence-capability.md).
 
 ## Disambiguation (mandatory)
 
 | Term | Layer | Meaning |
 | --- | --- | --- |
 | **Process Framework metadata (PF)** | Definition / authoring (EAC) | Roles, Steps, Options + EAV metadata columns/values under `System` |
-| **Process Metadata Framework (runtime)** | Runtime (Process Engine) | AE Variable templates → token resolution → persisted `SequenceTemplate` / `SequenceDisplay` / `Sequence` → **Request Number** |
+| **Process Metadata Framework (runtime)** | Runtime (Process Engine resolves; application executes GenerateSequence) | AE Variable templates → token resolution → persisted `SequenceTemplate` / `SequenceDisplay` / `Sequence` → **Request Number** |
 
-Do **not** use “Process metadata” without the qualifier when the distinction matters. PF does not allocate sequences or format Request Numbers. Runtime Process Metadata does not author Roles / Steps / Options.
+Do **not** use “Process metadata” without the qualifier when the distinction matters. PF does not allocate sequences or format Request Numbers. Runtime Process Metadata resolves templates; it does not author Roles / Steps / Options, and it does not execute GenerateSequence.
 
 ## Purpose (Current Implementation)
 
 1. Read Application Context Variable **TEXT** values by permanent Variable Codes
 2. Resolve bracket tokens (`[Name]`) against process context
-3. Persist resolved strings on the product `{UniqueCode}.Process` extension
-4. Allocate sequences and format Request Numbers (display only — never persist RequestNumber)
+3. Return resolved `SequenceTemplate` / `SequenceDisplay` for the product `{UniqueCode}.Process` extension
+4. Leave GenerateSequence execution to the application ([generate-sequence-capability.md](../process-runtime/generate-sequence-capability.md)). Format Request Numbers with shared `IRequestNumberFormatter` semantics (display only — never persist RequestNumber).
 
 ## Variable Codes (permanent contracts)
 
@@ -55,7 +55,7 @@ Never persist `RequestNumber` or `SequenceDigits`. `Global.Process` stays [ADR-0
 | --- | --- |
 | Save while `Sequence IS NULL` | Re-resolve and overwrite Template + Display |
 | After `Sequence` set | Template + Display frozen |
-| Generate | Allocate + set `Sequence`; fail if already generated with exact message in ADR-027 |
+| Generate | Application allocates and sets `Sequence` (no counter table); fail if already generated with exact message in ADR-027 |
 
 ## Initiation display (New Request)
 
@@ -70,7 +70,7 @@ Product New Request pages **must**:
 | tokens satisfied, `Sequence` null | resolved `SequenceDisplay` + `DRAFT` (e.g. `QCR-DRAFT`) |
 | resolved display is `""` | bare `DRAFT` (documented empty-Variable fallback only) |
 
-Do **not** format from an unset model `SequenceDisplay`, hardcode an application prefix, or ship a second Request Number formatter. Process View uses the same PE formatter with persisted `SequenceDisplay` + `Sequence`. UI pattern SSOT: [process-request-section.md](../../docs/ui/patterns/process-request-section.md).
+Do **not** format from an unset model `SequenceDisplay`, hardcode an application prefix, or ship a second Request Number formatter. Process View uses the same shared `IRequestNumberFormatter` with persisted `SequenceDisplay` + `Sequence`. UI pattern SSOT: [process-request-section.md](../../docs/ui/patterns/process-request-section.md).
 
 ## Related
 

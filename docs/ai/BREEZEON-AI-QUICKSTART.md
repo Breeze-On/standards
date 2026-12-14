@@ -170,8 +170,9 @@ When creating or modifying a BreezeOn application:
 4. Keep both scripts updated as development requirements evolve.  
 5. Prefer `.\scripts\dev-run.ps1` for routine relaunch; use `.\scripts\dev-reset.ps1` only for destructive recreate.  
 6. Dual-Host Runtime (mandatory): claim ports in the STANDARDS registry; EAC + product concurrent on distinct localhost URLs against shared `BreezeOnLocal` — [local-development-scripts.md](../local-development-scripts.md) § Dual-Host Runtime.  
+6b. Process Runtime apps: **full ENGINE dependency model** (Client + `ProcessEngine:BaseUrl` + Triple-Host + ENGINE `/health` + startup checks); no subset bypass — [local-development-scripts.md](../local-development-scripts.md) § Triple-Host Runtime.  
 
-Autonomous local verification: prefer Dual-Host `dev-run` (EAC + product) when the environment already exists; use product `.\scripts\dev-reset.ps1` for a fresh environment (requires `.env` from `.env.example`).
+Autonomous local verification: prefer Dual-Host `dev-run` (EAC + product) when the environment already exists; Process Runtime apps also require ENGINE healthy (`7281`); use product `.\scripts\dev-reset.ps1` for a fresh environment (requires `.env` from `.env.example`).
 
 ## Things AI Agents Must Never Do
 
@@ -203,6 +204,7 @@ Full matrix: [ai-agent-governance.md](ai-agent-governance.md).
 - Ship a data-owning App Service with MI SQL auth **without** `Microsoft.Data.SqlClient.Extensions.Azure` + `ActiveDirectoryAuthenticationProvider` registration (SqlClient 7+); that crash-loops startup and burns Free F1 into **QuotaExceeded**
 - Skip the org local script standard (`scripts/dev-reset.ps1` + `scripts/dev-run.ps1`) or invent alternate startup scripts (`dev-up` / `dev-down` / one-off `start.ps1` / `run-local.ps1`)
 - Violate Dual-Host Runtime (stop EAC to run product, reuse another app’s localhost ports, or invent a separate local database)
+- For Process Runtime apps: skip ENGINE Client/BaseUrl/Triple-Host/health, stop ENGINE to run the product, or claim a capability subset waives the full ENGINE dependency model
 - Hardcode secrets; use `.env` for script config and User Secrets for OIDC credentials ([application-model.md](../application-model.md))
 - Add EAC business features into Shared UI (or UI library concerns into EAC)
 

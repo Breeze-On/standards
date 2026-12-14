@@ -5,6 +5,8 @@
 
 Amended — ownership of Process History table / SPs / projection transferred to Process Engine per [ADR-028](ADR-028-process-runtime-ownership-process-engine.md). Ledger semantics and PF initiation conventions remain.
 
+**Amendment (2026-04-13):** `CreateProcessAsync` writes the initiation history row (`UserGuid`, `StepCode`, `OptionCode`, `Comments`). Standalone `RecordProcessHistoryAsync` remains for later actions. Applications must not call it on the normal CreateProcess path.
+
 ## Context
 
 [ADR-024](ADR-024-platform-process-root.md) established `Global.Process` so platform capabilities (shared history, comments, attachments, notifications) can relate to a process without application-specific keys. Product apps already expose a Process History **tab** chrome, but content was a stub (Process Request fields only). Business users need a history of **decisions and workflow actions** (Submit, Save, Approve, Reject, Return, Cancel) — not a field-level audit trail.
@@ -54,7 +56,7 @@ Rows are append-only business decision events keyed by `ProcessGUID`. **Not** fi
 
 ### Persistence
 
-Initiation Save/Submit (and future workflow option completion) write history in the same shared-database transaction as process create/update orchestration via Process Engine `RecordProcessHistoryAsync` → `P_POST_ProcessHistory`. INSERT-only; ADR-005 audit quartet stamped on create; no UPDATE SP in v1.
+Initiation Save/Submit writes history through Process Engine `CreateProcessAsync` (`UserGuid`, `StepCode`, `OptionCode`, `Comments`) → `P_POST_ProcessHistory`. Applications must not also call `RecordProcessHistoryAsync` on that path. Later workflow option completion uses standalone `RecordProcessHistoryAsync`. INSERT-only; ADR-005 audit quartet stamped on create; no UPDATE SP in v1. ENGINE HTTP commits CreateProcess (root + initiation history) on ENGINE's connection ([ADR-028](ADR-028-process-runtime-ownership-process-engine.md)).
 
 ## Consequences
 
@@ -63,6 +65,16 @@ Initiation Save/Submit (and future workflow option completion) write history in 
 - SHARED-UI ships thin History presentation (Table + Feed) + display models, initiation rules (`va1` Save only on `00`), Comments default fragment — **not** runtime persistence clients.
 - Product apps remap seeds (e.g. step-`00` `va1` = Save) and wire Save/Submit + Process View host via Process Engine services.
 - **Amended by [ADR-028](ADR-028-process-runtime-ownership-process-engine.md):** PE owns Process History; SHARED-UI is presentation-only for history display.
+- **Amended 2026-04-13:** CreateProcess includes the initiation history row. Standalone `RecordProcessHistoryAsync` remains. Apps must not record history again on the normal CreateProcess path.
+
+## Amendment — CreateProcess writes initiation history (2026-04-13)
+
+| Topic | Current platform behaviour |
+| --- | --- |
+| Initiation | `CreateProcessAsync` inputs `UserGuid`, `StepCode`, `OptionCode`, `Comments` write the `00` / `va` or `00` / `va1` row |
+| Normal create path | Do not also call `RecordProcessHistoryAsync` |
+| Later actions | Standalone `RecordProcessHistoryAsync` remains ENGINE-owned |
+| Unchanged | Append-only ledger; apps must not INSERT or call history SPs directly; `ProcessGUID` stays authoritative |
 
 ## Related
 

@@ -3,7 +3,7 @@
 
 Owner: Architecture (EAC)
 
-**Variables are an EAC configuration capability** — one named, typed setting whose value may differ per Application Context. Not a platform-wide settings API. General multi-application Variables APIs remain **Future Validation**. **Exception (Current Implementation):** Process Engine consumes permanent Variable Codes `sequence-template` / `sequence-display` for Request Number metadata ([process-metadata/README.md](../process-metadata/README.md) · [ADR-027](../../decisions/ADR-027-request-number-and-sequence-allocation.md)); missing → `""`. Implementation of definitions/values lives in breezeon-system-admin-eac; PE reads via EAC Variable TEXT SP.
+**Variables are an EAC configuration capability** — one named, typed setting whose value may differ per Application Context. Not a platform-wide settings API. General multi-application Variables APIs remain **Future Validation**. **Exception (Current Implementation):** Process Engine resolves permanent Variable Codes `sequence-template` / `sequence-display` for Request Number metadata ([process-metadata/README.md](../process-metadata/README.md) · [ADR-027](../../decisions/ADR-027-request-number-and-sequence-allocation.md)); missing → `""`. GenerateSequence **execution** is the application ([generate-sequence-capability.md](../process-runtime/generate-sequence-capability.md)). Implementation of definitions/values lives in breezeon-system-admin-eac; PE reads via EAC Variable TEXT SP.
 
 | Document | Covers |
 | --- | --- |

@@ -47,7 +47,7 @@ Examples of valid names **without** a `breezeon-` prefix: `standards`, and GitHu
 | `.github` | Org profile | GitHub-required name |
 | `breezeon-system-admin-eac` | Application | EAC (`BreezeOn.Eac`) |
 | `breezeon-system-shared-ui` | Shared library | `BreezeOn.UI` |
-| `breezeon-system-process-engine` | Shared library | `BreezeOn.ProcessEngine` |
+| `breezeon-system-process-engine` | Platform application + libraries | Host `BreezeOn.Engine`; internal `BreezeOn.ProcessEngine`; consumer SDK `BreezeOn.ProcessEngine.Client` |
 | `breezeon-corp-fin-inv` | Application | INV (`BreezeOn.CorpFinInv`) — already matches the format |
 
 Do not invent repositories using SCREAMING_CASE, PascalCase, underscores, or mixed case.
@@ -59,7 +59,9 @@ Do not invent repositories using SCREAMING_CASE, PascalCase, underscores, or mix
 | EAC | `breezeon-system-admin-eac` | `BreezeOn.Eac` |
 | INV | `breezeon-corp-fin-inv` | `BreezeOn.CorpFinInv` |
 | Shared UI | `breezeon-system-shared-ui` | `BreezeOn.UI` |
-| Process Engine | `breezeon-system-process-engine` | `BreezeOn.ProcessEngine` |
+| ENGINE (Process Runtime host) | `breezeon-system-process-engine` | `BreezeOn.Engine` |
+| Process Engine (internal library) | `breezeon-system-process-engine` | `BreezeOn.ProcessEngine` |
+| Process Engine Client | `breezeon-system-process-engine` | `BreezeOn.ProcessEngine.Client` |
 
 C# namespaces remain `BreezeOn.*` (PascalCase) — distinct from **GitHub repository** naming.
 

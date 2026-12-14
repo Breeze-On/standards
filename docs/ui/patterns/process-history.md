@@ -19,7 +19,7 @@ A history row is created only when a Process Framework option is completed:
 | Initiation Save | `00` | `va1` |
 | Workflow task action | task step | chosen option |
 
-Authoritative create: Process Engine `RecordProcessHistoryAsync` → `Global.P_POST_ProcessHistory`. Apps must not INSERT or call the SP directly. SHARED-UI owns presentation only (no create/list SQL clients).
+Authoritative initiation create: Process Engine `CreateProcessAsync` writes the history row (`UserGuid`, `StepCode`, `OptionCode`, `Comments`). Apps must not also call `RecordProcessHistoryAsync` on that path. Later actions: standalone `RecordProcessHistoryAsync` → `Global.P_POST_ProcessHistory`. Apps must not INSERT or call the SP directly. SHARED-UI owns presentation only (no create/list SQL clients).
 
 ## Comments
 

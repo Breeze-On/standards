@@ -23,6 +23,7 @@ $ErrorActionPreference = "Stop"
 # Permanent registry — keep in sync with docs/local-development-scripts.md § Localhost port registry.
 $registry = @(
     @{ Folder = "breezeon-system-admin-eac"; Https = 7261; Http = 5206 },
+    @{ Folder = "breezeon-system-process-engine"; Https = 7281; Http = 5226 },
     @{ Folder = "breezeon-corp-fin-inv"; Https = 7271; Http = 5216 },
     @{ Folder = "breezeon-busops-const-qcr"; Https = 7272; Http = 5217 }
 )

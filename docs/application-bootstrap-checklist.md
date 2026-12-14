@@ -129,14 +129,15 @@ Authority: [process-request-section.md](ui/patterns/process-request-section.md) 
 
 Authority: [database.md](database.md) § Process table convention (two-tier) · [ADR-024](../decisions/ADR-024-platform-process-root.md) · [ADR-027](../decisions/ADR-027-request-number-and-sequence-allocation.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [process-runtime](../architecture/process-runtime/README.md)
 
-- [ ] Platform root: Process Engine owns `Global.Process` + `Global.P_POST_Process`; EAC owns `Global.P_GET_ProcessTable` + schema container (consumer does **not** invent these)
-- [ ] Process History: Process Engine owns `Global.ProcessHistory` + `P_POST_ProcessHistory` + display-ready `P_GET_ProcessHistoryByProcessGUID` (consumer does **not** invent projection)
+- [ ] Platform root: Process Engine owns entire `Global` including `Global.Process` + `Global.P_POST_Process` + `Global.P_GET_ProcessTable`; EAC **deploys** the PE pack (consumer does **not** invent these)
+- [ ] Process History: Process Engine owns `Global.ProcessHistory` + `P_POST_ProcessHistory` + display-ready `P_GET_ProcessHistoryByProcessGUID` (consumer does **not** invent projection). `CreateProcess` writes the initiation row (`UserGuid`, `StepCode`, `OptionCode`, `Comments`). Do **not** also call `RecordProcessHistory` on that path. Standalone `RecordProcessHistory` remains for later actions.
 - [ ] `{UniqueCode}.Process` **extension** table created under product `sql/current_model/`
 - [ ] `ProcessId` implemented (`INT IDENTITY` PK) on the extension table
 - [ ] `ProcessGUID` on extension is `UNIQUEIDENTIFIER NOT NULL` UNIQUE — value from Process Engine `CreateProcessAsync` / `Global.Process`
 - [ ] Required Sequence columns on extension: `SequenceTemplate`, `SequenceDisplay`, `Sequence` — **never** persist `RequestNumber` / `SequenceDigits`
+- [ ] GenerateSequence is **application-executed** per [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md) (INV is the reference). No `Global.ProcessSequenceCounter` and no replacement counter. Next integer per `SequenceTemplate` on this schema, starting at 1, `UPDLOCK`/`HOLDLOCK` on those Process rows. Do not fork the algorithm, fail message, `DRAFT` rule, or formatter. Call ENGINE `ResolveSequenceMetadata`; do not reimplement it.
 - [ ] Application **must not mint** `ProcessGUID` (SQL generates on Global create via PE)
-- [ ] Create order: `CreateProcessAsync` → insert `{UniqueCode}.Process` → resolve SequenceTemplate/Display on Save → `RecordProcessHistoryAsync` (`00`/`va` or `00`/`va1`) → `GenerateProcessSequence` (app-chosen; typically after Submit) → one transaction → redirect to Process View
+- [ ] Create order: ENGINE Client `CreateProcess` (includes initiation history; do not also `RecordProcessHistory`) → insert `{UniqueCode}.Process` → resolve SequenceTemplate/Display on Save via `ResolveSequenceMetadata` → application GenerateSequence (app-chosen; typically after Submit) → commit app work → redirect to Process View (ENGINE opens its own SQL connection — no ambient TX across the HTTP boundary; see [process-persistence.md](ui/patterns/process-persistence.md))
 - [ ] Flat fields mapped to extension Process table (baseline: `InitiatorUserGUID`, `RequestedDate`) — **no** Comments column on extension
 - [ ] Mandatory audit columns present
 - [ ] App scaffolds `sql/current_model/` + regenerated `sql/current_model.sql` on day one (ADR-031; no `current-state.sql`)
@@ -146,7 +147,8 @@ Authority: [database.md](database.md) § Process table convention (two-tier) · 
 ## Architecture
 
 - [ ] Process Request remains **application-owned** (no SHARED-UI `BoProcessRequest` package)
-- [ ] Sibling **`ProjectReference`** to `BreezeOn.ProcessEngine` (`breezeon-system-process-engine`) for Process Runtime create/history/sequence — [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)
+- [ ] **Full ENGINE dependency model** (no subset bypass): sibling **`ProjectReference`** to `BreezeOn.ProcessEngine.Client`; `ProcessEngine:BaseUrl` → ENGINE; Triple-Host local DX; ENGINE `/health` validation; ENGINE startup dependency checks — [local-development-scripts.md](local-development-scripts.md) § Triple-Host · [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)
+- [ ] Sibling checkout `breezeon-system-process-engine`; BreezeOn-LOCAL redirects for ENGINE `https://localhost:7281/signin-oidc` · `signout-callback-oidc` (ENGINE UI / App Registration)
 - [ ] `ProcessSequence:Digits` host config (default 4); permanent Variable Codes `sequence-template` / `sequence-display` in AE config (missing → `""`)
 - [ ] Save/Submit persistence per [process-persistence.md](ui/patterns/process-persistence.md); Process View is **terminal** ([process-view.md](ui/patterns/process-view.md))
 - [ ] No application forks of shared UI controls / chrome (use `Bo*` + tokens)

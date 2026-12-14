@@ -184,7 +184,8 @@ Do not fork Identity/Security schemas.
 - [ ] No `System.EAC*` SQL configuration or current-state seeds in the app repo (`sql/seed/` is app business / non-EAC data only — [database.md](../database.md) § `seed/eac/`); product reset never consumes EAC business seed.
 - [ ] Shared local SQL instance (`breezeon-sql-local` / `BreezeOnLocal`) is used — [local-database.md](../local-database.md).
 - [ ] **Dual-Host Runtime (mandatory):** unique ports claimed in the STANDARDS [port registry](../local-development-scripts.md#localhost-port-registry-permanent); concurrent EAC + product documented and demonstrable; no separate local DB / mutual exclusion.
-- [ ] Product `README.md` / `README_AI.md` document the sibling EAC prerequisite, per-repo `.env` AUTH, `seed/eac/` (product-owned apply + default ADMIN UPN), both local scripts, Dual-Host URLs, and shared `BreezeOnLocal`.
+- [ ] **Process Runtime → full ENGINE dependency model:** Client + `ProcessEngine:BaseUrl` + Triple-Host + ENGINE health validation + startup checks (no subset bypass) — [local-development-scripts.md](../local-development-scripts.md) § Triple-Host Runtime.
+- [ ] Product `README.md` / `README_AI.md` document the sibling EAC prerequisite, per-repo `.env` AUTH, `seed/eac/` (product-owned apply + default ADMIN UPN), both local scripts, Dual-Host URLs, and shared `BreezeOnLocal`. Process Runtime apps also document ENGINE (`7281`) + BaseUrl.
 
 ### Step 5 — Local validation
 

@@ -3,11 +3,13 @@
 
 ## Status
 
-Accepted
+Amended — 2026-04-13
+
+GenerateSequence **execution** is an application capability. The behavioral rules in this ADR remain platform law. `Global.ProcessSequenceCounter` and `Global.P_POST_ProcessSequenceAllocate` are removed. SSOT: [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md).
 
 ## Context
 
-Process instances need a **business display identity** (Request Number) in addition to the immutable technical `ProcessGUID` from [ADR-024](ADR-024-platform-process-root.md). Administrators configure templates per Application Context via Variables. Allocation must be concurrency-safe, transactional with ambient Save/Submit, and reusable across product applications through Process Engine ([ADR-026](ADR-026-process-engine-and-metadata-framework.md)).
+Process instances need a **business display identity** (Request Number) in addition to the immutable technical `ProcessGUID` from [ADR-024](ADR-024-platform-process-root.md). Administrators configure templates per Application Context via Variables. Allocation must be concurrency-safe and identical across product applications. Process Engine resolves sequence metadata and standardizes Request Number formatting ([ADR-026](ADR-026-process-engine-and-metadata-framework.md)). Applications **execute** GenerateSequence. They must not invent a numbering architecture.
 
 This decision freezes the persistence contract, Variable Codes, digit formatting, save/generate lifecycle, uniqueness policy, and UI placement for Request Number.
 
@@ -18,7 +20,7 @@ This decision freezes the persistence contract, Variable Codes, digit formatting
 | Identity | Role |
 | --- | --- |
 | **`ProcessGUID`** | Immutable technical platform id (`Global.Process`). Apps must not mint. |
-| **Request Number** | **Computed** business display id — never a persisted column. Formatted from `SequenceDisplay` + `Sequence` (or `DRAFT` when sequence is null) via Process Engine formatter. |
+| **Request Number** | **Computed** business display id — never a persisted column. Formatted from `SequenceDisplay` + `Sequence` (or `DRAFT` when sequence is null) using shared `IRequestNumberFormatter` semantics. |
 
 ### Persistence columns (every `{UniqueCode}.Process`)
 
@@ -51,8 +53,9 @@ Rules:
 
 - App configuration section: **`ProcessSequence:Digits`**
 - Default: **4**
-- Applied by the Process Engine Request Number formatter (`IRequestNumberFormatter` / `ProcessSequenceOptions`) on Process View / initiation display
-- Status Report SQL **must duplicate those semantics** in `{AppSchema}.P_GET_StatusReport` (`RequestNumberDisplay` projection). There is no separate PE SQL function; drift from the formatter is a defect ([database.md](../docs/database.md) § Request Number / `RequestNumberDisplay`)
+- Applied using shared `IRequestNumberFormatter` / `ProcessSequenceOptions` semantics (platform-standardized) on Process View / initiation display. Applications must not invent an alternate formatter.
+- **Pad, never truncate.**
+- Status Report SQL **must duplicate those semantics** in `{AppSchema}.P_GET_StatusReport` (`RequestNumberDisplay` projection). There is no separate SQL function; drift from the formatter is a defect ([database.md](../docs/database.md) § Request Number / `RequestNumberDisplay`)
 - Not stored per row; changing digits re-pads on read (e.g. 4→6 ⇒ `PREFIX-001234`)
 
 Formatting:
@@ -67,32 +70,31 @@ Formatting:
 | Moment | Behavior |
 | --- | --- |
 | **Save** (while `Sequence IS NULL`) | Re-resolve Variables + tokens; **overwrite** `SequenceTemplate` / `SequenceDisplay` |
-| **After `Sequence` is set** | Template + Display are **frozen** (immutable); PE save helpers no-op |
-| **Generate** | Allocate next integer for the template stream; set `Sequence`; reject if already set |
+| **After `Sequence` is set** | Template + Display are **frozen** (immutable); save refresh no-ops |
+| **Generate** | Application executes GenerateSequence: allocate the next integer for the template stream inside this application's `{UniqueCode}.Process` rows; set `Sequence`; reject if already set |
 
-Save does **not** allocate a sequence. Applications choose when to call generate (typical: after Initiation **Submit**).
+Save does **not** allocate a sequence. Applications choose when to execute GenerateSequence (typical: after Initiation **Submit**).
 
-### `GenerateProcessSequence`
+### GenerateSequence
 
-Authoritative algorithm (Process Engine `IProcessSequenceService.GenerateProcessSequenceAsync`):
+Authoritative algorithm (application execution; platform law — [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md)):
 
-1. Resolve table via `IProcessTableResolver` / `Global.P_GET_ProcessTable`.
-2. Load extension `Sequence` / `SequenceTemplate` / `SequenceDisplay`.
-3. If `Sequence IS NOT NULL` → fail with exact message:  
+1. Load extension `Sequence` / `SequenceTemplate` / `SequenceDisplay` on the application's `{UniqueCode}.Process`.
+2. If `Sequence IS NOT NULL` → fail with exact message:  
    **`Sequence was already generated for this ProcessGUID`**
-4. Re-resolve metadata if needed (missing Variables → `""`); generation still proceeds.
-5. Refresh Template/Display while `Sequence IS NULL`.
-6. Allocate via `Global.P_POST_ProcessSequenceAllocate` with **`UPDLOCK` / `HOLDLOCK`** on the counter row for that `SequenceTemplate` stream.
-7. Assign `Sequence` with optimistic `WHERE Sequence IS NULL`.
-8. Format Request Number with current `ProcessSequence:Digits`.
+3. Re-resolve metadata via Process Engine `ResolveSequenceMetadata` when refresh is required (missing Variables → `""`); generation still proceeds. Do not reimplement resolution.
+4. Refresh Template/Display while `Sequence IS NULL`.
+5. Allocate the next integer for that `SequenceTemplate` **within this application schema**: `1` when none exists, otherwise `MAX(Sequence) + 1`. Concurrency: **`UPDLOCK` / `HOLDLOCK`** on the application's Process rows for that template. No counter table.
+6. Assign `Sequence` with optimistic `WHERE Sequence IS NULL`.
+7. Format Request Number with current `ProcessSequence:Digits` using shared `IRequestNumberFormatter` semantics. Never persist Request Number.
 
-**Allocation stream key** = resolved `SequenceTemplate` string **only** (not AE, not Application). Processes that share the same resolved template share one counter — including across applications.
+**Allocation stream key** = resolved `SequenceTemplate` string **only** (not AE, not Application). **Stream scope is one application schema.** The same resolved template in another application is a different stream.
 
-On failure, the **caller** rolls back the ambient transaction → **no number reserved** (do not keep an allocated counter value outside a committed transaction).
+On failure, the **caller** rolls back the application transaction → **no number reserved**. The integer exists only on the Process row.
 
 ### Uniqueness
 
-Request Numbers are **not** required to be unique across applications. Uniqueness is enforced only within a resolved `SequenceTemplate` allocation stream (`Global.ProcessSequenceCounter`). Do not add standards, tests, or validations that require cross-app Request Number uniqueness.
+Request Numbers are **not** required to be unique across applications. The allocated integer is unique only within a resolved `SequenceTemplate` inside one application's `{UniqueCode}.Process` rows. Do not add standards, tests, or validations that require cross-app Request Number uniqueness.
 
 ### UI placement
 
@@ -109,19 +111,33 @@ SSOT patterns: [process-request-section.md](../docs/ui/patterns/process-request-
 ## Consequences
 
 - Every product Process extension schema includes `SequenceTemplate` / `SequenceDisplay` / `Sequence`.
-- Product apps ProjectReference Process Engine and bind `ProcessSequence:Digits`.
-- Initiation Save refreshes templates until sequence generation; Submit (or app-chosen moment) calls `GenerateProcessSequenceAsync`.
+- Product apps ProjectReference Process Engine Client for CreateProcess, History, `ResolveSequenceMetadata`, and shared formatter semantics, and bind `ProcessSequence:Digits`.
+- Initiation Save refreshes templates until sequence generation; Submit (or app-chosen moment) executes GenerateSequence in the application.
 - UI shows Request Number left of Initiator; Process View App Title uses `[Request Number] - [Application Name]`; browser document title uses Request Number only.
-- Cross-app duplicate display strings (e.g. two apps both showing `INV-0001`) are allowed when streams / padding coincide.
-- Counter SQL (`Global.ProcessSequenceCounter` / `P_POST_ProcessSequenceAllocate`) is owned authoritatively by Process Engine; EAC **deploys** it during local reset only ([ADR-028](ADR-028-process-runtime-ownership-process-engine.md)).
+- Cross-app duplicate display strings (e.g. two apps both showing `INV-0001`) are allowed. Each application stream starts at 1.
+- INV (`breezeon-corp-fin-inv`) is the reference implementation. Other applications follow this ADR; they do not fork a numbering design.
+- **Amended 2026-04-13:** no `Global.ProcessSequenceCounter` and no `P_POST_ProcessSequenceAllocate`. No replacement counter table. Stream scope narrowed from cross-app Global to per-application schema.
+
+## Amendment — GenerateSequence execution ownership (2026-04-13)
+
+| Topic | Current platform behaviour |
+| --- | --- |
+| Execution | Consumer application |
+| Standards | This ADR · [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md). Execution ownership is not freedom to invent numbering architectures. |
+| Storage | `Global.ProcessSequenceCounter` and `Global.P_POST_ProcessSequenceAllocate` are removed. No replacement counter table. Next integer from `{UniqueCode}.Process` rows for that `SequenceTemplate`, under `UPDLOCK` / `HOLDLOCK`, starting at 1. |
+| Stream | Per application schema. The former Global counter was one stream per template across applications. |
+| Resolution | `ResolveSequenceMetadata` remains Process Engine. Consumers call it. |
+| Formatter | Shared `IRequestNumberFormatter` semantics. No alternate formatters. |
+| Unchanged | `ProcessGUID` authority; Sequence\* columns; Variable Codes; fail message; `DRAFT`; Digits default 4; pad-not-truncate; never persist RequestNumber. |
 
 ## Related
 
 - [ADR-026](ADR-026-process-engine-and-metadata-framework.md)
 - [ADR-024](ADR-024-platform-process-root.md)
-- [ADR-028](ADR-028-process-runtime-ownership-process-engine.md) — PE owns Process Runtime (including counter SQL authoritatively; EAC deploys on local reset)
+- [ADR-028](ADR-028-process-runtime-ownership-process-engine.md) — PE owns Process / History / `ProcessGUID`; GenerateSequence execution is the application
+- [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md)
 - [architecture/process-metadata/README.md](../architecture/process-metadata/README.md)
 - [architecture/process-engine/README.md](../architecture/process-engine/README.md)
 - [architecture/variables/variables-standard.md](../architecture/variables/variables-standard.md)
 - [docs/database.md](../docs/database.md) § Process table convention
-- PE docs: [generate-process-sequence.md](https://github.com/Breeze-On/BREEZEON-SYSTEM-PROCESS-ENGINE/blob/main/docs/generate-process-sequence.md) (`breezeon-system-process-engine`; GitHub legacy: `BREEZEON-SYSTEM-PROCESS-ENGINE`)
+- [architecture/applications/inv.md](../architecture/applications/inv.md) — reference implementation

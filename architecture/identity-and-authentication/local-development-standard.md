@@ -34,6 +34,7 @@ On **BreezeOn-LOCAL**, register HTTPS localhost callbacks for **each** concurren
 | Owner | Example redirect pair |
 | --- | --- |
 | EAC | `https://localhost:7261/signin-oidc` · `https://localhost:7261/signout-callback-oidc` |
+| ENGINE | `https://localhost:7281/signin-oidc` · `https://localhost:7281/signout-callback-oidc` |
 | INV | `https://localhost:7271/signin-oidc` · `https://localhost:7271/signout-callback-oidc` |
 | QCR | `https://localhost:7272/signin-oidc` · `https://localhost:7272/signout-callback-oidc` |
 
@@ -43,8 +44,8 @@ Claim new product ports in the registry and register matching redirects in the *
 
 1. Apply local SQL (`dev-reset.ps1`) including platform Identity **schema** from breezeon-system-shared-ui and optional tenant seed (`IDENTITY__SEEDTENANTIDS` → `Identity.Tenants` only; **no** `Identity.Users` seed).
 2. Set the three `AUTHENTICATION__*` values in **each** repo’s `.env` (EAC and the product); `dev-reset` / `dev-run` sync them to User Secrets.
-3. Confirm BreezeOn-LOCAL redirect URIs match **both** EAC and product HTTPS URLs (Dual-Host).
-4. Run Dual-Host: EAC `dev-run.ps1` + product `dev-run.ps1` (or after product `dev-reset` Dual-Host end state); browse a protected route on the product → Entra challenge → callback.
+3. Confirm BreezeOn-LOCAL redirect URIs match EAC + product HTTPS URLs (Dual-Host). Process Runtime apps also register **ENGINE** `7281` redirects (Triple-Host).
+4. Run Dual-Host: EAC `dev-run.ps1` + product `dev-run.ps1` (or after product `dev-reset`). Process Runtime apps: EAC → ENGINE (`/health`) → product. Browse a protected route on the product → Entra challenge → callback.
 5. Confirm `Identity.Users` upsert, `Identity.Tenants` discovery (without auto-enabling sync unless seeded), `LastLoginUtc`, and `Identity.UsersLogins` success row in local SQL.
 6. Sign out via profile menu → cookie cleared + Entra end-session → re-challenge on next request.
 

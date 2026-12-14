@@ -76,6 +76,7 @@ Include **all eight** core `bo-*.js` scripts even if a page does not use every c
 3. SHARED-UI [`public-component-api.md`](https://github.com/Breeze-On/breezeon-system-shared-ui/blob/main/docs/public-component-api.md) host assets list
 4. Gallery `Components/App.razor`
 5. EAC `Components/App.razor`
+6. ENGINE `Components/App.razor` (`breezeon-system-process-engine` / `BreezeOn.Engine`) when ENGINE UI host is in scope
 
 ### Authentication requirements
 
@@ -186,7 +187,7 @@ Contract: [process-request-section.md](patterns/process-request-section.md) · [
 - [ ] Row 1: **Initiator** (`BoPeoplePicker`, single, Disabled, not Required, auto-populated; display `DisplayName (Email)`) + **Requested Date** (`BoDateField` Date mode, Disabled, auto-populated).
 - [ ] Shell footer **on** with `BoPageFooterActions` (Save `BoButtonVariant.Save` Filled icon + Submit Primary); no top Actions Save\|Discard on default initiation.
 - [ ] Implementation of the Process Request **section** is **application-owned** (no SHARED-UI Process Request package).
-- [ ] Persistence: Process Engine `CreateProcessAsync` then `{UniqueCode}.Process` extension (no app-minted `ProcessGUID`); honest handoff freeze (no presentation floor); redirect via `NavigateToProcessViewAfterWorkflowSuccess` — [process-persistence.md](patterns/process-persistence.md) · [ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [ADR-032](../../decisions/ADR-032-stability-first-loading.md).
+- [ ] Persistence: Process Engine `CreateProcessAsync` (includes initiation history — do not also `RecordProcessHistory`) then `{UniqueCode}.Process` extension (no app-minted `ProcessGUID`); application GenerateSequence per [generate-sequence-capability.md](../../architecture/process-runtime/generate-sequence-capability.md); honest handoff freeze (no presentation floor); redirect via `NavigateToProcessViewAfterWorkflowSuccess` — [process-persistence.md](patterns/process-persistence.md) · [ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md) · [ADR-032](../../decisions/ADR-032-stability-first-loading.md).
 - [ ] Process View is in scope unless requirements explicitly exclude it; hydrate / terminal rules followed; host `BoProcessViewArrival` + `IBoPageLifecycle` (`BoRevealProfile.WorkflowSuccess`) for workflow-success arrival — [process-view.md](patterns/process-view.md) · [motion.md](foundations/motion.md#workflow-success-arrival-process-view-only).
 - [ ] Process View header: `TitleLayout=Stacked`; AppTitle = `[Request Number] - [Application Name]`; contextual SubTitle; **non-empty** Context Cards (Status first + preferred Status+3) via SHARED-UI (`BoContextCards` / `BoCardContext`); browser document title = Request Number only — [process-view.md](patterns/process-view.md) · [shell.md](shell/shell.md#header-titles-per-page).
 - [ ] Process View people/lookups use `BoFieldReadOnly` with shared resolve; lookups = BD `displayFormat` parity; people = `BoPeopleDisplay` DisplayName only (including Context Cards; no email unless requirements explicitly deviate; no People Picker on Process View) — [forms.md](controls/forms.md#read-only-formatting-parity-locked).

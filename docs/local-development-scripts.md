@@ -35,9 +35,35 @@ Related: [local-database.md](local-database.md) (SQL Docker pattern), [applicati
 
 **Day-to-day Dual-Host:** after a successful `dev-reset` (or when the environment already exists), run EAC `.\scripts\dev-run.ps1` and the product `.\scripts\dev-run.ps1`. Both stay up. Product runtime reads EAC catalog facts from **shared SQL** (`P_GET_EAC*`); the Dual-Host mandate still requires both web hosts for the standard local experience (configure in EAC while testing the product).
 
-**`dev-run` stop scope:** stop helpers must target **this application’s** ports and process name only — never EAC ports (`7261`/`5206`) and never sibling product ports.
+**`dev-run` stop scope:** stop helpers must target **this application’s** ports and process name only — never EAC ports (`7261`/`5206`), never ENGINE ports (`7281`/`5226`), and never sibling product ports.
 
 **“EAC already exist”** means: shared DB prepared by EAC reset (schema + seed). Dual-Host additionally requires both HTTPS hosts for the standard experience.
+
+## Triple-Host Runtime (Process Runtime apps — full ENGINE dependency)
+
+**AA for Process Runtime consumers — not optional and not capability-subset optional.**
+
+Applications consuming Process Runtime capabilities **must** implement the **full** ENGINE dependency model. Claiming only CreateProcess, only History, only sequence metadata resolution, or any other ENGINE subset does **not** waive any requirement. GenerateSequence **execution** is application-owned and does not remove the ENGINE dependency (CreateProcess, standalone History, `ResolveSequenceMetadata`).
+
+Required pattern:
+
+| Requirement | Notes |
+| --- | --- |
+| ENGINE Client | Sibling `ProjectReference` to `BreezeOn.ProcessEngine.Client` (not in-proc SQL runtime DI for those capabilities) |
+| `ProcessEngine:BaseUrl` | Points at ENGINE (`https://localhost:7281` locally) |
+| Triple-Host baseline | **EAC + ENGINE + consumer** concurrently |
+| ENGINE health validation | Consumer `dev-run` / `dev-reset` assert `GET …/health` (fail-fast) |
+| ENGINE startup dependency checks | Consumer `dev-reset` starts ENGINE sibling when unhealthy (parity with EAC sibling start) |
+
+| Host | Role |
+| --- | --- |
+| EAC | Catalog / App Context; deploys Global SQL pack |
+| ENGINE (`BreezeOn.Engine`) | Process Runtime HTTP: CreateProcess (includes initiation history), standalone History, `ResolveSequenceMetadata`. GenerateSequence execution is the consumer. Mandatory like EAC for Process Runtime apps |
+| Consumer (e.g. INV) | Business UI/persistence; `ProcessEngine:BaseUrl` → ENGINE |
+
+Startup order: EAC (DB ready) → ENGINE (`/health`) → consumer. Product `dev-run` must not stop EAC or ENGINE.
+
+Apps with **no** Process Runtime consumption remain Dual-Host (EAC + product).
 
 ## Localhost port registry (permanent)
 
@@ -46,6 +72,7 @@ Port ownership is **permanent** unless explicitly retired through STANDARDS revi
 | Owner | HTTPS | HTTP | Notes |
 | --- | --- | --- | --- |
 | EAC (`breezeon-system-admin-eac`) | `7261` | `5206` | Locked |
+| ENGINE (`breezeon-system-process-engine` / `BreezeOn.Engine`) | `7281` | `5226` | Locked — mandatory Triple-Host platform dependency; BreezeOn-LOCAL redirects `https://localhost:7281/signin-oidc` · `signout-callback-oidc`; UI requires Global System Administrator |
 | INV (`breezeon-corp-fin-inv`) | `7271` | `5216` | Locked |
 | QCR (`breezeon-busops-const-qcr`) | `7272` | `5217` | Locked |
 | Future product | next free `727x` / `521x` | | Claim here before first PR |
@@ -121,10 +148,10 @@ If prerequisites are missing, fail fast with a clear error that points the devel
 Applications that consume EAC (registry, Application Configuration, Security Groups, Data Entities) share the local SQL container and `BreezeOnLocal` database with **`breezeon-system-admin-eac`** ([local-database.md](local-database.md) § Shared local SQL instance and EAC dependency). Onboarding remains **application-centric**: the product repo’s `dev-reset.ps1` is the single morning entry point. For these apps:
 
 1. `dev-reset.ps1` locates the **sibling** EAC checkout (same parent folder as the app repo; folder name `breezeon-system-admin-eac`) and fails fast with a clear error when it is missing (minimize mental model to “clone EAC next to the app”).
-2. `dev-reset.ps1` invokes EAC `scripts\dev-reset.ps1` as a **subprocess** with **`-SkipLaunch -PlatformOnly`** so platform install is non-blocking and EAC does **not** insert business/reference seed. EAC owns: database drop/recreate, EAC and platform schema (allowlisted `current_model` consolidation with local fail-fast + required-object smoke), discovery/apply of sibling **Process Engine** full Process Runtime SQL pack (`Global.Process` / `ProcessHistory` / sequence counter + SPs — PE **owns**; EAC **deploys**), Identity/Security residual, and GSA bootstrap ([database.md](database.md) § EAC Framework Synchronization · [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)). Log line: platform install only — product will install `seed/eac`.
-3. After EAC subprocess finishes, the consumer applies its own business schema (`sql/current_model/`) when it owns any, then installs **this** repo's complete `seed/eac/` via EAC `scripts/seed-product-owned.ps1 -ProductSeedEacDirectory <explicit path>` (required non-empty `Applications.json`, `BusinessEntityTypes.json`, `BusinessEntities.json`; fail-fast; no EAC fallback — [data-portability.md](data-portability.md) § Per-application `seed/eac`), then **launches EAC and the product** (Dual-Host end state). After pulling EAC framework DDL or PE Process Runtime SQL changes, use **`dev-reset`** — `dev-run` does not redeploy System / PE Global objects.
+2. `dev-reset.ps1` invokes EAC `scripts\dev-reset.ps1` as a **subprocess** with **`-SkipLaunch -PlatformOnly`** so platform install is non-blocking and EAC does **not** insert business/reference seed. EAC owns: database drop/recreate, EAC and platform schema (allowlisted `current_model` consolidation with local fail-fast + required-object smoke), discovery/apply of sibling **Process Engine** Process and History SQL pack (`Global.Process` / `ProcessHistory` + SPs — PE **owns**; EAC **deploys**; no sequence counter), Identity/Security residual, and GSA bootstrap ([database.md](database.md) § EAC Framework Synchronization · [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)). Log line: platform install only — product will install `seed/eac`.
+3. After EAC subprocess finishes, the consumer applies its own business schema (`sql/current_model/`) when it owns any, then installs **this** repo's complete `seed/eac/` via EAC `scripts/seed-product-owned.ps1 -ProductSeedEacDirectory <explicit path>` (required non-empty `Applications.json`, `BusinessEntityTypes.json`, `BusinessEntities.json`; fail-fast; no EAC fallback — [data-portability.md](data-portability.md) § Per-application `seed/eac`), then **launches EAC and the product** (Dual-Host end state). **Process Runtime apps** additionally start/assert **ENGINE** (`7281` `/health`) before the product — Triple-Host end state (full ENGINE dependency model). After pulling EAC framework DDL or PE Process Runtime SQL changes, use **`dev-reset`** — `dev-run` does not redeploy System / PE Global objects.
 4. The consumer script **must not** reimplement EAC database drop, EAC/platform schema apply, or GSA bootstrap, and must not keep a private copy of EAC SQL configuration or current-state seeds in `sql/seed/`. It **must** execute its own `seed/eac` with an explicit path (no sibling seed scan; no `*.merged.json`; no reliance on EAC Business Entity Types/Entities/Applications).
-5. `dev-run.ps1` must **not** invoke EAC reset, recreate databases, or re-apply seed. It launches only the consumer application (EAC stays up if already running; start EAC with EAC `dev-run` when needed for Dual-Host).
+5. `dev-run.ps1` must **not** invoke EAC reset, recreate databases, or re-apply seed. It launches only the consumer application (EAC stays up if already running; start EAC with EAC `dev-run` when needed for Dual-Host). **Process Runtime apps** must **assert ENGINE health** before launch (fail-fast; do not silently proceed).
 6. Product `docker-compose.yml` is **not** the day-to-day path for `breezeon-sql-local` — EAC owns the SQL container.
 
 ## Secrets
@@ -176,6 +203,12 @@ Every new application **must** before Platform bootstrap completion:
 4. Pass onboarding validation using **only** the documented `dev-reset` / `dev-run` process.  
 5. Demonstrate successful concurrent execution with EAC.  
 
+**Process Runtime apps additionally must:**
+
+6. Claim / respect ENGINE ports `7281`/`5226` and sibling `breezeon-system-process-engine` checkout.  
+7. Adopt the **full** ENGINE dependency model (Client + `ProcessEngine:BaseUrl` + Triple-Host + health validation + startup checks) — no subset bypass.  
+8. Demonstrate consumer `dev-run` fail-fast when ENGINE `/health` is down, and Triple-Host reset path (EAC → ENGINE healthy → consumer).  
+
 **Automated enforcement (prefer over docs-only):** STANDARDS ships [`scripts/assert-localhost-ports.ps1`](../scripts/assert-localhost-ports.ps1) — fails when a product `launchSettings.json` HTTPS/HTTP pair is missing from the registry, collides with another owner, or mismatches the registered ports. Run it in the same change set as port claims; product CI may invoke it against the product repo path.
 
 ## Maintenance standard
@@ -216,9 +249,10 @@ Product `README_AI.md` must tell agents which script to use for routine vs fresh
 
 Implemented for:
 
-- [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) — `scripts/dev-reset.ps1` + `scripts/dev-run.ps1` (EAC-consuming product; Dual-Host ports `7271`/`5216`)  
-- [`breezeon-busops-const-qcr`](https://github.com/Breeze-On/breezeon-busops-const-qcr) — Dual-Host ports `7272`/`5217`  
-- [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) — `scripts/dev-reset.ps1` (+ `-SkipLaunch`) + `scripts/dev-run.ps1` (platform reset owner; ports `7261`/`5206`)  
+- [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) — `scripts/dev-reset.ps1` + `scripts/dev-run.ps1` (Process Runtime consumer; **Triple-Host** ports `7271`/`5216` + ENGINE `7281`; full ENGINE dependency model)  
+- [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) — ENGINE host `BreezeOn.Engine` (`7281`/`5226`); `dev-run` / `dev-reset` wait on `/health`  
+- [`breezeon-busops-const-qcr`](https://github.com/Breeze-On/breezeon-busops-const-qcr) — Dual-Host ports `7272`/`5217` (Triple-Host when Process Runtime Client lands)  
+- [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) — `scripts/dev-reset.ps1` (+ `-SkipLaunch`) + `scripts/dev-run.ps1` (platform reset owner; ports `7261`/`5206`; deploys PE SQL pack; does **not** require ENGINE process)  
 - [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) — `scripts/dev-reset.ps1` + `scripts/dev-run.ps1` (Gallery; no SQL)  
 
-Future BreezeOn applications must ship **both** scripts, claim ports in the registry, and meet Dual-Host Runtime ([application-development-process.md](ai/application-development-process.md) New App Development checklist).
+Future BreezeOn applications must ship **both** scripts, claim ports in the registry, meet Dual-Host Runtime, and — when consuming Process Runtime — the **full** ENGINE dependency model ([application-development-process.md](ai/application-development-process.md) New App Development checklist).

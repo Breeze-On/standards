@@ -7,7 +7,7 @@ Current-reality description of **`breezeon-corp-fin-inv`** (UniqueCode `BREEZEON
 
 ## Role
 
-BreezeOn product host for invoice approval. Consumes `BreezeOn.UI` (AuthN, AuthZ, shell) and Process Engine (`BreezeOn.ProcessEngine`) for Process Runtime. Owns application Process **extension** `[BREEZEON-CORP-FIN-INV].[Process]`; **consumes** platform `Global.Process` / `ProcessGUID` (PE-owned). Does **not** own EAC `System` schema or the `Global` schema container.
+BreezeOn product host for invoice approval. Consumes `BreezeOn.UI` (AuthN, AuthZ, shell) and Process Runtime via **ENGINE Client** (`BreezeOn.ProcessEngine.Client` + `ProcessEngine:BaseUrl` → `BreezeOn.Engine`) — full ENGINE dependency model / Triple-Host. Owns application Process **extension** `[BREEZEON-CORP-FIN-INV].[Process]`; **consumes** platform `Global.Process` / `ProcessGUID` (PE-owned). **Reference implementation** of GenerateSequence ([generate-sequence-capability.md](../process-runtime/generate-sequence-capability.md)). Does **not** own EAC `System` schema or the `Global` schema container.
 
 ## Implemented surfaces
 
@@ -36,7 +36,7 @@ Org standard: [`docs/business-definitions.md`](../../docs/business-definitions.m
 
 ## Related
 
-- Process runtime: [`../process-runtime/README.md`](../process-runtime/README.md) · [ADR-024](../../decisions/ADR-024-platform-process-root.md) · [ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md)
+- Process runtime: [`../process-runtime/README.md`](../process-runtime/README.md) · [generate-sequence-capability.md](../process-runtime/generate-sequence-capability.md) · [ADR-024](../../decisions/ADR-024-platform-process-root.md) · [ADR-028](../../decisions/ADR-028-process-runtime-ownership-process-engine.md)
 - Process (worked example, not defaults): [`docs/ai/application-development-process.md`](../../docs/ai/application-development-process.md)
 - Illustrative Step 1 instance: [`docs/ai/examples/application-definition.inv.json`](../../docs/ai/examples/application-definition.inv.json)
 - EAC local configuration for INV: `breezeon-corp-fin-inv/seed/eac/` (imported by EAC `scripts/dev-reset.ps1`; not `breezeon-system-admin-eac/sql/seed/`) — [`docs/data-portability.md`](../../docs/data-portability.md) § Per-application `seed/eac`

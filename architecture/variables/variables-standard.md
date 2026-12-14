@@ -123,6 +123,6 @@ Some Variable **Codes** are permanent contracts consumed by platform runtime (no
 | `sequence-template` | Process Engine (Process Metadata Framework runtime) | Allocation stream key after token resolution |
 | `sequence-display` | Process Engine | Request Number display prefix after token resolution |
 
-**Missing / unset** at the Application Context → consumers treat the resolved raw string as **`""`** (no error, no platform fallback). Sequence **generation remains allowed** when either or both are missing. SSOT: [ADR-027](../../decisions/ADR-027-request-number-and-sequence-allocation.md) · [process-metadata/README.md](../process-metadata/README.md).
+**Missing / unset** at the Application Context → consumers treat the resolved raw string as **`""`** (no error, no platform fallback). Sequence **generation remains allowed** when either or both are missing. Process Engine **resolves** these Codes (`ResolveSequenceMetadata`). The application **executes** GenerateSequence; it must not read the Variables itself to invent a template. SSOT: [ADR-027](../../decisions/ADR-027-request-number-and-sequence-allocation.md) · [process-metadata/README.md](../process-metadata/README.md) · [generate-sequence-capability.md](../process-runtime/generate-sequence-capability.md).
 
 Runtime PE consumption of these Codes is **Current Implementation**. Broader multi-application Variables APIs beyond PE remain subject to the construct / Future Validation notes above.

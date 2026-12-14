@@ -5,7 +5,9 @@ Owner: Engineering
 
 Defines what constitutes a **standard Breeze On application** based on patterns already implemented in the ecosystem (primarily EAC). Shared libraries (e.g. `BreezeOn.UI`) follow related documentation and boundary rules but are not full applications.
 
-**Host classification (agents):** prefer [glossary.md](glossary.md) terms — **Product Application**, **Default-IA Product Application**, **Platform Admin Application** (EAC), **SHARED-UI Gallery Host**, **Shared Library**. Do not use ambiguous “normal application.”
+**Host classification (agents):** prefer [glossary.md](glossary.md) terms — **Product Application**, **Default-IA Product Application**, **Platform Admin Application** (EAC, ENGINE), **SHARED-UI Gallery Host**, **Shared Library**. Do not use ambiguous “normal application.”
+
+**Standards apply by default:** every hosted BreezeOn application (including platform applications such as EAC and ENGINE) complies with platform standards unless an **intentional, documented, justified, approved** exception exists. Platform-application status is not an automatic exemption. Absence of a documented exception means the standard applies.
 
 ### Product application vs customer-environment onboarding
 
@@ -20,10 +22,11 @@ The Customer Onboarding Master Flow does **not** create new BreezeOn application
 
 | Kind | Example repository | Notes |
 | --- | --- | --- |
-| Platform Admin Application (product) | [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) | EAC — Blazor Web App, SQL ownership, DEV hosting, `scripts/dev-*.ps1`; product UI Smoke Layer 1 (catalog-driven) |
+| Platform Admin Application (product) | [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) | EAC — Blazor Web App, SQL ownership, DEV hosting, `scripts/dev-*.ps1`; Product Host + UI Smoke Layer 1 (catalog-driven) |
+| Platform Admin Application (product) | [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) host `BreezeOn.Engine` | ENGINE — Process Runtime HTTP + admin UI; Product Host + UI Smoke Layer 1; **not** Default-IA; non-AE (documented). Also ships internal library + Client SDK in the same repo |
 | Product Application | QCR / INV (and future App #N) | Default-IA product hosts when they include process IA; product UI Smoke Layer 1 mandatory when the app ships UI |
 | Shared library + Gallery Host | [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) | RCL (`BreezeOn.UI`) is a Shared Library; `BreezeOn.UI.Gallery` is the **SHARED-UI Gallery Host** (no business DB; Layer 1 unauthenticated route list — not a product application) |
-| Shared library | [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | `BreezeOn.ProcessEngine` — Process Metadata Framework (runtime), sequence allocation, Request Number formatting; sibling `ProjectReference` ([ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md)); no UI Smoke Layer 1 host obligation |
+| Shared library (inside PE repo) | `BreezeOn.ProcessEngine` / `BreezeOn.ProcessEngine.Client` | Internal runtime library + consumer Client; Client has no UI host obligation; ENGINE host above **does** |
 | Org standards | [`standards`](https://github.com/Breeze-On/standards) | Not an application |
 
 ## Dedicated repository ownership
@@ -50,9 +53,9 @@ Verified at process **Platform bootstrap completion** before business feature de
 | **Page catalog / page security** | Register every authenticated route; fail closed on miss; Code-based `RequiredGroupCodes` | [page-security-standard.md](../architecture/authorization/page-security-standard.md) |
 | **Platform Identity + Security schemas** | Apply SHARED-UI definitions into the **one shared customer database** per customer-environment. **Identity remains shared. Security remains shared.** Applications must **not** create independent Identity catalogs or fork Security schemas. New customer-environment → [Master Flow](../runbooks/customer-onboarding-master-flow.md); new product app in an existing environment → consume the existing customer DB | [database.md](database.md), [ADR-010](../decisions/ADR-010-platform-identity-schema.md) |
 | **Shared catalog registration** | Every BreezeOn application is **expected to be registered** in the EAC-owned `System` application registry (`UniqueCode` = `repositoryName.ToUpperInvariant()`). **Registration / discovery / deploy-order mechanics are Future Validation** for subsequent apps | [database.md](database.md) § Shared System schema, [naming.md](naming.md), [application-definition.schema.json](ai/application-definition.schema.json) |
-| **Application Context Bootstrap** | Consume SHARED-UI `AddBreezeOnApplicationAccess(UniqueCode)` + AE helpers; define product AttributeCode page policy; do not fork EAC bootstrap SPs or bypass `IBoAuthorizationService` | [architecture/app-context/](../architecture/app-context/README.md), [ADR-022](../decisions/ADR-022-consumer-application-context-bootstrap.md) |
+| **Application Context Bootstrap** | **Default-IA / AE-consuming product apps:** SHARED-UI `AddBreezeOnApplicationAccess(UniqueCode)` + AE helpers; AttributeCode page policy; do not fork EAC bootstrap SPs or bypass `IBoAuthorizationService`. **Non-AE Platform Admin hosts (EAC, ENGINE):** Code/GSA router-time AuthZ only — AE bootstrap does **not** apply; document if ever changed | [architecture/app-context/](../architecture/app-context/README.md), [ADR-022](../decisions/ADR-022-consumer-application-context-bootstrap.md) |
 | **Session & Cache Architecture** | Respect approved ownership scopes; state ownership first; Topic 9 product EAC query-driven rule; URL/tab/F5/logout vs preferences; no new scopes/storage/time-only caches without approval | [session-and-cache/](../architecture/session-and-cache/README.md), [ADR-033](../decisions/ADR-033-session-and-cache-architecture.md) |
-| **Process Engine** (when the app creates processes / Request Numbers) | Sibling `ProjectReference` to `BreezeOn.ProcessEngine`; required Sequence\* columns; Request Number UI; do not reimplement sequence allocation or Request Number formatting | [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md), [process-engine](../architecture/process-engine/README.md), [ADR-027](../decisions/ADR-027-request-number-and-sequence-allocation.md) |
+| **Process Engine** (when the app creates processes / Request Numbers) | Sibling `ProjectReference` to `BreezeOn.ProcessEngine.Client`; required Sequence\* columns; Request Number UI; call ENGINE `ResolveSequenceMetadata` and shared `IRequestNumberFormatter` (do not reimplement either); **execute** GenerateSequence per the capability SSOT (do not invent a numbering architecture or a counter table). `CreateProcess` includes initiation history — do not also `RecordProcessHistory` on that path | [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md), [process-engine](../architecture/process-engine/README.md), [ADR-027](../decisions/ADR-027-request-number-and-sequence-allocation.md), [generate-sequence-capability.md](../architecture/process-runtime/generate-sequence-capability.md) |
 
 ### Must not own
 
@@ -187,7 +190,7 @@ When behavior, setup, schema, or architecture changes:
 | --- | --- |
 | Application repo (e.g. EAC) | That app’s UI, host wiring, business schema, local sandbox, deploy for that app |
 | `breezeon-system-shared-ui` | `BreezeOn.UI` — **UI framework** + **authentication framework** + **authorization framework** + **Identity schema definitions** + **Security schema definitions**; gallery test host; no hosted business database |
-| `breezeon-system-process-engine` | `BreezeOn.ProcessEngine` — Process Metadata Framework (runtime), sequence allocation, Request Number formatting, counter SQL definitions; not a hosted workflow product today |
+| `breezeon-system-process-engine` | ENGINE host `BreezeOn.Engine` (platform admin app); internal `BreezeOn.ProcessEngine`; consumer `BreezeOn.ProcessEngine.Client`; Process Runtime SQL definitions |
 | `standards` | How we work, what exists org-wide, ADRs |
 | `.github` profile | Vision / mission / ecosystem messaging only |
 

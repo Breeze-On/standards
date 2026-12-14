@@ -53,7 +53,7 @@ Use `BoRow` with **exactly three** field children (equal `Weight` / default **1*
 | Label | Request Number |
 | Control (initiation) | `BoTextField` with **`Disabled="true"`** (not `ReadOnly`, not `BoFieldReadOnly`) |
 | Control (Process View) | `BoFieldReadOnly` (read-only display parity with other Process View scalars) |
-| Source | Computed via Process Engine formatter from `SequenceDisplay` + `Sequence` (or `DRAFT` when sequence is null) — **never** a persisted column |
+| Source | Computed via shared `IRequestNumberFormatter` from `SequenceDisplay` + `Sequence` (or `DRAFT` when sequence is null) — **never** a persisted column. Applications must not invent an alternate formatter. |
 | Digits | Host `ProcessSequence:Digits` (default 4) — [ADR-027](../../../decisions/ADR-027-request-number-and-sequence-allocation.md) |
 | Initiation resolve (required) | Call `IProcessMetadataResolver.ResolveSequenceMetadataAsync` with a `ProcessContextSnapshot`, then bind Value via `IRequestNumberFormatter.FormatInitiationDisplay(metadata)`. **Do not** format from an unset model `SequenceDisplay` — that silently yields bare `DRAFT` and ignores configured `sequence-display`. |
 | Pending (initiation) | Until **every** bracket token in Variables `sequence-template` **and** `sequence-display` has a non-whitespace process-context value (`ResolvedProcessMetadata.AllTokensSatisfied`), leave **Value empty** (`FormatInitiationDisplay` returns `null`) and show Placeholder **`Pending below selections...`** (app resource; fr-CA localized). Do **not** show a partial/token-stripped Request Number. |
@@ -61,7 +61,7 @@ Use `BoRow` with **exactly three** field children (equal `Weight` / default **1*
 | Disabled / Required | Initiation: `Disabled=true`, `Required=false`. Process View: read-only display. |
 | Placement | **Left** of Initiator |
 
-Do not bind an editable text field to a `RequestNumber` column. Do **not** hardcode or concatenate an application prefix in product UI. SSOT: [process-metadata](../../../architecture/process-metadata/README.md) · [process-engine](../../../architecture/process-engine/README.md).
+Do not bind an editable text field to a `RequestNumber` column. Do **not** hardcode or concatenate an application prefix in product UI. SSOT: [process-metadata](../../../architecture/process-metadata/README.md) · [generate-sequence-capability.md](../../../architecture/process-runtime/generate-sequence-capability.md).
 
 ### Initiator
 
@@ -98,8 +98,8 @@ On **new process** creation:
 
 1. Populate `InitiatorUserGUID` from authenticated user context.
 2. Populate `RequestedDate` from the current local date.
-3. Obtain `ProcessGUID` from Process Engine **`CreateProcessAsync`** → `Global.Process` — applications **must not mint** GUIDs.
-4. Persist flat fields to the application’s `{UniqueCode}.Process` **extension** using that `ProcessGUID`.
+3. Obtain `ProcessGUID` from Process Engine **`CreateProcessAsync`** → `Global.Process`. Pass `UserGuid`, `StepCode`, `OptionCode`, and `Comments` so CreateProcess writes the initiation history row. Applications **must not mint** GUIDs and **must not** also call `RecordProcessHistoryAsync` on this path.
+4. Persist flat fields to the application’s `{UniqueCode}.Process` **extension** using that `ProcessGUID`. GenerateSequence, when the app runs it, updates `Sequence` on that extension ([generate-sequence-capability.md](../../../architecture/process-runtime/generate-sequence-capability.md)).
 
 Full create order, freeze, and redirect: **[process-persistence.md](process-persistence.md)** · [database.md](../../database.md) § Process table convention · [ADR-024](../../../decisions/ADR-024-platform-process-root.md) · [ADR-028](../../../decisions/ADR-028-process-runtime-ownership-process-engine.md).
 
@@ -110,7 +110,7 @@ Baseline: **no manual user editing** of Request Number, Initiator, or Requested 
 | Own in the product app | Do not |
 | --- | --- |
 | Page / section Razor composition | A SHARED-UI `BoProcessRequest` (or equivalent) package |
-| Typed edit model + save orchestration (calls PE `CreateProcessAsync` then extension insert) | Cross-app binary coupling for this section; minting `ProcessGUID`; calling runtime SPs directly |
+| Typed edit model + save orchestration (calls PE `CreateProcessAsync` — includes initiation history — then extension insert and application GenerateSequence) | Cross-app binary coupling for this section; minting `ProcessGUID`; calling runtime SPs directly; a second history write on CreateProcess; a private numbering design or counter table; reimplementing `ResolveSequenceMetadata` or `IRequestNumberFormatter` |
 | Product `sql/current_model` `{UniqueCode}.Process` extension | Placing process instance rows in EAC Process Framework metadata tables; owning `Global.Process` |
 
 EAC Process Framework remains **definition metadata** only. Runtime platform root is `Global.Process` (Process Engine); application business fields are `{UniqueCode}.Process`.
