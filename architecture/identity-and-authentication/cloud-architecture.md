@@ -5,6 +5,8 @@ Owner: Architecture
 
 ## Customer environments
 
+This section is the **Entra / App Registration / shared customer database** binding for end-user authentication. Full Azure estate cardinality (subscription, resource group, App Service Plan, Key Vault, SQL Server, SQL Database, App Registration; Applications 1..N): [ADR-035](../../decisions/ADR-035-customer-environment-architecture.md) · [`breezeon-system-infrastructure` customer-environment](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/customer-environment.md).
+
 Approved hosting and identity binding:
 
 - **One App Registration per customer-environment**, named `{Customer}-{ENV}` (e.g. `CustomerA-DEV`). Product tokens do **not** appear in the registration name.

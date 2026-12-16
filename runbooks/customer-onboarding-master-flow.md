@@ -11,7 +11,8 @@ This is the **first-class end-to-end operational SSOT** for customer onboarding 
 | --- | --- |
 | Auth Workflows A–F | [customer-onboarding-authentication.md](customer-onboarding-authentication.md) |
 | AuthZ Workflow G | [customer-onboarding-authorization.md](customer-onboarding-authorization.md) |
-| Hosted deploy / MI | [hosted-deployment.md](../docs/hosted-deployment.md) |
+| Hosted deploy procedure / MI grant steps | [hosted-deployment.md](../docs/hosted-deployment.md) |
+| Azure estate / provision / deploy architecture | [`breezeon-system-infrastructure` README_AI](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) · [ADR-035](../decisions/ADR-035-customer-environment-architecture.md) |
 | Policy / ADRs | [Identity & Authentication](../architecture/identity-and-authentication/README.md), [Authorization](../architecture/authorization/README.md) |
 
 Do **not** treat this document as a second SSOT for architecture or ADRs. When the sequence or checkpoints change, update this file **and** the affected slice docs / DoD in the same change set.
@@ -102,7 +103,7 @@ Do **not** treat this document as a second SSOT for architecture or ADRs. When t
 | **Purpose** | Runnable product hosts and platform Identity + Security schema in the customer database |
 | **Responsible actor** | BreezeOn Admin / Product Deployer |
 | **Preconditions** | Checkpoint 0 complete |
-| **Actions** | Provision or confirm App Service(s) and SQL catalog; grant App Service Managed Identity to SQL ([templates/azure-sql/](../templates/azure-sql/)); apply platform schemas — **empty/new catalog:** SHARED-UI Identity + Security (+ platform `dbo.BreezeOnSchemaVersions`) `current_model` bootstrap; **populated catalog:** SHARED-UI **`migration_scripts/` only** (never DROP+CREATE re-apply `current_model` on a populated DB). Apply EAC `System` schema via the same bootstrap-vs-migration split (allowlisted `current_model` for empty/reset; EAC `migration_scripts/` for populated — [database.md](../docs/database.md) § EAC Framework Synchronization). Deploy products per [hosted-deployment.md](../docs/hosted-deployment.md). This step does **not** create the customer’s Entra tenant. Detail: [database.md](../docs/database.md) § Platform schema evolution. |
+| **Actions** | Azure estate / provision architecture: [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/customer-environment.md) · [ADR-035](../decisions/ADR-035-customer-environment-architecture.md). Provision or confirm App Service(s) and SQL catalog; grant App Service Managed Identity to SQL ([templates/azure-sql/](../templates/azure-sql/)); apply platform schemas — **empty/new catalog:** SHARED-UI Identity + Security (+ platform `dbo.BreezeOnSchemaVersions`) `current_model` bootstrap; **populated catalog:** SHARED-UI **`migration_scripts/` only** (never DROP+CREATE re-apply `current_model` on a populated DB). Apply EAC `System` schema via the same bootstrap-vs-migration split (allowlisted `current_model` for empty/reset; EAC `migration_scripts/` for populated — [database.md](../docs/database.md) § EAC Framework Synchronization). Deploy products per current procedure [hosted-deployment.md](../docs/hosted-deployment.md). This step does **not** create the customer’s Entra tenant. Detail: [database.md](../docs/database.md) § Platform schema evolution. |
 | **Expected outcome** | HTTPS product hosts respond; `Identity.*` and `Security.*` present at required version; hosts may still lack final `AUTHENTICATION__*` until Step 4 |
 | **Failure scenarios and recovery** | MI / SQL connection failures → fix grant and connection string before Step 2. Missing/outdated Identity/Security → apply the correct **migration** (or bootstrap only if the catalog is still empty); do **not** DROP+CREATE platform `current_model` on populated DBs; do not start Entra cutover |
 | **Checkpoint** | **Checkpoint 1** |
@@ -157,7 +158,7 @@ Do **not** treat this document as a second SSOT for architecture or ADRs. When t
 
 ### Secret handling (current architecture)
 
-Aligned with [configuration-standard.md](../architecture/identity-and-authentication/configuration-standard.md). Do **not** require Azure Key Vault or certificate credentials for this flow (those remain **planned / not shipped**).
+Aligned with [configuration-standard.md](../architecture/identity-and-authentication/configuration-standard.md). Customer-environment includes a Key Vault resource ([ADR-035](../decisions/ADR-035-customer-environment-architecture.md)); **what secrets belong in Key Vault is not decided** (infra Architecture Maturity). Do **not** require Key Vault or certificate credentials for this flow today.
 
 | Topic | Practice |
 | --- | --- |

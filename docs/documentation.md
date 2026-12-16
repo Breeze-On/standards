@@ -207,11 +207,11 @@ This guidance is **advisory and pragmatic**. It does **not** create mandatory re
 | `docs/deviations/` | Approved exceptions to standards (first-class); index: [`deviations/README.md`](deviations/README.md) |
 | `docs/local-development-scripts.md` | Org Local Development Script Standard (`dev-reset.ps1` + `dev-run.ps1`) + Dual-Host Runtime + localhost port registry |
 | `docs/data-portability.md` | File-format standard for JSON import/export (Applications JSON today) |
-| `docs/hosted-deployment.md` | Canonical hosted deploy standard (App Service B1 + Always On DEV baseline, publish profile, GitHub Environments) |
+| `docs/hosted-deployment.md` | Current hosted deploy **procedure** (App Service B1 + Always On DEV baseline, publish profile, GitHub Environments). Azure deploy/provision/infra-identity **architecture**: [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) |
 | `docs/ui/` | Hierarchical UI standards (entry: [`ui/overview.md`](ui/overview.md); page checklist: [`ui/page-development.md`](ui/page-development.md); Example Governance: [`ui/example-governance.md`](ui/example-governance.md)); folders: `foundations/`, `shell/`, `layout/`, `controls/`, `patterns/` |
 | `docs/plans/` | Plan lifecycle only (`in-progress/`, `implemented/`); see [plans/README.md](plans/README.md) |
 | `docs/troubleshooting/` | Symptom / root-cause diagnostic knowledge base; index: [`troubleshooting/README.md`](troubleshooting/README.md) — templates, symptoms, evidence-qualified root causes; Known But Undiagnosed Branches may appear on symptoms until evidence-first |}}
-| `runbooks/` | Operational procedures; index: [`../runbooks/README.md`](../runbooks/README.md) — includes Customer Onboarding Master Flow and slice procedures; deploy **standard** lives in `hosted-deployment.md` |
+| `runbooks/` | Operational procedures; index: [`../runbooks/README.md`](../runbooks/README.md) — includes Customer Onboarding Master Flow and slice procedures; current deploy **procedure** lives in `hosted-deployment.md`; deploy **architecture** lives in `breezeon-system-infrastructure` |
 | `architecture/` | Descriptions of systems that exist now (what exists); landscape map: [`../architecture/landscape.md`](../architecture/landscape.md) |
 | `architecture/applications/` | Application references (mature consumers; not pattern SSOT); not platform definitions — index: [`../architecture/applications/README.md`](../architecture/applications/README.md) |
 | `decisions/` | Architecture Decision Records (why decisions were made); index with Category / Impact Area: [`../decisions/README.md`](../decisions/README.md) |
@@ -252,7 +252,7 @@ Entry point only (`Classification: ENT`). Allow-list:
 - Stack (bullets)
 - Repository layout (short)
 - How to run locally (`dev-reset.ps1` / `dev-run.ps1` + Dual-Host URLs for EAC + product + shared `BreezeOnLocal` — [`local-database.md`](local-database.md) / [`local-development-scripts.md`](local-development-scripts.md) § Dual-Host Runtime)
-- Deploy metadata (names/URLs + link to [`hosted-deployment.md`](hosted-deployment.md))
+- Deploy metadata (names/URLs + link to [`hosted-deployment.md`](hosted-deployment.md) for procedure and [`breezeon-system-infrastructure` README_AI](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) for architecture)
 - Related docs (links)
 
 Do **not** include: long UI inventories, auth essays, seed policy restatements, public component API tables, route encyclopedias, roadmaps, or speculative architecture.
@@ -360,7 +360,8 @@ Use this as a lightweight reminder (not a review program). Map the change to the
 | New BreezeOn application | [`application-bootstrap-checklist.md`](application-bootstrap-checklist.md) + [`application-development-process.md`](ai/application-development-process.md) Steps 1–6 + [`application-definition.schema.json`](ai/application-definition.schema.json) (Step 1) + [`BREEZEON-AI-APPLICATION-ADOPTION.md`](ai/BREEZEON-AI-APPLICATION-ADOPTION.md) pattern + landscape/applications + thin ENT trio (`README` / `README_AI` / `AGENTS`) |
 | Step 1 inputs / defaults / omission | **[`application-definition.schema.json`](ai/application-definition.schema.json) first**, then sync explanatory tables in [`application-development-process.md`](ai/application-development-process.md) — same change set; schema wins on conflict; markdown must not invent inputs/defaults/behaviors absent from the schema |
 | Mandatory new-app platform / onboarding requirement | Owning AA (typically [`application-model.md`](application-model.md) § Must consume and/or [`page-development.md`](ui/page-development.md) § Product Host Contract) **and** [`application-development-process.md`](ai/application-development-process.md) § **Platform bootstrap completion** **and** evaluate / update [`application-bootstrap-checklist.md`](application-bootstrap-checklist.md) in the same change set — Future Validation stays out of the gate until promoted |
-| New deployment requirement | [`hosted-deployment.md`](hosted-deployment.md) and/or owning runbook |
+| New deployment **procedure** requirement | [`hosted-deployment.md`](hosted-deployment.md) and/or owning runbook |
+| New Azure deploy / provision / infrastructure-identity **architecture** | [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) (then update procedure docs if current procedure changes) |
 | EAC / platform framework SQL object | [`database.md`](database.md) § EAC Framework Synchronization + EAC allowlist / manifest / `docs/db-model.md` (+ app-context / ADR-022 when bootstrap contract changes) |
 | New dependency / vulnerability policy | [`security-governance.md`](security-governance.md) (+ Dependabot template under `templates/` if needed) |
 | New / moved / deleted catalog-eligible doc | Banner Domain+Capability + regenerate [`ai/ai-catalog.json`](ai/ai-catalog.json) |

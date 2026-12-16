@@ -16,6 +16,8 @@ Temporary implementation plan for lean bootstrap of `Breeze-On/breezeon-system-i
 
 See Cursor plan `infra_repo_bootstrap` and the infra repo [`README_AI.md`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md).
 
-## Phase 2 (deferred)
+## Phase 2
 
-Ownership review, contradiction review, relocation decisions, and cleanup of existing STANDARDS / EAC / SHARED-UI infrastructure-related content.
+Findings (approved): [`infrastructure-documentation-contradictions-review.md`](infrastructure-documentation-contradictions-review.md).
+
+Remediation plan: [`infrastructure-documentation-remediation.md`](infrastructure-documentation-remediation.md).

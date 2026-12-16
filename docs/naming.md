@@ -142,9 +142,11 @@ Azure **resource name** environment tokens are always lowercase **`dev`**, **`ua
 | Labels / GitHub Environments | `DEV` | `UAT` | `PRD` | `DV`, `PP`, `PR` |
 | Azure name suffix / token | `dev` | `uat` | `prd` | `dv`, `pp`, `pr` |
 
-Examples (pattern): App Service `breezeon-system-admin-eac-dev`; resource group `RG-BREEZEON-DEV`; SQL server hostname token `…-dev…`. New or recreated resources must follow this table. Do not introduce `…-dv` (or other legacy short forms) on new resources.
+**Environment Label tokens** for Azure names must use lowercase **`dev`**, **`uat`**, **`prd`** (never `dv` / `pp` / `pr`) when a generated name includes an environment token.
 
-**Legacy physical names** that predate this rule (for example database `BreezeOnDV`) may remain until deliberately renamed; document them as current reality in architecture / product metadata, but do not copy the legacy token into new names.
+**Current inventory examples** (not a generative Azure naming standard): App Service `breezeon-system-admin-eac-dev`; resource group `RG-BREEZEON-DEV`; SQL hostname tokens using `…-dev…`. Concrete Azure resource naming conventions remain **open** and are owned by [`breezeon-system-infrastructure` naming architecture](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/naming.md) — do not invent patterns here.
+
+**Legacy physical names** that predate label-token rules (for example database `BreezeOnDV`) may remain until deliberately renamed; document them as current reality in architecture / product metadata, but do not copy the legacy token into new names.
 
 Local sandbox database names stay `{Logical}Local` (for example `BreezeOnLocal`) — not an Azure hosted suffix.
 

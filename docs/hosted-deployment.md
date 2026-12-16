@@ -3,19 +3,19 @@
 
 Owner: Engineering
 
-**Ownership pointer:** Azure deployment / infrastructure architecture SSOT is [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) ([README_AI.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md)). This document remains the current-reality hosted deploy procedure until Phase 2 relocation.
+**Ownership pointer:** Azure deployment / provisioning / infrastructure-identity **architecture** SSOT is [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) ([README_AI.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md)). This document is the **current-reality hosted deploy procedure** (publish-profile path in use today)—not the living Azure architecture SSOT.
 
-Canonical Breeze On standard for **hosted application deployment**. Product repositories must not become the source of truth for deployment procedures. Deployment standards are maintained centrally within STANDARDS and referenced by applications.
+Canonical Breeze On **procedure** for **hosted application deployment as implemented today**. Product repositories must not become the source of truth for deployment procedures; they keep product-specific metadata and link here for procedure and to infrastructure for architecture.
 
-Current Reality Only: documents the **approved implementation in use today**. Future mechanisms (OIDC federated credentials, deployment slots, containers, Front Door, etc.) are absorbed here first — see [Governance](#governance).
+Current Reality Only: documents the **approved implementation in use today** (publish profile). Target deploy identity (GitHub OIDC / Workload Identity Federation) is architecture owned by `breezeon-system-infrastructure`; this file updates when the **current procedure** changes—see [Governance](#governance).
 
 ---
 
 ## Purpose
 
-- Give humans and AI agents **one** authoritative place for hosted deploy conventions.
-- Separate **org procedure** (this document) from **product metadata** (App Service name, resource group, workflow path, app-specific checkout notes).
-- Keep deploy docs scalable as more Breeze On applications are added.
+- Give humans and AI agents **one** authoritative place for **current** hosted deploy procedure.
+- Separate **org procedure** (this document) from **architecture** (infrastructure repo) and from **product metadata** (App Service name, resource group, workflow path, app-specific checkout notes).
+- Keep deploy procedure docs scalable as more Breeze On applications are added.
 
 ---
 
@@ -43,11 +43,12 @@ Current Reality Only: documents the **approved implementation in use today**. Fu
 
 ## Hosted Deployment Principles
 
-1. **STANDARDS owns deployment standards** — procedures, secret names, workflow conventions, App Service stack rules.
-2. **Product repositories own only product-specific deployment metadata** — physical App Service name, resource group, public URL, which workflow file publishes which project, sibling-checkout needs.
-3. **Do not duplicate procedures** across product READMEs, README_AI, or AGENTS.
-4. **Mechanism changes land here first** — OIDC, slots, containers, Front Door, secret rotation models, etc. must update this document before adoption elsewhere.
-5. **AI discovery is centralized** — agents follow [README_AI.md](../README_AI.md) and this file; they do not invent alternate deploy recipes from product repos.
+1. **`breezeon-system-infrastructure` owns living Azure deploy / provision / infrastructure-identity architecture** — including the target GitHub OIDC / WIF model. See that repo’s [`README_AI.md`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md).
+2. **This STANDARDS document owns the current hosted deploy procedure** — publish-profile path, secret names used today, workflow naming/triggers in use, App Service stack rules for the implemented baseline.
+3. **Product repositories own only product-specific deployment metadata** — physical App Service name, resource group, public URL, which workflow file publishes which project, sibling-checkout needs.
+4. **Do not duplicate procedures** across product READMEs, README_AI, or AGENTS.
+5. **Architecture vs procedure** — target mechanism changes (OIDC/WIF, containers, slots, Front Door as architecture) land in `breezeon-system-infrastructure` first. Update **this** document when the **current procedure** actually changes.
+6. **AI discovery** — architecture via infrastructure [`README_AI.md`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md); current procedure via STANDARDS [README_AI.md](../README_AI.md) and this file. Do not invent alternate deploy recipes from product repos.
 
 ---
 
@@ -58,7 +59,7 @@ Three layers — do **not** conflate ([environments.md](environments.md), [gloss
 | Layer | Role in deploy |
 | --- | --- |
 | **Environment Label** | Lifecycle stage: **`DEV`**, **`UAT`**, **`PRD`** (seed exclusion, Azure tokens) |
-| **Customer-Environment** | Isolation unit `{Customer}-{ENV}` (App Registration + customer DB + product hosts) |
+| **Customer-Environment** | Isolation unit `{Customer}-{ENV}` — Azure estate SSOT: [ADR-035](../decisions/ADR-035-customer-environment-architecture.md) · [infra customer-environment](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/customer-environment.md) |
 | **GitHub Environment** | Product-repo deploy binding / secrets: exact names **`DEV`**, **`UAT`**, **`PRD`** |
 
 Today’s physical DEV inventory is **both** the internal BreezeOn-operated shared DEV **and** the first implemented customer-environment — see [environments.md](environments.md) § Current DEV inventory. Do not invent multi-customer Azure inventories here.
@@ -177,7 +178,7 @@ Product workflows may include app-specific steps (e.g. checkout a sibling Shared
 
 ## Manual Deployment Procedure
 
-Schema evolution is a **mandatory** part of hosted deployment for **data-owning** apps. This document is the deployment SSOT — do not treat migrations as an optional side runbook disconnected from publish.
+Schema evolution is a **mandatory** part of hosted deployment for **data-owning** apps. This document is the current deploy **procedure** SSOT for that gate — do not treat migrations as an optional side runbook disconnected from publish.
 
 ### Rules (populated hosted databases)
 
@@ -242,25 +243,28 @@ Product repositories **must not**:
 
 ## Governance
 
-Changes to any of the following **must be reflected in this document first**, in the same change set as adoption elsewhere:
+**Architecture** (Azure estate, provision, deploy identity target including OIDC/WIF, infrastructure identity) must be documented in [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) **before** being referenced as org architecture elsewhere.
 
-- Deployment mechanism (publish profile → OIDC, containers, slots, Front Door, etc.)
-- Secret conventions or credential storage
-- Workflow naming, triggers, or required Actions
-- Environment naming (`DEV` / `UAT` / `PRD`)
-- Authentication strategies for deploy (SCM Basic auth, federated identity, etc.)
-- Publishing strategies (zip deploy, container image, static artifacts, etc.)
+Changes to the **current procedure** documented here **must be reflected in this document** in the same change set as adoption in product workflows/metadata:
 
-Do not update only a product README or a one-off workflow comment and leave this standard stale. Index links in [README.md](../README.md) and [README_AI.md](../README_AI.md) stay in the same change set when this file is added, renamed, or removed.
+- Publish-profile / zip-deploy steps and SCM Basic auth requirements **as used today**
+- Secret **names** and GitHub Environment binding used by the current procedure
+- Workflow naming, triggers, or required Actions **for the current path**
+- Environment naming (`DEV` / `UAT` / `PRD`) for GitHub deploy binding
+- App Service stack / Always On baseline for the implemented procedure
+
+Do not update only a product README or a one-off workflow comment and leave this procedure stale. Index links in [README.md](../README.md) and [README_AI.md](../README_AI.md) stay in the same change set when this file is added, renamed, or removed.
+
+**Secret storage (current):** hosted `AUTHENTICATION__CLIENTSECRET` remains in App Service application settings. Customer-environment includes a Key Vault resource ([ADR-035](../decisions/ADR-035-customer-environment-architecture.md)); what secrets belong in Key Vault is **not** decided yet (infra Architecture Maturity: Key Vault Secret Classification).
 
 ---
 
 ## Future Evolution / Notes
 
-- **Not current reality:** OIDC / federated credentials to Azure, deployment slots, container-based App Service, Front Door, auto-deploy on push. When adopted, update this file and then product workflows/metadata.
+- **Not current reality:** OIDC / federated credentials to Azure, deployment slots, container-based App Service, Front Door, auto-deploy on push. Target deploy-identity architecture: infrastructure repo. When the **implemented procedure** changes, update this file and then product workflows/metadata.
 - **UAT / PRD:** Same conventions (`deploy-uat.yml` / `deploy-prd.yml`, Environments `UAT` / `PRD`, same secret name per Environment) when those hosts exist.
-- **Publish credential scaling (Future Validation):** today’s model is one `AZURE_WEBAPP_PUBLISH_PROFILE` per GitHub Environment bound to a single hard-coded App Service per product repo. Do **not** choose OIDC vs parameterized secrets vs Environment naming changes until **customer-environment #2** exists **or** a **second App Service target** is required under the same Environment Label. Trigger an ADR / this-document update at that time.
-- Operational incident runbooks may appear under [`runbooks/`](../runbooks/README.md); they link here for the deploy standard rather than forking procedure.
+- **Publish credential scaling (Future Validation):** today’s model is one `AZURE_WEBAPP_PUBLISH_PROFILE` per GitHub Environment bound to a single hard-coded App Service per product repo. Do **not** choose OIDC vs parameterized secrets vs Environment naming changes until **customer-environment #2** exists **or** a **second App Service target** is required under the same Environment Label. Trigger infrastructure architecture + ADR / this-document (procedure) updates at that time.
+- Operational incident runbooks may appear under [`runbooks/`](../runbooks/README.md); they link here for the deploy procedure rather than forking it.
 
 ### Deployment strategy
 

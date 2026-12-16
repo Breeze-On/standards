@@ -259,7 +259,7 @@ Related:
 
 ## Customer-Environment
 
-SaaS isolation unit for a customer at a given Environment Label: **one** App Registration (`{Customer}-{ENV}`), **one** shared customer database, and **N** product App Services. Distinct from the Environment Label and from the [GitHub Environment](#github-environment) deploy binding. Topology: [cloud-architecture.md](../architecture/identity-and-authentication/cloud-architecture.md), [ADR-011](../decisions/ADR-011-app-registration-per-customer-environment.md). Azure resource-model SSOT: [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) ([ADR-035](../decisions/ADR-035-customer-environment-architecture.md)).
+SaaS isolation unit for a customer at a given Environment Label. Auth/DB binding (Identity architecture): **one** App Registration (`{Customer}-{ENV}`), **one** shared customer database, and **N** product App Services — [cloud-architecture.md](../architecture/identity-and-authentication/cloud-architecture.md), [ADR-011](../decisions/ADR-011-app-registration-per-customer-environment.md). Full Azure estate cardinality (one subscription, resource group, App Service Plan, Key Vault, SQL Server, SQL Database, App Registration; Applications are the only 1..N): [ADR-035](../decisions/ADR-035-customer-environment-architecture.md) · Azure resource-model SSOT [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/customer-environment.md). Distinct from the Environment Label and from the [GitHub Environment](#github-environment) deploy binding.
 
 Related:
 - [environments.md](environments.md)

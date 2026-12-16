@@ -12,7 +12,7 @@ Architecture and policy remain in the linked standards and ADRs — do not treat
 **Out of scope**
 
 - Local developer setup with `BreezeOn-LOCAL` → [local-development-standard.md](../architecture/identity-and-authentication/local-development-standard.md)
-- Azure SQL Managed Identity / App Service deploy mechanics → [hosted-deployment.md](../docs/hosted-deployment.md)
+- Azure SQL Managed Identity / App Service deploy **procedure** → [hosted-deployment.md](../docs/hosted-deployment.md); deploy / infrastructure-identity **architecture** → [`breezeon-system-infrastructure` README_AI](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md)
 - Authorization bootstrap (Workflow G) → [customer-onboarding-authorization.md](customer-onboarding-authorization.md) (Master Flow Step 7)
 - Manual `Identity.Tenants` insert as normal onboarding (login discovery only; exceptional troubleshooting is Master Flow Recovery appendix)
 

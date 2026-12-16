@@ -116,7 +116,7 @@ Hosted **DEV** infrastructure documented today (GitHub Environment name: **`DEV`
 | EAC App Service | `breezeon-system-admin-eac-dev` (Basic B1, Always On) |
 | INV App Service | `breezeon-corp-fin-inv-dev` (Basic B1, Always On) |
 | Gallery App Service | `breezeon-system-shared-ui-dev` (Basic B1, Always On) |
-| App Service plan (EAC) | `asp-breezeon-dev` (Basic B1) |
+| App Service plan (shared DEV customer-environment) | `asp-breezeon-dev` (Basic B1) — current inventory; one plan per CE per [ADR-035](../decisions/ADR-035-customer-environment-architecture.md) |
 | Azure SQL server | `sql-breezeon-dev.database.windows.net` |
 | Azure SQL database (shared DEV catalog) | `BreezeOnDV` |
 | EAC / INV App DB auth | System-assigned Managed Identity |

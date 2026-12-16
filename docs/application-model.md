@@ -66,7 +66,7 @@ Verified at process **Platform bootstrap completion** before business feature de
 | Parallel AuthZ evaluators for page/Code checks | Do not invent product-local replacements for `IBoAuthorizationService` page evaluation |
 | Duplicate Identity / Security / application-catalog tables | One customer DB per customer-environment; no forked `Identity` / `Security` / application registry |
 | GenerateSequence algorithm, formatter, or metadata resolution | Do not reimplement GenerateSequence, `IRequestNumberFormatter`, or `ResolveSequenceMetadata`. Do not fork `IProcessSequenceService`. When Request Numbers are in scope, consume Client **and** library. Consumer owns when, whether, and triggers only — [generate-sequence.md](../architecture/process-runtime/contracts/generate-sequence.md) · [ownership-matrix.md](../architecture/process-runtime/ownership-matrix.md) |
-| Org-wide deploy procedures | Product repos hold metadata only; procedures live in [hosted-deployment.md](hosted-deployment.md) |
+| Org-wide deploy procedures / architecture | Product repos hold metadata only; current procedure: [hosted-deployment.md](hosted-deployment.md); architecture: [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) |
 
 ### Application-owned responsibilities
 
@@ -136,9 +136,9 @@ For the Shared UI gallery: same script names; no database — scripts build and 
 
 ## Deployment expectations
 
-Org deploy standard (procedures, secrets, workflow conventions, App Service stack): **[hosted-deployment.md](hosted-deployment.md)**.
+Org deploy **procedure** (secrets names in use, workflow conventions, App Service stack baseline): **[hosted-deployment.md](hosted-deployment.md)**. Org deploy / provision / infrastructure-identity **architecture**: [`breezeon-system-infrastructure` README_AI](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md).
 
-Product repositories must **not** become the source of truth for deployment procedures. They document only product-specific metadata (App Service name, resource group, URL, workflow path, sibling-checkout notes) and link to that standard.
+Product repositories must **not** become the source of truth for deployment procedures or Azure architecture. They document only product-specific metadata (App Service name, resource group, URL, workflow path, sibling-checkout notes) and link to those SSOTs.
 
 As implemented today:
 
