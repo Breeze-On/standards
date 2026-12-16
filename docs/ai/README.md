@@ -55,6 +55,7 @@ Schema: [`ai-catalog.schema.json`](ai-catalog.schema.json). Taxonomy + banner ru
 | UI page checklist | [`docs/ui/page-development.md`](../ui/page-development.md) |
 | Gallery vs STANDARDS authority | [`docs/ui/example-governance.md`](../ui/example-governance.md) — STANDARDS win; Gallery illustrative only |
 | Why a decision exists | [`decisions/README.md`](../../decisions/README.md) |
+| Azure infrastructure / deployment / infrastructure identity / automation architecture | [`breezeon-system-infrastructure` README_AI](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) · [ADR-035](../../decisions/ADR-035-customer-environment-architecture.md) |
 
 Product repos stay thin: their `README_AI.md` / `AGENTS.md` should **link here first**, then add repo-local facts only.
 

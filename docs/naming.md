@@ -48,6 +48,7 @@ Examples of valid names **without** a `breezeon-` prefix: `standards`, and GitHu
 | `breezeon-system-admin-eac` | Application | EAC (`BreezeOn.Eac`) |
 | `breezeon-system-shared-ui` | Shared library | `BreezeOn.UI` |
 | `breezeon-system-process-engine` | Platform application + libraries | Host `BreezeOn.Engine`; internal `BreezeOn.ProcessEngine`; consumer SDK `BreezeOn.ProcessEngine.Client` |
+| `breezeon-system-infrastructure` | Platform | Azure infrastructure, deployment, infrastructure identity, and infrastructure automation architecture SSOT |
 | `breezeon-corp-fin-inv` | Application | INV (`BreezeOn.CorpFinInv`) — already matches the format |
 
 Do not invent repositories using SCREAMING_CASE, PascalCase, underscores, or mixed case.

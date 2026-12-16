@@ -3,6 +3,8 @@
 
 Owner: Engineering
 
+**Ownership pointer:** Azure deployment / infrastructure architecture SSOT is [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) ([README_AI.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md)). This document remains the current-reality hosted deploy procedure until Phase 2 relocation.
+
 Canonical Breeze On standard for **hosted application deployment**. Product repositories must not become the source of truth for deployment procedures. Deployment standards are maintained centrally within STANDARDS and referenced by applications.
 
 Current Reality Only: documents the **approved implementation in use today**. Future mechanisms (OIDC federated credentials, deployment slots, containers, Front Door, etc.) are absorbed here first — see [Governance](#governance).

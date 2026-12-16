@@ -13,6 +13,7 @@ Current reality only — do not place planned or speculative designs here. How w
 | --- | --- |
 | [Landscape](landscape.md) | Ecosystem map: repos, UI dependency position, Azure hosting, SQL relationships, boundaries |
 | [Ecosystem](ecosystem.md) | Org identity and existing repositories |
+| [breezeon-system-infrastructure](https://github.com/Breeze-On/breezeon-system-infrastructure) (external SSOT) | Azure infrastructure, deployment, infrastructure identity, and infrastructure automation architecture — start at that repo’s [`README_AI.md`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md); CE decision: [ADR-035](../decisions/ADR-035-customer-environment-architecture.md) |
 | [EAC](applications/eac.md) | Enterprise Administration Center (current) |
 | [Data Entities](data-entities/README.md) | Configurable master / reference data framework owned by EAC ([ADR-016](../decisions/ADR-016-data-entity-ownership.md)) |
 | [Process Framework](process-framework/README.md) | Roles / Steps / Options configuration metadata (mental model, `va` happy path, AI authoring/analysis) owned by EAC ([ADR-019](../decisions/ADR-019-process-framework-metadata.md) · [ai-analysis-contract.md](process-framework/ai-analysis-contract.md)) |

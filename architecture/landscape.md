@@ -37,6 +37,7 @@ Current-reality only. For org identity and the repository table, see [ecosystem.
 | [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) | Application | INV (Invoice Approval Request) thin product host — AuthN/AuthZ + IA shell pages; UniqueCode `BREEZEON-CORP-FIN-INV` |
 | [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) | Shared library (mandatory for apps) | `BreezeOn.UI`: UI framework (`Bo*` / shell) + authentication framework + authorization framework + Identity schema definitions + Security schema definitions + local component gallery |
 | [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | Shared library | `BreezeOn.ProcessEngine`: entire `Global` schema (including `P_GET_ProcessTable`), token/context, Process Metadata resolution, Request Number formatter semantics, CreateProcess (includes initiation history), shared GenerateSequence implementation. Consumer owns GenerateSequence when/whether/triggers only — no sequence counter under `Global` |
+| [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) | Platform architecture | Authoritative owner for Azure infrastructure architecture, deployment architecture, infrastructure identity architecture, and infrastructure automation architecture ([README_AI.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md); [ADR-035](../decisions/ADR-035-customer-environment-architecture.md)) |
 
 **Boundary rules in force today**
 
@@ -54,7 +55,9 @@ Current-reality only. For org identity and the repository table, see [ecosystem.
       +---- link / follow ----  breezeon-system-shared-ui
       |                                    |
       +---- link / follow ----  breezeon-system-process-engine
-                                    |
+      |
+      +---- link / follow ----  breezeon-system-infrastructure
+                                    |  (Azure infra / deploy / infra identity / automation SSOT)
                                     +-- ProjectReference → BreezeOn.ProcessEngine (product apps)
 ```
 

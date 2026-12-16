@@ -30,6 +30,7 @@ Multi-repo: one repository per application or shared concern. Unrelated products
 | [`Breeze-On/breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) | EAC — administration application (DEV hosted on Azure App Service + Azure SQL) |
 | [`Breeze-On/breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) | Shared UI library (`BreezeOn.UI`): UI + auth + authorization frameworks; Identity/Security SQL definitions; local component gallery — **mandatory** for BreezeOn applications |
 | [`Breeze-On/breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | Process Engine shared library (`BreezeOn.ProcessEngine`) |
+| [`Breeze-On/breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) | Azure infrastructure, deployment, infrastructure identity, and infrastructure automation architecture SSOT |
 | [`Breeze-On/breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) | INV — Invoice Approval Request product host |
 
 Repository naming (lowercase kebab-case): [naming.md](../docs/naming.md) § Repositories.

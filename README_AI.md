@@ -32,6 +32,10 @@ Owns org-wide standards, platform architecture, ADRs, runbooks, deviations, and 
 | Process runtime (`Global.Process` / `ProcessHistory`, two-tier; PE-owned) | [`architecture/process-runtime/README.md`](architecture/process-runtime/README.md) · [ADR-024](decisions/ADR-024-platform-process-root.md) · [ADR-025](decisions/ADR-025-process-history.md) · [ADR-028](decisions/ADR-028-process-runtime-ownership-process-engine.md) · [`docs/database.md`](docs/database.md) § Process table convention |
 | Database / seed | [`docs/database.md`](docs/database.md) · [`local-database.md`](docs/local-database.md) |
 | Identity / auth | [`architecture/identity-and-authentication/`](architecture/identity-and-authentication/README.md) |
+| Azure infrastructure architecture | [`breezeon-system-infrastructure` README_AI](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) · [ADR-035](decisions/ADR-035-customer-environment-architecture.md) |
+| Deployment architecture (Azure / provisioning / infra automation) | [`breezeon-system-infrastructure` README_AI](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) |
+| Infrastructure identity architecture (MI, deploy identity, OIDC/WIF, Azure RBAC) | [`breezeon-system-infrastructure` README_AI](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) |
+| Infrastructure automation architecture | [`breezeon-system-infrastructure` README_AI](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) |
 | Session & Cache (runtime state ownership, scopes, startup, browser/F5/logout, cache governance) | [`architecture/session-and-cache/`](architecture/session-and-cache/README.md) · [ADR-033](decisions/ADR-033-session-and-cache-architecture.md) |
 | Authorization | [`architecture/authorization/`](architecture/authorization/README.md) |
 | EAC (application reference) | [`architecture/applications/`](architecture/applications/README.md) |
