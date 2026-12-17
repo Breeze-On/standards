@@ -10,6 +10,7 @@ Copy-paste starters for Breeze-On product and platform repositories. **Organizat
 | [`breezeon-ai-agent-boundaries.mdc`](breezeon-ai-agent-boundaries.mdc) | Deny-by-default AI operational boundaries |
 | [`breezeon-planning-agent.mdc`](breezeon-planning-agent.mdc) | Lightweight bootstrap → Planning Agent SSOT |
 | [`breezeon-development-agent.mdc`](breezeon-development-agent.mdc) | Lightweight bootstrap → Development Agent SSOT |
+| [`breezeon-infrastructure-contracts.mdc`](breezeon-infrastructure-contracts.mdc) | Azure naming / infra identity → infra README_AI + shared `tools/naming` |
 
 ## Install (required order)
 

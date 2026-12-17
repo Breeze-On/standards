@@ -144,7 +144,7 @@ Azure **resource name** environment tokens are always lowercase **`dev`**, **`ua
 
 **Environment Label tokens** for Azure names must use lowercase **`dev`**, **`uat`**, **`prd`** (never `dv` / `pp` / `pr`) when a generated name includes an environment token.
 
-**Current inventory examples** (not a generative Azure naming standard): App Service `breezeon-system-admin-eac-dev`; resource group `RG-BREEZEON-DEV`; SQL hostname tokens using `…-dev…`. Concrete Azure resource naming conventions remain **open** and are owned by [`breezeon-system-infrastructure` naming architecture](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/naming.md) — do not invent patterns here.
+**Current inventory examples** (not a generative Azure naming standard in STANDARDS): App Service `breezeon-system-admin-eac-dev`; resource group `RG-BREEZEON-DEV`; SQL hostname tokens using `…-dev…`. Approved Azure resource naming conventions are owned by [`breezeon-system-infrastructure` naming architecture](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/naming.md) — do **not** invent or duplicate generative Azure patterns here; follow that repository’s inventory for Approved vs Deferred topics.
 
 **Legacy physical names** that predate label-token rules (for example database `BreezeOnDV`) may remain until deliberately renamed; document them as current reality in architecture / product metadata, but do not copy the legacy token into new names.
 

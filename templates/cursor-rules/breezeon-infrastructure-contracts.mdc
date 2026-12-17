@@ -1,0 +1,18 @@
+---
+description: >-
+  Breeze-On — when Azure naming, provisioning, or infrastructure identity
+  is in scope, follow breezeon-system-infrastructure contracts and shared naming tools.
+alwaysApply: false
+---
+
+# Breeze-On — Infrastructure contracts (thin)
+
+**SSOT:** [breezeon-system-infrastructure README_AI](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md) · [architecture/naming.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/naming.md) · [tools/naming](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/tools/naming/README.md)
+
+When the task touches Azure resource naming, Landing Zone/provisioning, or infrastructure identity:
+
+1. Read infra README_AI Critical AI enforcement first.
+2. Use shared `tools/naming` generate/validate — never invent patterns or Customer Codes.
+3. On validator failure: stop and escalate (no fallbacks, no silent abbreviation).
+4. Applicable repos must keep `infrastructure-names.manifest.json` and CI invoking the shared validator (including omission detection).
+5. Do not fork naming rules into this repository.
