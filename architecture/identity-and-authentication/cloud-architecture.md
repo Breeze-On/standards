@@ -56,6 +56,7 @@ Per-product App Registrations within a customer-environment are **not** the plat
 
 ## Related
 
+- Customer Environment App Registration **provisioning** (Topic 12 display name, multitenant, no client secrets): [`breezeon-system-infrastructure` architecture/infrastructure-identity.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/infrastructure-identity.md). This Identity document remains SSOT for multitenant authentication. Current hosted applications still require `AUTHENTICATION__CLIENTSECRET`; that remains the interactive hosted-auth blocker. Do not invent a credential-free mechanism here.
 - [Customer authentication onboarding](../../runbooks/customer-onboarding-authentication.md) (operator runbook)
 - [Configuration standard](configuration-standard.md)
 - [Local development standard](local-development-standard.md)

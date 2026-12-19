@@ -191,6 +191,7 @@ SSOT: [business-definitions.md](business-definitions.md) · schema [ui-business-
 - [ ] `docs/db-model.md` updated (Process table current reality)
 - [ ] Application `README.md` / `README_AI.md` / `AGENTS.md` updated (thin ENT trio)
 - [ ] **Infrastructure naming (when Azure/GitHub infra names are in scope):** `infrastructure-names.manifest.json` present; CI invokes shared infra `tools/naming` validator (declared + omission detection); no local naming forks; never invent Customer Codes — [infra tools/naming](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/tools/naming/README.md)
+- [ ] **Application infrastructure configuration:** repo-root `infrastructure.json` present with `customerCode`, `environment`, `applicationUniqueCode`, and `dataOwning` only; validate against the shared infra schema; `dataOwning` means direct SQL access to the shared Customer Environment database — infra [`architecture/deployment.md`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/deployment.md)
 - [ ] Architecture / landscape application AA updated when the app is registered in STANDARDS
 - [ ] Standards compliance reviewed (this checklist + Platform bootstrap completion)
 
