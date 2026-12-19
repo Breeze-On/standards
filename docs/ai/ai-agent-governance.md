@@ -239,6 +239,8 @@ When troubleshooting:
 
 The debugging process **ends** when diagnostic changes are prepared locally (and local validation has been run if useful). Publish, PR, workflow, and cloud steps remain human-owned unless the current prompt explicitly authorizes them.
 
+Authorized live Azure infrastructure execution is additionally governed by [`breezeon-system-infrastructure` `architecture/deployment.md`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/deployment.md) § Live execution boundaries. This document does not restate those rules.
+
 ---
 
 ## Violation examples
