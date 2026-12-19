@@ -21,7 +21,7 @@ Keep these four labels distinct:
 ## Current implementation
 
 - STANDARDS owns architecture, contracts, and ADRs. STANDARDS does not host C# runtime.
-- `breezeon-system-runtime` / `BreezeOn.Runtime` is the approved reusable backend runtime repository and library. The GitHub repository exists. Topic 1 foundation (solution, class library, tests, thin `README_AI.md`, basic CI) is committed locally; default-branch publication is pending a GitHub token with `workflow` scope. No authentication, Key Vault, SQL, Graph, Page Scope, discovery, or HTTP capability is implemented in runtime yet.
+- `breezeon-system-runtime` / `BreezeOn.Runtime` is the approved reusable backend runtime repository and library. GitHub `main` contains the Topic 1 foundation (solution, class library, tests, thin `README_AI.md`, basic CI). No authentication, Key Vault, SQL, Graph, Page Scope, discovery, or HTTP capability is implemented in runtime yet.
 - SHARED-UI `BreezeOn.UI` currently ships UI chrome **and** backend runtime (OIDC/cookie helpers, Identity SQL services, Graph, authorization services, Page Scope store, smoke TestAuth). Hosts register those APIs. `AddBreezeOnUI` registers UI only.
 - ENGINE owns Process Runtime, Client SDK, `Global` SQL, and ENGINE-specific SQL. Process Runtime is not a `BreezeOn.Runtime` capability.
 - Identity / Security / System **DDL** is owned by EAC ([ADR-031](../../decisions/ADR-031-schema-ownership-and-current-model-ssot.md)).
