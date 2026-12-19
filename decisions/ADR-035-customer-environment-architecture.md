@@ -31,5 +31,5 @@ Applications consume shared environment infrastructure. The model is reusable fo
 - Living Azure resource-model documentation is owned by `breezeon-system-infrastructure`, not duplicated as SSOT in product repos.
 - App Registration cardinality aligns with [ADR-011](ADR-011-app-registration-per-customer-environment.md); detailed Entra/auth behavior remains in Identity & Authentication architecture.
 - Infrastructure identity, deployment architecture, and naming process live in `breezeon-system-infrastructure` ([README_AI.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md)).
-- Concrete Azure naming conventions, region, and network strategies remain open until separately approved.
+- Concrete Azure naming conventions are owned by [`breezeon-system-infrastructure` naming architecture](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/naming.md). Region and network strategies remain open until separately approved.
 - Changing this isolation boundary requires updating this ADR (or superseding it) and the living customer-environment architecture in the same change set.

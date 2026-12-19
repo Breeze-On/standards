@@ -3,11 +3,11 @@
 
 Owner: Engineering
 
-**Ownership pointer:** Azure deployment / provisioning / infrastructure-identity **architecture** SSOT is [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) ([README_AI.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md)). This document is the **current-reality hosted deploy procedure** (publish-profile path in use today)—not the living Azure architecture SSOT.
+**Ownership pointer:** Azure deployment / provisioning / infrastructure-identity **architecture** SSOT is [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) ([README_AI.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md)). This document is the **current-reality hosted deploy procedure**—not the living Azure architecture SSOT. Provisioned Customer Environment App Services disable basic publishing credentials. Hosted application deployment to those CE hosts remains pending.
 
 Canonical Breeze On **procedure** for **hosted application deployment as implemented today**. Product repositories must not become the source of truth for deployment procedures; they keep product-specific metadata and link here for procedure and to infrastructure for architecture.
 
-Current Reality Only: documents the **approved implementation in use today** (publish profile). Target deploy identity (GitHub OIDC / Workload Identity Federation) is architecture owned by `breezeon-system-infrastructure`; this file updates when the **current procedure** changes—see [Governance](#governance).
+Current Reality Only: provisioned Customer Environment App Services exist, disable basic publishing credentials, and do not yet host deployed application code. The last documented publish-profile procedure remains recorded here and cannot run against those hosts while credentials stay disabled. Target deploy identity (GitHub OIDC / Workload Identity Federation) is architecture owned by `breezeon-system-infrastructure`; this file updates when the **current procedure** changes—see [Governance](#governance).
 
 ---
 
@@ -62,9 +62,9 @@ Three layers — do **not** conflate ([environments.md](environments.md), [gloss
 | **Customer-Environment** | Isolation unit `{Customer}-{ENV}` — Azure estate SSOT: [ADR-035](../decisions/ADR-035-customer-environment-architecture.md) · [infra customer-environment](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/customer-environment.md) |
 | **GitHub Environment** | Product-repo deploy binding / secrets: exact names **`DEV`**, **`UAT`**, **`PRD`** |
 
-Today’s physical DEV inventory is **both** the internal BreezeOn-operated shared DEV **and** the first implemented customer-environment — see [environments.md](environments.md) § Current DEV inventory. Do not invent multi-customer Azure inventories here.
+The first implemented customer-environment is `Customer - Breeze On - DEV`. Provisioned CE infrastructure and pending hosted application deployment are recorded in [environments.md](environments.md) § Current DEV inventory. Do not invent multi-customer Azure inventories here. Legacy names such as `RG-BREEZEON-DEV` and `BreezeOnDV` are not current CE inventory.
 
-Azure **resource** environment tokens are always **`dev`**, **`uat`**, and **`prd`** (never `dv` / `pp` / `pr`). Naming table: [naming.md](naming.md) § Environments. List physical names as they exist in product or architecture docs; legacy names (for example database `BreezeOnDV`) are exceptions until renamed.
+Azure **resource** environment tokens are always **`dev`**, **`uat`**, and **`prd`** (never `dv` / `pp` / `pr`). Naming table: [naming.md](naming.md) § Environments. List physical names as they exist in product or architecture docs.
 
 UAT and PRD follow the **same deploy pattern** when those App Services and GitHub Environments exist. Do not invent UAT/PRD hosting inventories here until they are implemented.
 
@@ -94,13 +94,13 @@ Approved platform for hosted Blazor Interactive Server apps and the Shared UI Ga
 | Runtime stack | **.NET 10** — `DOTNETCORE\|10.0` |
 | DEV plan SKU | **Basic B1** (or higher Basic) — Always On requires Basic+ |
 | Always On | **Enabled** — BreezeOn DEV baseline; Azure App Service setting (not code) |
-| Publish path (today) | **Publish Profile** via `azure/webapps-deploy` |
-| SCM / Basic auth | **Enabled** so a publish profile can be downloaded from the App Service |
+| Publish path (documented procedure) | **Publish Profile** via `azure/webapps-deploy` |
+| SCM / Basic auth | Provisioned Customer Environment App Services **disable** basic publishing credentials. Do not re-enable those credentials. Hosted application deployment to those CE hosts remains pending. |
 | Health checks | **Future consideration** — no implementation or detailed standard yet |
 
 Operators must set the App Service stack to **.NET 10** before expecting a successful hosted run. A mismatched stack (older .NET) breaks runtime even if zip deploy succeeds.
 
-**SCM Basic authentication / publish-profile access** must remain enabled for the current credential model. Disable only after this standard is updated to a replacement auth strategy (see [Governance](#governance)).
+Provisioned Customer Environment App Services disable basic publishing credentials. Do not re-enable SCM or FTP basic publishing credentials on those hosts. The documented publish-profile procedure cannot run against those hosts while credentials remain disabled. Hosted application deployment to the provisioned CE hosts remains pending. Centralized application deployment is not implemented.
 
 ### DEV hosting baseline (B1)
 
@@ -129,9 +129,9 @@ Applies to **all new** BreezeOn Azure App Services on the DEV baseline. Product-
 
 1. Create the App Service on a **Basic B1** (or higher Basic) plan — Linux, stack **.NET 10** (`DOTNETCORE|10.0`).
 2. **Immediately enable Always On** (Configuration / General settings, or equivalent `az` command). Do not defer this to later hardening.
-3. Ensure **SCM / Basic auth** (publish profile) access is enabled for that app.
-4. Download the **Publish profile**.
-5. In GitHub → repository → **Settings** → **Environments** → **`DEV`** (or UAT/PRD), create or update secret **`AZURE_WEBAPP_PUBLISH_PROFILE`** with the full XML contents.
+3. Do not enable SCM or FTP basic publishing credentials on provisioned Customer Environment App Services.
+4. Do not download a publish profile from those hosts while basic publishing credentials remain disabled.
+5. Hosted application deployment to the provisioned CE hosts remains pending.
 
 Do not commit publish profiles to git. Do not document alternate secret names in product repos.
 
@@ -223,15 +223,15 @@ Product repositories **may** document:
 
 | Metadata | Example |
 | --- | --- |
-| App Service name | `breezeon-system-shared-ui-dev` |
-| Resource group | `RG-BREEZEON-DEV` |
+| App Service name | `app-customer-breezeon-system-shared-ui-dev` |
+| Resource group | `rg-customer-breeze-on-dev` |
 | Public URL | App Service default hostname |
 | Workflow path | `.github/workflows/deploy-dev.yml` |
 | App-specific build notes | Sibling checkout of `breezeon-system-shared-ui`, which `.csproj` is published |
 
 Product repositories **must**:
 
-- Link to this document for procedures, stack rules, SCM/publish-profile setup, secret naming, and workflow conventions.
+- Link to this document for procedures, stack rules, the current-reality record that provisioned CE hosts disable basic publishing credentials, secret naming, and workflow conventions.
 - Keep `README` / `README_AI` / `AGENTS` thin on deploy — no portal cookbooks, no duplicate secret how-tos.
 
 Product repositories **must not**:
@@ -247,7 +247,7 @@ Product repositories **must not**:
 
 Changes to the **current procedure** documented here **must be reflected in this document** in the same change set as adoption in product workflows/metadata:
 
-- Publish-profile / zip-deploy steps and SCM Basic auth requirements **as used today**
+- Publish-profile / zip-deploy steps, and the current-reality record that provisioned CE hosts disable basic publishing credentials while hosted application deployment remains pending
 - Secret **names** and GitHub Environment binding used by the current procedure
 - Workflow naming, triggers, or required Actions **for the current path**
 - Environment naming (`DEV` / `UAT` / `PRD`) for GitHub deploy binding

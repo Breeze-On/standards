@@ -38,12 +38,20 @@ Scripts and docs name **DEV**, **UAT**, and **PRD** when listing hosted Azure SQ
 
 ## Current DEV inventory
 
-Today’s hosted DEV Azure inventory (`RG-BREEZEON-DEV`, `breezeon-system-admin-eac-dev`, `breezeon-system-shared-ui-dev`, Azure SQL `BreezeOnDV`, GitHub Environment **`DEV`** on product repos) is **both**:
+The first implemented customer-environment under the **DEV** Environment Label is `Customer - Breeze On - DEV`. Provisioned Customer Environment infrastructure and pending hosted application deployment are distinct current-reality states. GitHub Environment **`DEV`** on product repos remains the deploy binding name.
 
-1. the **internal BreezeOn-operated shared DEV** environment (shared hosted development for the org), **and**
-2. the **first implemented customer-environment** under the **DEV** Environment Label (shared customer catalog for platform Identity/Security + EAC `System`).
+Provisioned Customer Environment infrastructure (live):
 
-These two concepts must stay **explicitly distinguished** in documentation even though they currently share one physical inventory. Additional customer-environments under the same label are **not** documented as implemented — do not invent their Azure inventories or provisioning steps here.
+- Subscription `Customer - Breeze On - DEV`
+- Resource group `rg-customer-breeze-on-dev`
+- App Service Plan `asp-customer-breeze-on-dev`
+- Key Vault `kv-breezeon-bo-dev`
+- SQL server `sql-bo-dev` / database `BreezeOn`
+- Topic 08 App Services `app-customer-breezeon-system-admin-eac-dev`, `app-customer-breezeon-system-process-engine-dev`, `app-customer-breezeon-system-shared-ui-dev`, `app-customer-breezeon-corp-fin-inv-dev`, and `app-customer-breezeon-busops-const-qcr-dev`
+
+Hosted application deployment to those provisioned App Services remains **pending**. Legacy names `RG-BREEZEON-DEV`, `breezeon-system-admin-eac-dev`, `breezeon-system-shared-ui-dev`, and database `BreezeOnDV` are not current CE inventory. Legacy resource group `RG-BREEZEON-DEV` is not present.
+
+These two concepts must stay **explicitly distinguished** in documentation: Environment Label **DEV**, GitHub Environment **`DEV`**, and the first implemented customer-environment. Additional customer-environments under the same label are **not** documented as implemented — do not invent their Azure inventories or provisioning steps here. Azure estate names and current operational status: [infra customer-environment](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/customer-environment.md) · [provisioning runbook](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/docs/customer-environment-provisioning.md) § Current operational status.
 
 ---
 
@@ -69,10 +77,10 @@ Org pattern: [local-database.md](local-database.md) · Dual-Host: [local-develop
 | **Name** | DEV (hosted development **Environment Label**) |
 | **Purpose** | Hosted development stage for BreezeOn products |
 | **Current inventory role** | See [Current DEV inventory](#current-dev-inventory) — BreezeOn-operated shared DEV **and** first implemented customer-environment |
-| **Hosting model (EAC)** | Azure App Service Linux Basic B1 with Always On (`breezeon-system-admin-eac-dev`), resource group `RG-BREEZEON-DEV`, stack `DOTNETCORE\|10.0` |
-| **Hosting model (Shared UI Gallery)** | Azure App Service Linux Basic B1 with Always On (`breezeon-system-shared-ui-dev`), resource group `RG-BREEZEON-DEV`, stack .NET 10 |
-| **Authentication model (EAC)** | End-user Entra OIDC + cookies via shared platform ([Identity & Authentication](../architecture/identity-and-authentication/README.md)); App Service `AUTHENTICATION__*` settings; App Service → Azure SQL via **system-assigned Managed Identity**; operators may use Entra Default for scripts |
-| **Database model (EAC)** | Azure SQL `sql-breezeon-dev.database.windows.net` / database `BreezeOnDV` (legacy physical name; new DBs should use `{Logical}Dev` / `Uat` / `Prd` per [naming.md](naming.md)); customer catalog holds platform `Identity.*` + business schema under `System` (future products share this customer DB); no `AspNet*` tables |
+| **Hosting model (EAC)** | Provisioned Azure App Service `app-customer-breezeon-system-admin-eac-dev` on plan `asp-customer-breeze-on-dev` in resource group `rg-customer-breeze-on-dev`, stack `DOTNETCORE\|10.0`. Hosted application code deployment remains pending. |
+| **Hosting model (Shared UI Gallery)** | Provisioned Azure App Service `app-customer-breezeon-system-shared-ui-dev` on the same CE plan and resource group, stack .NET 10. Hosted application code deployment remains pending. |
+| **Authentication model (EAC)** | End-user Entra OIDC + cookies via shared platform ([Identity & Authentication](../architecture/identity-and-authentication/README.md)); App Service `AUTHENTICATION__*` settings; App Service → Azure SQL via **system-assigned Managed Identity**; operators may use Entra Default for scripts. Interactive hosted authentication modernization remains pending. |
+| **Database model (EAC)** | Azure SQL `sql-bo-dev.database.windows.net` / database `BreezeOn`. Hosted application schema deployment remains pending. Customer catalog is intended to hold platform `Identity.*` + business schema under `System` (future products share this customer DB); no `AspNet*` tables |
 | **GitHub Environment** | Product deploy workflows bind to GitHub Environment **`DEV`** |
 | **Intended usage** | Deployed smoke and shared hosted development |
 

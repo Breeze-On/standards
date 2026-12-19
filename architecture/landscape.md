@@ -81,45 +81,48 @@ UI conventions: [`docs/ui/overview.md`](../docs/ui/overview.md).
 
 ## Azure hosting (implemented — DEV)
 
-Hosted **DEV** infrastructure documented today (GitHub Environment name: **`DEV`**).
+Provisioned **DEV** Customer Environment infrastructure for `Customer - Breeze On - DEV` (GitHub Environment name: **`DEV`**). Hosted application deployment to these App Services remains pending. Current operational status: [infra provisioning runbook](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/docs/customer-environment-provisioning.md) § Current operational status.
 
 ```text
-  GitHub Actions (manual DEV deploy)
+  Provisioned CE hosts (application code not deployed)
            |
            +---> EAC App Service
-           |     breezeon-system-admin-eac-dev
+           |     app-customer-breezeon-system-admin-eac-dev
            |     (Linux, Basic B1, Always On, .NET 10)
-           |     plan: asp-breezeon-dev
-           |     RG: RG-BREEZEON-DEV
+           |     plan: asp-customer-breeze-on-dev
+           |     RG: rg-customer-breeze-on-dev
            |            |
            |            | Managed Identity
            |            v
-           |     Azure SQL BreezeOnDV
+           |     Azure SQL BreezeOn on sql-bo-dev
            |
            +---> INV App Service
-           |     breezeon-corp-fin-inv-dev
+           |     app-customer-breezeon-corp-fin-inv-dev
            |     (Linux, Basic B1, Always On, .NET 10)
-           |     RG: RG-BREEZEON-DEV
+           |     RG: rg-customer-breeze-on-dev
            |            |
-           |            | Managed Identity (grant when SQL quota allows)
+           |            | Managed Identity
            |            v
-           |     Azure SQL BreezeOnDV
+           |     Azure SQL BreezeOn on sql-bo-dev
            |
            +---> Shared UI Gallery App Service
-                 breezeon-system-shared-ui-dev
+                 app-customer-breezeon-system-shared-ui-dev
                  (Linux, Basic B1, Always On, .NET 10; no database)
 ```
 
 | Resource | Value |
 | --- | --- |
-| Resource group | `RG-BREEZEON-DEV` |
-| EAC App Service | `breezeon-system-admin-eac-dev` (Basic B1, Always On) |
-| INV App Service | `breezeon-corp-fin-inv-dev` (Basic B1, Always On) |
-| Gallery App Service | `breezeon-system-shared-ui-dev` (Basic B1, Always On) |
-| App Service plan (shared DEV customer-environment) | `asp-breezeon-dev` (Basic B1) — current inventory; one plan per CE per [ADR-035](../decisions/ADR-035-customer-environment-architecture.md) |
-| Azure SQL server | `sql-breezeon-dev.database.windows.net` |
-| Azure SQL database (shared DEV catalog) | `BreezeOnDV` |
+| Subscription | `Customer - Breeze On - DEV` |
+| Resource group | `rg-customer-breeze-on-dev` |
+| EAC App Service | `app-customer-breezeon-system-admin-eac-dev` (Basic B1, Always On) |
+| INV App Service | `app-customer-breezeon-corp-fin-inv-dev` (Basic B1, Always On) |
+| Gallery App Service | `app-customer-breezeon-system-shared-ui-dev` (Basic B1, Always On) |
+| App Service plan | `asp-customer-breeze-on-dev` (Basic B1) — one plan per CE per [ADR-035](../decisions/ADR-035-customer-environment-architecture.md) |
+| Key Vault | `kv-breezeon-bo-dev` |
+| Azure SQL server | `sql-bo-dev.database.windows.net` |
+| Azure SQL database (shared DEV catalog) | `BreezeOn` |
 | EAC / INV App DB auth | System-assigned Managed Identity |
+| Hosted application deployment | Pending |
 
 `BreezeOn.UI` remains a library consumed by product apps; the Gallery Host is also hosted on DEV for shared UI operator/demo checks. That hosted URL check is **operator smoke**, not UI Smoke Layer 1 — [testing.md](../docs/testing.md) § UI Smoke Layer 1.
 
@@ -134,17 +137,18 @@ Detail: [eac.md](eac.md), [environments.md](../docs/environments.md).
   Auth: SQL sa (gitignored .env / User Secrets)
   Schema: sql/current_model/   Seed: sql/seed/ (local only)
 
-  Hosted DEV (EAC)
+  Provisioned DEV Customer Environment SQL (EAC)
   -----------------------------------------
-  Azure SQL BreezeOnDV
+  Azure SQL BreezeOn on sql-bo-dev
   App: Managed Identity
   Operators: Microsoft Entra (as documented)
+  Hosted application schema deployment: pending
 ```
 
 | Concern | Local | DEV (EAC) |
 | --- | --- | --- |
 | Engine | SQL Server in Docker | Azure SQL |
-| Database | `BreezeOnLocal` | `BreezeOnDV` |
+| Database | `BreezeOnLocal` | `BreezeOn` |
 | App auth | SQL `sa` | Managed Identity |
 | Seed scripts | Applied locally | Not default-applied to Azure SQL |
 

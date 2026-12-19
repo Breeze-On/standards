@@ -276,7 +276,7 @@ Related:
 
 ## DEV Environment
 
-Hosted development **Environment Label** (**DEV**). Azure resource token: **`dev`** (not `dv`). GitHub Environment name for product deploy binding: `DEV`. Today’s physical inventory (`breezeon-system-admin-eac-dev`, `BreezeOnDV`, `RG-BREEZEON-DEV`) is **both** the internal BreezeOn-operated shared DEV **and** the first implemented [Customer-Environment](#customer-environment) — keep those concepts distinct in docs ([environments.md](environments.md) § Current DEV inventory). Local seed scripts must not be applied to DEV / UAT / PRD by default.
+Hosted development **Environment Label** (**DEV**). Azure resource token: **`dev`** (not `dv`). GitHub Environment name for product deploy binding: `DEV`. The first implemented [Customer-Environment](#customer-environment) is `Customer - Breeze On - DEV`, with provisioned infrastructure `rg-customer-breeze-on-dev`, `app-customer-breezeon-system-admin-eac-dev`, `sql-bo-dev` / `BreezeOn`, and `kv-breezeon-bo-dev`. Hosted application deployment to those App Services remains pending. Legacy names `RG-BREEZEON-DEV` and `BreezeOnDV` are not current CE inventory. Keep Environment Label, GitHub Environment, and customer-environment distinct in docs ([environments.md](environments.md) § Current DEV inventory). Local seed scripts must not be applied to DEV / UAT / PRD by default.
 
 Related:
 - [environments.md](environments.md)
