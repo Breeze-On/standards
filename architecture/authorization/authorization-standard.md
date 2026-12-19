@@ -9,7 +9,7 @@ Platform authorization is based on **Security Groups** stored in `Security.Group
 
 ### Group Codes and ownership boundary
 
-**Platform** owns the `Security` schema, SHARED-UI evaluation/mutation APIs, and the seed group `GLOBAL-SYSTEM-ADMINISTRATORS`.
+**Platform** owns the `Security` schema (DDL: EAC), evaluation/mutation APIs (**current:** SHARED-UI; **approved target:** `BreezeOn.Runtime`), and the seed group `GLOBAL-SYSTEM-ADMINISTRATORS`.
 
 **EAC** owns object-administrator naming and lifecycle for Applications, Business Entities, and Application Enabled (`APP_*` / `BUSENT_*` / `APPENA_*`), plus App Config Security Groups (`APPSG_*`). Other products are **not** required to adopt those Codes. Multi-app reuse of object-owned groups is undefined ([ADR-015](../../decisions/ADR-015-object-owned-administrator-groups.md); Future Validation).
 
@@ -29,7 +29,7 @@ Platform authorization is based on **Security Groups** stored in `Security.Group
 
 ## `IBoAuthorizationService`
 
-SHARED-UI owns **`IBoAuthorizationService`** for **Code-based** membership and **page catalog** evaluation. Products must not invent parallel helpers for those concerns.
+**Current implementation:** SHARED-UI owns **`IBoAuthorizationService`** for **Code-based** membership and **page catalog** evaluation. **Approved target:** `BreezeOn.Runtime`. Products must not invent parallel helpers for those concerns.
 
 | Capability | Behavior |
 | --- | --- |

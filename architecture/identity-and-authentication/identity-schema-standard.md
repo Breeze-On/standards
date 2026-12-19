@@ -9,8 +9,8 @@ Owner: Architecture
 | --- | --- |
 | Schema / table / People Picker procedure definitions (T-SQL current model) | breezeon-system-admin-eac (`sql/current_model/` — ADR-031) |
 | Physical tables | **Customer database** (one catalog per customer-environment; shared by all BreezeOn product applications in that environment) |
-| Login-time upsert / login insert / tenant discovery | breezeon-system-shared-ui default SQL directory writer |
-| Directory sync / photo refresh / user queries | breezeon-system-shared-ui ([directory-synchronization-standard.md](directory-synchronization-standard.md), [ADR-013](../../decisions/ADR-013-microsoft-graph-directory-synchronization.md)) |
+| Login-time upsert / login insert / tenant discovery | **Current:** breezeon-system-shared-ui default SQL directory writer. **Approved target:** `BreezeOn.Runtime` (not migrated in Topic 1) |
+| Directory sync / photo refresh / user queries | **Current:** breezeon-system-shared-ui. **Approved target:** `BreezeOn.Runtime` ([directory-synchronization-standard.md](directory-synchronization-standard.md), [ADR-013](../../decisions/ADR-013-microsoft-graph-directory-synchronization.md), [ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md)) |
 | Competing user stores | **Forbidden** — do not add AspNet Identity tables or alternate user master tables for this purpose |
 
 breezeon-system-shared-ui does **not** host a database.
@@ -22,7 +22,7 @@ breezeon-system-shared-ui does **not** host a database.
 - **`UserGUID` is the canonical BreezeOn platform user identifier** shared across applications within the same customer database. `UsersId` is the physical primary key only and must not be used as a cross-product or authorization reference.
 - The same Entra identity may have separate database-local rows across different customers.
 - Authoritative Entra resolution key remains `(TenantId, ExternalObjectId)`.
-- Product apps apply SHARED-UI Identity scripts into the customer database; they must not create a second Identity catalog for the same customer-environment.
+- Product apps apply EAC-owned Identity scripts into the customer database; they must not create a second Identity catalog for the same customer-environment.
 
 ### Identity hierarchy
 

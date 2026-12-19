@@ -568,7 +568,7 @@ Platform-standard **user** selector for BreezeOn applications (group membership,
 
 **Data contract**
 
-- Procedure: `Identity.P_GET_UsersComponentValues` in SHARED-UI `sql/identity/current_model/` (applied into the customer database).
+- Procedure: `Identity.P_GET_UsersComponentValues` in EAC `sql/current_model/` (applied into the customer database).
 - This is a **documented one-off** platform exception for reusable user selection — **not** a `*ComponentValues` procedure family. Future lookup procedures are evaluated independently.
 - Hard **TOP 100** at the database layer (`@MaxItems` clamped 1..100).
 - `@ExcludeUserGuids` / `@ResolveUserGuids`: **JSON array of GUID strings only** (no CSV). Invalid JSON fails the call.

@@ -21,20 +21,20 @@ Categories are discoverability labels for the index; they do not replace reading
 
 | ADR | Title | Status | Category | Impact Area |
 | --- | --- | --- | --- | --- |
-| [ADR-001](ADR-001-multi-repository-model.md) | Multi-repository model | Accepted | Governance | Organization / all repositories |
+| [ADR-001](ADR-001-multi-repository-model.md) | Multi-repository model | Amended | Governance | Organization / all repositories |
 | [ADR-002](ADR-002-blazor-interactive-server.md) | Blazor Interactive Server | Accepted | Platform | Applications, Shared UI gallery |
 | [ADR-003](ADR-003-azure-sql-with-local-docker-sql.md) | Azure SQL with local Docker SQL | Accepted | Data | Applications with databases, Hosting |
-| [ADR-004](ADR-004-breezeon-ui-abstraction-layer.md) | BreezeOn.UI abstraction layer | Accepted | UI | Shared UI, Product applications |
+| [ADR-004](ADR-004-breezeon-ui-abstraction-layer.md) | BreezeOn.UI abstraction layer | Amended | UI | Shared UI, Product applications |
 | [ADR-005](ADR-005-mandatory-transactional-audit-columns.md) | Mandatory transactional audit columns | Accepted | Data | Applications with databases, Transactional business tables |
 | [ADR-006](ADR-006-application-context-ownership.md) | Application Context ownership and lifecycle | Accepted | Data | EAC Application Enablement, entity-specific application configuration |
 | [ADR-007](ADR-007-ai-agent-operational-boundaries.md) | AI agent operational boundaries | Accepted | Governance | Organization / all repositories / AI agents |
 | [ADR-008](ADR-008-query-driven-data-retrieval.md) | Query-driven data retrieval | Accepted | UI + Data | Product applications, Shared UI grids / filters, Applications with databases, Planning Agents |
-| [ADR-009](ADR-009-entra-oidc-cookie-authentication.md) | Entra OIDC cookie authentication (SHARED-UI) | Accepted | Authentication | All product applications, breezeon-system-shared-ui |
-| [ADR-010](ADR-010-platform-identity-schema.md) | Platform Identity schema | Amended | Identity / Data | Customer databases, EAC Identity DDL (ADR-031), SHARED-UI Identity services |
+| [ADR-009](ADR-009-entra-oidc-cookie-authentication.md) | Entra OIDC cookie authentication | Amended | Authentication | All product applications, current SHARED-UI implementation, approved `BreezeOn.Runtime` target |
+| [ADR-010](ADR-010-platform-identity-schema.md) | Platform Identity schema | Amended | Identity / Data | Customer databases, EAC Identity DDL (ADR-031), current SHARED-UI Identity services, approved `BreezeOn.Runtime` target |
 | [ADR-011](ADR-011-app-registration-per-customer-environment.md) | One shared App Registration per customer-environment | Accepted | Hosting / Identity | Azure App Service, Entra, local development |
-| [ADR-012](ADR-012-cookie-session-management.md) | Cookie and session management (SHARED-UI) | Accepted | Authentication | All product applications, breezeon-system-shared-ui |
-| [ADR-013](ADR-013-microsoft-graph-directory-synchronization.md) | Microsoft Graph directory synchronization | Accepted | Identity / Authentication | Customer databases, breezeon-system-shared-ui, EAC Users admin |
-| [ADR-014](ADR-014-platform-authorization.md) | Platform authorization | Amended | Authorization | All product applications, EAC Security DDL (ADR-031), SHARED-UI authorization services, customer databases |
+| [ADR-012](ADR-012-cookie-session-management.md) | Cookie and session management | Amended | Authentication | All product applications, current SHARED-UI helpers, approved `BreezeOn.Runtime` target |
+| [ADR-013](ADR-013-microsoft-graph-directory-synchronization.md) | Microsoft Graph directory synchronization | Amended | Identity / Authentication | Customer databases, current SHARED-UI implementation, approved `BreezeOn.Runtime` target, EAC Users admin |
+| [ADR-014](ADR-014-platform-authorization.md) | Platform authorization | Amended | Authorization | All product applications, EAC Security DDL (ADR-031), current SHARED-UI authorization services, approved `BreezeOn.Runtime` target, customer databases |
 | [ADR-015](ADR-015-object-owned-administrator-groups.md) | Object-owned administrator groups (Applications & Business Entities) | Accepted | Authorization | EAC Applications / Business Entities, breezeon-system-shared-ui Security schema, customer databases |
 | [ADR-016](ADR-016-data-entity-ownership.md) | Data Entity ownership and scope | Accepted | Data | EAC Data Entities, Application vs Application Context configuration, consumer apps |
 | [ADR-017](ADR-017-application-configuration-deployment.md) | Application Configuration deployment (synchronize-by-Code) | Accepted | Data | EAC Application Configuration import/export, environment promotion |
@@ -54,5 +54,6 @@ Categories are discoverability labels for the index; they do not replace reading
 | [ADR-030](ADR-030-business-exclusion-state-lifecycle.md) | Business exclusion state lifecycle and rehydration | Accepted | UI / Architecture | Platform-owned clear-on-exclude, Save-time persist prune, default reinit (never restore user/loaded/cache), Business Exclusion Lifecycle Audit |
 | [ADR-032](ADR-032-stability-first-loading.md) | Stability-First Loading | Accepted | UI / Architecture | Shared-UI page lifecycle, Freeze visibility, overlays / page-states / process-persistence |
 | [ADR-033](ADR-033-session-and-cache-architecture.md) | Session and Cache Architecture | Accepted | Architecture | Runtime state ownership, scopes, startup phases, browser behavior, cache governance; Topic 9 product EAC query rule |
-| [ADR-034](ADR-034-smoke-test-auth-harness.md) | Smoke-harness TestAuth (UI Smoke Layer 1) | Accepted | Security / Testing | SHARED-UI TestAuth multi-guardrail exception for page-open smoke; never hosted DEV/UAT/PRD |
+| [ADR-034](ADR-034-smoke-test-auth-harness.md) | Smoke-harness TestAuth (UI Smoke Layer 1) | Amended | Security / Testing | Current SHARED-UI TestAuth; approved `BreezeOn.Runtime` handler target; never hosted DEV/UAT/PRD |
+| [ADR-036](ADR-036-shared-runtime-repository-ownership.md) | Shared runtime repository ownership | Accepted | Architecture | `breezeon-system-runtime` / `BreezeOn.Runtime`; SHARED-UI presentation; ENGINE Process Runtime; Topic 3 five-application alignment |
 | [ADR-035](ADR-035-customer-environment-architecture.md) | Customer Environment architecture | Accepted | Hosting / Architecture | Customer-environment as primary Azure isolation boundary; shared CE infrastructure; Applications 1..N; living AA in breezeon-system-infrastructure |

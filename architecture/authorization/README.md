@@ -24,8 +24,9 @@ Decisions: [ADR-014](../../decisions/ADR-014-platform-authorization.md) (platfor
 
 | Concern | Owner |
 | --- | --- |
-| `Security` schema T-SQL + seed | breezeon-system-shared-ui (`sql/security/`) |
-| `IBoAuthorizationService`, page catalog types, Access Denied | breezeon-system-shared-ui (`BreezeOn.UI`) |
+| `Security` schema T-SQL + seed | breezeon-system-admin-eac (`sql/current_model/` — ADR-031) |
+| `IBoAuthorizationService`, backend page catalog types | **Current:** breezeon-system-shared-ui (`BreezeOn.UI`). **Approved target:** `BreezeOn.Runtime` ([ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md)); not migrated in Topic 1 |
+| Access Denied presentation | breezeon-system-shared-ui (`BreezeOn.UI`) |
 | Product page catalogs / Groups admin UI | Product apps (EAC first) |
 | Physical tables | Customer database |
 

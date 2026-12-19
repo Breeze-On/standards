@@ -14,7 +14,7 @@ End-user authentication is a **BreezeOn platform capability**. SSOT:
 | | |
 | --- | --- |
 | Mechanism | Microsoft Entra ID OIDC Authorization Code Flow + cookie session |
-| Framework owner | breezeon-system-shared-ui (`BreezeOn.UI`) |
+| Framework owner | **Current:** breezeon-system-shared-ui (`BreezeOn.UI`). **Approved target:** `BreezeOn.Runtime` ([ADR-036](../decisions/ADR-036-shared-runtime-repository-ownership.md)); not migrated in Topic 1 |
 | First product host | EAC (`breezeon-system-admin-eac`) |
 | User store | Platform `Identity.Users` / `UsersLogins` / `Tenants` / `UserPhotos` in the **customer** database (not AspNet Identity) |
 | Directory sync | App-only Microsoft Graph `User.Read.All` on the shared App Registration; manual Sync Now ([directory-synchronization-standard.md](identity-and-authentication/directory-synchronization-standard.md), [ADR-013](../decisions/ADR-013-microsoft-graph-directory-synchronization.md)) |
@@ -56,7 +56,7 @@ Connection strings do not embed SQL passwords for the hosted app. Do not commit 
 | App Service | Environment variables → **Connection strings** → name `SQLAzureConnection`, type SQLAzure |
 | Hosted value shape | `Server=tcp:<sql-server>.database.windows.net,1433;Initial Catalog=<database>;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;` |
 | Repo | Empty in `appsettings.json`; local Docker value in `appsettings.Development.json` under the same key |
-| App package (SqlClient 7+) | **`Microsoft.Data.SqlClient.Extensions.Azure`** (same major/minor as `Microsoft.Data.SqlClient`) plus register `ActiveDirectoryAuthenticationProvider` before any SQL open (including EF `Database.Migrate()`). Core SqlClient 7 no longer ships Entra/MI providers; without the extension, App Service startup crashes with `Cannot find an authentication provider for 'ActiveDirectoryManagedIdentity'`. |
+| App package (SqlClient 7+) | **`Microsoft.Data.SqlClient.Extensions.Azure`** (same major/minor as `Microsoft.Data.SqlClient`) plus register `ActiveDirectoryAuthenticationProvider` before any SQL open (including EF `Database.Migrate()`). **Current:** each data-owning host registers this. **Approved target:** `BreezeOn.Runtime` in Topic 4. Core SqlClient 7 no longer ships Entra/MI providers; without the extension, App Service startup crashes with `Cannot find an authentication provider for 'ActiveDirectoryManagedIdentity'`. |
 | SQL / MI warmup | SHARED-UI `AddBreezeOnSqlIdentityConnection` registers background Identity connection warmup so interactive `/signin-oidc` does not pay cold first-open / MI latency. [authentication-standard.md](identity-and-authentication/authentication-standard.md) § SQL / Managed Identity connection warmup |
 
 Deploy procedure: [hosted-deployment.md](../docs/hosted-deployment.md) § Hosted database connection.

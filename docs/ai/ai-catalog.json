@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-14T02:23:18.2759182Z",
+    "generatedAt":  "2026-12-19T18:04:19.2681023Z",
     "generator":  "scripts/docs/Generate-AiCatalog.ps1",
     "repositories":  [
                          "standards",
@@ -39,7 +39,8 @@
                                                            "ProcessMetadata",
                                                            "ProcessSequence",
                                                            "Variables",
-                                                           "SessionCache"
+                                                           "SessionCache",
+                                                           "SharedRuntime"
                                                        ],
                                           "UI":  [
                                                      "ShellNavigation",
@@ -139,7 +140,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T19:53:44-05:00"
+                          "lastUpdated":  "2026-12-19T11:17:04-05:00"
                       },
                       {
                           "id":  "standards:architecture/ecosystem.md",
@@ -169,7 +170,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-15T20:21:24-05:00"
                       },
                       {
                           "id":  "standards:architecture/landscape.md",
@@ -201,7 +202,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-19T12:33:07-05:00"
                       },
                       {
                           "id":  "standards:architecture/README.md",
@@ -231,7 +232,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-15T20:21:24-05:00"
                       },
                       {
                           "id":  "standards:architecture/security.md",
@@ -632,7 +633,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T15:25:03-05:00"
+                          "lastUpdated":  "2026-12-13T22:11:53-05:00"
                       },
                       {
                           "id":  "standards:architecture/applications/README.md",
@@ -1062,7 +1063,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-18T20:20:36-05:00"
                       },
                       {
                           "id":  "standards:architecture/identity-and-authentication/configuration-standard.md",
@@ -1293,7 +1294,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-framework/ai-analysis-contract.md",
@@ -1471,7 +1472,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-runtime/ownership-matrix.md",
@@ -1499,7 +1500,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T21:23:08.0661984-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-runtime/README.md",
@@ -1527,7 +1528,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-runtime/contracts/application-context.md",
@@ -1555,7 +1556,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T21:23:08.1697778-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-runtime/contracts/create-process.md",
@@ -1583,7 +1584,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T21:23:08.2188178-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-runtime/contracts/generate-sequence.md",
@@ -1605,7 +1606,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T21:23:08.2879056-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-runtime/contracts/process-history.md",
@@ -1626,7 +1627,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T21:23:08.3364717-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-runtime/contracts/README.md",
@@ -1654,7 +1655,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T21:23:08.3885901-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-runtime/contracts/smoke-test-triple-host.md",
@@ -1682,7 +1683,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T21:23:08.4326724-05:00"
+                          "lastUpdated":  "2026-12-13T22:11:53-05:00"
                       },
                       {
                           "id":  "standards:architecture/process-runtime/contracts/status-report.md",
@@ -1710,7 +1711,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T21:23:08.4888866-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:architecture/session-and-cache/application-startup-flow.md",
@@ -1935,6 +1936,48 @@
 
                                           ],
                           "lastUpdated":  "2026-12-12T17:07:50-05:00"
+                      },
+                      {
+                          "id":  "standards:architecture/shared-runtime/ownership-matrix.md",
+                          "repository":  "standards",
+                          "path":  "architecture/shared-runtime/ownership-matrix.md",
+                          "domain":  "Platform",
+                          "capability":  "SharedRuntime",
+                          "documentType":  "AA",
+                          "kind":  "Architecture",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/shared-runtime/README.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-19T13:04:05.2502561-05:00"
+                      },
+                      {
+                          "id":  "standards:architecture/shared-runtime/README.md",
+                          "repository":  "standards",
+                          "path":  "architecture/shared-runtime/README.md",
+                          "domain":  "Platform",
+                          "capability":  "SharedRuntime",
+                          "documentType":  "AA",
+                          "kind":  "Architecture",
+                          "owner":  "Architecture",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:architecture/shared-runtime/ownership-matrix.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-19T13:04:05.3072955-05:00"
                       },
                       {
                           "id":  "standards:architecture/variables/ai-authoring-contract.md",
@@ -2798,7 +2841,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-024-platform-process-root.md"
                                           ],
-                          "lastUpdated":  "2026-11-30T20:23:27-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-025-process-history.md",
@@ -2840,7 +2883,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-026-process-engine-and-metadata-framework.md"
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-027-request-number-and-sequence-allocation.md",
@@ -2862,7 +2905,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-027-request-number-and-sequence-allocation.md"
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-028-process-runtime-ownership-process-engine.md",
@@ -2890,7 +2933,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-028-process-runtime-ownership-process-engine.md"
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-029-validation-participation-and-navigate-to-first-failure.md",
@@ -3082,6 +3125,70 @@
                           "lastUpdated":  "2026-12-12T16:13:25-05:00"
                       },
                       {
+                          "id":  "standards:decisions/ADR-035-customer-environment-architecture.md",
+                          "repository":  "standards",
+                          "path":  "decisions/ADR-035-customer-environment-architecture.md",
+                          "domain":  "Engineering",
+                          "capability":  "AdrProcess",
+                          "documentType":  "DEC",
+                          "kind":  "Decision",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:decisions/ADR-001-multi-repository-model.md",
+                                          "standards:decisions/ADR-002-blazor-interactive-server.md",
+                                          "standards:decisions/ADR-003-azure-sql-with-local-docker-sql.md",
+                                          "standards:decisions/ADR-004-breezeon-ui-abstraction-layer.md",
+                                          "standards:decisions/ADR-005-mandatory-transactional-audit-columns.md",
+                                          "standards:decisions/ADR-006-application-context-ownership.md",
+                                          "standards:decisions/ADR-007-ai-agent-operational-boundaries.md",
+                                          "standards:decisions/ADR-008-query-driven-data-retrieval.md",
+                                          "standards:decisions/ADR-009-entra-oidc-cookie-authentication.md",
+                                          "standards:decisions/ADR-010-platform-identity-schema.md",
+                                          "standards:decisions/ADR-011-app-registration-per-customer-environment.md",
+                                          "standards:decisions/ADR-012-cookie-session-management.md"
+                                      ],
+                          "relatedAdrs":  [
+                                              "standards:decisions/ADR-035-customer-environment-architecture.md"
+                                          ],
+                          "lastUpdated":  "2026-12-19T12:33:07-05:00"
+                      },
+                      {
+                          "id":  "standards:decisions/ADR-036-shared-runtime-repository-ownership.md",
+                          "repository":  "standards",
+                          "path":  "decisions/ADR-036-shared-runtime-repository-ownership.md",
+                          "domain":  "Engineering",
+                          "capability":  "AdrProcess",
+                          "documentType":  "DEC",
+                          "kind":  "Decision",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:decisions/ADR-001-multi-repository-model.md",
+                                          "standards:decisions/ADR-002-blazor-interactive-server.md",
+                                          "standards:decisions/ADR-003-azure-sql-with-local-docker-sql.md",
+                                          "standards:decisions/ADR-004-breezeon-ui-abstraction-layer.md",
+                                          "standards:decisions/ADR-005-mandatory-transactional-audit-columns.md",
+                                          "standards:decisions/ADR-006-application-context-ownership.md",
+                                          "standards:decisions/ADR-007-ai-agent-operational-boundaries.md",
+                                          "standards:decisions/ADR-008-query-driven-data-retrieval.md",
+                                          "standards:decisions/ADR-009-entra-oidc-cookie-authentication.md",
+                                          "standards:decisions/ADR-010-platform-identity-schema.md",
+                                          "standards:decisions/ADR-011-app-registration-per-customer-environment.md",
+                                          "standards:decisions/ADR-012-cookie-session-management.md"
+                                      ],
+                          "relatedAdrs":  [
+                                              "standards:decisions/ADR-036-shared-runtime-repository-ownership.md"
+                                          ],
+                          "lastUpdated":  "2026-12-19T13:04:07.3850120-05:00"
+                      },
+                      {
                           "id":  "standards:decisions/README.md",
                           "repository":  "standards",
                           "path":  "decisions/README.md",
@@ -3111,7 +3218,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/README.md"
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-15T20:21:24-05:00"
                       },
                       {
                           "id":  "standards:docs/adr.md",
@@ -3164,7 +3271,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-18T20:20:36-05:00"
                       },
                       {
                           "id":  "standards:docs/application-model.md",
@@ -3185,7 +3292,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-15T20:35:57-05:00"
                       },
                       {
                           "id":  "standards:docs/business-definitions.md",
@@ -3256,7 +3363,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:docs/documentation.md",
@@ -3286,7 +3393,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T15:25:03-05:00"
+                          "lastUpdated":  "2026-12-16T22:04:23-05:00"
                       },
                       {
                           "id":  "standards:docs/domain-modeling.md",
@@ -3364,7 +3471,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-09T22:45:49-05:00"
+                          "lastUpdated":  "2026-12-19T12:33:07-05:00"
                       },
                       {
                           "id":  "standards:docs/glossary.md",
@@ -3385,7 +3492,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-19T12:33:07-05:00"
                       },
                       {
                           "id":  "standards:docs/hosted-deployment.md",
@@ -3406,7 +3513,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-12T16:29:19-05:00"
+                          "lastUpdated":  "2026-12-19T12:33:07-05:00"
                       },
                       {
                           "id":  "standards:docs/local-database.md",
@@ -3435,7 +3542,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:docs/local-development-scripts.md",
@@ -3462,7 +3569,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T22:11:53-05:00"
                       },
                       {
                           "id":  "standards:docs/naming.md",
@@ -3483,7 +3590,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-16T22:04:23-05:00"
                       },
                       {
                           "id":  "standards:docs/observability.md",
@@ -3667,7 +3774,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T16:20:00-05:00"
+                          "lastUpdated":  "2026-12-19T11:17:04-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/application-development-process.md",
@@ -3691,7 +3798,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/BREEZEON-AI-APPLICATION-ADOPTION.md",
@@ -3715,7 +3822,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:11-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/BREEZEON-AI-QUICKSTART.md",
@@ -3739,7 +3846,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-19T11:17:04-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/BREEZEON-AI-STANDARDS-SUMMARY.md",
@@ -3763,7 +3870,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-16T22:04:23-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/planning-and-development-agents.md",
@@ -3780,6 +3887,10 @@
                           "entryPointPriority":  null,
                           "related":  [
                                           "standards:docs/plans/README.md",
+                                          "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
+                                          "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
                                           "breezeon-system-admin-eac:docs/plans/README.md",
                                           "breezeon-system-shared-ui:docs/plans/README.md"
                                       ],
@@ -3810,7 +3921,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T12:47:26-05:00"
+                          "lastUpdated":  "2026-12-19T11:17:04-05:00"
                       },
                       {
                           "id":  "standards:docs/business-definitions/README.md",
@@ -3949,6 +4060,10 @@
                           "entryPointPriority":  null,
                           "related":  [
                                           "standards:docs/ai/planning-and-development-agents.md",
+                                          "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
+                                          "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
                                           "breezeon-system-admin-eac:docs/plans/README.md",
                                           "breezeon-system-shared-ui:docs/plans/README.md"
                                       ],
@@ -4016,6 +4131,33 @@
                           "lastUpdated":  "2026-12-12T16:13:25-05:00"
                       },
                       {
+                          "id":  "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                          "domain":  "Engineering",
+                          "capability":  "PlanningDevelopmentAgents",
+                          "documentType":  "AN",
+                          "kind":  "Reference",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/ai/planning-and-development-agents.md",
+                                          "standards:docs/plans/README.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
+                                          "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
+                                          "breezeon-system-admin-eac:docs/plans/README.md",
+                                          "breezeon-system-shared-ui:docs/plans/README.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-15T20:35:57-05:00"
+                      },
+                      {
                           "id":  "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
                           "repository":  "standards",
                           "path":  "docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
@@ -4046,6 +4188,60 @@
 
                                           ],
                           "lastUpdated":  "2026-12-10T21:08:11-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                          "domain":  "Engineering",
+                          "capability":  "PlanningDevelopmentAgents",
+                          "documentType":  "AN",
+                          "kind":  "Reference",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/ai/planning-and-development-agents.md",
+                                          "standards:docs/plans/README.md",
+                                          "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
+                                          "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
+                                          "breezeon-system-admin-eac:docs/plans/README.md",
+                                          "breezeon-system-shared-ui:docs/plans/README.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-15T20:35:57-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/in-progress/infrastructure-documentation-remediation.md",
+                          "domain":  "Engineering",
+                          "capability":  "PlanningDevelopmentAgents",
+                          "documentType":  "AN",
+                          "kind":  "Reference",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/ai/planning-and-development-agents.md",
+                                          "standards:docs/plans/README.md",
+                                          "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                                          "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
+                                          "breezeon-system-admin-eac:docs/plans/README.md",
+                                          "breezeon-system-shared-ui:docs/plans/README.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-15T20:35:57-05:00"
                       },
                       {
                           "id":  "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
@@ -4194,6 +4390,33 @@
 
                                           ],
                           "lastUpdated":  "2026-12-10T21:08:11-05:00"
+                      },
+                      {
+                          "id":  "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
+                          "repository":  "standards",
+                          "path":  "docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
+                          "domain":  "Engineering",
+                          "capability":  "PlanningDevelopmentAgents",
+                          "documentType":  "AN",
+                          "kind":  "Reference",
+                          "owner":  null,
+                          "scope":  "platform",
+                          "status":  "plan",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+                                          "standards:docs/ai/planning-and-development-agents.md",
+                                          "standards:docs/plans/README.md",
+                                          "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
+                                          "breezeon-system-admin-eac:docs/plans/README.md",
+                                          "breezeon-system-shared-ui:docs/plans/README.md"
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-19T13:04:09.7430609-05:00"
                       },
                       {
                           "id":  "standards:docs/plans/in-progress/shared-ui-session-and-cache-alignment-review.md",
@@ -6120,7 +6343,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T12:32:58-05:00"
+                          "lastUpdated":  "2026-12-15T20:35:57-05:00"
                       },
                       {
                           "id":  "standards:runbooks/customer-onboarding-authorization.md",
@@ -6170,7 +6393,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-26T14:54:02-05:00"
+                          "lastUpdated":  "2026-12-15T20:35:57-05:00"
                       },
                       {
                           "id":  "standards:runbooks/eac-application-configuration-deployment.md",
@@ -6267,7 +6490,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-16T22:04:23-05:00"
                       },
                       {
                           "id":  "standards:templates/dependabot/README.md",
@@ -6527,7 +6750,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:09-05:00"
+                          "lastUpdated":  "2026-12-15T20:36:07-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:README_AI.md",
@@ -6559,7 +6782,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:09-05:00"
+                          "lastUpdated":  "2026-12-18T20:20:36-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:docs/data-entities.md",
@@ -6616,7 +6839,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:09-05:00"
+                          "lastUpdated":  "2026-12-13T21:49:07-05:00"
                       },
                       {
                           "id":  "breezeon-system-admin-eac:docs/process-framework.md",
@@ -6686,6 +6909,10 @@
                           "related":  [
                                           "standards:docs/ai/planning-and-development-agents.md",
                                           "standards:docs/plans/README.md",
+                                          "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
+                                          "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
                                           "breezeon-system-shared-ui:docs/plans/README.md"
                                       ],
                           "relatedAdrs":  [
@@ -6806,7 +7033,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-12T16:29:21-05:00"
+                          "lastUpdated":  "2026-12-15T20:36:07-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:README_AI.md",
@@ -6833,7 +7060,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-12T16:29:21-05:00"
+                          "lastUpdated":  "2026-12-18T20:20:37-05:00"
                       },
                       {
                           "id":  "breezeon-system-shared-ui:assets/brand/README.md",
@@ -6984,6 +7211,10 @@
                           "related":  [
                                           "standards:docs/ai/planning-and-development-agents.md",
                                           "standards:docs/plans/README.md",
+                                          "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                                          "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
+                                          "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
                                           "breezeon-system-admin-eac:docs/plans/README.md"
                                       ],
                           "relatedAdrs":  [
@@ -7307,6 +7538,8 @@
                                                       "standards:architecture/session-and-cache/README.md",
                                                       "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
                                                       "standards:architecture/session-and-cache/state-categories.md",
+                                                      "standards:architecture/shared-runtime/ownership-matrix.md",
+                                                      "standards:architecture/shared-runtime/README.md",
                                                       "standards:architecture/variables/ai-authoring-contract.md",
                                                       "standards:architecture/variables/authoring-guide.md",
                                                       "standards:architecture/variables/README.md",
@@ -7451,6 +7684,8 @@
                                                          "standards:decisions/ADR-030-business-exclusion-state-lifecycle.md",
                                                          "standards:decisions/ADR-032-stability-first-loading.md",
                                                          "standards:decisions/ADR-034-smoke-test-auth-harness.md",
+                                                         "standards:decisions/ADR-035-customer-environment-architecture.md",
+                                                         "standards:decisions/ADR-036-shared-runtime-repository-ownership.md",
                                                          "standards:decisions/README.md",
                                                          "standards:docs/adr.md",
                                                          "standards:docs/application-bootstrap-checklist.md",
@@ -7477,8 +7712,12 @@
                                                          "standards:docs/deviations/README.md",
                                                          "standards:docs/deviations/TEMPLATE.md",
                                                          "standards:docs/plans/README.md",
+                                                         "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                                                         "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                                                         "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
                                                          "standards:docs/plans/in-progress/local-dual-host-runtime.md",
                                                          "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md",
+                                                         "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
                                                          "standards:templates/azure-sql/README.md",
                                                          "standards:templates/cursor-rules/README.md",
                                                          "standards:templates/dependabot/README.md",
@@ -7654,6 +7893,10 @@
                                                                        "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md",
                                                                        "standards:docs/plans/in-progress/shared-ui-session-and-cache-alignment-review.md"
                                                                    ],
+                                         "Platform/SharedRuntime":  [
+                                                                        "standards:architecture/shared-runtime/ownership-matrix.md",
+                                                                        "standards:architecture/shared-runtime/README.md"
+                                                                    ],
                                          "UI/ShellNavigation":  [
                                                                     "standards:docs/ui/navigation.md",
                                                                     "standards:docs/ui/shell.md",
@@ -7816,6 +8059,8 @@
                                                                         "standards:decisions/ADR-030-business-exclusion-state-lifecycle.md",
                                                                         "standards:decisions/ADR-032-stability-first-loading.md",
                                                                         "standards:decisions/ADR-034-smoke-test-auth-harness.md",
+                                                                        "standards:decisions/ADR-035-customer-environment-architecture.md",
+                                                                        "standards:decisions/ADR-036-shared-runtime-repository-ownership.md",
                                                                         "standards:decisions/README.md",
                                                                         "standards:docs/adr.md"
                                                                     ],
@@ -7828,6 +8073,10 @@
                                          "Engineering/PlanningDevelopmentAgents":  [
                                                                                        "standards:docs/ai/planning-and-development-agents.md",
                                                                                        "standards:docs/plans/README.md",
+                                                                                       "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
+                                                                                       "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                                                                                       "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
+                                                                                       "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
                                                                                        "breezeon-system-admin-eac:docs/plans/README.md",
                                                                                        "breezeon-system-shared-ui:docs/plans/README.md"
                                                                                    ],
@@ -7930,6 +8179,8 @@
                                                            "standards:architecture/session-and-cache/README.md",
                                                            "standards:architecture/session-and-cache/runtime-scopes-and-lifecycle.md",
                                                            "standards:architecture/session-and-cache/state-categories.md",
+                                                           "standards:architecture/shared-runtime/ownership-matrix.md",
+                                                           "standards:architecture/shared-runtime/README.md",
                                                            "standards:architecture/variables/ai-authoring-contract.md",
                                                            "standards:architecture/variables/authoring-guide.md",
                                                            "standards:architecture/variables/README.md",
@@ -7969,6 +8220,8 @@
                                                            "standards:decisions/ADR-032-stability-first-loading.md",
                                                            "standards:decisions/ADR-033-session-and-cache-architecture.md",
                                                            "standards:decisions/ADR-034-smoke-test-auth-harness.md",
+                                                           "standards:decisions/ADR-035-customer-environment-architecture.md",
+                                                           "standards:decisions/ADR-036-shared-runtime-repository-ownership.md",
                                                            "standards:decisions/README.md",
                                                            "standards:docs/adr.md",
                                                            "standards:docs/application-bootstrap-checklist.md",
@@ -8006,12 +8259,16 @@
                                                            "standards:docs/plans/README.md",
                                                            "standards:docs/plans/implemented/session-and-cache-consolidated-remediation-implementation-report.md",
                                                            "standards:docs/plans/in-progress/bopanelnavigation-default-selection.md",
+                                                           "standards:docs/plans/in-progress/breezeon-system-infrastructure-bootstrap.md",
                                                            "standards:docs/plans/in-progress/eac-session-and-cache-alignment-review.md",
+                                                           "standards:docs/plans/in-progress/infrastructure-documentation-contradictions-review.md",
+                                                           "standards:docs/plans/in-progress/infrastructure-documentation-remediation.md",
                                                            "standards:docs/plans/in-progress/inv-qcr-session-and-cache-alignment-review.md",
                                                            "standards:docs/plans/in-progress/local-dual-host-runtime.md",
                                                            "standards:docs/plans/in-progress/platform-loading-philosophy-assessment.md",
                                                            "standards:docs/plans/in-progress/session-and-cache-architecture-validation-review.md",
                                                            "standards:docs/plans/in-progress/session-and-cache-consolidated-remediation.md",
+                                                           "standards:docs/plans/in-progress/shared-runtime-ownership-architectural-boundaries.md",
                                                            "standards:docs/plans/in-progress/shared-ui-session-and-cache-alignment-review.md",
                                                            "standards:docs/troubleshooting/README.md",
                                                            "standards:docs/troubleshooting/root-causes/identity-sql-connection-open-blocks-signin-oidc.md",

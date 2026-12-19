@@ -38,8 +38,8 @@ SQL Managed Identity for Azure SQL is **orthogonal** and remains in [security.md
 
 | Concern | Owner |
 | --- | --- |
-| Authentication framework (OIDC + cookies + Identity directory + Graph sync/photo) | [breezeon-system-shared-ui](https://github.com/Breeze-On/breezeon-system-shared-ui) (`BreezeOn.UI`) |
-| Identity schema T-SQL definitions / seed placeholders | breezeon-system-shared-ui (`sql/identity/`) |
+| Authentication framework (OIDC + cookies + Identity directory + Graph sync/photo) | **Current:** [breezeon-system-shared-ui](https://github.com/Breeze-On/breezeon-system-shared-ui) (`BreezeOn.UI`). **Approved target:** `BreezeOn.Runtime` ([ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md)); not migrated in Topic 1. Login/logout navigation stays SHARED-UI. |
+| Identity schema T-SQL definitions / seed placeholders | breezeon-system-admin-eac (`sql/current_model/` — [ADR-031](../../decisions/ADR-031-schema-ownership-and-current-model-ssot.md)) |
 | Physical `Identity.*` tables | Customer database (shared by all products in that customer-environment) |
 | First product host | EAC (`breezeon-system-admin-eac`) — consumes shared framework; does not own the platform standard |
 

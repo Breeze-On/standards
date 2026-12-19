@@ -87,7 +87,8 @@ High level only. Detail: [`architecture/landscape.md`](../../architecture/landsc
 | Kind | Repo (standard name) | Owns |
 | --- | --- | --- |
 | Governance SSOT | `standards` (legacy GitHub: `STANDARDS`) | Docs, architecture descriptions, ADRs |
-| Shared UI | `breezeon-system-shared-ui` (legacy: `breezeon-system-shared-ui`) | `BreezeOn.UI` (UI + auth + authZ frameworks; Identity/Security SQL defs) + Gallery — **mandatory** for apps |
+| Shared UI | `breezeon-system-shared-ui` (legacy: `breezeon-system-shared-ui`) | `BreezeOn.UI` (UI + **current** auth/authZ services) + Gallery — **mandatory** for apps. Identity/Security **DDL** is EAC. Approved backend-runtime target: `breezeon-system-runtime` / `BreezeOn.Runtime` (foundation only in Topic 1) |
+| Shared runtime | `breezeon-system-runtime` | `BreezeOn.Runtime` — approved reusable backend runtime; Topic 1 is foundation only ([ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md)) |
 | Application | `breezeon-system-admin-eac` (legacy: `breezeon-system-admin-eac`) | EAC product, SYSADM SQL, DEV deploy metadata (procedures → STANDARDS) |
 
 Repository names are **lowercase kebab-case**; a `breezeon-` prefix is branding, not required ([naming.md](../naming.md)).
@@ -99,7 +100,7 @@ Product apps  -->  BreezeOn.UI  -->  Fluent (internal)
 standards     <--  link / follow  --  product & Shared UI
 ```
 
-SHARED-UI does not own EAC business domains or business databases; it owns platform Identity/Security definitions and auth/authZ runtime (EAC-named reserved group Codes may live in SHARED-UI per ADR-014/015). Apps **must** consume `BreezeOn.UI` and do not own the design-system implementation ([application-model.md](../application-model.md)).
+SHARED-UI does not own EAC business domains or business databases. Identity/Security **DDL** is EAC ([ADR-031](../../decisions/ADR-031-schema-ownership-and-current-model-ssot.md)). SHARED-UI currently ships auth/authZ **services**; approved target for those backend services is `BreezeOn.Runtime`. Apps **must** consume `BreezeOn.UI` and do not own the design-system implementation ([application-model.md](../application-model.md) · [shared-runtime](../../architecture/shared-runtime/README.md)).
 
 ---
 
@@ -137,7 +138,7 @@ SHARED-UI does not own EAC business domains or business databases; it owns platf
 | Navigation | Left `BoNavPane` / `BoNavLink` + `BoIcon`; URLs match page name (lowercase, hyphenated) |
 | Branding | Library logos `_content/BreezeOn.UI/brand/*` (`app-logo.svg`, `customer-logo.svg` → generated `nav-logo.svg` / `favicon.svg`); per-app Home hero under `wwwroot/brand/` |
 
-End-user auth / platform Identity: **[architecture/identity-and-authentication/](../../architecture/identity-and-authentication/README.md)** (ADR-009–011). EAC consumes Shared UI auth; business schema remains `sql/current_model/` (`System`); platform `Identity.*` scripts come from SHARED-UI `sql/identity/`.
+End-user auth / platform Identity: **[architecture/identity-and-authentication/](../../architecture/identity-and-authentication/README.md)** (ADR-009–011). Shared runtime ownership (current vs target): **[architecture/shared-runtime/](../../architecture/shared-runtime/README.md)**. EAC consumes the **current** Shared UI auth framework; business schema and platform `Identity.*` scripts remain EAC `sql/current_model/`.
 
 ---
 

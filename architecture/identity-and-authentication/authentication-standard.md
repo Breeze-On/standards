@@ -18,7 +18,8 @@ Owner: Architecture
 
 ## Ownership
 
-- **breezeon-system-shared-ui** owns the authentication framework: OIDC registration helpers, cookie/session policy (including mid-session `IBoIdentitySessionGate`), middleware/endpoint helpers, current-user/claims helpers, login/logout, profile menu sign-out integration, the default Identity directory SQL writer, tenant discovery, directory synchronizer, and login-time profile photo refresh.
+- **Current implementation:** **breezeon-system-shared-ui** owns the authentication framework: OIDC registration helpers, cookie/session policy (including mid-session `IBoIdentitySessionGate`), middleware/endpoint helpers, current-user/claims helpers, login/logout, profile menu sign-out integration, the default Identity directory SQL writer, tenant discovery, directory synchronizer, and login-time profile photo refresh.
+- **Approved target:** authentication/OIDC host services, backend Identity SQL, Graph, and related diagnostics move to **`BreezeOn.Runtime`** ([ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md) · [ownership matrix](../shared-runtime/ownership-matrix.md)). Not migrated in Topic 1. Login/logout **navigation** and profile-menu presentation stay SHARED-UI.
 - **Product applications** call the shared registration helpers and supply a database connection factory to the **customer** database. They must **not** independently redesign OIDC, cookies, Identity upsert, or Graph sync logic.
 
 ## Successful login behaviour

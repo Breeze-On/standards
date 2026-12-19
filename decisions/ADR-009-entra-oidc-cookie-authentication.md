@@ -1,7 +1,9 @@
 <!-- Classification: DEC; Scope: platform; Domain: Engineering; Capability: AdrProcess -->
-# ADR-009: Entra OIDC cookie authentication (SHARED-UI)
+# ADR-009: Entra OIDC cookie authentication
 
-Status: Accepted
+Status: Amended
+
+Implementation ownership is amended by [ADR-036](ADR-036-shared-runtime-repository-ownership.md). **Current implementation** remains SHARED-UI `BreezeOn.UI` until a later migration topic. **Approved target** for authentication/OIDC **host services** is `BreezeOn.Runtime`. Login/logout **navigation** stays SHARED-UI.
 
 ## Context
 
@@ -10,7 +12,8 @@ Breeze On applications need end-user authentication against Microsoft Entra ID. 
 ## Decision
 
 - Interactive authentication is **OIDC Authorization Code Flow** with Microsoft Entra ID, then an application **cookie** session.
-- Implementation lives in **breezeon-system-shared-ui** (`BreezeOn.UI` authentication helpers). Product applications **consume** the shared framework; they must not independently redesign authentication.
+- **Current implementation** lives in **breezeon-system-shared-ui** (`BreezeOn.UI` authentication helpers). Product applications **consume** the shared framework; they must not independently redesign authentication.
+- **Approved target:** authentication/OIDC host services move to **`BreezeOn.Runtime`** ([ADR-036](ADR-036-shared-runtime-repository-ownership.md)). Until that migration ships, hosts continue to call the current SHARED-UI registration APIs. Login/logout navigation and route-gate presentation remain SHARED-UI.
 - Interactive authentication uses ASP.NET Core **OpenIdConnect + Cookies**, not Microsoft.Identity.Web. **App-only** Microsoft Graph (directory sync and login-time profile photo) uses the same App Registration client credentials **without** replacing the cookie login path ([ADR-013](ADR-013-microsoft-graph-directory-synchronization.md)).
 - Configuration: `AUTHENTICATION__AUTHORITY`, `AUTHENTICATION__CLIENTID`, `AUTHENTICATION__CLIENTSECRET` (no hard-coded authority; no `AUTHENTICATION__TENANTID`).
 - Tenant who may sign in is controlled by **Entra App Registration** configuration, not application allowlists.

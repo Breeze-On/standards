@@ -47,9 +47,11 @@ Examples of valid names **without** a `breezeon-` prefix: `standards`, and GitHu
 | `.github` | Org profile | GitHub-required name |
 | `breezeon-system-admin-eac` | Application | EAC (`BreezeOn.Eac`) |
 | `breezeon-system-shared-ui` | Shared library | `BreezeOn.UI` |
+| `breezeon-system-runtime` | Shared library | `BreezeOn.Runtime` — approved reusable backend runtime; Topic 1 foundation only |
 | `breezeon-system-process-engine` | Platform application + libraries | Host `BreezeOn.Engine`; internal `BreezeOn.ProcessEngine`; consumer SDK `BreezeOn.ProcessEngine.Client` |
 | `breezeon-system-infrastructure` | Platform | Azure infrastructure, deployment, infrastructure identity, and infrastructure automation architecture SSOT |
 | `breezeon-corp-fin-inv` | Application | INV (`BreezeOn.CorpFinInv`) — already matches the format |
+| `breezeon-busops-const-qcr` | Application | QCR (`BreezeOn.BusOpsConstQcr`) |
 
 Do not invent repositories using SCREAMING_CASE, PascalCase, underscores, or mixed case.
 
@@ -60,6 +62,7 @@ Do not invent repositories using SCREAMING_CASE, PascalCase, underscores, or mix
 | EAC | `breezeon-system-admin-eac` | `BreezeOn.Eac` |
 | INV | `breezeon-corp-fin-inv` | `BreezeOn.CorpFinInv` |
 | Shared UI | `breezeon-system-shared-ui` | `BreezeOn.UI` |
+| Shared runtime | `breezeon-system-runtime` | `BreezeOn.Runtime` |
 | ENGINE (Process Runtime host) | `breezeon-system-process-engine` | `BreezeOn.Engine` |
 | Process Engine (internal library) | `breezeon-system-process-engine` | `BreezeOn.ProcessEngine` |
 | Process Engine Client | `breezeon-system-process-engine` | `BreezeOn.ProcessEngine.Client` |

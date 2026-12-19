@@ -9,8 +9,8 @@ Normative rules for Microsoft Graph → `Identity.Users` synchronization. Decisi
 
 | Concern | Owner |
 | --- | --- |
-| Graph client, synchronizer, photo refresh, user queries | breezeon-system-shared-ui |
-| Identity SQL (`Users`, `Tenants`, `UserPhotos`, …) | breezeon-system-shared-ui (`sql/identity/`) |
+| Graph client, synchronizer, photo refresh, user queries | **Current:** breezeon-system-shared-ui. **Approved target:** `BreezeOn.Runtime` ([ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md)); not migrated in Topic 1 |
+| Identity SQL (`Users`, `Tenants`, `UserPhotos`, …) | breezeon-system-admin-eac (`sql/current_model/` — ADR-031) |
 | First admin surface (Users page, Sync Now) | EAC — consumes SHARED-UI APIs only |
 
 ## Current state (V1)

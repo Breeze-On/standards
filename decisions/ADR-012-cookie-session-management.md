@@ -1,7 +1,9 @@
 <!-- Classification: DEC; Scope: platform; Domain: Engineering; Capability: AdrProcess -->
-# ADR-012: Cookie and session management (SHARED-UI)
+# ADR-012: Cookie and session management
 
-Status: Accepted
+Status: Amended
+
+Cookie/session **policy** remains this ADR. **Current implementation** of cookie registration helpers remains SHARED-UI. **Approved target** for those host services is `BreezeOn.Runtime` ([ADR-036](ADR-036-shared-runtime-repository-ownership.md)). Data Protection application name stays host-owned. UI-specific session and browser behavior stay SHARED-UI + hosts.
 
 ## Context
 
@@ -11,7 +13,7 @@ Login-only enforcement of `Identity.Users.IsEnabled` left disabled users with va
 
 ## Decision
 
-- breezeon-system-shared-ui owns the platform cookie/session policy (`BoCookieAuthenticationDefaults` applied by `AddBreezeOnAuthentication`). Products must not reconfigure authentication cookies.
+- Platform cookie/session **policy** is this ADR (`BoCookieAuthenticationDefaults` applied by `AddBreezeOnAuthentication`). **Current implementation** of those helpers is SHARED-UI. **Approved target** is `BreezeOn.Runtime`. Products must not reconfigure authentication cookies.
 - Cookie: name `BreezeOn.Auth` by default (overridable via `BoAuthenticationOptions.CookieName` / `AUTHENTICATION__COOKIENAME`; Development product hosts use distinct names on localhost); `HttpOnly`; `Secure=Always`; `SameSite=Lax`; `Path=/`; host-only (no Domain); sliding idle **8 hours**; absolute lifetime **24 hours** from issue; non-persistent browser cookie; ticket stored in the cookie (no server session store).
 - OIDC correlation/nonce cookies remain ASP.NET Core defaults (`SameSite=None; Secure`) — do not force them to `Lax`.
 - Logout clears the application cookie and performs OIDC/Entra sign-out. Local logout is not promised to revoke other product apps’ cookies.

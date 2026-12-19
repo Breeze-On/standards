@@ -114,6 +114,7 @@ function Resolve-DomainCapability([string]$repo, [string]$rel) {
   if ($p -match 'process-engine') { return @{ Domain = 'Platform'; Capability = 'ProcessEngine' } }
   if ($p -match 'process-metadata') { return @{ Domain = 'Platform'; Capability = 'ProcessMetadata' } }
   if ($p -match 'process-runtime') { return @{ Domain = 'Platform'; Capability = 'ProcessRuntime' } }
+  if ($p -match 'shared-runtime') { return @{ Domain = 'Platform'; Capability = 'SharedRuntime' } }
   if ($p -match 'variables') { return @{ Domain = 'Platform'; Capability = 'Variables' } }
   if ($p -match 'app-configuration|construct-selection|configuration-session') {
     return @{ Domain = 'Platform'; Capability = 'AppConfiguration' }

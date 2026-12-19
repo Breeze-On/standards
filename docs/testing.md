@@ -115,7 +115,7 @@ Validate that major application pages can successfully open/render. Detect page-
 ### Tooling and auth
 
 - Test-hosted Blazor Interactive Server app via `WebApplicationFactory` (EnvironmentName `SmokeTest`). Authenticated TestServer page-open asserts are the implemented default for **product applications**; browser Playwright against Kestrel remains optional hardening within the same Layer 1 pass criteria — not a separate product testing layer.
-- Platform **TestAuth** (`AddBreezeOnSmokeTestAuthentication`, SHARED-UI-owned) for authenticated **product** smoke — smoke-harness only; interactive local login remains real OIDC. Product `Program.cs` must not enable TestAuth for non-smoke host paths; SmokeTest host skips OIDC registration.
+- Platform **TestAuth** (`AddBreezeOnSmokeTestAuthentication`; **current:** SHARED-UI; **approved target:** `BreezeOn.Runtime` handler) for authenticated **product** smoke — smoke-harness only; interactive local login remains real OIDC. Product `Program.cs` must not enable TestAuth for non-smoke host paths; SmokeTest host skips OIDC registration. Migration is not shipped in Topic 1.
 - **Gallery Host:** unauthenticated `WebApplicationFactory` under `SmokeTest` — **do not** register TestAuth or provision Smoke Test User.
 - **TestAuth hardening (critical):** impossible to accidentally enable in hosted DEV/UAT/PRD — multi-guardrail (`SmokeTest` env name, no `WEBSITE_*`, deny `BREEZEON_HOSTED_ENVIRONMENT` DEV/UAT/PRD, code `ConfirmSmokeHarnessOnly`, separate API, startup fail-fast). Guard unit tests in SHARED-UI `BoSmokeTestAuthGuardTests`.
 

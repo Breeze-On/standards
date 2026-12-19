@@ -35,15 +35,18 @@ Current-reality only. For org identity and the repository table, see [ecosystem.
 | [.github](https://github.com/Breeze-On/.github) | Org profile | Vision / mission / ecosystem messaging only |
 | [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) | Application | EAC Blazor app (no ASP.NET Core Identity), business schema, local SQL sandbox, DEV deploy |
 | [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) | Application | INV (Invoice Approval Request) thin product host — AuthN/AuthZ + IA shell pages; UniqueCode `BREEZEON-CORP-FIN-INV` |
-| [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) | Shared library (mandatory for apps) | `BreezeOn.UI`: UI framework (`Bo*` / shell) + authentication framework + authorization framework + Identity schema definitions + Security schema definitions + local component gallery |
-| [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | Shared library | `BreezeOn.ProcessEngine`: entire `Global` schema (including `P_GET_ProcessTable`), token/context, Process Metadata resolution, Request Number formatter semantics, CreateProcess (includes initiation history), shared GenerateSequence implementation. Consumer owns GenerateSequence when/whether/triggers only — no sequence counter under `Global` |
+| [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) | Shared library (mandatory for apps) | `BreezeOn.UI`: UI framework (`Bo*` / shell) + **current** authentication and authorization services + login/logout navigation + local component gallery. Identity/Security **DDL** is EAC, not SHARED-UI |
+| [`breezeon-system-runtime`](https://github.com/Breeze-On/breezeon-system-runtime) | Shared library (approved backend runtime) | `BreezeOn.Runtime`: approved reusable backend runtime owner. GitHub repository exists. Topic 1 **foundation** (solution, class library, tests, thin README_AI, basic CI) is committed locally; default-branch publication is pending because the current GitHub token cannot push workflow files. Capability implementations are not migrated yet ([ADR-036](../decisions/ADR-036-shared-runtime-repository-ownership.md)) |
+| [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | Platform application + libraries | Host `BreezeOn.Engine` (Process Runtime HTTP + admin UI). Libraries: `BreezeOn.ProcessEngine` and `BreezeOn.ProcessEngine.Client`. Owns entire `Global` schema (including `P_GET_ProcessTable`), token/context, Process Metadata resolution, Request Number formatter semantics, CreateProcess (includes initiation history), shared GenerateSequence implementation. Consumer owns GenerateSequence when/whether/triggers only — no sequence counter under `Global` |
 | [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) | Platform architecture | Authoritative owner for Azure infrastructure architecture, deployment architecture, infrastructure identity architecture, and infrastructure automation architecture ([README_AI.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md); [ADR-035](../decisions/ADR-035-customer-environment-architecture.md)) |
+| [`breezeon-busops-const-qcr`](https://github.com/Breeze-On/breezeon-busops-const-qcr) | Application | QCR (Quality Construction Report) product host — UniqueCode `BREEZEON-BUSOPS-CONST-QCR`. **Not** the Process Runtime or Status Report reference; INV is the Process Runtime reference |
 
 **Boundary rules in force today**
 
 - One repository per application or shared concern ([ADR-001](../decisions/ADR-001-multi-repository-model.md)). Repository names: [naming.md](../docs/naming.md) § Repositories.
 - Product repos stay thin and **link** to `standards`; they do not redefine org-wide rules.
-- `breezeon-system-shared-ui` does not own EAC business domains, workflows, or business databases. It **does** own platform Identity/Security SQL **definitions** and auth/authZ runtime; EAC-named reserved group Code prefixes (`APP_*` / `BUSENT_*` / `APPENA_*` / `APPSG_*`) live in SHARED-UI as collision defense / EAC naming on the shared schema ([ADR-014](../decisions/ADR-014-platform-authorization.md), [ADR-015](../decisions/ADR-015-object-owned-administrator-groups.md)).
+- `breezeon-system-shared-ui` does not own EAC business domains, workflows, or business databases. Identity/Security SQL **definitions** are EAC ([ADR-031](../decisions/ADR-031-schema-ownership-and-current-model-ssot.md)). SHARED-UI **currently** owns auth/authZ runtime services; approved target is `BreezeOn.Runtime` ([ADR-036](../decisions/ADR-036-shared-runtime-repository-ownership.md)). EAC-named reserved group Code prefixes (`APP_*` / `BUSENT_*` / `APPENA_*` / `APPSG_*`) are EAC naming on the shared schema ([ADR-014](../decisions/ADR-014-platform-authorization.md), [ADR-015](../decisions/ADR-015-object-owned-administrator-groups.md)).
+- Ownership matrix: [shared-runtime/ownership-matrix.md](shared-runtime/ownership-matrix.md). The matrix reflects ADRs and does not outrank them.
 - EAC does not own the design-system implementation.
 - Schema **`Global`** (container and all objects, including Process Runtime and `Global.P_GET_ProcessTable`) is **owned by Process Engine** ([ADR-031](../decisions/ADR-031-schema-ownership-and-current-model-ssot.md) · [ADR-028](../decisions/ADR-028-process-runtime-ownership-process-engine.md)). EAC local reset **deploys** the PE pack and must not author Global DDL. There is no sequence counter. Product apps (INV is the reference) own `{UniqueCode}.Process` **extension** tables (including required Sequence\* columns), decide when/whether/triggers for GenerateSequence, and invoke the shared platform implementation. They consume platform `ProcessGUID` via PE `CreateProcess` ([ADR-024](../decisions/ADR-024-platform-process-root.md) · [ownership-matrix.md](process-runtime/ownership-matrix.md) · [generate-sequence-capability.md](process-runtime/generate-sequence-capability.md)).
 - Process Engine is consumed via sibling **`ProjectReference`** (interim, same model as SHARED-UI) — [ADR-026](../decisions/ADR-026-process-engine-and-metadata-framework.md) · [process-engine](process-engine/README.md). PE is **not** a workflow engine in Current Implementation.
@@ -55,6 +58,9 @@ Current-reality only. For org identity and the repository table, see [ecosystem.
       +---- link / follow ----  breezeon-system-shared-ui
       |                                    |
       +---- link / follow ----  breezeon-system-process-engine
+      |
+      +---- link / follow ----  breezeon-system-runtime
+      |                              |  (approved backend runtime; foundation only until later topics)
       |
       +---- link / follow ----  breezeon-system-infrastructure
                                     |  (Azure infra / deploy / infra identity / automation SSOT)
@@ -76,6 +82,7 @@ Public UI contract: **`BreezeOn.UI`** in `breezeon-system-shared-ui` ([ADR-004](
 | `BreezeOn.UI.Gallery` (in `breezeon-system-shared-ui`) | Interactive Server host; consumes `BreezeOn.UI` locally |
 | EAC (`breezeon-system-admin-eac`) | Blazor Interactive Server; **ProjectReference** to `BreezeOn.UI` (`BoAppShell` shell, Home `BoNavHub`, Applications `BoGrid` + JSON import/export, Business Entities NestedView + types tabs, other destination shells); **no** ASP.NET Core Identity |
 | INV (`breezeon-corp-fin-inv`) | Blazor Interactive Server; **ProjectReference** to `BreezeOn.UI` (`BoAppShell`, Home `BoNavHub`, empty Content Card destinations); platform AuthN/AuthZ; **no** ASP.NET Core Identity |
+| QCR (`breezeon-busops-const-qcr`) | Blazor Interactive Server product host; **ProjectReference** to `BreezeOn.UI`; platform AuthN/AuthZ; Process Runtime consumer. INV remains the Process Runtime reference |
 
 UI conventions: [`docs/ui/overview.md`](../docs/ui/overview.md).
 
@@ -106,8 +113,14 @@ Provisioned **DEV** Customer Environment infrastructure for `Customer - Breeze O
            |     Azure SQL BreezeOn on sql-bo-dev
            |
            +---> Shared UI Gallery App Service
-                 app-customer-breezeon-system-shared-ui-dev
-                 (Linux, Basic B1, Always On, .NET 10; no database)
+           |     app-customer-breezeon-system-shared-ui-dev
+           |     (Linux, Basic B1, Always On, .NET 10; no database)
+           |
+           +---> ENGINE App Service
+           |     app-customer-breezeon-system-process-engine-dev
+           |
+           +---> QCR App Service
+                 app-customer-breezeon-busops-const-qcr-dev
 ```
 
 | Resource | Value |
@@ -117,6 +130,8 @@ Provisioned **DEV** Customer Environment infrastructure for `Customer - Breeze O
 | EAC App Service | `app-customer-breezeon-system-admin-eac-dev` (Basic B1, Always On) |
 | INV App Service | `app-customer-breezeon-corp-fin-inv-dev` (Basic B1, Always On) |
 | Gallery App Service | `app-customer-breezeon-system-shared-ui-dev` (Basic B1, Always On) |
+| ENGINE App Service | `app-customer-breezeon-system-process-engine-dev` (Basic B1, Always On) |
+| QCR App Service | `app-customer-breezeon-busops-const-qcr-dev` (Basic B1, Always On) |
 | App Service plan | `asp-customer-breeze-on-dev` (Basic B1) — one plan per CE per [ADR-035](../decisions/ADR-035-customer-environment-architecture.md) |
 | Key Vault | `kv-breezeon-bo-dev` |
 | Azure SQL server | `sql-bo-dev.database.windows.net` |
@@ -172,4 +187,6 @@ Decision record: [ADR-003](../decisions/ADR-003-azure-sql-with-local-docker-sql.
 | [process-engine/README.md](process-engine/README.md) | Process Engine shared library (Current Implementation vs Future Direction) |
 | [process-metadata/README.md](process-metadata/README.md) | Runtime Process Metadata Framework (disambiguate ADR-019) |
 | [security.md](security.md) | Auth and access as implemented |
+| [shared-runtime/README.md](shared-runtime/README.md) | Shared backend runtime ownership (current vs target) |
+| [shared-runtime/ownership-matrix.md](shared-runtime/ownership-matrix.md) | Agent-facing shared runtime capability owners |
 | [architecture/README.md](README.md) | Architecture index |

@@ -1,7 +1,9 @@
 <!-- Classification: DEC; Scope: platform; Domain: Engineering; Capability: AdrProcess -->
 # ADR-034: Smoke-harness TestAuth (UI Smoke Layer 1)
 
-Status: Accepted
+Status: Amended
+
+Harness implementation ownership is amended by [ADR-036](ADR-036-shared-runtime-repository-ownership.md). **Current implementation** remains SHARED-UI. **Approved target** for the TestAuth handler is `BreezeOn.Runtime`. Product tests keep calling the smoke API. Gallery remains unauthenticated. Guardrails in this ADR remain in force.
 
 ## Context
 
@@ -9,7 +11,8 @@ UI Smoke Layer 1 needs authenticated page-open automation without interactive En
 
 ## Decision
 
-- SHARED-UI owns **`AddBreezeOnSmokeTestAuthentication`** — a **separate** API from `AddBreezeOnAuthentication`.
+- **Current implementation:** SHARED-UI owns **`AddBreezeOnSmokeTestAuthentication`** — a **separate** API from `AddBreezeOnAuthentication`.
+- **Approved target:** the TestAuth handler moves to **`BreezeOn.Runtime`** ([ADR-036](ADR-036-shared-runtime-repository-ownership.md)). Until migration ships, smoke hosts keep using the current SHARED-UI API.
 - Product `Program.cs` **must not** call the smoke API. Only smoke/test hosts (e.g. `WebApplicationFactory` / Playwright harness) may register TestAuth.
 - TestAuth is allowed only when **all** guardrails pass (fail-fast otherwise):
   1. Separate API (not auto-enabled from normal auth)

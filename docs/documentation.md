@@ -28,7 +28,7 @@ Shared vocabulary for humans and agents: [`glossary.md`](glossary.md). Prefer li
 
 ## Classification model (mandatory)
 
-Every applicable markdown document in the BreezeOn documentation ecosystem (STANDARDS, breezeon-system-shared-ui, breezeon-system-admin-eac, `.github` profile) must carry a **lightweight classification banner** near the top of the file (immediately after any YAML frontmatter if present; otherwise as the first line).
+Every applicable markdown document in the BreezeOn documentation ecosystem (STANDARDS, breezeon-system-shared-ui, breezeon-system-admin-eac, breezeon-system-process-engine, breezeon-system-infrastructure, breezeon-system-runtime, product apps including INV and QCR, `.github` profile) must carry a **lightweight classification banner** near the top of the file (immediately after any YAML frontmatter if present; otherwise as the first line). Full repository inventory: [`architecture/landscape.md`](../architecture/landscape.md).
 
 ### Banner format (standardized)
 
@@ -164,7 +164,7 @@ Prefer an existing Capability. Add a new Capability only when no current token f
 <!-- AI-CATALOG-TAXONOMY-BEGIN -->
 Domains: Security, Platform, UI, Engineering, Operations, Org
 Security: Authentication, Authorization, DependencyGovernance, SqlAccessSecrets
-Platform: Hosting, Environments, Applications, AppConfiguration, Database, DataPortability, DataEntities, ProcessFramework, ProcessRuntime, ProcessHistory, ProcessEngine, ProcessMetadata, ProcessSequence, Variables, SessionCache
+Platform: Hosting, Environments, Applications, AppConfiguration, Database, DataPortability, DataEntities, ProcessFramework, ProcessRuntime, ProcessHistory, ProcessEngine, ProcessMetadata, ProcessSequence, Variables, SessionCache, SharedRuntime
 UI: ShellNavigation, ShellBranding, Foundations, Layout, Controls, Patterns, PageDevelopment, PublicComponentApi, Gallery, ProcessHistory, ProcessPersistence, ProcessView, NavigationMotion
 Engineering: ApplicationModel, Naming, Stack, DocStandards, Deviations, ReviewGovernance, AdrProcess, Glossary, AgentGovernance, PlanningDevelopmentAgents, AiOnboarding, BusinessDefinitions
 Operations: CustomerOnboarding, ConfigPromote, Troubleshooting

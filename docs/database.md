@@ -128,7 +128,7 @@ Prefer one upsert POST plus a dedicated delete procedure when delete semantics d
 
 ### Platform Identity procedure (People Picker — one-off)
 
-`Identity.P_GET_UsersComponentValues` (`breezeon-system-shared-ui` `sql/identity/current_model/`) is a **documented one-off** exception for the platform `BoPeoplePicker` control:
+`Identity.P_GET_UsersComponentValues` (`breezeon-system-admin-eac` `sql/current_model/`) is a **documented one-off** exception for the platform `BoPeoplePicker` control:
 
 - Active users only (`IsEnabled = 1`); result projection does **not** include `IsEnabled`.
 - Hard **TOP 100** (`@MaxItems` clamped 1..100).
@@ -580,7 +580,7 @@ After EAC framework DDL lands, consumer apps must run **`dev-reset`** (not `dev-
 | Category | Meaning | Where |
 | --- | --- | --- |
 | **Bootstrap data** | Operator/onboarding scripts required to stand up platform admin (e.g. Workflow G GSA grant) | **SSOT:** STANDARDS [`templates/onboarding/bootstrap-global-system-administrators.sql`](../templates/onboarding/bootstrap-global-system-administrators.sql). Product copies under `sql/seed/` are apply convenience only and must stay byte-aligned with the SSOT. |
-| **Required reference data** | Rows every environment needs (e.g. SHARED-UI Security seed `GLOBAL-SYSTEM-ADMINISTRATORS` group **without** memberships) | SHARED-UI `sql/security/seed/`; may also be created by bootstrap if missing |
+| **Required reference data** | Rows every environment needs (e.g. Security seed `GLOBAL-SYSTEM-ADMINISTRATORS` group **without** memberships) | EAC `sql/seed/`; may also be created by bootstrap if missing |
 | **Sample / local seed data** | Fake/demo rows for Docker local testing | Product `sql/seed/` (app business / non-EAC data) — **local only**; do **not** apply to hosted DEV / UAT / PRD by default |
 | **EAC configuration (local)** | Portable EAC registry / Application Configuration / Values / members for one app | That app's `seed/eac/` (JSON / xlsx) — applied by **that** app's reset via EAC `seed-product-owned.ps1`; see [`seed/eac/`](#seedeac-eac-consuming-apps) |
 

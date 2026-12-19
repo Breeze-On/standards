@@ -3,7 +3,7 @@
 
 Status: Amended
 
-Ownership of Identity **T-SQL definitions** is amended by [ADR-031](ADR-031-schema-ownership-and-current-model-ssot.md): **breezeon-system-admin-eac** owns Identity DDL under `sql/current_model/`. SHARED-UI retains Identity **services** (directory writer, synchronizer, photo service, query helpers). Schema shape and runtime contracts in this ADR remain in force.
+Ownership of Identity **T-SQL definitions** is amended by [ADR-031](ADR-031-schema-ownership-and-current-model-ssot.md): **breezeon-system-admin-eac** owns Identity DDL under `sql/current_model/`. Identity **services** (directory writer, synchronizer, photo service, query helpers) currently remain in SHARED-UI. Approved target owner for those services is `BreezeOn.Runtime` ([ADR-036](ADR-036-shared-runtime-repository-ownership.md)); they are not migrated in Topic 1. Schema shape and runtime contracts in this ADR remain in force.
 
 ## Context
 

@@ -1,7 +1,9 @@
 <!-- Classification: DEC; Scope: platform; Domain: Engineering; Capability: AdrProcess -->
 # ADR-013: Microsoft Graph directory synchronization
 
-Status: Accepted
+Status: Amended
+
+Graph service implementation ownership is amended by [ADR-036](ADR-036-shared-runtime-repository-ownership.md). **Current implementation** remains SHARED-UI. **Approved target** is `BreezeOn.Runtime`. Graph credential mode remains a later-topic decision.
 
 ## Context
 
@@ -9,7 +11,8 @@ Login-time upsert only creates `Identity.Users` for people who sign in. Business
 
 ## Decision
 
-- **breezeon-system-shared-ui** owns Microsoft Graph directory synchronization, Graph client credentials usage, Identity directory sync writers, login-time profile photo refresh, and Identity user query helpers. EAC (and future products) consume these APIs; they do not reimplement Graph or Identity upsert SQL.
+- **Current implementation:** **breezeon-system-shared-ui** owns Microsoft Graph directory synchronization, Graph client credentials usage, Identity directory sync writers, login-time profile photo refresh, and Identity user query helpers. EAC (and future products) consume these APIs; they do not reimplement Graph or Identity upsert SQL.
+- **Approved target:** those Graph/Identity backend services move to **`BreezeOn.Runtime`** ([ADR-036](ADR-036-shared-runtime-repository-ownership.md)). Until migration ships, consumers keep using the current SHARED-UI APIs.
 - Synchronization is **additive** to login-time provisioning. Permanent key remains `(TenantId, ExternalObjectId)` ([ADR-010](ADR-010-platform-identity-schema.md)).
 - **V1 sync** is **manual Sync Now** only (first admin surface: EAC Users). No Azure Functions, WebJobs, Hangfire, or extra Azure infrastructure for sync.
 - **V1 algorithm** is a **full** Graph user enumeration (paged `/users`). Delta sync (`/users/delta`, delta cursors) is deferred.
