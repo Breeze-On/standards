@@ -21,7 +21,7 @@ Not Customer Environment Key Vault secrets: local `MSSQL_SA_PASSWORD`; local `Br
 - **Customer Environment secrets** are shared by more than one application in that CE, or required by the shared App Registration. Store once in the CE vault.
 - **Application-specific secrets**, if later catalogued, still live in the same CE vault. Topic 35 names remain `[scope]-[configuration-name]`.
 - Scope token `ce` means Customer Environment shared secrets.
-- Operators create, rotate, and revoke values. Infrastructure does not write secret values.
+- Infrastructure ENSURE creates the initial `ce-authentication-clientsecret` value and reuses a verified pair. Operators monitor the 2-year expiry. Controlled rotation remains a future capability. Infrastructure still never writes secret values into Git, App Settings, or Runtime.
 - Access is vault-scope Key Vault Secrets User on each approved CE App Service System-Assigned Managed Identity. The Customer Environment is the access boundary.
 - Missing or unauthorized secrets fail closed for the capability that needs them. Diagnostics may name the logical ID, never the value.
 

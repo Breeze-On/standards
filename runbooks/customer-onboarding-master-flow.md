@@ -120,8 +120,8 @@ Do **not** treat this document as a second SSOT for architecture or ADRs. When t
 | **Purpose** | Create the BreezeOn-owned Entra App Registration for this customer-environment |
 | **Responsible actor** | BreezeOn Admin |
 | **Preconditions** | Checkpoints 0–1; customer name + env + tid known |
-| **Actions** | In the BreezeOn Entra tenant, create App Registration **`{Customer}-{ENV}`**; configure supported account types / home tenants for the customer (and optional BreezeOn support) tid(s) **in Entra**; create client secret; record secret id and expiry. Handle the secret value per **Secret handling** below. Detail: [customer-onboarding-authentication.md](customer-onboarding-authentication.md) Workflow A |
-| **Expected outcome** | Registration exists; ClientId available; secret value transferred only via approved channels; expiry tracked by secret-expiry owner |
+| **Actions** | Confirm Customer Environment provisioning created Topic 12 App Registration **`Customer - [ClientName] - [ENV] - Authentication`**; configure supported account types / home tenants for the customer (and optional BreezeOn support) tid(s) **in Entra**; confirm ENSURE created the initial client secret; record secret `keyId` and expiry. Do not create the initial hosted secret by hand. Detail: [customer-onboarding-authentication.md](customer-onboarding-authentication.md) Workflow A |
+| **Expected outcome** | Topic 12 registration exists; ClientId available; ENSURE secret presence confirmed; expiry tracked by secret-expiry owner |
 | **Failure scenarios and recovery** | Wrong account types → fix Entra allowlisting (not app code). Lost or compromised secret → rotate per [configuration-standard.md](../architecture/identity-and-authentication/configuration-standard.md) and Recovery appendix |
 | **Checkpoint** | **Checkpoint A** |
 | **Evidence to retain** | App Registration name; Application (client) ID; secret **id**; expiry date; owner — **never** the secret value |
@@ -150,7 +150,7 @@ Do **not** treat this document as a second SSOT for architecture or ADRs. When t
 | **Purpose** | Apply shared OIDC credentials on every product host |
 | **Responsible actor** | BreezeOn Admin |
 | **Preconditions** | Checkpoints A–B |
-| **Actions** | On every product App Service set the **same** `AUTHENTICATION__AUTHORITY` (`…/organizations/v2.0`) and `AUTHENTICATION__CLIENTID`. Inject `KEYVAULT__URI` on consuming hosts. Write the shared client secret once to the CE Key Vault. Never commit secrets. Detail: Workflow C |
+| **Actions** | On every product App Service set the **same** `AUTHENTICATION__AUTHORITY` (`…/organizations/v2.0`) and `AUTHENTICATION__CLIENTID`. Inject `KEYVAULT__URI` on consuming hosts. Confirm ENSURE stored `ce-authentication-clientsecret`. Do not write the initial hosted secret by hand. Never commit secrets. Detail: Workflow C |
 | **Expected outcome** | All products share identical `AUTHENTICATION__*`; hosts start without auth configuration errors |
 | **Failure scenarios and recovery** | Different ClientId per product → align to ADR-011. Authority without `/v2.0` → fix per configuration-standard |
 | **Checkpoint** | **Checkpoint C** |
@@ -163,7 +163,7 @@ Aligned with [configuration-standard.md](../architecture/identity-and-authentica
 | Topic | Practice |
 | --- | --- |
 | **Approved storage** | Hosted: CE Key Vault `ce-authentication-clientsecret`. Local only: .NET **User Secrets** for OIDC credentials (not `.env`) — never for hosted DEV/UAT/PRD cutover. |
-| **Approved process** | Create the client secret in the Entra portal → in the **same operator session**, write the value directly into the CE Key Vault. Do not store the value in intermediate files, App Service settings, GitHub, or application repositories. Until Topic 3, applications have not switched. |
+| **Approved process** | Infrastructure ENSURE creates the initial Entra credential and writes the value into the CE Key Vault in process memory. Operators verify presence, `keyId`, and expiry only. Do not create the initial hosted secret by hand. Do not store the value in intermediate files, App Service settings, GitHub, or application repositories. Until Topic 3, applications have not switched. |
 | **Prohibited transmission** | Email, chat/IM, SMS, screenshots, shared docs/wikis, tickets/attachments, source control, CI logs, or any channel that retains the secret value. |
 | **Rotation** | Follow configuration-standard § Client secret lifecycle: create new secret → write the CE Key Vault value once → keep overlap → verify login → remove old Entra secret after hosts refresh. Named secret-expiry owner tracks expiry. |
 | **Onboarding evidence** | Retain secret **id**, expiry date, and owner name; confirm settings exist on each host. **Never** retain the secret **value** as evidence. |

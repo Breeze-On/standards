@@ -26,7 +26,7 @@ Complete **Customer Information Required** and the go-live checklist only on the
 
 | Role | Owns |
 | --- | --- |
-| BreezeOn platform ops | App Registration create/name/secret; App Service `AUTHENTICATION__AUTHORITY` / `CLIENTID` and consuming-host `KEYVAULT__URI`; CE Key Vault `ce-authentication-clientsecret`; hosted `IsSyncEnabled` via Step 7 bootstrap (listed tids) and/or Step 8 / Workflow F; secret rotation |
+| BreezeOn platform ops | Confirm ENSURE-created Topic 12 App Registration and `ce-authentication-clientsecret` presence; App Service `AUTHENTICATION__AUTHORITY` / `CLIENTID` and consuming-host `KEYVAULT__URI`; hosted `IsSyncEnabled` via Step 7 bootstrap (listed tids) and/or Step 8 / Workflow F; secret-expiry monitoring; future rotation |
 | Customer Entra administrator | Admin consent; Enterprise Application in customer tenant |
 | Product deployer | Product base URLs; redirect URI registration requests; deploy that uses shared ClientId/Secret |
 
@@ -38,12 +38,12 @@ Secret handling (approved storage, prohibited channels, evidence): Master Flow S
 
 ## Workflow A — Create App Registration
 
-1. In the BreezeOn Entra tenant, create an App Registration named **`{Customer}-{ENV}`** (example: `Contoso-DEV`).
+1. Confirm Customer Environment provisioning created the App Registration with Topic 12 display name **`Customer - [ClientName] - [ENV] - Authentication`**. Do not create a second registration.
 2. Configure supported account types / home tenants so the customer (and optional BreezeOn support) tid(s) may sign in — **in Entra**, not in application code ([cloud-architecture.md](../architecture/identity-and-authentication/cloud-architecture.md)).
-3. Create a **client secret**; record secret id and expiry for rotation tracking; transfer the value only per Master Flow secret handling ([configuration-standard.md](../architecture/identity-and-authentication/configuration-standard.md)).
+3. Confirm ENSURE created the initial client secret and stored it as `ce-authentication-clientsecret`. Record secret `keyId` and expiry from the provisioning report for monitoring. Do not create the initial hosted secret by hand. Never retain or transmit the secret value.
 4. Note the **Application (client) ID** for App Service settings.
 
-**Checkpoint A:** Registration exists; ClientId is available to operators; secret id/expiry/owner are tracked (value not retained as evidence).
+**Checkpoint A:** Topic 12 registration exists; ClientId is available to operators; ENSURE secret `keyId`/expiry/owner are tracked (value not retained as evidence).
 
 ## Workflow B — Redirect URIs
 
@@ -66,7 +66,7 @@ On **every** product App Service in this customer-environment, set the **same** 
 | `AUTHENTICATION__CLIENTID` | Shared App Registration client ID |
 | `KEYVAULT__URI` | Customer Environment Key Vault URI on consuming hosts. Gallery does not receive this setting. |
 
-Write the shared client secret once to the CE Key Vault as `ce-authentication-clientsecret` ([ADR-037](../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)). Never commit secrets. Never write `AUTHENTICATION__CLIENTSECRET` to App Service settings. Do not use a different ClientId per product. Follow Master Flow secret handling.
+Confirm the CE Key Vault contains `ce-authentication-clientsecret` from ENSURE ([ADR-037](../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)). Do not write the initial hosted secret by hand. Never commit secrets. Never write `AUTHENTICATION__CLIENTSECRET` to App Service settings. Do not use a different ClientId per product. Follow Master Flow secret handling.
 
 Until Topic 3, applications have not switched and current SHARED-UI hosts still bind `AUTHENTICATION__CLIENTSECRET`. Hosted application deployment remains pending.
 
