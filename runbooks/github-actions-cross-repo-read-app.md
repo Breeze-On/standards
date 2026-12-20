@@ -1,9 +1,9 @@
 <!-- Classification: OPS; Scope: platform; Domain: Operations; Capability: CatalogCi -->
-# Runbook — GitHub App for STANDARDS cross-repository catalog CI
+# Runbook — GitHub App for Breeze-On cross-repository read
 
 Owner: Operations
 
-STANDARDS `docs-catalog` must read private catalog sources. Default `GITHUB_TOKEN` cannot do that. This runbook is the operational procedure for the organization-owned GitHub App `breezeon-ci-read`. Contract: [`docs/documentation.md`](../docs/documentation.md) § Catalog CI (`docs-catalog`).
+STANDARDS `docs-catalog` must read private catalog sources. `breezeon-system-infrastructure` `Provision - Customer-Environment` must read private application `infrastructure.json`. Default `GITHUB_TOKEN` cannot do that. This runbook is the operational procedure for the organization-owned GitHub App `breezeon-ci-read`. Catalog contract: [`docs/documentation.md`](../docs/documentation.md) § Catalog CI (`docs-catalog`). Infrastructure provisioning procedure: [`breezeon-system-infrastructure` customer-environment-provisioning](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/docs/customer-environment-provisioning.md).
 
 Do not create a Personal Access Token for this workflow. Do not store App credentials in source control, plans, chat, or logs.
 
@@ -16,16 +16,19 @@ Do not create a Personal Access Token for this workflow. Do not store App creden
 | Visibility | Only on this account (private) |
 | Repository permissions | Contents: Read; Metadata: Read |
 | Installation | All repositories on `Breeze-On` |
-| Workflow token scope | Private catalog siblings checked out by the job (`breezeon-system-admin-eac`, `breezeon-system-shared-ui`) |
+| Workflow token scope | Private repositories checked out by the job. Catalog CI scopes `breezeon-system-admin-eac` and `breezeon-system-shared-ui`. Infrastructure provisioning scopes the requested application repository or repositories. |
 | STANDARDS variable | `BREEZEON_CI_APP_CLIENT_ID` |
 | STANDARDS secret | `BREEZEON_CI_APP_PRIVATE_KEY` |
+| Infrastructure variable | `BREEZEON_CI_APP_CLIENT_ID` |
+| Infrastructure secret | `BREEZEON_CI_APP_PRIVATE_KEY` |
 
-GitHub Free notes: store the credentials as **STANDARDS repository** variable/secret. Organization secrets are not usable for private repositories on GitHub Free. Do not use Environment secrets for this workflow.
+GitHub Free notes: store the credentials as **repository** variable/secret on each consuming repository. Organization secrets are not usable for private repositories on GitHub Free. Do not use Environment secrets for these workflows. Reuse the same App. Do not register a second CI read App.
 
 ## Prerequisites
 
 - GitHub organization administrator session for `Breeze-On`
 - STANDARDS repository admin rights to set Actions variables and secrets
+- `breezeon-system-infrastructure` repository admin rights to set the same Actions variable and secret names
 - No PAT
 
 ## Setup
@@ -42,11 +45,12 @@ Reuse `breezeon-ci-read` when it already exists with the contract above. Do not 
 3. Install the App on `Breeze-On` for **All repositories**. GitHub Free requires the administrator to confirm **Install**. There is no supported Free-org API for this organization-wide install.
 4. Set STANDARDS Actions variable `BREEZEON_CI_APP_CLIENT_ID` to the App client ID.
 5. Set STANDARDS Actions secret `BREEZEON_CI_APP_PRIVATE_KEY` to the full PEM, including BEGIN/END lines.
-6. Verify by name and metadata only:
+6. Set the same variable and secret names on `breezeon-system-infrastructure`. GitHub cannot return an existing PEM. If the infrastructure secret is missing, generate a new private key only when the original PEM is unavailable, store it on both consuming repositories, and retire unused keys.
+7. Verify by name and metadata only:
    - App owner `Breeze-On`
    - Permissions Contents Read + Metadata Read
    - Installation `repository_selection` = `all`
-   - STANDARDS variable and secret **names** exist
+   - STANDARDS and infrastructure variable and secret **names** exist
    - Do not read secret values back from GitHub
 
 If the App already exists but the STANDARDS private-key secret is missing, GitHub cannot return the original PEM. Generate a new private key in the App settings UI, then store that PEM with the same no-log handling.
@@ -68,9 +72,10 @@ Fork `pull_request` runs do not receive repository secrets. Catalog validation f
 GitHub has no REST API to generate a replacement private key for an existing App. To rotate:
 
 1. Generate a new private key in the App settings UI
-2. Replace STANDARDS secret `BREEZEON_CI_APP_PRIVATE_KEY` without printing the PEM
+2. Replace STANDARDS and `breezeon-system-infrastructure` secret `BREEZEON_CI_APP_PRIVATE_KEY` without printing the PEM
 3. Confirm `docs-catalog` can still mint a token and check out the private siblings
-4. Delete the retired key in the App settings UI
+4. Confirm infrastructure provisioning can mint a repository-scoped token when App credentials are present
+5. Delete the retired key in the App settings UI
 
 ## Verification
 

@@ -13,7 +13,7 @@ Operational runbooks document repeatable procedures for deploying, recovering, t
 | --- | --- |
 | [Customer Onboarding Master Flow](customer-onboarding-master-flow.md) | **Primary** end-to-end SSOT (intake + go-live checklist): intake → provisioning → Entra → consent → first login / tenant discovery → admin bootstrap (G) → Sync Now if Graph (F) → go-live |
 | [EAC Application Configuration deployment](eac-application-configuration-deployment.md) | Export/import synchronize of Application Configuration between environments. Cross-kind promote order + envelope hazards: [`docs/data-portability.md` Kind catalog](../docs/data-portability.md#kind-catalog-semantic-families) (do not duplicate here). |
-| [GitHub App for STANDARDS cross-repository catalog CI](github-actions-cross-repo-read-app.md) | Organization GitHub App `breezeon-ci-read` for `docs-catalog` private sibling checkouts. Contract: [`docs/documentation.md`](../docs/documentation.md) § Catalog CI (`docs-catalog`). |
+| [GitHub App for Breeze-On cross-repository read](github-actions-cross-repo-read-app.md) | Organization GitHub App `breezeon-ci-read` for `docs-catalog` private sibling checkouts and infrastructure provisioning private application `infrastructure.json` checkout. Catalog contract: [`docs/documentation.md`](../docs/documentation.md) § Catalog CI (`docs-catalog`). |
 
 ### Related slice procedures (architecture)
 

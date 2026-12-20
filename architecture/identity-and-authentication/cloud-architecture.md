@@ -25,7 +25,7 @@ Illustrative naming:
 | `CustomerB-UAT` | Customer B, UAT |
 | `CustomerB-PRD` | Customer B, PRD |
 
-BreezeOn owns the App Registration. Customer admin consent creates an Enterprise Application in the customer tenant (one consent relationship per customer-environment).
+BreezeOn owns the App Registration and its home-tenant service principal. Customer admin consent creates an Enterprise Application in the customer tenant (one consent relationship per customer-environment). The home-tenant service principal is required for BreezeOn-tenant client-credentials token issuance and is not a second App Registration.
 
 Which home tenants may sign in (for example BreezeOn + Customer A) is configured **on the App Registration in Microsoft Entra**, not in application code. There is no `AUTHENTICATION__TENANTID` and no `Identity.AllowedTenants` table.
 

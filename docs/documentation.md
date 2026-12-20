@@ -160,7 +160,7 @@ STANDARDS workflow [`.github/workflows/docs-catalog.yml`](../.github/workflows/d
 
 Default `GITHUB_TOKEN` is scoped to the workflow repository and cannot read other private Breeze-On repositories (GitHub returns **Not Found**). Private sibling checkouts therefore use a short-lived installation token from the organization-owned GitHub App `breezeon-ci-read` (**Contents: Read**). The job mints that token with `actions/create-github-app-token`, scoped to the private catalog siblings being checked out. STANDARDS itself continues to check out with `GITHUB_TOKEN`. Public `.github` does not need the App token.
 
-App credentials live on the STANDARDS repository as Actions variable `BREEZEON_CI_APP_CLIENT_ID` and secret `BREEZEON_CI_APP_PRIVATE_KEY`. Do not use a Personal Access Token. Setup, installation, and rotation: [`runbooks/github-actions-cross-repo-read-app.md`](../runbooks/github-actions-cross-repo-read-app.md).
+App credentials live on the STANDARDS repository as Actions variable `BREEZEON_CI_APP_CLIENT_ID` and secret `BREEZEON_CI_APP_PRIVATE_KEY`. The same App and credential names are reused by `breezeon-system-infrastructure` provisioning. Do not use a Personal Access Token. Setup, installation, and rotation: [`runbooks/github-actions-cross-repo-read-app.md`](../runbooks/github-actions-cross-repo-read-app.md).
 
 Adding/renaming/removing a Domain requires an explicit delta to this section + schema/generator and is rare.
 
