@@ -79,7 +79,7 @@ Immutable canonical identifier for an Application Context. Generated once on cre
 
 ## AUTHENTICATION__* (environment variables)
 
-Required end-user authentication settings: `AUTHENTICATION__AUTHORITY`, `AUTHENTICATION__CLIENTID`, `AUTHENTICATION__CLIENTSECRET`. See [configuration-standard.md](../architecture/identity-and-authentication/configuration-standard.md).
+Required end-user authentication settings: `AUTHENTICATION__AUTHORITY` and `AUTHENTICATION__CLIENTID`. Local confidential-client secret remains `AUTHENTICATION__CLIENTSECRET` in User Secrets. Hosted confidential-client secret is CE Key Vault `ce-authentication-clientsecret`; consuming hosts receive `KEYVAULT__URI`. See [configuration-standard.md](../architecture/identity-and-authentication/configuration-standard.md).
 
 ## ApplicationGUID
 

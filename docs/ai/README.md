@@ -52,7 +52,7 @@ Schema: [`ai-catalog.schema.json`](ai-catalog.schema.json). Taxonomy + banner ru
 | New product application (Step 1 inputs → schema first; Steps 1–6; New Application Checklist; Platform bootstrap completion before business features) | [`application-definition.schema.json`](application-definition.schema.json) · [`application-development-process.md`](application-development-process.md) · [`application-bootstrap-checklist.md`](../application-bootstrap-checklist.md) |
 | How we work (full) | [STANDARDS `README_AI.md`](../../README_AI.md) |
 | What exists | [`architecture/landscape.md`](../../architecture/landscape.md) |
-| Shared backend runtime ownership (current vs approved target) | [`architecture/shared-runtime/`](../../architecture/shared-runtime/README.md) · [ownership matrix](../../architecture/shared-runtime/ownership-matrix.md) · [ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md) |
+| Shared backend runtime ownership (current vs approved target) | [`architecture/shared-runtime/`](../../architecture/shared-runtime/README.md) · [ownership matrix](../../architecture/shared-runtime/ownership-matrix.md) · [secret catalog](../../architecture/shared-runtime/secret-catalog.md) · [ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md) · [ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md) |
 | New Application Checklist (bootstrap gate) | [`docs/application-bootstrap-checklist.md`](../application-bootstrap-checklist.md) |
 | UI page checklist | [`docs/ui/page-development.md`](../ui/page-development.md) |
 | Gallery vs STANDARDS authority | [`docs/ui/example-governance.md`](../ui/example-governance.md) — STANDARDS win; Gallery illustrative only |

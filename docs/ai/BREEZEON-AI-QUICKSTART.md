@@ -87,8 +87,8 @@ High level only. Detail: [`architecture/landscape.md`](../../architecture/landsc
 | Kind | Repo (standard name) | Owns |
 | --- | --- | --- |
 | Governance SSOT | `standards` (legacy GitHub: `STANDARDS`) | Docs, architecture descriptions, ADRs |
-| Shared UI | `breezeon-system-shared-ui` (legacy: `breezeon-system-shared-ui`) | `BreezeOn.UI` (UI + **current** auth/authZ services) + Gallery — **mandatory** for apps. Identity/Security **DDL** is EAC. Approved backend-runtime target: `breezeon-system-runtime` / `BreezeOn.Runtime` (foundation only in Topic 1) |
-| Shared runtime | `breezeon-system-runtime` | `BreezeOn.Runtime` — approved reusable backend runtime; Topic 1 is foundation only ([ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md)) |
+| Shared UI | `breezeon-system-shared-ui` (legacy: `breezeon-system-shared-ui`) | `BreezeOn.UI` (UI + **current** auth/authZ services) + Gallery — **mandatory** for apps. Identity/Security **DDL** is EAC. Approved backend-runtime target: `breezeon-system-runtime` / `BreezeOn.Runtime` |
+| Shared runtime | `breezeon-system-runtime` | `BreezeOn.Runtime` — approved reusable backend runtime; Topic 2 Key Vault and hosted credential APIs implemented; Topic 3 host alignment pending ([ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md) · [ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)) |
 | Application | `breezeon-system-admin-eac` (legacy: `breezeon-system-admin-eac`) | EAC product, SYSADM SQL, DEV deploy metadata (procedures → STANDARDS) |
 
 Repository names are **lowercase kebab-case**; a `breezeon-` prefix is branding, not required ([naming.md](../naming.md)).

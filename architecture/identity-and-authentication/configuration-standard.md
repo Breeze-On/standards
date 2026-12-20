@@ -11,12 +11,13 @@ Use **uppercase** names for consistency across Azure App Service, local developm
 | --- | --- | --- |
 | `AUTHENTICATION__AUTHORITY` | Yes | `https://login.microsoftonline.com/organizations/v2.0` |
 | `AUTHENTICATION__CLIENTID` | Yes | App Registration application (client) ID |
-| `AUTHENTICATION__CLIENTSECRET` | Yes | App Registration client secret |
+| `AUTHENTICATION__CLIENTSECRET` | Local yes; hosted until Topic 3 | Local: `BreezeOn-LOCAL` client secret in User Secrets. Hosted approved store: CE Key Vault `ce-authentication-clientsecret` via runtime ([ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)). Current SHARED-UI hosts still bind this setting until Topic 3. |
+| `KEYVAULT__URI` | Hosted consuming hosts | Non-secret Customer Environment Key Vault URI injected by infrastructure. Gallery does not receive this setting. |
 
 - Authority is **required configuration**. Do **not** hard-code authority URLs in breezeon-system-shared-ui or product applications.
 - Use the **`/v2.0`** Authority form. Multi-tenant Authority (`organizations` / `common`) publishes issuer `.../{tenantid}/v2.0`; the shared framework validates the concrete tenant GUID issuer from the ID token (IDX10205 otherwise).
 - There is **no** `AUTHENTICATION__TENANTID`. Sync target selection uses `Identity.Tenants.IsSyncEnabled`, not an authentication env var ([directory-synchronization-standard.md](directory-synchronization-standard.md)).
-- All product hosts in the **same customer-environment** **must** use the **same** `AUTHENTICATION__AUTHORITY`, `AUTHENTICATION__CLIENTID`, and `AUTHENTICATION__CLIENTSECRET` (one App Registration per customer-environment — [cloud-architecture.md](cloud-architecture.md), [ADR-011](../../decisions/ADR-011-app-registration-per-customer-environment.md)).
+- All product hosts in the **same customer-environment** **must** use the **same** `AUTHENTICATION__AUTHORITY`, `AUTHENTICATION__CLIENTID`, and the same App Registration client secret (one App Registration per customer-environment — [cloud-architecture.md](cloud-architecture.md), [ADR-011](../../decisions/ADR-011-app-registration-per-customer-environment.md)).
 - The same ClientId/Secret are used for **app-only** Microsoft Graph tokens (`https://login.microsoftonline.com/{enabledTenantId}/.default`) for directory sync and login-time profile photos. Grant application permission `User.Read.All` and obtain admin consent.
 - Never commit secrets to source control.
 - Never log secret values (or full connection strings that embed secrets).
@@ -33,21 +34,21 @@ Do **not** set `IDENTITY__SEEDTENANTIDS` on hosted App Services. It is not a log
 
 ## Hosted storage (approved)
 
-**Local authoring:** gitignored repo `.env` (synced to User Secrets by `dev-reset` / `dev-run`). **Hosted:** Azure App Service application settings store `AUTHENTICATION__*` — never commit ClientId/Secret.
+**Local authoring:** gitignored repo `.env` (synced to User Secrets by `dev-reset` / `dev-run`). **Hosted ordinary configuration:** App Service application settings store `AUTHENTICATION__AUTHORITY`, `AUTHENTICATION__CLIENTID`, and consuming-host `KEYVAULT__URI`. **Hosted secret:** CE Key Vault `ce-authentication-clientsecret` ([ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)). Never commit ClientId or secret values. Never store the hosted client secret in App Service settings, GitHub, or application repositories.
 
-This remains the approved approach until a future ADR supersedes it (for example Key Vault references).
+Until Topic 3, current SHARED-UI hosts still bind `AUTHENTICATION__CLIENTSECRET`. Live Customer Environment hosts receive `KEYVAULT__URI` only after a later authorized provisioning apply.
 
 ## Client secret lifecycle
 
-Preserve client-secret credentials for the current architecture. Certificate-based client credentials are a **future** direction ([future-roadmap.md](future-roadmap.md)); do not migrate as part of routine auth work. Azure Key Vault is **not** required for this lifecycle.
+Preserve client-secret credentials for hosted DEV confidential-client authentication. Certificate-based client credentials must be evaluated before PRD ([ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)); do not migrate as part of routine auth work.
 
 | Concern | Practice |
 | --- | --- |
 | Expiration monitoring | Track App Registration secret expiry in Entra; alert operators before expiry |
 | Rotation responsibility | BreezeOn platform operators own rotation for BreezeOn-managed registrations |
-| Rotation procedure | Create a **new** secret on the App Registration; update `AUTHENTICATION__CLIENTSECRET` on **every** product App Service in that customer-environment (and local User Secrets when applicable); verify login on each product; remove the old secret after overlap |
+| Rotation procedure | Create a **new** secret on the App Registration; write the new value once to the CE Key Vault `ce-authentication-clientsecret`; keep the old Entra secret valid during overlap; update local User Secrets when applicable; verify login; revoke the old Entra secret after hosts refresh. Until Topic 3, current SHARED-UI hosts still read `AUTHENTICATION__CLIENTSECRET`. |
 | Overlapping credentials | Keep old and new secrets valid during cutover so in-flight instances are not interrupted |
-| Emergency revocation | Delete/disable the compromised secret in Entra; deploy a replacement secret immediately on all product hosts in that customer-environment; force users to re-authenticate as needed |
+| Emergency revocation | Delete/disable the compromised secret in Entra; replace the CE Key Vault value; force users to re-authenticate as needed. Cached secrets must not be used past the 24-hour maximum age. |
 | Log exposure | Do not write `ClientSecret` to logs, diagnostics dumps, or source control |
 
 ## Redirect URIs

@@ -26,7 +26,7 @@ Complete **Customer Information Required** and the go-live checklist only on the
 
 | Role | Owns |
 | --- | --- |
-| BreezeOn platform ops | App Registration create/name/secret; App Service `AUTHENTICATION__*` on all products; hosted `IsSyncEnabled` via Step 7 bootstrap (listed tids) and/or Step 8 / Workflow F; secret rotation |
+| BreezeOn platform ops | App Registration create/name/secret; App Service `AUTHENTICATION__AUTHORITY` / `CLIENTID` and consuming-host `KEYVAULT__URI`; CE Key Vault `ce-authentication-clientsecret`; hosted `IsSyncEnabled` via Step 7 bootstrap (listed tids) and/or Step 8 / Workflow F; secret rotation |
 | Customer Entra administrator | Admin consent; Enterprise Application in customer tenant |
 | Product deployer | Product base URLs; redirect URI registration requests; deploy that uses shared ClientId/Secret |
 
@@ -58,17 +58,19 @@ Details and examples: [configuration-standard.md](../architecture/identity-and-a
 
 ## Workflow C — Product App Service configuration
 
-On **every** product App Service in this customer-environment, set the **same** values:
+On **every** product App Service in this customer-environment, set the **same** ordinary configuration:
 
 | Setting | Value |
 | --- | --- |
 | `AUTHENTICATION__AUTHORITY` | `https://login.microsoftonline.com/organizations/v2.0` |
 | `AUTHENTICATION__CLIENTID` | Shared App Registration client ID |
-| `AUTHENTICATION__CLIENTSECRET` | Shared client secret |
+| `KEYVAULT__URI` | Customer Environment Key Vault URI on consuming hosts. Gallery does not receive this setting. |
 
-Never commit secrets to source control. Do not use a different ClientId per product. Follow Master Flow secret handling for paste/storage/evidence.
+Write the shared client secret once to the CE Key Vault as `ce-authentication-clientsecret` ([ADR-037](../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)). Never commit secrets. Never write `AUTHENTICATION__CLIENTSECRET` to App Service settings. Do not use a different ClientId per product. Follow Master Flow secret handling.
 
-**Checkpoint C:** All products in the env share identical `AUTHENTICATION__*` settings; host starts without auth configuration errors.
+Until Topic 3, applications have not switched and current SHARED-UI hosts still bind `AUTHENTICATION__CLIENTSECRET`. Hosted application deployment remains pending.
+
+**Checkpoint C:** All products share identical authority/client ID; consuming hosts have `KEYVAULT__URI`; the vault secret exists; no client secret is stored in App Service settings.
 
 ## Workflow D — Customer admin consent (interactive / Phase 1)
 

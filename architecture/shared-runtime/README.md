@@ -3,7 +3,7 @@
 
 Owner: Architecture
 
-Agent-facing architecture for reusable backend runtime ownership. Decision: [ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md). Capability owners: [ownership-matrix.md](ownership-matrix.md).
+Agent-facing architecture for reusable backend runtime ownership. Decision: [ADR-036](../../decisions/ADR-036-shared-runtime-repository-ownership.md) · [ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md). Capability owners: [ownership-matrix.md](ownership-matrix.md). Secret catalog: [secret-catalog.md](secret-catalog.md).
 
 Approved ADRs govern architectural decisions. This tree and the ownership matrix **reflect** those ADRs. They do **not** outrank them. If an ADR and this matrix conflict: identify the contradiction, resolve it through STANDARDS governance, and update the affected authoritative documents together. Never silently select one over the other.
 
@@ -21,12 +21,12 @@ Keep these four labels distinct:
 ## Current implementation
 
 - STANDARDS owns architecture, contracts, and ADRs. STANDARDS does not host C# runtime.
-- `breezeon-system-runtime` / `BreezeOn.Runtime` is the approved reusable backend runtime repository and library. GitHub `main` contains the Topic 1 foundation (solution, class library, tests, thin `README_AI.md`, basic CI). No authentication, Key Vault, SQL, Graph, Page Scope, discovery, or HTTP capability is implemented in runtime yet.
+- `breezeon-system-runtime` / `BreezeOn.Runtime` is the approved reusable backend runtime repository and library. Topic 2 implements Key Vault retrieval, process-local secret cache, refresh/freshness, system-assigned Managed Identity helpers, and hosted confidential-client credential acquisition ([ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md), [secret-catalog.md](secret-catalog.md)). Authentication, authorization, Graph, SQL Identity, Page Scope, discovery, and HTTP capabilities are not yet migrated into runtime.
 - SHARED-UI `BreezeOn.UI` currently ships UI chrome **and** backend runtime (OIDC/cookie helpers, Identity SQL services, Graph, authorization services, Page Scope store, smoke TestAuth). Hosts register those APIs. `AddBreezeOnUI` registers UI only.
 - ENGINE owns Process Runtime, Client SDK, `Global` SQL, and ENGINE-specific SQL. Process Runtime is not a `BreezeOn.Runtime` capability.
 - Identity / Security / System **DDL** is owned by EAC ([ADR-031](../../decisions/ADR-031-schema-ownership-and-current-model-ssot.md)).
 - Data-owning hosts currently duplicate SqlClient Azure `SetProvider` registration.
-- Key Vault exists in the Customer Environment; applications do not yet consume it.
+- Key Vault exists in the Customer Environment. Runtime can retrieve and cache classified secrets. Applications have not yet switched to runtime consumption (Topic 3).
 - ENGINE `/api/v1` is currently anonymous.
 
 ## Approved target
@@ -102,10 +102,9 @@ Topic 3 must **not** implement Topic 4 SQL MI centralization / ENGINE Process SQ
 
 Completion: no application in the five-application set remains on a superseded Topic 1/2 implementation. Future applications consume the same runtime contracts.
 
-## Later-topic gates (not Topic 1)
+## Later-topic gates
 
-- Key Vault secret classification, consumption mechanism, and vault URI injection
-- Graph credential mode
+- Topic 3 application alignment to Topic 2 runtime Key Vault and credential APIs
 - ENGINE App Registration audience (INFRA-DOC-014)
 - NuGet vs ProjectReference
 - SQL MI centralization (Topic 4)

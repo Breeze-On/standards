@@ -255,7 +255,7 @@ Changes to the **current procedure** documented here **must be reflected in this
 
 Do not update only a product README or a one-off workflow comment and leave this procedure stale. Index links in [README.md](../README.md) and [README_AI.md](../README_AI.md) stay in the same change set when this file is added, renamed, or removed.
 
-**Secret storage (current):** hosted `AUTHENTICATION__CLIENTSECRET` remains in App Service application settings. Customer-environment includes a Key Vault resource ([ADR-035](../decisions/ADR-035-customer-environment-architecture.md)); what secrets belong in Key Vault is **not** decided yet (infra Architecture Maturity: Key Vault Secret Classification).
+**Secret storage (current):** hosted confidential-client secret belongs in the Customer Environment Key Vault as `ce-authentication-clientsecret` ([ADR-037](../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md), [secret-catalog.md](../architecture/shared-runtime/secret-catalog.md)). Infrastructure injects non-secret `KEYVAULT__URI` on consuming hosts after authorized apply and never writes `AUTHENTICATION__CLIENTSECRET`. Until Topic 3, applications have not switched and current SHARED-UI hosts still bind `AUTHENTICATION__CLIENTSECRET`. Hosted application deployment to provisioned CE hosts remains pending.
 
 ---
 

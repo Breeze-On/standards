@@ -25,8 +25,8 @@ Approved architecture is the architecture owner plus the approved target impleme
 | Hosted SQL MI provider registration (`Extensions.Azure` + `SetProvider`) | STANDARDS hosted-deployment | Each data-owning host | `BreezeOn.Runtime` (Topic 4) | EAC, ENGINE, INV, QCR | Topic 6 | Current implementation duplicated. Target approved; Topic 4 implements. |
 | Product/ENGINE business SQL factories and EF | Application or ENGINE | Same | Same | That host | Host tests | Approved architecture and current implementation; stays. ENGINE Process API factory stays ENGINE; it consumes shared MI registration from runtime after Topic 4. |
 | Runtime Azure identity, MI, KV RBAC, CE resources | Infra identity architecture | Infrastructure provisioning | Infrastructure | All App Services | Infra ENSURE | Implemented grants. Apps do not yet consume KV. |
-| Key Vault consumption and secret caching | STANDARDS future runtime contract; infra owns vault/classification | None | `BreezeOn.Runtime` | Hosts that need classified secrets | Topic 2 then Topic 6 | Planned future capability. Not implemented. Do not build this in SHARED-UI, infra, STANDARDS, EAC, or PE. |
-| Managed Identity credential helpers for Azure resources other than SqlClient internals | Infra for identity rules; STANDARDS for app contract | None as a shared helper | `BreezeOn.Runtime` | Runtime consumers | Topic 2 | Planned future capability. Not implemented. System-Assigned MI only. |
+| Key Vault consumption and secret caching | STANDARDS [secret catalog](secret-catalog.md) · [ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md); infra owns vault/RBAC/URI | `BreezeOn.Runtime` | `BreezeOn.Runtime` | Hosts that need classified secrets after Topic 3 | Runtime tests; Topic 6 checkers later | Implemented in runtime. Applications have not yet switched. Gallery does not consume Key Vault. |
+| Managed Identity credential helpers for Azure resources other than SqlClient internals | Infra for identity rules; STANDARDS for app contract | `BreezeOn.Runtime` system-assigned helper | `BreezeOn.Runtime` | Runtime consumers | Runtime tests | Implemented for Key Vault. System-Assigned MI only. SQL `SetProvider` remains Topic 4. |
 | Shared backend configuration and diagnostics | STANDARDS + infra injection | Hosts bind keys; SHARED-UI owns option/diagnostic types | Hosts bind; `BreezeOn.Runtime` owns shared option and diagnostic types | Hosts | Topic 6 | Current implementation mixed. Target approved. |
 | CE / `infrastructure.json` contracts | Infrastructure | Infrastructure + app repos | Same | Apps | Infra CI | Approved architecture and current implementation; stays |
 | Service discovery | STANDARDS when designed | None; BaseUrl is static config | `BreezeOn.Runtime` for any shared resolver; hosts supply/consume values; PE keeps `ProcessEngine:BaseUrl` | PE consumers | Topic 5 | Planned future capability. Future Validation. |
@@ -42,7 +42,7 @@ Approved architecture is the architecture owner plus the approved target impleme
 | AE bootstrap SQL, DE lookup SQL, process-initiation config SQL | STANDARDS AE/DE | SHARED-UI | `BreezeOn.Runtime` | INV, QCR, EAC pages | Runtime + UI tests | Approved architecture: runtime. Current implementation: SHARED-UI. AE gate/selection UI stays SHARED-UI. EAC keeps System SPs. |
 | Shared runtime validation and compliance | STANDARDS | Partial infra naming + `infrastructure.json` CI | STANDARDS rules; runtime/PE/UI/infra checkers | All consumer repos | Topic 6 | Partial |
 
-Interactive Graph remains client-secret until Topic 2 decides otherwise.
+Hosted Graph uses the same vault-backed CE client secret as OIDC after Topic 3 host alignment. Current SHARED-UI Graph clients still bind `AUTHENTICATION__CLIENTSECRET`.
 
 ## Topic 3 checklist
 

@@ -36,7 +36,7 @@ Current-reality only. For org identity and the repository table, see [ecosystem.
 | [`breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) | Application | EAC Blazor app (no ASP.NET Core Identity), business schema, local SQL sandbox, DEV deploy |
 | [`breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) | Application | INV (Invoice Approval Request) thin product host — AuthN/AuthZ + IA shell pages; UniqueCode `BREEZEON-CORP-FIN-INV` |
 | [`breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) | Shared library (mandatory for apps) | `BreezeOn.UI`: UI framework (`Bo*` / shell) + **current** authentication and authorization services + login/logout navigation + local component gallery. Identity/Security **DDL** is EAC, not SHARED-UI |
-| [`breezeon-system-runtime`](https://github.com/Breeze-On/breezeon-system-runtime) | Shared library (approved backend runtime) | `BreezeOn.Runtime`: approved reusable backend runtime owner. GitHub `main` contains the Topic 1 **foundation** (solution, class library, tests, thin README_AI, basic CI). Capability implementations are not migrated yet ([ADR-036](../decisions/ADR-036-shared-runtime-repository-ownership.md)) |
+| [`breezeon-system-runtime`](https://github.com/Breeze-On/breezeon-system-runtime) | Shared library (approved backend runtime) | `BreezeOn.Runtime`: approved reusable backend runtime owner. Topic 2 implements Key Vault consumption, secret cache, and hosted confidential-client credential acquisition. Authentication, Graph, SQL Identity, and later capabilities are not migrated yet ([ADR-036](../decisions/ADR-036-shared-runtime-repository-ownership.md), [ADR-037](../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)) |
 | [`breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | Platform application + libraries | Host `BreezeOn.Engine` (Process Runtime HTTP + admin UI). Libraries: `BreezeOn.ProcessEngine` and `BreezeOn.ProcessEngine.Client`. Owns entire `Global` schema (including `P_GET_ProcessTable`), token/context, Process Metadata resolution, Request Number formatter semantics, CreateProcess (includes initiation history), shared GenerateSequence implementation. Consumer owns GenerateSequence when/whether/triggers only — no sequence counter under `Global` |
 | [`breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) | Platform architecture | Authoritative owner for Azure infrastructure architecture, deployment architecture, infrastructure identity architecture, and infrastructure automation architecture ([README_AI.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/README_AI.md); [ADR-035](../decisions/ADR-035-customer-environment-architecture.md)) |
 | [`breezeon-busops-const-qcr`](https://github.com/Breeze-On/breezeon-busops-const-qcr) | Application | QCR (Quality Construction Report) product host — UniqueCode `BREEZEON-BUSOPS-CONST-QCR`. **Not** the Process Runtime or Status Report reference; INV is the Process Runtime reference |
@@ -60,7 +60,7 @@ Current-reality only. For org identity and the repository table, see [ecosystem.
       +---- link / follow ----  breezeon-system-process-engine
       |
       +---- link / follow ----  breezeon-system-runtime
-      |                              |  (approved backend runtime; foundation only until later topics)
+      |                              |  (approved backend runtime; Topic 2 Key Vault capabilities implemented; host alignment pending)
       |
       +---- link / follow ----  breezeon-system-infrastructure
                                     |  (Azure infra / deploy / infra identity / automation SSOT)
@@ -189,4 +189,5 @@ Decision record: [ADR-003](../decisions/ADR-003-azure-sql-with-local-docker-sql.
 | [security.md](security.md) | Auth and access as implemented |
 | [shared-runtime/README.md](shared-runtime/README.md) | Shared backend runtime ownership (current vs target) |
 | [shared-runtime/ownership-matrix.md](shared-runtime/ownership-matrix.md) | Agent-facing shared runtime capability owners |
+| [shared-runtime/secret-catalog.md](shared-runtime/secret-catalog.md) | Secret classification and logical ID catalog |
 | [architecture/README.md](README.md) | Architecture index |

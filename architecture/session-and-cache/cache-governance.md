@@ -35,7 +35,7 @@ State and cache storage locations MUST be explicitly approved:
 
 State and caches MUST NOT introduce unapproved storage locations. New locations require explicit architectural justification and approval.
 
-Secrets and credential storage remain under security / hosting SSOTs — not expanded by this list.
+Secrets and credential storage remain under security / hosting SSOTs — not expanded by this list. The runtime process-local secret cache is owned by `BreezeOn.Runtime`, lives in host process memory, and is outside ADR-033 browser scopes. Its 15-minute refresh and 24-hour maximum age are approved security freshness controls ([ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)).
 
 ## Expiration strategy
 

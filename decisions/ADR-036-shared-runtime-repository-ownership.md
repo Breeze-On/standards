@@ -5,7 +5,7 @@ Status: Accepted
 
 ## Context
 
-BreezeOn reusable backend runtime currently lives mainly inside `breezeon-system-shared-ui` (`BreezeOn.UI`), mixed with UI chrome in one Razor assembly. Hosts duplicate SQL Managed Identity registration. Process Runtime remains ENGINE-owned. Key Vault consumption, shared MI helpers beyond SqlClient, service discovery, and HTTP resilience are not implemented.
+BreezeOn reusable backend runtime currently lives mainly inside `breezeon-system-shared-ui` (`BreezeOn.UI`), mixed with UI chrome in one Razor assembly. Hosts duplicate SQL Managed Identity registration. Process Runtime remains ENGINE-owned. Topic 2 implements Key Vault consumption, secret caching, hosted confidential-client credential acquisition, and non-SQL Managed Identity helpers in `BreezeOn.Runtime` ([ADR-037](ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)). Service discovery and HTTP resilience remain later topics. Application hosts have not yet switched.
 
 [ADR-001](ADR-001-multi-repository-model.md), [ADR-004](ADR-004-breezeon-ui-abstraction-layer.md), and [ADR-009](ADR-009-entra-oidc-cookie-authentication.md) currently assign authentication implementation to SHARED-UI. That shipped ownership conflicts with the approved dedicated runtime repository. The contradiction is resolved here and in those ADRs in the same change set. The ownership matrix must not silently override an ADR.
 
@@ -23,7 +23,8 @@ Infrastructure naming, Customer Environment isolation, and mandatory System-Assi
 - Page Scope store implementation is approved to move to runtime later. Migration must preserve [ADR-033](ADR-033-session-and-cache-architecture.md) lifecycle, scope, invalidation, and behavioral contracts.
 - Until a later migration topic ships, **current implementation** of authentication, backend authorization, Graph, Identity SQL services, and related backend remains SHARED-UI. Approved **target** owner is `BreezeOn.Runtime`. Permanent current-reality docs must show both and must not claim the move already happened.
 - Consumption remains sibling `ProjectReference` in the interim ([ADR-001](ADR-001-multi-repository-model.md)). NuGet vs ProjectReference is not decided here.
-- Topic 1 establishes this ownership, the runtime repository **foundation** (solution, class library, tests, thin `README_AI.md`, basic CI), the ownership matrix, and AI routing. Topic 1 does **not** migrate runtime capabilities and does **not** implement Key Vault consumption, authentication modernization, SQL centralization, service discovery, or HTTP resilience.
+- Topic 1 establishes this ownership, the runtime repository **foundation** (solution, class library, tests, thin `README_AI.md`, basic CI), the ownership matrix, and AI routing. Topic 1 does **not** migrate runtime capabilities.
+- Topic 2 implements Key Vault consumption, secret cache, hosted confidential-client credential acquisition, and system-assigned Managed Identity helpers in `BreezeOn.Runtime`. Topic 2 does **not** rewire application hosts.
 - Application alignment with this ownership and with Topic 2 Key Vault / authentication modernization is **Topic 3** and covers EAC, ENGINE, SHARED-UI/Gallery, INV, and QCR.
 
 Approved migration boundaries, the ownership matrix, and later-topic sequencing live in [`architecture/shared-runtime/`](../architecture/shared-runtime/README.md).

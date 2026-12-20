@@ -23,9 +23,8 @@ The following are **not** part of the current platform implementation. Headings 
 | Role management / authorization beyond authenticated | Shipped as platform Security Groups + page security — see [authorization/](../authorization/README.md), [ADR-014](../../decisions/ADR-014-platform-authorization.md) |
 | Entra group / claims mapping | Not designed |
 | Application Context–scoped permissions | Future; hang off `ApplicationEnabledGUID` ([ADR-006](../../decisions/ADR-006-application-context-ownership.md)) |
-| Certificate-based App Registration credentials | Not designed; secrets remain current ([configuration-standard.md](configuration-standard.md)) |
+| Certificate-based App Registration credentials | Evaluate before PRD; hosted DEV remains the CE Key Vault client secret ([ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)) |
 | Microsoft.Identity.Web for delegated Graph | Optional future layer beside cookie auth |
-| Key Vault for `AUTHENTICATION__*` | Would require a superseding ADR; App Service settings remain approved |
 | External Data Protection key ring (Blob / Redis) | Needed only for slot-independent keys or non–App Service farms; would require a superseding ADR |
 | Cross-app SSO productization | Products in a customer-environment already **share one App Registration** ([cloud-architecture.md](cloud-architecture.md), [ADR-011](../../decisions/ADR-011-app-registration-per-customer-environment.md)), which enables Entra-level silent re-auth. Shared Identity directory and shared ClientId are still **not** a shared application cookie. Separate product hosts keep separate `BreezeOn.Auth` cookies. Productized cross-app **application-cookie** / navigation SSO beyond shared library reuse is not shipped |
 
@@ -38,6 +37,7 @@ The following are **not** part of the current platform implementation. Headings 
 | `Identity.Tenants` discovery + explicit `IsSyncEnabled` | Not a login allowlist |
 | Mid-session `IsEnabled` revalidation (`IBoIdentitySessionGate`, Page Scope) | [session-management-standard.md](session-management-standard.md), [ADR-012](../../decisions/ADR-012-cookie-session-management.md) |
 | Customer authentication onboarding runbook (Workflows A–F) | [customer-onboarding-authentication.md](../../runbooks/customer-onboarding-authentication.md) |
+| Hosted CE client secret in Key Vault; runtime retrieval and cache | [ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md) · [secret-catalog.md](../shared-runtime/secret-catalog.md). Topic 3 host switch remains pending. |
 | Customer Onboarding Master Flow (end-to-end) | [customer-onboarding-master-flow.md](../../runbooks/customer-onboarding-master-flow.md) |
 | Operator onboarding validation SQL pack | [templates/onboarding/](../../templates/onboarding/) |
 | Soft onboarding readiness queries / EAC `/users` indicators | SHARED-UI `IBoOnboardingReadinessQueries` + EAC banner (read-only; does not block login) |

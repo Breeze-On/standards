@@ -83,7 +83,7 @@ Include **all eight** core `bo-*.js` scripts even if a page does not use every c
 | Concern | Requirement | Deep SSOT |
 | --- | --- | --- |
 | Registration | `AddBreezeOnAuthentication(configuration, …)` | [Identity & Authentication](../../architecture/identity-and-authentication/README.md) |
-| Config | `AUTHENTICATION__AUTHORITY` / `CLIENTID` / `CLIENTSECRET` (User Secrets local; App Service hosted) | [configuration-standard.md](../../architecture/identity-and-authentication/configuration-standard.md) |
+| Config | `AUTHENTICATION__AUTHORITY` / `CLIENTID`; local `CLIENTSECRET` in User Secrets; hosted `KEYVAULT__URI` and CE Key Vault secret | [configuration-standard.md](../../architecture/identity-and-authentication/configuration-standard.md) |
 | Identity DB | Register `IBoIdentityConnectionFactory` (e.g. `AddBreezeOnSqlIdentityConnection`) against the shared customer database | [identity-schema-standard.md](../../architecture/identity-and-authentication/identity-schema-standard.md) |
 | Middleware | `UseAuthentication()` then `UseAuthorization()` in the host HTTP pipeline (required with Shared UI auth registration) | [authentication-standard.md](../../architecture/identity-and-authentication/authentication-standard.md) |
 | Endpoints | `MapBreezeOnAuthentication()` | [authentication-standard.md](../../architecture/identity-and-authentication/authentication-standard.md) |

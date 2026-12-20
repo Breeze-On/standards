@@ -12,7 +12,7 @@ Approved hosting and identity binding:
 - **One App Registration per customer-environment**, named `{Customer}-{ENV}` (e.g. `CustomerA-DEV`). Product tokens do **not** appear in the registration name.
 - **One product application deployment per product** in that customer-environment (e.g. EAC-DEV and VMR-DEV are separate App Services). Product deployment ≠ product App Registration.
 - **One customer database per customer-environment**, shared by all product applications in that environment (Identity schema + business schemas). See [identity-schema-standard.md](identity-schema-standard.md) and [ADR-010](../../decisions/ADR-010-platform-identity-schema.md).
-- All product deployments in the same customer-environment **share** `AUTHENTICATION__AUTHORITY`, `AUTHENTICATION__CLIENTID`, and `AUTHENTICATION__CLIENTSECRET` (the shared App Registration). Each deployment keeps its **own** host-only application cookie. Shared Identity directory and shared App Registration ≠ shared SSO cookie. See [ADR-012](../../decisions/ADR-012-cookie-session-management.md).
+- All product deployments in the same customer-environment **share** `AUTHENTICATION__AUTHORITY`, `AUTHENTICATION__CLIENTID`, and the same App Registration client secret. Each deployment keeps its **own** host-only application cookie. Shared Identity directory and shared App Registration ≠ shared SSO cookie. See [ADR-012](../../decisions/ADR-012-cookie-session-management.md).
 
 Illustrative naming:
 
@@ -46,7 +46,7 @@ Distinguish **customer-environment registrations** from **internal BreezeOn regi
 
 | Concern | Practice |
 | --- | --- |
-| Secret blast radius | **Accepted concentration tradeoff:** one client secret (and shared Graph `User.Read.All`) compromise affects all products in that customer-environment — intentional for suite-wide shared identity, not an oversight. Rationale: one registration per customer-environment keeps redirect/consent/ops coherent across products ([ADR-011](../../decisions/ADR-011-app-registration-per-customer-environment.md)). Rotate once on the App Registration; update `AUTHENTICATION__CLIENTSECRET` on **every** product App Service (and local User Secrets when applicable). |
+| Secret blast radius | **Accepted concentration tradeoff:** one client secret (and shared Graph `User.Read.All`) compromise affects all products in that customer-environment — intentional for suite-wide shared identity, not an oversight. Rationale: one registration per customer-environment keeps redirect/consent/ops coherent across products ([ADR-011](../../decisions/ADR-011-app-registration-per-customer-environment.md)). Rotate once on the App Registration and once in the CE Key Vault; update local User Secrets when applicable. Until Topic 3, current SHARED-UI hosts still bind `AUTHENTICATION__CLIENTSECRET`. |
 | Redirect URI sprawl | Every product base URL registers `{base}/signin-oidc` and `{base}/signout-callback-oidc` on the shared App Registration. Entra supports many redirect URIs on one registration. |
 | Logout coupling | Entra end-session for that client ends IdP SSO for all products on the registration. Other products’ application cookies remain until idle/absolute expiry or the next challenge. |
 | Cookie SSO | Shared ClientId enables Entra-level silent re-auth across products. It does **not** share `BreezeOn.Auth` across hosts. Cross-app application-cookie SSO remains [future roadmap](future-roadmap.md). |
@@ -56,7 +56,7 @@ Per-product App Registrations within a customer-environment are **not** the plat
 
 ## Related
 
-- Customer Environment App Registration **provisioning** (Topic 12 display name, multitenant, no client secrets): [`breezeon-system-infrastructure` architecture/infrastructure-identity.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/infrastructure-identity.md). This Identity document remains SSOT for multitenant authentication. Current hosted applications still require `AUTHENTICATION__CLIENTSECRET`; that remains the interactive hosted-auth blocker. Do not invent a credential-free mechanism here.
+- Customer Environment App Registration **provisioning** (Topic 12 display name, multitenant, no client secrets): [`breezeon-system-infrastructure` architecture/infrastructure-identity.md](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/infrastructure-identity.md). This Identity document remains SSOT for multitenant authentication. Hosted DEV confidential-client authentication remains secret-based; the approved hosted store is the CE Key Vault ([ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)). Until Topic 3, applications have not switched. Do not invent a credential-free hosted mechanism.
 - [Customer authentication onboarding](../../runbooks/customer-onboarding-authentication.md) (operator runbook)
 - [Configuration standard](configuration-standard.md)
 - [Local development standard](local-development-standard.md)

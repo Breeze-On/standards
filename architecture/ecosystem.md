@@ -29,7 +29,7 @@ Multi-repo: one repository per application or shared concern. Unrelated products
 | [Breeze-On/.github](https://github.com/Breeze-On/.github) | Organization profile README (`profile/README.md`) |
 | [`Breeze-On/breezeon-system-admin-eac`](https://github.com/Breeze-On/breezeon-system-admin-eac) | EAC — administration application (DEV hosted on Azure App Service + Azure SQL) |
 | [`Breeze-On/breezeon-system-shared-ui`](https://github.com/Breeze-On/breezeon-system-shared-ui) | Shared UI library (`BreezeOn.UI`): UI + **current** auth/authorization services; local component gallery — **mandatory** for BreezeOn applications. Identity/Security DDL is EAC |
-| [`Breeze-On/breezeon-system-runtime`](https://github.com/Breeze-On/breezeon-system-runtime) | Shared backend runtime (`BreezeOn.Runtime`) — approved owner; Topic 1 foundation is on GitHub `main`; capability implementations are not migrated yet |
+| [`Breeze-On/breezeon-system-runtime`](https://github.com/Breeze-On/breezeon-system-runtime) | Shared backend runtime (`BreezeOn.Runtime`) — approved owner; Topic 2 Key Vault consumption is implemented; authentication and later capabilities are not migrated yet |
 | [`Breeze-On/breezeon-system-process-engine`](https://github.com/Breeze-On/breezeon-system-process-engine) | Process Engine: host `BreezeOn.Engine` plus libraries `BreezeOn.ProcessEngine` and Client |
 | [`Breeze-On/breezeon-system-infrastructure`](https://github.com/Breeze-On/breezeon-system-infrastructure) | Azure infrastructure, deployment, infrastructure identity, and infrastructure automation architecture SSOT |
 | [`Breeze-On/breezeon-corp-fin-inv`](https://github.com/Breeze-On/breezeon-corp-fin-inv) | INV — Invoice Approval Request product host |

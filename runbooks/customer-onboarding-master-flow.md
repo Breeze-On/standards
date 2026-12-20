@@ -150,22 +150,22 @@ Do **not** treat this document as a second SSOT for architecture or ADRs. When t
 | **Purpose** | Apply shared OIDC credentials on every product host |
 | **Responsible actor** | BreezeOn Admin |
 | **Preconditions** | Checkpoints A–B |
-| **Actions** | On every product App Service set the **same** `AUTHENTICATION__AUTHORITY` (`…/organizations/v2.0`), `AUTHENTICATION__CLIENTID`, `AUTHENTICATION__CLIENTSECRET` per **Secret handling**. Never commit secrets. Detail: Workflow C |
+| **Actions** | On every product App Service set the **same** `AUTHENTICATION__AUTHORITY` (`…/organizations/v2.0`) and `AUTHENTICATION__CLIENTID`. Inject `KEYVAULT__URI` on consuming hosts. Write the shared client secret once to the CE Key Vault. Never commit secrets. Detail: Workflow C |
 | **Expected outcome** | All products share identical `AUTHENTICATION__*`; hosts start without auth configuration errors |
 | **Failure scenarios and recovery** | Different ClientId per product → align to ADR-011. Authority without `/v2.0` → fix per configuration-standard |
 | **Checkpoint** | **Checkpoint C** |
-| **Evidence to retain** | Confirmation each App Service has matching ClientId/Authority and that `CLIENTSECRET` is set (presence only; secret value not logged or pasted into tickets) |
+| **Evidence to retain** | Confirmation each App Service has matching ClientId/Authority, consuming hosts have `KEYVAULT__URI`, and the vault secret exists (presence only; secret value not logged or pasted into tickets) |
 
 ### Secret handling (current architecture)
 
-Aligned with [configuration-standard.md](../architecture/identity-and-authentication/configuration-standard.md). Customer-environment includes a Key Vault resource ([ADR-035](../decisions/ADR-035-customer-environment-architecture.md)); **what secrets belong in Key Vault is not decided** (infra Architecture Maturity). Do **not** require Key Vault or certificate credentials for this flow today.
+Aligned with [configuration-standard.md](../architecture/identity-and-authentication/configuration-standard.md) and [ADR-037](../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md).
 
 | Topic | Practice |
 | --- | --- |
-| **Approved storage** | Hosted: Azure App Service **application settings** for `AUTHENTICATION__CLIENTSECRET` (same value on every product host in the customer-environment). Local only: .NET **User Secrets** for OIDC credentials (not `.env`) — never for hosted DEV/UAT/PRD cutover. |
-| **Approved process** | Create the client secret in the Entra portal → in the **same operator session**, paste the value directly into each product App Service setting (Entra + Azure portals side-by-side is fine). Do not store the value in intermediate files. |
+| **Approved storage** | Hosted: CE Key Vault `ce-authentication-clientsecret`. Local only: .NET **User Secrets** for OIDC credentials (not `.env`) — never for hosted DEV/UAT/PRD cutover. |
+| **Approved process** | Create the client secret in the Entra portal → in the **same operator session**, write the value directly into the CE Key Vault. Do not store the value in intermediate files, App Service settings, GitHub, or application repositories. Until Topic 3, applications have not switched. |
 | **Prohibited transmission** | Email, chat/IM, SMS, screenshots, shared docs/wikis, tickets/attachments, source control, CI logs, or any channel that retains the secret value. |
-| **Rotation** | Follow configuration-standard § Client secret lifecycle: create new secret → update **every** product App Service → verify login → remove old secret after overlap. Named secret-expiry owner tracks expiry. |
+| **Rotation** | Follow configuration-standard § Client secret lifecycle: create new secret → write the CE Key Vault value once → keep overlap → verify login → remove old Entra secret after hosts refresh. Named secret-expiry owner tracks expiry. |
 | **Onboarding evidence** | Retain secret **id**, expiry date, and owner name; confirm settings exist on each host. **Never** retain the secret **value** as evidence. |
 
 ---
@@ -345,7 +345,7 @@ Use after go-live or when a step fails in a recoverable way. Normative cutover s
 
 ### Secret compromise remediation
 
-- Follow [configuration-standard.md](../architecture/identity-and-authentication/configuration-standard.md) emergency revocation: create a new secret → update **every** product App Service `AUTHENTICATION__CLIENTSECRET` → verify login → delete/disable the compromised secret in Entra.
+- Follow [configuration-standard.md](../architecture/identity-and-authentication/configuration-standard.md) emergency revocation: create a new secret → replace the CE Key Vault value → verify login → delete/disable the compromised secret in Entra.
 - Force re-authentication as needed. Update secret id/expiry/owner evidence; never store the new value in tickets.
 
 ### Break-glass (no remaining GSA members)

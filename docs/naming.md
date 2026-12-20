@@ -47,7 +47,7 @@ Examples of valid names **without** a `breezeon-` prefix: `standards`, and GitHu
 | `.github` | Org profile | GitHub-required name |
 | `breezeon-system-admin-eac` | Application | EAC (`BreezeOn.Eac`) |
 | `breezeon-system-shared-ui` | Shared library | `BreezeOn.UI` |
-| `breezeon-system-runtime` | Shared library | `BreezeOn.Runtime` — approved reusable backend runtime; Topic 1 foundation only |
+| `breezeon-system-runtime` | Shared library | `BreezeOn.Runtime` — approved reusable backend runtime; Topic 2 Key Vault capabilities implemented |
 | `breezeon-system-process-engine` | Platform application + libraries | Host `BreezeOn.Engine`; internal `BreezeOn.ProcessEngine`; consumer SDK `BreezeOn.ProcessEngine.Client` |
 | `breezeon-system-infrastructure` | Platform | Azure infrastructure, deployment, infrastructure identity, and infrastructure automation architecture SSOT |
 | `breezeon-corp-fin-inv` | Application | INV (`BreezeOn.CorpFinInv`) — already matches the format |

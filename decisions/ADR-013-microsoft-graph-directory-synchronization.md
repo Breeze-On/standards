@@ -3,7 +3,7 @@
 
 Status: Amended
 
-Graph service implementation ownership is amended by [ADR-036](ADR-036-shared-runtime-repository-ownership.md). **Current implementation** remains SHARED-UI. **Approved target** is `BreezeOn.Runtime`. Graph credential mode remains a later-topic decision.
+Graph service implementation ownership is amended by [ADR-036](ADR-036-shared-runtime-repository-ownership.md). Hosted Graph credential mode is amended by [ADR-037](ADR-037-key-vault-consumption-and-authentication-credential-modernization.md). **Current implementation** remains SHARED-UI. **Approved target** is `BreezeOn.Runtime`.
 
 ## Context
 
@@ -16,7 +16,7 @@ Login-time upsert only creates `Identity.Users` for people who sign in. Business
 - Synchronization is **additive** to login-time provisioning. Permanent key remains `(TenantId, ExternalObjectId)` ([ADR-010](ADR-010-platform-identity-schema.md)).
 - **V1 sync** is **manual Sync Now** only (first admin surface: EAC Users). No Azure Functions, WebJobs, Hangfire, or extra Azure infrastructure for sync.
 - **V1 algorithm** is a **full** Graph user enumeration (paged `/users`). Delta sync (`/users/delta`, delta cursors) is deferred.
-- Credentials use the **same** customer-environment App Registration ([ADR-011](ADR-011-app-registration-per-customer-environment.md)) with **application** permission `User.Read.All` and admin consent. Token authority is `https://login.microsoftonline.com/{tenantId}/.default` for the enabled sync tenant. No `AUTHENTICATION__TENANTID` env var.
+- Credentials use the **same** customer-environment App Registration ([ADR-011](ADR-011-app-registration-per-customer-environment.md)) with **application** permission `User.Read.All` and admin consent. Token authority is `https://login.microsoftonline.com/{tenantId}/.default` for the enabled sync tenant. No `AUTHENTICATION__TENANTID` env var. Hosted Graph uses the same vault-backed CE client secret as OIDC ([ADR-037](ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)). Until Topic 3, current SHARED-UI Graph clients still bind `AUTHENTICATION__CLIENTSECRET`.
 - **`Identity.Tenants`** is a sync/metadata registry of observed Entra tids. It is **not** a login allowlist and must not recreate forbidden `Identity.AllowedTenants`. Login discovery upserts tenants but **never** sets `IsSyncEnabled`.
 - Sync runs for **every** tenant with `IsSyncEnabled = 1` (sequentially). Zero enabled tenants → fail with a clear error. V1 enablement is a documented SQL onboarding step at **Master Flow Step 8 / Workflow F** (sole control point; Workflow G must not enable sync; no Tenants admin UI); local seed may enable all `IDENTITY__SEEDTENANTIDS` entries.
 - Missing directory users after a successful full sync are **soft-disabled** (`IsEnabled = 0`), never deleted.
