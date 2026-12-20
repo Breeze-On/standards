@@ -156,7 +156,7 @@ Do not invent additional owner labels or assign personal names. Omit the Owner l
 
 ### Catalog CI (`docs-catalog`)
 
-STANDARDS workflow [`.github/workflows/docs-catalog.yml`](../.github/workflows/docs-catalog.yml) checks out the four catalog sources (`standards`, `breezeon-system-admin-eac`, `breezeon-system-shared-ui`, `.github`) and runs [`Test-AiCatalog.ps1`](../scripts/docs/Test-AiCatalog.ps1). The validator fails if any required catalog source root is missing.
+STANDARDS workflow [`.github/workflows/docs-catalog.yml`](../.github/workflows/docs-catalog.yml) checks out the four catalog sources (`standards`, `breezeon-system-admin-eac`, `breezeon-system-shared-ui`, `.github`) and runs [`Test-AiCatalog.ps1`](../scripts/docs/Test-AiCatalog.ps1). The validator fails if any required catalog source root is missing. [`Generate-AiCatalog.ps1`](../scripts/docs/Generate-AiCatalog.ps1) walks each source in ordinal directory and file name order so Windows PowerShell 5.1 and PowerShell 7 emit the same document sequence.
 
 Default `GITHUB_TOKEN` is scoped to the workflow repository and cannot read other private Breeze-On repositories (GitHub returns **Not Found**). Private sibling checkouts therefore use a short-lived installation token from the organization-owned GitHub App `breezeon-ci-read` (**Contents: Read**). The job mints that token with `actions/create-github-app-token`, scoped to the private catalog siblings being checked out. STANDARDS itself continues to check out with `GITHUB_TOKEN`. Public `.github` does not need the App token.
 

@@ -35,6 +35,62 @@ function Get-PosixRel([string]$root, [string]$full) {
   return ($full.Substring($root.Length).TrimStart('\', '/') -replace '\\', '/')
 }
 
+function Test-CatalogSkipPath([string]$full) {
+  return (
+    $full -match '[\\/]\.git[\\/]' -or
+    $full -match '[\\/]node_modules[\\/]' -or
+    $full -match '[\\/]bin[\\/]' -or
+    $full -match '[\\/]obj[\\/]'
+  )
+}
+
+function Get-OrdinalSortedByName([object[]]$items) {
+  $list = @($items)
+  if ($list.Count -lt 2) { return $list }
+  # Sort a .NET string[] only. PowerShell 7 Array.Sort(keys, items) can reorder
+  # the key array while leaving FileInfo/DirectoryInfo items unchanged.
+  $names = New-Object string[] $list.Count
+  $map = @{}
+  for ($i = 0; $i -lt $list.Count; $i++) {
+    $names[$i] = [string]$list[$i].Name
+    $map[$names[$i]] = $list[$i]
+  }
+  [Array]::Sort($names, [StringComparer]::Ordinal)
+  $sorted = New-Object object[] $list.Count
+  for ($i = 0; $i -lt $list.Count; $i++) {
+    $sorted[$i] = $map[$names[$i]]
+  }
+  return $sorted
+}
+
+function Get-CatalogMarkdownFiles([string]$root) {
+  # Recurse with ordinal directory/file names so Windows PowerShell 5.1 and
+  # PowerShell 7 emit the same document sequence. Default Get-ChildItem order
+  # differs across engines (README.md vs README_AI.md).
+  $result = New-Object System.Collections.Generic.List[System.IO.FileInfo]
+  $pending = New-Object System.Collections.Generic.Stack[string]
+  $pending.Push($root)
+  while ($pending.Count -gt 0) {
+    $dir = $pending.Pop()
+    $files = @(Get-ChildItem -LiteralPath $dir -Filter '*.md' -File | Where-Object { -not (Test-CatalogSkipPath $_.FullName) })
+    foreach ($f in @(Get-OrdinalSortedByName $files)) {
+      if ($null -ne $f) { $result.Add($f) }
+    }
+    $subs = @(Get-ChildItem -LiteralPath $dir -Directory | Where-Object {
+      $_.Name -ne '.git' -and
+      $_.Name -ne 'node_modules' -and
+      $_.Name -ne 'bin' -and
+      $_.Name -ne 'obj' -and
+      -not (Test-CatalogSkipPath $_.FullName)
+    })
+    $orderedSubs = @(Get-OrdinalSortedByName $subs)
+    for ($i = $orderedSubs.Count - 1; $i -ge 0; $i--) {
+      if ($null -ne $orderedSubs[$i]) { $pending.Push($orderedSubs[$i].FullName) }
+    }
+  }
+  return $result
+}
+
 function Read-Taxonomy([string]$docPath) {
   $text = [System.IO.File]::ReadAllText($docPath)
   if ($text -notmatch '(?s)<!-- AI-CATALOG-TAXONOMY-BEGIN -->(.*?)<!-- AI-CATALOG-TAXONOMY-END -->') {
@@ -261,13 +317,7 @@ foreach ($r in $repos) {
     Write-Warning "Skip missing repo root: $($r.Root)"
     continue
   }
-  $files = Get-ChildItem -LiteralPath $r.Root -Recurse -Filter '*.md' -File |
-    Where-Object {
-      $_.FullName -notmatch '[\\/]\.git[\\/]' -and
-      $_.FullName -notmatch '[\\/]node_modules[\\/]' -and
-      $_.FullName -notmatch '[\\/]bin[\\/]' -and
-      $_.FullName -notmatch '[\\/]obj[\\/]'
-    }
+  $files = Get-CatalogMarkdownFiles $r.Root
 
   foreach ($f in $files) {
     $rel = Get-PosixRel $r.Root $f.FullName
