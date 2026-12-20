@@ -38,7 +38,7 @@ Secret handling (approved storage, prohibited channels, evidence): Master Flow S
 
 ## Workflow A — Create App Registration
 
-1. Confirm Customer Environment provisioning created the App Registration with Topic 12 display name **`Customer - [ClientName] - [ENV] - Authentication`** and its home-tenant service principal. Do not create a second registration. Customer admin consent still creates the Enterprise Application in the customer tenant.
+1. Confirm Customer Environment provisioning created the App Registration with Topic 12 display name **`Customer - [ClientName] - [ENV] - Authentication`** and its home-tenant service principal. New registrations receive `github-breezeon-infrastructure` as owner at create time. An existing registration that lacks that owner still requires administrator assignment. Do not create a second registration. Customer admin consent still creates the Enterprise Application in the customer tenant. Provisioning ownership details: [`breezeon-system-infrastructure` infrastructure-identity](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/infrastructure-identity.md).
 2. Configure supported account types / home tenants so the customer (and optional BreezeOn support) tid(s) may sign in — **in Entra**, not in application code ([cloud-architecture.md](../architecture/identity-and-authentication/cloud-architecture.md)).
 3. Confirm ENSURE created the initial client secret and stored it as `ce-authentication-clientsecret`. Record secret `keyId` and expiry from the provisioning report for monitoring. Do not create the initial hosted secret by hand. Never retain or transmit the secret value.
 4. Note the **Application (client) ID** for App Service settings.
