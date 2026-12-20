@@ -25,6 +25,7 @@ Owns org-wide standards, platform architecture, ADRs, runbooks, deviations, and 
 | --- | --- |
 | Doc architecture / classification / README rules | [`docs/documentation.md`](docs/documentation.md) |
 | AI doc catalog (Domain → Entry Point → Capability) | [`docs/ai/ai-catalog.json`](docs/ai/ai-catalog.json) · schema [`ai-catalog.schema.json`](docs/ai/ai-catalog.schema.json) |
+| STANDARDS `docs-catalog` CI / private sibling checkout | [`docs/documentation.md`](docs/documentation.md) § Catalog CI (`docs-catalog`) · [`runbooks/github-actions-cross-repo-read-app.md`](runbooks/github-actions-cross-repo-read-app.md) |
 | Review finding format (ad-hoc) | [`docs/review-governance.md`](docs/review-governance.md) |
 | New Application Checklist (bootstrap gate) | [`docs/application-bootstrap-checklist.md`](docs/application-bootstrap-checklist.md) · [`docs/ai/application-development-process.md`](docs/ai/application-development-process.md) |
 | UI behavior / page construction | [`docs/ui/overview.md`](docs/ui/overview.md) · [`page-development.md`](docs/ui/page-development.md) |

@@ -174,6 +174,9 @@ function Resolve-DomainCapability([string]$repo, [string]$rel) {
   if ($p -match 'runbooks/.*configuration|eac-application-configuration') {
     return @{ Domain = 'Operations'; Capability = 'ConfigPromote' }
   }
+  if ($p -match 'runbooks/.*cross-repo-read-app|runbooks/.*docs-catalog') {
+    return @{ Domain = 'Operations'; Capability = 'CatalogCi' }
+  }
   if ($p -match 'runbooks/') { return @{ Domain = 'Operations'; Capability = 'CustomerOnboarding' } }
 
   if ($p -match 'readme_ai|agents\.md|^readme\.md$') {

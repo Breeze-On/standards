@@ -13,6 +13,22 @@ $ErrorActionPreference = 'Stop'
 if (-not $StandardsRoot) {
   $StandardsRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 }
+if (-not $ProjectsRoot) {
+  $ProjectsRoot = Split-Path $StandardsRoot -Parent
+}
+
+$requiredRoots = @(
+  $StandardsRoot
+  (Join-Path $ProjectsRoot 'breezeon-system-admin-eac')
+  (Join-Path $ProjectsRoot 'breezeon-system-shared-ui')
+  (Join-Path $ProjectsRoot 'Breeze-On-github')
+)
+foreach ($root in $requiredRoots) {
+  if (-not (Test-Path -LiteralPath $root)) {
+    Write-Error "Missing required catalog source root: $root"
+    exit 1
+  }
+}
 
 $catalogPath = Join-Path $StandardsRoot 'docs\ai\ai-catalog.json'
 if (-not (Test-Path -LiteralPath $catalogPath)) {

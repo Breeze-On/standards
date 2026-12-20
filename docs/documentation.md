@@ -154,6 +154,14 @@ Do not invent additional owner labels or assign personal names. Omit the Owner l
 
 **Domains (closed — 6 only):** `Security` · `Platform` · `UI` · `Engineering` · `Operations` · `Org`
 
+### Catalog CI (`docs-catalog`)
+
+STANDARDS workflow [`.github/workflows/docs-catalog.yml`](../.github/workflows/docs-catalog.yml) checks out the four catalog sources (`standards`, `breezeon-system-admin-eac`, `breezeon-system-shared-ui`, `.github`) and runs [`Test-AiCatalog.ps1`](../scripts/docs/Test-AiCatalog.ps1). The validator fails if any required catalog source root is missing.
+
+Default `GITHUB_TOKEN` is scoped to the workflow repository and cannot read other private Breeze-On repositories (GitHub returns **Not Found**). Private sibling checkouts therefore use a short-lived installation token from the organization-owned GitHub App `breezeon-ci-read` (**Contents: Read**). The job mints that token with `actions/create-github-app-token`, scoped to the private catalog siblings being checked out. STANDARDS itself continues to check out with `GITHUB_TOKEN`. Public `.github` does not need the App token.
+
+App credentials live on the STANDARDS repository as Actions variable `BREEZEON_CI_APP_CLIENT_ID` and secret `BREEZEON_CI_APP_PRIVATE_KEY`. Do not use a Personal Access Token. Setup, installation, and rotation: [`runbooks/github-actions-cross-repo-read-app.md`](../runbooks/github-actions-cross-repo-read-app.md).
+
 Adding/renaming/removing a Domain requires an explicit delta to this section + schema/generator and is rare.
 
 ### Capability seed lists (machine-readable)
@@ -167,7 +175,7 @@ Security: Authentication, Authorization, DependencyGovernance, SqlAccessSecrets
 Platform: Hosting, Environments, Applications, AppConfiguration, Database, DataPortability, DataEntities, ProcessFramework, ProcessRuntime, ProcessHistory, ProcessEngine, ProcessMetadata, ProcessSequence, Variables, SessionCache, SharedRuntime
 UI: ShellNavigation, ShellBranding, Foundations, Layout, Controls, Patterns, PageDevelopment, PublicComponentApi, Gallery, ProcessHistory, ProcessPersistence, ProcessView, NavigationMotion
 Engineering: ApplicationModel, Naming, Stack, DocStandards, Deviations, ReviewGovernance, AdrProcess, Glossary, AgentGovernance, PlanningDevelopmentAgents, AiOnboarding, BusinessDefinitions
-Operations: CustomerOnboarding, ConfigPromote, Troubleshooting
+Operations: CustomerOnboarding, ConfigPromote, Troubleshooting, CatalogCi
 Org: OrgProfile
 <!-- AI-CATALOG-TAXONOMY-END -->
 ```

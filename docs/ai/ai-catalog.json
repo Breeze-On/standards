@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-20T04:53:05.8177842Z",
+    "generatedAt":  "2026-12-20T14:17:32.6182981Z",
     "generator":  "scripts/docs/Generate-AiCatalog.ps1",
     "repositories":  [
                          "standards",
@@ -74,7 +74,8 @@
                                           "Operations":  [
                                                              "CustomerOnboarding",
                                                              "ConfigPromote",
-                                                             "Troubleshooting"
+                                                             "Troubleshooting",
+                                                             "CatalogCi"
                                                          ],
                                           "Org":  [
                                                       "OrgProfile"
@@ -140,7 +141,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/ecosystem.md",
@@ -170,7 +171,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:22:24-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/landscape.md",
@@ -202,7 +203,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:22:24-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/README.md",
@@ -253,7 +254,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/app-configuration/application-configuration-deployment.md",
@@ -1063,7 +1064,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-18T20:20:36-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/identity-and-authentication/configuration-standard.md",
@@ -1093,7 +1094,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-29T21:57:29-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/identity-and-authentication/directory-synchronization-standard.md",
@@ -1153,7 +1154,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/identity-and-authentication/identity-schema-standard.md",
@@ -1243,7 +1244,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/identity-and-authentication/session-management-standard.md",
@@ -1807,7 +1808,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-10T21:08:11-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/session-and-cache/diagnostics-and-performance.md",
@@ -1956,7 +1957,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/shared-runtime/README.md",
@@ -1977,7 +1978,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:22:24-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/shared-runtime/secret-catalog.md",
@@ -1998,7 +1999,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T23:52:53.0037684-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:architecture/variables/ai-authoring-contract.md",
@@ -2411,7 +2412,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-009-entra-oidc-cookie-authentication.md"
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-010-platform-identity-schema.md",
@@ -2475,7 +2476,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-011-app-registration-per-customer-environment.md"
                                           ],
-                          "lastUpdated":  "2026-11-22T10:28:29-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-012-cookie-session-management.md",
@@ -2539,7 +2540,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-013-microsoft-graph-directory-synchronization.md"
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-014-platform-authorization.md",
@@ -3207,7 +3208,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-036-shared-runtime-repository-ownership.md"
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md",
@@ -3239,7 +3240,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md"
                                           ],
-                          "lastUpdated":  "2026-12-19T23:52:55.4380565-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:decisions/README.md",
@@ -3271,7 +3272,7 @@
                           "relatedAdrs":  [
                                               "standards:decisions/README.md"
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:docs/adr.md",
@@ -3345,7 +3346,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:22:24-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:docs/business-definitions.md",
@@ -3545,7 +3546,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T12:33:07-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:docs/hosted-deployment.md",
@@ -3566,7 +3567,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:docs/local-database.md",
@@ -3643,7 +3644,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:docs/observability.md",
@@ -3899,7 +3900,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/BREEZEON-AI-STANDARDS-SUMMARY.md",
@@ -3923,7 +3924,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:docs/ai/planning-and-development-agents.md",
@@ -3974,7 +3975,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-19T13:21:37-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:docs/business-definitions/README.md",
@@ -5009,7 +5010,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-13T20:46:08-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:docs/ui/sections.md",
@@ -6396,7 +6397,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-15T20:35:57-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:runbooks/customer-onboarding-authorization.md",
@@ -6446,7 +6447,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-12-15T20:35:57-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:runbooks/eac-application-configuration-deployment.md",
@@ -6468,6 +6469,27 @@
 
                                           ],
                           "lastUpdated":  "2026-12-02T21:59:39-05:00"
+                      },
+                      {
+                          "id":  "standards:runbooks/github-actions-cross-repo-read-app.md",
+                          "repository":  "standards",
+                          "path":  "runbooks/github-actions-cross-repo-read-app.md",
+                          "domain":  "Operations",
+                          "capability":  "CatalogCi",
+                          "documentType":  "OPS",
+                          "kind":  "Runbook",
+                          "owner":  "Operations",
+                          "scope":  "platform",
+                          "status":  "active",
+                          "isEntryPoint":  false,
+                          "entryPointPriority":  null,
+                          "related":  [
+
+                                      ],
+                          "relatedAdrs":  [
+
+                                          ],
+                          "lastUpdated":  "2026-12-20T09:17:29.1947159-05:00"
                       },
                       {
                           "id":  "standards:runbooks/README.md",
@@ -6681,7 +6703,7 @@
                           "relatedAdrs":  [
 
                                           ],
-                          "lastUpdated":  "2026-11-27T17:05:58-05:00"
+                          "lastUpdated":  "2026-12-19T23:57:42-05:00"
                       },
                       {
                           "id":  "standards:templates/seed-eac/README.md",
@@ -7795,6 +7817,7 @@
                                                         "standards:runbooks/customer-onboarding-authentication.md",
                                                         "standards:runbooks/customer-onboarding-master-flow.md",
                                                         "standards:runbooks/eac-application-configuration-deployment.md",
+                                                        "standards:runbooks/github-actions-cross-repo-read-app.md",
                                                         "standards:runbooks/README.md"
                                                     ],
                                      "Org":  [
@@ -8165,6 +8188,9 @@
                                                                             "standards:docs/troubleshooting/templates/root-cause-template.md",
                                                                             "standards:docs/troubleshooting/templates/symptom-template.md"
                                                                         ],
+                                         "Operations/CatalogCi":  [
+                                                                      "standards:runbooks/github-actions-cross-repo-read-app.md"
+                                                                  ],
                                          "Org/OrgProfile":  [
                                                                 ".github:profile/README.md"
                                                             ]
@@ -8400,6 +8426,7 @@
                                                            "standards:runbooks/customer-onboarding-authorization.md",
                                                            "standards:runbooks/customer-onboarding-master-flow.md",
                                                            "standards:runbooks/eac-application-configuration-deployment.md",
+                                                           "standards:runbooks/github-actions-cross-repo-read-app.md",
                                                            "standards:runbooks/README.md",
                                                            "standards:templates/azure-sql/README.md",
                                                            "standards:templates/cursor-rules/README.md",

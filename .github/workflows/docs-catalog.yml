@@ -27,29 +27,47 @@ on:
 jobs:
   validate:
     runs-on: windows-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout STANDARDS
         uses: actions/checkout@v4
         with:
           path: STANDARDS
 
-      - name: Checkout SYSTEM-ADMIN-EAC
+      - name: Mint catalog read token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BREEZEON_CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BREEZEON_CI_APP_PRIVATE_KEY }}
+          owner: Breeze-On
+          repositories: |
+            breezeon-system-admin-eac
+            breezeon-system-shared-ui
+
+      - name: Checkout breezeon-system-admin-eac
         uses: actions/checkout@v4
         with:
           repository: Breeze-On/breezeon-system-admin-eac
-          path: SYSTEM-ADMIN-EAC
+          path: breezeon-system-admin-eac
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
-      - name: Checkout SYSTEM-SHARED-UI
+      - name: Checkout breezeon-system-shared-ui
         uses: actions/checkout@v4
         with:
           repository: Breeze-On/breezeon-system-shared-ui
-          path: SYSTEM-SHARED-UI
+          path: breezeon-system-shared-ui
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
       - name: Checkout .github profile
         uses: actions/checkout@v4
         with:
           repository: Breeze-On/.github
           path: Breeze-On-github
+          persist-credentials: false
 
       - name: Validate AI catalog
         shell: pwsh
