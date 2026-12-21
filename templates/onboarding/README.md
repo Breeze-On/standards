@@ -40,7 +40,7 @@ Confirm **every** product App Service in the customer-environment has the **same
 | `AUTHENTICATION__AUTHORITY` | `https://login.microsoftonline.com/organizations/v2.0` |
 | `AUTHENTICATION__CLIENTID` | Shared App Registration client ID |
 | `KEYVAULT__URI` | Consuming hosts only; Gallery omits this setting |
-| Hosted client secret | CE Key Vault `ce-authentication-clientsecret` created by ENSURE (presence only; value not logged — Master Flow secret handling) |
+| Hosted client secret | CE Key Vault `ce-authentication-clientsecret` created by infrastructure provisioning — V1 ENSURE today; V2 GENERATE when implemented (presence only; value not logged — Master Flow secret handling) · [ADR-038](../../decisions/ADR-038-infrastructure-v2-provisioning-operations.md) |
 
 Confirm `IDENTITY__SEEDTENANTIDS` is **absent** on hosted App Services.
 

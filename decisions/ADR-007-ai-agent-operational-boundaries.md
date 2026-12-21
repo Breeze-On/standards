@@ -22,6 +22,7 @@ Adopt an organization-wide **AI Agent Governance Standard** ([docs/ai/ai-agent-g
 - After allowed local work, agents **stop and return control** to the human.
 - Debugging authorizes local diagnostics only — not publish, PR, workflow, or cloud changes.
 - Enforce via STANDARDS documentation plus Cursor rules (org user rule, STANDARDS project rule, and an optional per-repo template). All current and future `Breeze-On` repositories inherit this decision.
+- **Infrastructure V2 freeze overlay ([ADR-038](ADR-038-infrastructure-v2-provisioning-operations.md)):** while that freeze is in force, Cursor agents must not execute infrastructure provisioning or live Azure infrastructure-mutating tests even if a current prompt would otherwise authorize cloud actions; David manually triggers live infrastructure execution.
 
 ## Consequences
 

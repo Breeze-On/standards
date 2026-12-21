@@ -34,7 +34,7 @@ Do **not** set `IDENTITY__SEEDTENANTIDS` on hosted App Services. It is not a log
 
 ## Hosted storage (approved)
 
-**Local authoring:** gitignored repo `.env` (synced to User Secrets by `dev-reset` / `dev-run`). **Hosted ordinary configuration:** App Service application settings store `AUTHENTICATION__AUTHORITY`, `AUTHENTICATION__CLIENTID`, and consuming-host `KEYVAULT__URI`. **Hosted secret:** CE Key Vault `ce-authentication-clientsecret` ([ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)). Infrastructure ENSURE creates the initial hosted value and reuses it. Never commit ClientId or secret values. Never store the hosted client secret in App Service settings, GitHub, or application repositories.
+**Local authoring:** gitignored repo `.env` (synced to User Secrets by `dev-reset` / `dev-run`). **Hosted ordinary configuration:** App Service application settings store `AUTHENTICATION__AUTHORITY`, `AUTHENTICATION__CLIENTID`, and consuming-host `KEYVAULT__URI`. **Hosted secret:** CE Key Vault `ce-authentication-clientsecret` ([ADR-037](../../decisions/ADR-037-key-vault-consumption-and-authentication-credential-modernization.md)). Infrastructure V1 ENSURE creates the initial hosted value and reuses it (current). Infrastructure V2 GENERATE is the Approved target owner of that create/reuse path when implemented ([ADR-038](../../decisions/ADR-038-infrastructure-v2-provisioning-operations.md)). Never commit ClientId or secret values. Never store the hosted client secret in App Service settings, GitHub, or application repositories.
 
 Until Topic 3, current SHARED-UI hosts still bind `AUTHENTICATION__CLIENTSECRET`. Live Customer Environment hosts receive `KEYVAULT__URI` only after a later authorized provisioning apply.
 
@@ -44,10 +44,10 @@ Preserve client-secret credentials for hosted DEV confidential-client authentica
 
 | Concern | Practice |
 | --- | --- |
-| Initial create | Infrastructure ENSURE creates the initial hosted Entra credential and vault secret with a 2-year lifetime, then reuses a verified pair |
-| Expiration monitoring | Track App Registration secret expiry in Entra and Key Vault secret expiry; alert operators before the 2-year end. Successful ENSURE reports non-secret `keyId` and expiry. Monitoring does not authorize ENSURE to rotate |
-| Rotation responsibility | BreezeOn platform operators own rotation for BreezeOn-managed registrations. Ordinary ENSURE never rotates a valid secret |
-| Rotation procedure | Controlled rotation is future work and is not performed by ENSURE. Until that capability ships, a separately authorized operator procedure creates a **new** secret on the App Registration; writes the new value once to the CE Key Vault `ce-authentication-clientsecret`; keeps the old Entra secret valid during overlap; updates local User Secrets when applicable; verifies login; revokes the old Entra secret after hosts refresh. Until Topic 3, current SHARED-UI hosts still read `AUTHENTICATION__CLIENTSECRET`. |
+| Initial create | Infrastructure provisioning creates the initial hosted Entra credential and vault secret with a 2-year lifetime, then reuses a verified pair (V1 ENSURE today; V2 GENERATE when implemented — [ADR-038](../../decisions/ADR-038-infrastructure-v2-provisioning-operations.md)) |
+| Expiration monitoring | Track App Registration secret expiry in Entra and Key Vault secret expiry; alert operators before the 2-year end. Successful V1 ENSURE reports non-secret `keyId` and expiry. Monitoring does not authorize ordinary provisioning to rotate |
+| Rotation responsibility | BreezeOn platform operators own rotation for BreezeOn-managed registrations. Ordinary V1 ENSURE never rotates a valid secret |
+| Rotation procedure | Controlled rotation is future work and is not performed by ordinary provisioning create/reuse. Until that capability ships, a separately authorized operator procedure creates a **new** secret on the App Registration; writes the new value once to the CE Key Vault `ce-authentication-clientsecret`; keeps the old Entra secret valid during overlap; updates local User Secrets when applicable; verifies login; revokes the old Entra secret after hosts refresh. Until Topic 3, current SHARED-UI hosts still read `AUTHENTICATION__CLIENTSECRET`. |
 | Overlapping credentials | Keep old and new secrets valid during cutover so in-flight instances are not interrupted |
 | Emergency revocation | Delete/disable the compromised secret in Entra; replace the CE Key Vault value; force users to re-authenticate as needed. Cached secrets must not be used past the 24-hour maximum age. |
 | Log exposure | Do not write `ClientSecret` to logs, diagnostics dumps, or source control |

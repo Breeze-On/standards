@@ -241,6 +241,8 @@ The debugging process **ends** when diagnostic changes are prepared locally (and
 
 Authorized live Azure infrastructure execution is additionally governed by [`breezeon-system-infrastructure` `architecture/deployment.md`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/deployment.md) § Live execution boundaries. This document does not restate those rules.
 
+**Infrastructure V2 development / testing freeze ([ADR-038](../../decisions/ADR-038-infrastructure-v2-provisioning-operations.md)):** Until that freeze is explicitly lifted in authoritative documentation, Cursor agents must **not** execute infrastructure provisioning workflows, trigger V2 `GENERATE`/`DROP` or V1 `ENSURE`/`RECREATE`/`RECREATE_CE`, initiate Azure infrastructure changes, or automatically run infrastructure tests that create, modify, or delete Azure resources — even when a current prompt would otherwise authorize cloud actions. Live infrastructure workflow execution and live testing must be manually triggered by David. Agents may prepare implementations and report readiness only.
+
 ---
 
 ## Violation examples

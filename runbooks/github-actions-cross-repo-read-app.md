@@ -21,6 +21,7 @@ Do not create a Personal Access Token for this workflow. Do not store App creden
 | STANDARDS secret | `BREEZEON_CI_APP_PRIVATE_KEY` |
 | Infrastructure variable | `BREEZEON_CI_APP_CLIENT_ID` |
 | Infrastructure secret | `BREEZEON_CI_APP_PRIVATE_KEY` |
+| Infrastructure checkout | Same App token. V1 ENSURE/RECREATE use `actions/checkout`. Multi-repository V1 RECREATE_CE uses `actions/checkout` authentication. V2 GENERATE/DROP checkout surfaces are not implemented ([ADR-038](../decisions/ADR-038-infrastructure-v2-provisioning-operations.md)). |
 
 GitHub Free notes: store the credentials as **repository** variable/secret on each consuming repository. Organization secrets are not usable for private repositories on GitHub Free. Do not use Environment secrets for these workflows. Reuse the same App. Do not register a second CI read App.
 
@@ -45,7 +46,7 @@ Reuse `breezeon-ci-read` when it already exists with the contract above. Do not 
 3. Install the App on `Breeze-On` for **All repositories**. GitHub Free requires the administrator to confirm **Install**. There is no supported Free-org API for this organization-wide install.
 4. Set STANDARDS Actions variable `BREEZEON_CI_APP_CLIENT_ID` to the App client ID.
 5. Set STANDARDS Actions secret `BREEZEON_CI_APP_PRIVATE_KEY` to the full PEM, including BEGIN/END lines.
-6. Set the same variable and secret names on `breezeon-system-infrastructure`. GitHub cannot return an existing PEM. If the infrastructure secret is missing, generate a new private key only when the original PEM is unavailable, store it on both consuming repositories, and retire unused keys.
+6. Set the same variable and secret names on `breezeon-system-infrastructure`. Those credential names are present on that repository. GitHub cannot return an existing PEM. If the infrastructure secret is missing, generate a new private key only when the original PEM is unavailable, store it on both consuming repositories, and retire unused keys.
 7. Verify by name and metadata only:
    - App owner `Breeze-On`
    - Permissions Contents Read + Metadata Read
@@ -74,7 +75,7 @@ GitHub has no REST API to generate a replacement private key for an existing App
 1. Generate a new private key in the App settings UI
 2. Replace STANDARDS and `breezeon-system-infrastructure` secret `BREEZEON_CI_APP_PRIVATE_KEY` without printing the PEM
 3. Confirm `docs-catalog` can still mint a token and check out the private siblings
-4. Confirm infrastructure provisioning can mint a repository-scoped token when App credentials are present
+4. Confirm infrastructure provisioning can mint a repository-scoped token and check out the requested private application repository with `actions/checkout` authentication
 5. Delete the retired key in the App settings UI
 
 ## Verification
