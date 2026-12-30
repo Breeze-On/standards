@@ -14,7 +14,7 @@ BreezeOn needs a locked target architecture that:
 - Preserves V1 historical knowledge so solved problems are not repeated
 - Separates create/reconcile from permanent deletion
 - Makes Key Vault purge-protection posture explicit
-- Freezes Cursor-agent live infrastructure execution until human-controlled testing lifts that freeze
+- Freezes Cursor-agent live infrastructure execution by default, with documented exceptions that David alone may authorize
 
 Living architecture (**what**): [`breezeon-system-infrastructure` `architecture/deployment.md`](https://github.com/Breeze-On/breezeon-system-infrastructure/blob/main/architecture/deployment.md) § Infrastructure provisioning V2. This ADR records **why**.
 
@@ -72,19 +72,24 @@ Recreation is performed only as two separately triggered operations:
 
 No automatic chaining or combined recreation workflow.
 
-### Execution and testing governance (until explicitly lifted)
+### Execution and testing governance
 
-Until authoritative documentation explicitly lifts this freeze:
+The default freeze remains in force. Cursor agents must **not**:
 
-- Cursor agents must **not** execute any infrastructure provisioning workflows
-- Cursor agents must **not** trigger `GENERATE` or `DROP`
-- Cursor agents must **not** execute legacy V1 provisioning workflows
-- Cursor agents must **not** initiate Azure infrastructure changes
-- Cursor agents must **not** automatically execute infrastructure tests that create, modify, or delete Azure resources
-- All infrastructure workflow execution and live testing must be manually triggered by David
-- Agents may prepare implementations and report readiness; execution remains exclusively under David's control
+- execute any infrastructure provisioning workflows
+- trigger `GENERATE` or `DROP`
+- execute legacy V1 provisioning workflows
+- initiate Azure infrastructure changes
+- automatically execute infrastructure tests that create, modify, or delete Azure resources
 
-Ordinary current-prompt cloud authorization in [ai-agent-governance.md](../docs/ai/ai-agent-governance.md) does **not** override this freeze while it is in force. Detailed live-execution rules remain in infra `architecture/deployment.md` § Live execution boundaries.
+unless a documented exception applies. David is the sole authority for freeze exceptions. Agents must not authorize their own executions. Agents may prepare implementations and report readiness. Live verification remains with David.
+
+Documented exceptions, defined in living infra `architecture/deployment.md` § Live execution boundaries:
+
+- Explicit one-run chat authorization by David for one named Infrastructure V2 workflow and its required inputs. One authorization permits one attempt. DROP requires separate explicit destructive-operation authorization. The authorization expires after execution or failure.
+- A temporary four-run window covering `Customer-Environment - Generate`, `Customer-Environment - Drop`, `Application - Generate`, and `Application - Drop`. That window authorization does not itself dispatch any workflow. Each run still requires explicit current-prompt authorization. The window ends after four consumed runs, any failure, or cancellation.
+
+Ordinary current-prompt cloud authorization in [ai-agent-governance.md](../docs/ai/ai-agent-governance.md) does **not** override this freeze unless it also satisfies a documented exception. Detailed live-execution rules, including freeze-restoration enforcement, remain in infra `architecture/deployment.md` § Live execution boundaries.
 
 ### Architectural continuity
 
