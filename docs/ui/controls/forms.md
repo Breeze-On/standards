@@ -307,7 +307,7 @@ Flat **display-only** companion for read views. Always shows **already-formatted
 | --- | --- |
 | Label font | **Same as Text Field** — 10px bold uppercase; `--bo-color-text-field-label` (identical editable / read-only label standard — no RO-specific label size or weight) |
 | Label-to-value gap | **`--bo-field-readonly-label-gap`** (default **1px**) — platform RO density for all `BoFieldReadOnly` / typed `ReadOnly` surfaces (Status Report, Process View, Context Cards, forms). Editable fields keep **`--bo-field-label-gap`** (4px). Read-only value chrome does **not** reserve Fluent input height |
-| Value text | **Calibri** **14px** **Semibold (600)**; body text color (`--bo-color-text`); no input border, fill, or focus ring. Same size as editable Body; weight alone emphasizes business data ([typography.md](../foundations/typography.md)). **Default** (`IsWrapping=false`): single-line ellipsis + conditional overflow `title`. **`IsWrapping=true`**: `pre-wrap` preserves newlines. Dense Grid / Shuffle cells stay Regular (400) |
+| Value text | **Calibri** **14px** **Semibold (600)**; body text color (`--bo-color-text`); no input border, fill, or focus ring. Same size as editable Body; weight alone emphasizes business data ([typography.md](../foundations/typography.md)). **Default** (`IsWrapping=false`): single-line ellipsis + conditional overflow `title`. **`IsWrapping=true`**: `pre-wrap` preserves newlines. Dense Grid / Shuffle cells stay Regular (400). **Status Report card SecondaryField values** are **12px Bold (700)** — scoped exception; labels unchanged ([status-report.md](../patterns/status-report.md)) |
 | Linkify | Opt-in via `LinkifyUrls`; scheme allowlist `http`/`https` only; `target="_blank"` + `rel="noopener noreferrer"` |
 | Validation | None — not required, no asterisk, no deferred validation |
 | Placement | Direct child of `BoRow` inside a Section |
@@ -316,7 +316,7 @@ Flat **display-only** companion for read views. Always shows **already-formatted
 
 **Gallery reference:** Components Preview — editable | read-only | **Backend Value (Typed Entity & Database)** (`BoFieldReadOnly` showing the bound typed value).
 
-These Read-Only Field rules are **org standards** for every `BoFieldReadOnly` usage.
+These Read-Only Field rules are **org standards** for every `BoFieldReadOnly` usage, except Status Report card SecondaryField values (**12px Bold**; labels unchanged) — [status-report.md](../patterns/status-report.md).
 
 ## Text Field (`BoTextField`)
 
@@ -434,7 +434,7 @@ When `ReadOnly`: flat multiline display (not a non-editable Fluent textarea) wit
 | --- | --- |
 | Value weight | **Calibri** **14px** **Regular (400)** — permanent platform exception to flat Read-Only Semibold (600). Long-form multiline content (notes, comments, narratives) stays Regular for readability. Applies Light and Dark ([typography.md](../foundations/typography.md)) |
 | Scope | Read-Only `BoTextArea` value body only (`.bo-field__value--textarea`). Labels stay 10px/700; Read more / Show less chrome unchanged |
-| Other RO controls | `BoTextField`, `BoFieldReadOnly`, DDL / People ReadOnly, Number / Date ReadOnly remain Semibold (600) |
+| Other RO controls | `BoTextField`, `BoFieldReadOnly`, DDL / People ReadOnly, Number / Date ReadOnly remain Semibold (600), except Status Report card SecondaryField values (**12px Bold**) — [status-report.md](../patterns/status-report.md) |
 | Governance | Future Read-Only typography changes must preserve this Regular (400) exception unless an explicit org decision removes it from STANDARDS in the same change set |
 
 #### Read-only height and Read more (locked)

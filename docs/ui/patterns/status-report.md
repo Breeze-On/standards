@@ -81,7 +81,7 @@ Shell page footer (BoAppFooter):
 
 | Mode | Default | Behavior |
 | --- | --- | --- |
-| **Cards** | **Fallback when no preference** | Definition-driven cards; PrimaryFields (no labels, bold) + SecondaryFields (`BoFieldReadOnly`); whole-card open |
+| **Cards** | **Fallback when no preference** | Definition-driven cards; PrimaryFields (no labels, 14px bold) + SecondaryFields (`BoFieldReadOnly`; labels unchanged; values 12px bold — scoped exception); whole-card open |
 | **Table** | Toggle | `BoGrid` ReadOnly + Server `QueryMode` owns Data section; named **`Columns`** fragment; leading Open column `FilterKind=Action` (not sortable). Visible data columns with definition `Sortable` (default **true**) use **`BoGrid` header sort** — click / Enter / Space cycles **Asc → Desc → Off** with `ArrowSortUp` / `ArrowSortDown` on the active column ([grids.md](../controls/grids.md)). Sort is **server query** (`SortColumn` / `SortDirection` on `BoQueryRequest` — **semantic FieldKeys**). Default unsorted contract remains RequestedDate DESC (that column is often hidden). Product `{AppSchema}.P_GET_StatusReport` must honor semantic FieldKeys of Sortable visible columns (formatted Request Number, people DisplayName, formatted lookup text, dates, SQL-expressible calculated columns). Host-side ordering of the **full filtered** set is allowed only for documented non-SQL-expressible calculated columns — never UI client-page sort. |
 
 **CardsTablePreference (locked):** cookie `bo-cards-table-mode` via `IBoCardsTablePreferenceService` — unchanged contract (see prior AA). Do **not** reuse for Process History Feed\|Table.
@@ -93,12 +93,16 @@ Status Report cards **must** look similar to Home destination cards but **must n
 | Element | Contract |
 | --- | --- |
 | Structure | Top: icon tile + PrimaryFields · horizontal rule · Bottom: SecondaryFields |
+| Padding | **18px** top/bottom (`1.125rem`); **24px** left/right (`1.5rem` / `--bo-space-lg`) |
+| PrimaryFields | No labels. Calibri **14px** (Body) **Bold 700**. Keep existing alignment and ellipsis. Icon tile and glyph size unchanged |
+| Separator | Full content width (respects card left/right padding). **14.4px** (`0.9rem`) above and below |
+| SecondaryFields | `BoFieldReadOnly`. Labels stay the platform **10px bold uppercase** field-label chrome. Values: Calibri **12px** (Meta) **Bold 700** — scoped Status Report card exception to global `BoFieldReadOnly` 14px Semibold. SHARED-UI CSS: `StatusReportCardFieldsFontStyle` under `.bo-status-report-card` only |
 | Icon | Open/view glyph (`BoIcon Name="Open"` Filled — not page `Dashboard`) in Primary/OnPrimary rounded tile; **compact rem-based** size (not Home hub `clamp`); scales with browser zoom |
 | Hover | Home-parity lift/shadow/border/gradient/icon motion under `.bo-status-report-card*` only |
 | Open | Entire card is native `target=_blank` link when AE+PGUID known (Ctrl+Click stays on current tab); Table Open icon same; not EyeLines-only |
 | Truncation | Platform standard: `BoFieldReadOnly` `IsWrapping=false` — single-line ellipsis; conditional overflow tooltip **only when truncated** |
 
-SecondaryFields **layout** defaults to the platform auto-fit CSS grid when row packing is omitted. Truncation behavior does **not** vary. Product CSS packing of all secondaries onto one row is a documented exception, not the default.
+SecondaryFields **layout** defaults to the platform auto-fit CSS grid (`repeat(auto-fit, minmax(12rem, 1fr))`) when row packing is omitted. Truncation behavior does **not** vary. Product CSS packing of all secondaries onto one row is a documented exception, not the default.
 
 ### Cards workspace (locked — Cards mode only)
 
