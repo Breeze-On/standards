@@ -39,6 +39,8 @@ Because the instance and database are shared, **`breezeon-system-admin-eac` (EAC
 1. [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running (Windows with WSL2 is fine).
 2. A strong **SA password** that meets SQL Server complexity (at least 8 characters, upper, lower, number, symbol). Store it only in a **gitignored** `.env` and/or .NET User Secrets — never commit it and never paste it into chat or tickets.
    - **Use an ASCII-only password** (letters, digits, and basic symbols such as `!#%*`). Avoid `$` (Compose/PowerShell) and non-ASCII characters such as `£` (encoding mismatches between `.env`, Docker, and sqlcmd).
+   - Replace the `.env.example` placeholder. The same `MSSQL_SA_PASSWORD` must be used in every local repo `.env` and must match the password already stored in the `breezeon-sql-local` volume.
+   - Local reset/run scripts fail immediately when `.env` still contains the example placeholder, or when SQL Server rejects the `sa` login. Waiting for SQL readiness does not repair a password mismatch.
    - With `env_file: .env`, store the **literal** password (do not use `$$` unless interpolating inside a compose `environment:` value).
    - Use `env_file: .env` in compose (see template) so the password is not re-expanded via `"${MSSQL_SA_PASSWORD}"`.
 3. Optional: Azure Data Studio or SSMS to inspect `localhost,1433`.

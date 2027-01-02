@@ -37,6 +37,8 @@ Related: [local-database.md](local-database.md) (SQL Docker pattern), [applicati
 
 **`dev-run` stop scope:** stop helpers must target **this application’s** ports and process name only — never EAC ports (`7261`/`5206`), never ENGINE ports (`7281`/`5226`), and never sibling product ports.
 
+**Shared UI asset recovery:** hosts serve `BreezeOn.UI` static assets from the sibling Shared UI tree. A later host build can rebuild those assets and leave an already-running host serving an empty `breezeon-ui.css`, which renders as a blank page. After a Shared UI rebuild, launch scripts relaunch already-running local hosts that started before the new assets. That relaunch is asset recovery, not Dual-Host mutual exclusion. Open each host on its registered **HTTPS** URL. Trust the ASP.NET HTTPS development certificate (`dotnet dev-certs https --trust`); HTTP on an HTTPS port returns an empty reply.
+
 **“EAC already exist”** means: shared DB prepared by EAC reset (schema + seed). Dual-Host additionally requires both HTTPS hosts for the standard experience.
 
 ## Triple-Host Runtime (Process Runtime apps — full ENGINE dependency)
@@ -158,7 +160,7 @@ Applications that consume EAC (registry, Application Configuration, Security Gro
 ## Secrets
 
 - Script-oriented configuration comes from a local **gitignored** `.env` at **that** repo root (never cross-repo `.env` discovery).  
-- Required keys (documented in `.env.example`): `MSSQL_SA_PASSWORD`; `AUTHENTICATION__AUTHORITY` / `CLIENTID` / `CLIENTSECRET` (BreezeOn-LOCAL); EAC also may set `IDENTITY__SEEDTENANTIDS`.  
+- Required keys (documented in `.env.example`): `MSSQL_SA_PASSWORD` (replace the example placeholder; same value in every local repo and on the existing `breezeon-sql-local` volume); `AUTHENTICATION__AUTHORITY` / `CLIENTID` / `CLIENTSECRET` (BreezeOn-LOCAL); EAC also may set `IDENTITY__SEEDTENANTIDS`. Scripts fail immediately when the SA password is still the placeholder or SQL rejects `sa` login.  
 - `dev-reset.ps1` / `dev-run.ps1` sync `AUTHENTICATION__*` (and `LocalSql:SaPassword` from `MSSQL_SA_PASSWORD` on reset) into .NET **User Secrets** for that repo’s host project — runtime still binds User Secrets ([local-development-standard.md](../architecture/identity-and-authentication/local-development-standard.md)).  
 - Ship `.env.example` documenting required variables (never real secrets).  
 - No passwords hardcoded in scripts or docs.  
